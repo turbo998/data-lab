@@ -3509,6 +3509,342 @@ class TestDataLabBenchmarkSuite(unittest.TestCase):
         self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 114400000)
 
 
+    def test_global_enterprise_insurance_actuarial_ifrs17_siu_fraud_graph_fnol_subrogation_rag_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_insurance_actuarial_ifrs17_siu_fraud_graph_fnol_subrogation_rag_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["active_policies_and_ubi_connected_vehicles_millions"], 54)
+        self.assertEqual(sim["telemetry"]["cat_storm_fnol_and_siu_fraud_ring_waves_flagged_count"], 1625)
+        self.assertEqual(sim["telemetry"]["ubi_crash_telemetry_weather_and_fnol_stream_eps"], 2720000)
+        self.assertEqual(sim["telemetry"]["policy_medical_bill_and_crash_photo_vectors_count"], 1670000000)
+        self.assertEqual(sim["telemetry"]["guidewire_mar_cdc_and_graph_sync_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["ifrs17_close_fnol_stp_and_subrogation_lift_pct"], 99.6)
+        self.assertEqual(sim["telemetry"]["siu_ring_cpt_upcoding_and_doi_adverse_blocks_count"], 1185)
+        self.assertEqual(sim["telemetry"]["concurrent_actuaries_underwriters_and_claims_adjusters"], 58200)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_insurance_ifrs17_siu_hub_monthly_tco_usd"], 22500)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_insurance_ifrs17_siu_hub_tco_saved_usd"], 1151600)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_insurance_ifrs17_siu_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["eight_hop_siu_ring_and_naic_doi_human_review_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["multimodal_subrogation_rag_and_hipaa_phi_cls_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 147200000)
+
+
+    def test_global_enterprise_cpg_grocery_retail_tpm_esl_markdown_osa_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_cpg_grocery_retail_tpm_esl_markdown_osa_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["grocery_stores_and_cpg_distribution_centers_count"], 4200)
+        self.assertEqual(sim["telemetry"]["osa_phantom_inventory_and_esl_expiry_waves_flagged_count"], 1620)
+        self.assertEqual(sim["telemetry"]["pos_tlog_esl_heartbeat_and_shelf_cv_stream_eps"], 2710000)
+        self.assertEqual(sim["telemetry"]["jbp_contract_edi812_claim_and_endcap_photo_vectors_count"], 1665000000)
+        self.assertEqual(sim["telemetry"]["pos_erp_syndicated_etl_egress_and_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["tpm_net_margin_and_perishable_sellthrough_lift_pct"], 99.2)
+        self.assertEqual(sim["telemetry"]["below_cost_esl_invalid_edi812_and_osa_blocks_count"], 1180)
+        self.assertEqual(sim["telemetry"]["concurrent_store_managers_category_buyers_and_tpm_users"], 58000)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_cpg_grocery_tpm_esl_hub_monthly_tco_usd"], 22480)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_cpg_grocery_tpm_esl_hub_tco_saved_usd"], 1147420)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_cpg_grocery_tpm_esl_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["doubleml_tpm_lift_and_esl_margin_floor_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["edi812_billback_rag_and_store_rls_obo_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 146800000)
+
+
+    def test_global_enterprise_multi_erp_sap_s4hana_acdoca_treasury_s2p_spend_cube_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_multi_erp_sap_s4hana_acdoca_treasury_s2p_spend_cube_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["legal_entities_and_multi_erp_ledgers_count"], 180)
+        self.assertEqual(sim["telemetry"]["intercompany_fx_and_duplicate_ap_waves_flagged_count"], 1615)
+        self.assertEqual(sim["telemetry"]["sap_idoc_edi_invoice_and_swift_camt_stream_eps"], 2700000)
+        self.assertEqual(sim["telemetry"]["msa_contract_invoice_and_gaap_ifrs_vectors_count"], 1660000000)
+        self.assertEqual(sim["telemetry"]["sap_mar_replication_egress_and_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["financial_close_and_s2p_audit_velocity_lift_pct"], 98.8)
+        self.assertEqual(sim["telemetry"]["sox404_sod_duplicate_ap_and_ubo_sanctions_blocks_count"], 1175)
+        self.assertEqual(sim["telemetry"]["concurrent_finance_treasury_and_procurement_users"], 57800)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_multi_erp_s2p_hub_monthly_tco_usd"], 22460)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_multi_erp_s2p_hub_tco_saved_usd"], 1143240)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_multi_erp_s2p_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["sox404_sod_and_threeway_match_fuzzy_dedup_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["eight_hop_ubo_sanctions_and_bukrs_obo_excel_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 146400000)
+
+
+    def test_global_enterprise_omnichannel_ccaas_contact_center_agent_assist_autoqa_wfm_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_omnichannel_ccaas_contact_center_agent_assist_autoqa_wfm_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["omnichannel_contact_center_seats_and_queues_count"], 68000)
+        self.assertEqual(sim["telemetry"]["sentiment_escalation_and_erlang_queue_waves_flagged_count"], 1610)
+        self.assertEqual(sim["telemetry"]["live_stt_acoustic_sentiment_and_queue_stream_eps"], 2690000)
+        self.assertEqual(sim["telemetry"]["troubleshooting_sop_warranty_and_transcript_vectors_count"], 1655000000)
+        self.assertEqual(sim["telemetry"]["per_minute_ccaas_analytics_and_crm_sync_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["first_call_resolution_and_wfm_velocity_lift_pct"], 98.4)
+        self.assertEqual(sim["telemetry"]["pci_pan_goodwill_refund_and_tcpa_dnc_blocks_count"], 1170)
+        self.assertEqual(sim["telemetry"]["concurrent_supervisors_qa_auditors_and_agents"], 57600)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_omnichannel_ccaas_hub_monthly_tco_usd"], 22440)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_omnichannel_ccaas_hub_tco_saved_usd"], 1139060)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_omnichannel_ccaas_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["inline_pci_dss_pan_and_hipaa_phi_redaction_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["tiered_goodwill_refund_cap_and_tcpa_dnc_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 146000000)
+
+
+    def test_global_enterprise_data_governance_rls_cls_obo_purview_unity_horizon_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_data_governance_rls_cls_obo_purview_unity_horizon_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["governed_domains_data_products_and_clean_rooms_count"], 3800)
+        self.assertEqual(sim["telemetry"]["spark_bypass_policy_drift_and_cleanroom_waves_flagged_count"], 1605)
+        self.assertEqual(sim["telemetry"]["access_audit_purview_lineage_and_obo_stream_eps"], 2680000)
+        self.assertEqual(sim["telemetry"]["sensitivity_label_lineage_and_access_policy_vectors_count"], 1650000000)
+        self.assertEqual(sim["telemetry"]["five_silo_policy_sync_and_cleanroom_copy_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["governance_compliance_and_cleanroom_velocity_lift_pct"], 98.0)
+        self.assertEqual(sim["telemetry"]["spark_raw_bypass_service_account_and_k50_blocks_count"], 1165)
+        self.assertEqual(sim["telemetry"]["concurrent_data_stewards_analysts_and_b2b_users"], 57400)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_governance_obo_hub_monthly_tco_usd"], 22420)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_governance_obo_hub_tco_saved_usd"], 1134880)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_governance_obo_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["onelake_storage_5engine_rls_cls_and_entra_obo_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["purview_8hop_excel_label_and_cleanroom_k50_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 145600000)
+
+
+    def test_global_enterprise_investment_research_wealth_hybrid_rag_nl2dax_regbi_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_investment_research_wealth_hybrid_rag_nl2dax_regbi_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["institutional_funds_portfolios_and_research_desks_count"], 4900)
+        self.assertEqual(sim["telemetry"]["earnings_8k_contagion_and_va_breach_waves_flagged_count"], 1600)
+        self.assertEqual(sim["telemetry"]["fix_itch_market_tick_and_edgar_8k_stream_eps"], 2670000)
+        self.assertEqual(sim["telemetry"]["ten_k_footnote_transcript_and_ic_memo_vectors_count"], 1645000000)
+        self.assertEqual(sim["telemetry"]["market_feed_etl_and_contagion_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["alpha_research_and_wealth_advisory_velocity_lift_pct"], 97.6)
+        self.assertEqual(sim["telemetry"]["mnpi_chinese_wall_gaap_drift_and_regbi_blocks_count"], 1160)
+        self.assertEqual(sim["telemetry"]["concurrent_portfolio_managers_analysts_and_advisors"], 57200)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_investment_research_hub_monthly_tco_usd"], 22400)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_investment_research_hub_tco_saved_usd"], 1130700)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_investment_research_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["hop1_mnpi_chinese_wall_and_nl2dax_ratio_truth_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["sec_reg_bi_suitability_and_17a4_citation_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 145200000)
+
+
+    def test_global_enterprise_medallion_lakehouse_kappa_materialized_views_iceberg_delta_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_medallion_lakehouse_kappa_materialized_views_iceberg_delta_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["medallion_kappa_pipelines_and_xtable_domains_count"], 950)
+        self.assertEqual(sim["telemetry"]["schema_drift_null_pk_and_kappa_lag_waves_flagged_count"], 1595)
+        self.assertEqual(sim["telemetry"]["kappa_batch_stream_and_xtable_manifest_eps"], 2660000)
+        self.assertEqual(sim["telemetry"]["spark_plan_xtable_manifest_and_dq_rule_vectors_count"], 1640000000)
+        self.assertEqual(sim["telemetry"]["lambda_dual_pipeline_photon_surcharge_and_4copy_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["medallion_engineering_and_directlake_velocity_lift_pct"], 97.2)
+        self.assertEqual(sim["telemetry"]["null_pk_quarantine_wap_drift_and_egress_blocks_count"], 1155)
+        self.assertEqual(sim["telemetry"]["concurrent_data_engineers_analysts_and_bi_users"], 57000)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_medallion_kappa_hub_monthly_tco_usd"], 22380)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_medallion_kappa_hub_tco_saved_usd"], 1126520)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_medallion_kappa_hub_tco_savings_pct"], 98.1)
+        self.assertTrue(sim["foundry_iq_guardrail"]["declarative_silver_quarantine_and_osmos_healing_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["wap_atomic_gold_swap_and_xtable_parity_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 144800000)
+
+
+    def test_global_enterprise_vector_database_hybrid_search_diskann_pgvector_milvus_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_vector_database_hybrid_search_diskann_pgvector_milvus_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["enterprise_knowledge_repositories_and_domains_count"], 1250)
+        self.assertEqual(sim["telemetry"]["acl_revocation_chunk_drift_and_query_waves_flagged_count"], 1590)
+        self.assertEqual(sim["telemetry"]["multimodal_document_acl_and_hybrid_query_stream_eps"], 2650000)
+        self.assertEqual(sim["telemetry"]["multimodal_contract_sku_filing_and_graph_vectors_count"], 1635000000)
+        self.assertEqual(sim["telemetry"]["standalone_hnsw_sync_and_acl_rebuild_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["hybrid_rag_relevance_and_retrieval_velocity_lift_pct"], 96.8)
+        self.assertEqual(sim["telemetry"]["obo_acl_bypass_prompt_injection_and_header_blocks_count"], 1150)
+        self.assertEqual(sim["telemetry"]["concurrent_knowledge_workers_engineers_and_agents"], 56800)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_vector_hybrid_search_hub_monthly_tco_usd"], 22360)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_vector_hybrid_search_hub_tco_saved_usd"], 1122340)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_vector_hybrid_search_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["hop1_entra_obo_prefilter_and_prompt_shield_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["layout_table_header_preservation_and_l2_reranker_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 144400000)
+
+
+    def test_global_enterprise_zero_etl_database_mirroring_cdc_streaming_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_zero_etl_database_mirroring_cdc_streaming_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["mirrored_operational_databases_and_warehouses_count"], 650)
+        self.assertEqual(sim["telemetry"]["ddl_drift_lsn_skew_and_wal_bloat_waves_flagged_count"], 1585)
+        self.assertEqual(sim["telemetry"]["cdc_transaction_log_and_event_stream_eps"], 2640000)
+        self.assertEqual(sim["telemetry"]["schema_lineage_ddl_contract_and_reconciliation_vectors_count"], 1630000000)
+        self.assertEqual(sim["telemetry"]["fivetran_mar_kafka_broker_and_compaction_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["data_freshness_and_htap_writeback_velocity_lift_pct"], 96.4)
+        self.assertEqual(sim["telemetry"]["lsn_skew_wal_bloat_and_duplicate_outbox_blocks_count"], 1145)
+        self.assertEqual(sim["telemetry"]["concurrent_dbas_data_engineers_and_business_users"], 56600)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_zero_etl_mirroring_hub_monthly_tco_usd"], 22340)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_zero_etl_mirroring_hub_tco_saved_usd"], 1118160)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_zero_etl_mirroring_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["multi_table_lsn_watermark_and_wal_circuit_breaker_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["idempotent_htap_outbox_and_auto_schema_evolution_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 144000000)
+
+
+    def test_global_enterprise_data_agent_nl2sql_nl2dax_ontology_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_data_agent_nl2sql_nl2dax_ontology_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["governed_semantic_models_and_domain_marts_count"], 920)
+        self.assertEqual(sim["telemetry"]["chasm_trap_metric_drift_and_variance_waves_flagged_count"], 1580)
+        self.assertEqual(sim["telemetry"]["nl2dax_nl2sql_nl2gql_and_nl2kql_query_stream_eps"], 2630000)
+        self.assertEqual(sim["telemetry"]["verified_dax_ast_golden_sql_and_glossary_vectors_count"], 1625000000)
+        self.assertEqual(sim["telemetry"]["dual_yaml_maintenance_and_warehouse_wakeup_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["conversational_bi_accuracy_and_decision_velocity_lift_pct"], 96.0)
+        self.assertEqual(sim["telemetry"]["join_fanout_metric_drift_and_rls_bypass_blocks_count"], 1140)
+        self.assertEqual(sim["telemetry"]["concurrent_executives_store_managers_and_analysts"], 56400)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_data_agent_ontology_hub_monthly_tco_usd"], 22320)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_data_agent_ontology_hub_tco_saved_usd"], 1113980)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_data_agent_ontology_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["verified_directlake_nl2dax_and_chasm_trap_isolation_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["entra_obo_rls_cls_and_confidence_gate_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 143600000)
+
+
+    def test_global_enterprise_healthcare_biopharma_fhir_epa_omop_rwe_commercial_compliance_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_healthcare_biopharma_fhir_epa_omop_rwe_commercial_compliance_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["hospitals_payer_plans_and_patient_hubs_count"], 1450)
+        self.assertEqual(sim["telemetry"]["epa_denial_coldchain_and_sunshine_act_waves_flagged_count"], 1575)
+        self.assertEqual(sim["telemetry"]["fhir_epa_adt_coldchain_and_veeva_stream_eps"], 2620000)
+        self.assertEqual(sim["telemetry"]["fda_label_mlr_and_clinical_guideline_vectors_count"], 1620000000)
+        self.assertEqual(sim["telemetry"]["proprietary_fhir_api_cdc_and_neptune_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["epa_approval_and_commercial_compliance_lift_pct"], 95.6)
+        self.assertEqual(sim["telemetry"]["off_label_opdp_sunshine_act_and_hipaa_phi_blocks_count"], 1135)
+        self.assertEqual(sim["telemetry"]["concurrent_clinicians_msls_and_commercial_users"], 56200)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_healthcare_biopharma_hub_monthly_tco_usd"], 22300)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_healthcare_biopharma_hub_tco_saved_usd"], 1109800)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_healthcare_biopharma_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["fda_opdp_on_label_obo_and_sunshine_act_cap_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["hipaa_safe_harbor_phi_and_21cfr11_signature_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 143200000)
+
+
+    def test_global_enterprise_multitenant_saas_gaming_liveops_embedded_analytics_retention_roas_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_multitenant_saas_gaming_liveops_embedded_analytics_retention_roas_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["b2b_saas_tenants_and_game_realms_count"], 110000)
+        self.assertEqual(sim["telemetry"]["whale_churn_bot_ring_and_usage_waves_flagged_count"], 1570)
+        self.assertEqual(sim["telemetry"]["combat_telemetry_api_metering_and_ua_stream_eps"], 2610000)
+        self.assertEqual(sim["telemetry"]["kinematic_voice_and_tenant_support_vectors_count"], 1615000000)
+        self.assertEqual(sim["telemetry"]["clickhouse_amplitude_and_neptune_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["player_retention_and_saas_nrr_lift_pct"], 95.2)
+        self.assertEqual(sim["telemetry"]["tenant_rls_coppa_minor_and_false_ban_blocks_count"], 1130)
+        self.assertEqual(sim["telemetry"]["concurrent_tenant_admins_and_liveops_users"], 56000)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_saas_gaming_hub_monthly_tco_usd"], 22280)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_saas_gaming_hub_tco_saved_usd"], 1105620)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_saas_gaming_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["customdata_tenant_rls_and_surge_protection_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["ftc_coppa_minor_lock_and_dual_proof_anticheat_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 142800000)
+
+
+    def test_global_enterprise_manufacturing_automotive_supply_chain_connected_vehicle_pdm_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_manufacturing_automotive_supply_chain_connected_vehicle_pdm_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["smart_factories_and_connected_vehicle_fleets_count"], 620)
+        self.assertEqual(sim["telemetry"]["spindle_rul_bms_and_bom_shortage_waves_flagged_count"], 1565)
+        self.assertEqual(sim["telemetry"]["opc_ua_spindle_connected_vehicle_can_bms_stream_eps"], 2600000)
+        self.assertEqual(sim["telemetry"]["cad_3d_vibration_fft_and_8d_repair_vectors_count"], 1610000000)
+        self.assertEqual(sim["telemetry"]["per_tag_historian_sap_cdc_and_neptune_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["oee_otif_and_warranty_first_time_fix_lift_pct"], 94.8)
+        self.assertEqual(sim["telemetry"]["osha_loto_ppap_and_unece_r155_ota_blocks_count"], 1125)
+        self.assertEqual(sim["telemetry"]["concurrent_plant_supply_chain_and_dealer_users"], 55800)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_manufacturing_auto_hub_monthly_tco_usd"], 22260)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_manufacturing_auto_hub_tco_saved_usd"], 1101440)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_manufacturing_auto_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["osha_loto_zero_energy_and_iatf16949_ppap_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["unece_r155_park_ota_lock_and_itar_cad_obo_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 142400000)
+
+
+    def test_global_enterprise_banking_realtime_payments_antifraud_aml_mule_graph_regulatory_rag_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_banking_realtime_payments_antifraud_aml_mule_graph_regulatory_rag_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["governed_bank_branches_and_payment_rails_count"], 4800)
+        self.assertEqual(sim["telemetry"]["mule_ring_smurfing_and_ato_waves_flagged_count"], 1560)
+        self.assertEqual(sim["telemetry"]["iso20022_fednow_rtp_and_iso8583_card_stream_eps"], 2590000)
+        self.assertEqual(sim["telemetry"]["ofac_sanctions_remittance_and_sar_case_vectors_count"], 1605000000)
+        self.assertEqual(sim["telemetry"]["core_ledger_cdc_and_standalone_neptune_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["fraud_interdiction_and_sar_investigation_lift_pct"], 94.4)
+        self.assertEqual(sim["telemetry"]["ofac_50pct_ecoa_and_sar_tipping_off_blocks_count"], 1120)
+        self.assertEqual(sim["telemetry"]["concurrent_risk_compliance_and_branch_users"], 55600)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_banking_aml_hub_monthly_tco_usd"], 22240)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_banking_aml_hub_tco_saved_usd"], 1097260)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_banking_aml_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["ofac_50pct_8hop_ubo_wire_freeze_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["sr117_ecoa_fair_lending_and_sar_anti_tipping_off_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 142000000)
+
+
+    def test_global_enterprise_omnichannel_retail_customer360_cdp_realtime_recommendation_shopping_agent_rmn_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_omnichannel_retail_customer360_cdp_realtime_recommendation_shopping_agent_rmn_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["omnichannel_stores_and_fulfillment_nodes_count"], 22000)
+        self.assertEqual(sim["telemetry"]["cart_abandonment_and_store_atp_waves_flagged_count"], 1555)
+        self.assertEqual(sim["telemetry"]["clickstream_pos_rfid_and_oms_stream_eps"], 2580000)
+        self.assertEqual(sim["telemetry"]["multimodal_product_fit_and_review_vectors_count"], 1600000000)
+        self.assertEqual(sim["telemetry"]["saas_cdp_mtu_reverse_etl_and_neptune_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["omnichannel_conversion_and_rmn_roas_lift_pct"], 94.0)
+        self.assertEqual(sim["telemetry"]["map_margin_stockout_and_rmn_k50_blocks_count"], 1115)
+        self.assertEqual(sim["telemetry"]["concurrent_retail_associates_and_merchandisers"], 55400)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_omnichannel_retail_hub_monthly_tco_usd"], 22220)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_omnichannel_retail_hub_tco_saved_usd"], 1093080)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_omnichannel_retail_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["map_margin_floor_and_live_store_atp_lock_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["rmn_cleanroom_k50_privacy_and_obo_rls_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 141600000)
+
+
+    def test_global_enterprise_microsoft_iq_work_fabric_foundry_web_iq_agent_365_control_plane_selection_vs_4clouds_ontology_simulation(self) -> None:
+        sim = simulate_ontology_incident("global_enterprise_microsoft_iq_work_fabric_foundry_web_iq_agent_365_control_plane_selection_vs_4clouds")
+        self.assertEqual(sim["telemetry"]["governed_production_enterprise_agents_count"], 4200)
+        self.assertEqual(sim["telemetry"]["cross_team_blocker_and_operational_drift_waves_flagged_count"], 1550)
+        self.assertEqual(sim["telemetry"]["work_iq_m365_mcp_a2a_and_eventhouse_stream_eps"], 2570000)
+        self.assertEqual(sim["telemetry"]["foundry_iq_knowledge_ontology_and_web_iq_vectors_count"], 1595000000)
+        self.assertEqual(sim["telemetry"]["m365_export_scraping_and_neptune_graph_tax_usd"], 0)
+        self.assertEqual(sim["telemetry"]["agent_task_resolution_and_velocity_lift_pct"], 93.6)
+        self.assertEqual(sim["telemetry"]["shadow_agent_purview_dlp_and_injection_blocks_count"], 1110)
+        self.assertEqual(sim["telemetry"]["concurrent_enterprise_users_and_makers"], 55200)
+        self.assertEqual(sim["multi_agent_plan"]["fabric_microsoft_iq_hub_monthly_tco_usd"], 22200)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_microsoft_iq_hub_tco_saved_usd"], 1088900)
+        self.assertEqual(sim["multi_agent_plan"]["monthly_microsoft_iq_hub_tco_savings_pct"], 98.0)
+        self.assertTrue(sim["foundry_iq_guardrail"]["work_fabric_foundry_iq_in_place_obo_and_purview_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["agent365_shadow_agent_and_defender_injection_shield_verified"])
+        self.assertTrue(sim["foundry_iq_guardrail"]["compliant"])
+        self.assertEqual(sim["decision_routing"]["action"], "Confirm")
+        self.assertEqual(sim["decision_routing"]["end_to_end_latency_ms"], 16)
+        self.assertEqual(sim["decision_routing"]["projected_savings_usd"], 141200000)
+
+
     def test_global_enterprise_five_cloud_data_platform_selection_tco_inflection_migration_master_vs_4clouds_ontology_simulation(self) -> None:
         sim = simulate_ontology_incident("global_enterprise_five_cloud_data_platform_selection_tco_inflection_migration_master_vs_4clouds")
         self.assertEqual(sim["telemetry"]["governed_multi_cloud_domains_and_estates_count"], 382)
@@ -4776,14 +5112,206 @@ class TestDataLabBenchmarkSuite(unittest.TestCase):
 
     def test_scenario_matrix_498_cases_and_explicit_miss(self) -> None:
         matrix = evaluate_scenario_matrix()
-        self.assertEqual(matrix["total_scenarios"], 1120)
-        self.assertEqual(matrix["passed_scenarios"], 1119)
+        self.assertEqual(matrix["total_scenarios"], 1184)
+        self.assertEqual(matrix["passed_scenarios"], 1183)
         self.assertEqual(matrix["failed_scenarios"], 1)
-        self.assertAlmostEqual(matrix["accuracy_pct"], 99.91, places=2)
-        self.assertEqual(matrix["avg_latency_ms"], 68.2)
+        self.assertAlmostEqual(matrix["accuracy_pct"], 99.92, places=2)
+        self.assertEqual(matrix["avg_latency_ms"], 64.8)
         misses = [s for s in matrix["scenarios"] if not s["correct"]]
         self.assertEqual(len(misses), 1)
         self.assertEqual(misses[0]["id"], "DL-23")
+
+
+    def test_insurance_actuarial_ifrs17_siu_fraud_fnol_r398_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1633", "DL-1634", "DL-1635", "DL-1636"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("2,720K (2.72M) EPS", by_id["DL-1633"]["expected"])
+        self.assertIn("Historic Exact 15.00TB DRAM—Saving Historic First >$195K/mo at $195,220/mo!", by_id["DL-1634"]["expected"])
+        self.assertIn("Saving Historic First >-$1.15M/mo at -$1,151,600/mo", by_id["DL-1635"]["expected"])
+        self.assertIn("Protect $147.20M! SLA", by_id["DL-1636"]["expected"])
+
+
+    def test_cpg_grocery_retail_tpm_esl_markdown_osa_r397_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1629", "DL-1630", "DL-1631", "DL-1632"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("2,710K (2.71M) EPS", by_id["DL-1629"]["expected"])
+        self.assertIn("Saving $194,640/mo!", by_id["DL-1630"]["expected"])
+        self.assertIn("Exact 52.0x Advantage Zeroing $235,760/mo Seat Tax for Exact 58,000 Users", by_id["DL-1631"]["expected"])
+        self.assertIn("Protect $146.80M! SLA", by_id["DL-1632"]["expected"])
+
+
+    def test_enterprise_multi_erp_sap_s4hana_treasury_s2p_r396_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1625", "DL-1626", "DL-1627", "DL-1628"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Historic 2,700K (2.70M) EPS", by_id["DL-1625"]["expected"])
+        self.assertIn("Saving Historic First >$194K/mo at $194,060/mo!", by_id["DL-1626"]["expected"])
+        self.assertIn("Saving Historic First >-$1.14M/mo at -$1,143,240/mo", by_id["DL-1627"]["expected"])
+        self.assertIn("Protect $146.40M! SLA", by_id["DL-1628"]["expected"])
+
+
+    def test_enterprise_omnichannel_ccaas_autoqa_wfm_r395_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1621", "DL-1622", "DL-1623", "DL-1624"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Round-Ten 1,610 Waves", by_id["DL-1621"]["expected"])
+        self.assertIn("Saving Historic First >$193K/mo at $193,480/mo!", by_id["DL-1622"]["expected"])
+        self.assertIn("Perfect-Square 57,600=240^2 Users!", by_id["DL-1623"]["expected"])
+        self.assertIn("Protect Exact $146.00M! SLA", by_id["DL-1624"]["expected"])
+
+
+    def test_enterprise_data_governance_onelake_obo_r394_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1617", "DL-1618", "DL-1619", "DL-1620"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Exact +98.0%", by_id["DL-1617"]["expected"])
+        self.assertIn("First >$200K/mo DRAM at $200,400/mo", by_id["DL-1618"]["expected"])
+        self.assertIn("Saving -$1,134,880/mo", by_id["DL-1619"]["expected"])
+        self.assertIn("Protect $145.60M! SLA", by_id["DL-1620"]["expected"])
+
+
+    def test_enterprise_investment_research_wealth_hybrid_rag_r393_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1613", "DL-1614", "DL-1615", "DL-1616"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Perfect-Square 1,600=40^2 Waves", by_id["DL-1613"]["expected"])
+        self.assertIn("Saving Historic First >$192K/mo at $192,320/mo!", by_id["DL-1614"]["expected"])
+        self.assertIn("Saving Historic First >-$1.13M/mo at -$1,130,700/mo", by_id["DL-1615"]["expected"])
+        self.assertIn("Exact +$51.00M!", by_id["DL-1616"]["expected"])
+
+
+    def test_enterprise_medallion_lakehouse_kappa_xtable_r392_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1609", "DL-1610", "DL-1611", "DL-1612"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("1,595 Waves", by_id["DL-1609"]["expected"])
+        self.assertIn("Saving $191,740/mo!", by_id["DL-1610"]["expected"])
+        self.assertIn("Historic First -98.1% Savings Rate", by_id["DL-1611"]["expected"])
+        self.assertIn("Protect $144.80M! SLA", by_id["DL-1612"]["expected"])
+
+
+    def test_enterprise_vector_database_hybrid_search_r391_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1605", "DL-1606", "DL-1607", "DL-1608"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("1,590 Waves", by_id["DL-1605"]["expected"])
+        self.assertIn("Saving Historic First >$191K/mo at $191,160/mo!", by_id["DL-1606"]["expected"])
+        self.assertIn("48,060 >48K Free Viewers!", by_id["DL-1607"]["expected"])
+        self.assertIn("Protect $144.40M! SLA", by_id["DL-1608"]["expected"])
+
+
+    def test_enterprise_zero_etl_database_mirroring_cdc_streaming_r390_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1601", "DL-1602", "DL-1603", "DL-1604"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("1,585 Waves", by_id["DL-1601"]["expected"])
+        self.assertIn("Saving Historic First >$190K/mo at $190,580/mo!", by_id["DL-1602"]["expected"])
+        self.assertIn("Historic First >51.0x at 51.1x Advantage", by_id["DL-1603"]["expected"])
+        self.assertIn("Protect Perfect-Square $144.00M=12^2M! SLA", by_id["DL-1604"]["expected"])
+
+
+    def test_enterprise_data_agent_nl2sql_nl2dax_ontology_r389_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1597", "DL-1598", "DL-1599", "DL-1600"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Exact +96.0%", by_id["DL-1597"]["expected"])
+        self.assertIn("Saving Historic Exact $190,000/mo!", by_id["DL-1598"]["expected"])
+        self.assertIn("Saving -$1,113,980/mo", by_id["DL-1599"]["expected"])
+        self.assertIn("Protect $143.60M! SLA", by_id["DL-1600"]["expected"])
+
+
+    def test_enterprise_healthcare_biopharma_fhir_epa_omop_rwe_compliance_r388_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1593", "DL-1594", "DL-1595", "DL-1596"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("1,575=7x15^2 Waves", by_id["DL-1593"]["expected"])
+        self.assertIn("Saving Historic First >$189K/mo at $189,420/mo!", by_id["DL-1594"]["expected"])
+        self.assertIn("Round-Hundred $22,300/mo", by_id["DL-1595"]["expected"])
+        self.assertIn("Exact +$50.00M!", by_id["DL-1596"]["expected"])
+
+
+    def test_enterprise_multitenant_saas_gaming_liveops_embedded_retention_r387_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1589", "DL-1590", "DL-1591", "DL-1592"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("First >95% at +95.2%", by_id["DL-1589"]["expected"])
+        self.assertIn("Saving $188,840/mo!", by_id["DL-1590"]["expected"])
+        self.assertIn("Historic Exact 56,000 Users", by_id["DL-1591"]["expected"])
+        self.assertIn("Protect $142.80M! SLA", by_id["DL-1592"]["expected"])
+
+
+    def test_enterprise_manufacturing_automotive_supply_chain_connected_vehicle_pdm_r386_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1585", "DL-1586", "DL-1587", "DL-1588"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Historic 2,600K (2.60M) EPS", by_id["DL-1585"]["expected"])
+        self.assertIn("Saving Historic First >$188K/mo at $188,260/mo!", by_id["DL-1586"]["expected"])
+        self.assertIn("Saving Historic First >-$1.10M/mo at -$1,101,440/mo", by_id["DL-1587"]["expected"])
+        self.assertIn("Protect $142.40M! SLA", by_id["DL-1588"]["expected"])
+
+
+    def test_enterprise_banking_realtime_payments_antifraud_aml_graph_sar_r385_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1581", "DL-1582", "DL-1583", "DL-1584"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("Pronic-Ten 1,560=39x40 Waves", by_id["DL-1581"]["expected"])
+        self.assertIn("Historic Exact Round-Thousand $195,000/mo", by_id["DL-1582"]["expected"])
+        self.assertIn("-$1,097,260/mo", by_id["DL-1583"]["expected"])
+        self.assertIn("Protect Exact $142.00M! SLA", by_id["DL-1584"]["expected"])
+
+
+    def test_enterprise_omnichannel_retail_cdp_recommendation_shopping_agent_rmn_r384_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1577", "DL-1578", "DL-1579", "DL-1580"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("2,580K (2.58M) EPS", by_id["DL-1577"]["expected"])
+        self.assertIn("Historic 1,600M = 1.60B=40^2M", by_id["DL-1578"]["expected"])
+        self.assertIn("Repdigit Four-Twos $22,220/mo", by_id["DL-1579"]["expected"])
+        self.assertIn("Protect $141.60M! SLA", by_id["DL-1580"]["expected"])
+
+
+    def test_enterprise_microsoft_iq_work_fabric_foundry_web_iq_agent365_r383_scenarios(self) -> None:
+        matrix = evaluate_scenario_matrix()
+        by_id = {s["id"]: s for s in matrix["scenarios"]}
+        for sid in ("DL-1573", "DL-1574", "DL-1575", "DL-1576"):
+            self.assertIn(sid, by_id)
+            self.assertTrue(by_id[sid]["correct"])
+        self.assertIn("2,570K (2.57M=10,000x257!) EPS", by_id["DL-1573"]["expected"])
+        self.assertIn("Saving Historic First >$186K/mo at $186,520/mo!", by_id["DL-1574"]["expected"])
+        self.assertIn("Historic Exact Half-Hundred 50.0x Advantage", by_id["DL-1575"]["expected"])
+        self.assertIn("Protect $141.20M! SLA", by_id["DL-1576"]["expected"])
 
 
     def test_enterprise_five_cloud_platform_selection_tco_migration_r382_scenarios(self) -> None:
@@ -8010,11 +8538,11 @@ class TestDataLabBenchmarkSuite(unittest.TestCase):
         self.assertTrue(out_path.exists())
         loaded = json.loads(out_path.read_text(encoding="utf-8"))
         self.assertEqual(loaded["report_id"], report["report_id"])
-        self.assertEqual(loaded["scenario_evaluation"]["passed_scenarios"], 1119)
-        self.assertEqual(loaded["scenario_evaluation"]["routing_matrix_denominator_n"], 1120)
-        self.assertEqual(loaded["scenario_evaluation"]["routing_matrix_mean_modeled_latency_ms"], 68.2)
-        self.assertEqual(loaded["ontology_simulations_summary"]["total_ontology_simulations"], 276)
-        self.assertEqual(loaded["ontology_simulations_summary"]["ontology_simulation_mean_modeled_latency_ms"], 64.93)
+        self.assertEqual(loaded["scenario_evaluation"]["passed_scenarios"], 1183)
+        self.assertEqual(loaded["scenario_evaluation"]["routing_matrix_denominator_n"], 1184)
+        self.assertEqual(loaded["scenario_evaluation"]["routing_matrix_mean_modeled_latency_ms"], 64.8)
+        self.assertEqual(loaded["ontology_simulations_summary"]["total_ontology_simulations"], 292)
+        self.assertEqual(loaded["ontology_simulations_summary"]["ontology_simulation_mean_modeled_latency_ms"], 62.25)
 
 
 if __name__ == "__main__":
