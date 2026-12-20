@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "maintenance-model-to-work-order",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1000,
+    "b_fixed": 4000,
+    "a_unit": 5,
+    "b_unit": 2,
+    "volumes": [
+      200,
+      1000,
+      5000
+    ]
+  },
+  "break_even": 1000,
+  "costs": [
+    {
+      "volume": 200,
+      "a": 2000,
+      "b": 4400
+    },
+    {
+      "volume": 1000,
+      "a": 6000,
+      "b": 6000
+    },
+    {
+      "volume": 5000,
+      "a": 26000,
+      "b": 14000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1000,
+      "a": 4750,
+      "b": 5500
+    },
+    {
+      "multiplier": 1,
+      "volume": 1000,
+      "a": 6000,
+      "b": 6000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1000,
+      "a": 7250,
+      "b": 6500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10"
+  ]
+}
