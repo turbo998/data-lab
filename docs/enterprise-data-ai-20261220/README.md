@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [车联网运营看板选型 FAQ：最后已知状态、历史遥测与实际车辆状态不能混为一谈](../connected-vehicle-operations-selection-faq.md) | Microsoft：IoT Hub设备身份/遥测接入 + Fabric Eventhouse/Gold运营指标，适合已有Microsoft BI团队；device twin是最后已知状态，desired/reported不等于实际完成。[V1][V2] |
+| [供应链需求预测选型 FAQ：预测销量不是采购量，缺货、缺数与真实零需求要分开](../demand-forecast-to-procurement-selection-faq.md) | Fabric：已有Power BI金层与数据团队时，评估notebook/MLflow批预测、版本化forecast tables与问数。教程不是生产需求准确率，Data Agent消费结果而不自动训练/下采购单。[D1][D2] |
 | [游戏留存与实时归因选型 FAQ：先固定 cohort 与迟到事件政策，再选择 Kappa、Lambda 和五平台](../gaming-retention-streaming-selection-faq.md) | Fabric RTI：需要快速建立事件运营看板、现有 Microsoft BI 团队时入围 Eventstream/Eventhouse；正式留存口径由金层规则控制，不以“实时”名字自动获得完整数据。[G1] |
 | [保险投研混合 RAG 选型 FAQ：指标由 SQL 计算，解释由授权文档引用，二者不能互相代替](../insurance-financial-hybrid-rag-selection-faq.md) | Azure / Microsoft 团队：Fabric 金层指标 + Foundry IQ（Azure AI Search）文档检索，适合已建立 Microsoft 身份/文档治理的客户；按原生 ACL 支持的具体来源/API 验收。[R1][R2] |
 | [制造库存同步选型 FAQ：镜像、Kafka CDC 与托管接入先验删除/变更契约，再谈实时](../inventory-cdc-contracts-selection-faq.md) | Fabric Mirroring 入围：现有支持的交易库、分析主要落 Fabric、希望少管理接入组件。数据库镜像是复制，元数据镜像才通过 shortcut 引用；不要都叫零拷贝。[C1] |

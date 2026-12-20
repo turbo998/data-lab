@@ -157,7 +157,7 @@ Prices are public list/example observations, not customer quotes or equivalent c
 
 Synthetic assumptions: one-time USD 60,000, old monthly USD 18,000, new monthly USD 15,000, old-platform overlap 2 months.
 
-Transition cost USD **96,000**; steady monthly saving USD **3,000**; simple payback from new-platform start **32 months**. At 12 months: old USD **216,000**, migrated USD **276,000**. No positive savings means no positive payback; discounting, growth, tax and risk excluded.
+Transition cost USD **96,000**; steady monthly saving USD **3,000**; simple payback from new-platform start: **32 months**. At 12 months: old USD **216,000**, migrated USD **276,000**. No positive savings means no positive payback; discounting, growth, tax and risk excluded.
 
 
 ## 🛠️ Presales and production checklist

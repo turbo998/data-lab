@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "demand-forecast-to-procurement",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1600,
+    "b_fixed": 4000,
+    "a_unit": 8,
+    "b_unit": 2,
+    "volumes": [
+      100,
+      400,
+      1600
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2400,
+      "b": 4200
+    },
+    {
+      "volume": 400,
+      "a": 4800,
+      "b": 4800
+    },
+    {
+      "volume": 1600,
+      "a": 14400,
+      "b": 7200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 4000,
+      "b": 4600
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 4800,
+      "b": 4800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 5600,
+      "b": 5000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10"
+  ]
+}

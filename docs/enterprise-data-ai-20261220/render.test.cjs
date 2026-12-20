@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
-const {costScenario,breakEven,buildReport} = require('./render.cjs');
+const {costScenario,breakEven,buildReport,publicPricingMarkdown} = require('./render.cjs');
 const model = {a_fixed:800,b_fixed:2000,a_unit:0.06,b_unit:0.03,volumes:[10000,40000,100000]};
 
 test('synthetic crossover preserves both costs and invalid inputs are explicit', () => {
@@ -33,7 +33,11 @@ test('public query example applies free quota and migration includes overlap cos
   assert.equal(report.migration.payback_months,32);
   assert.equal(report.migration.old_horizon,216000);
   assert.equal(report.migration.new_horizon,276000);
-  assert.equal(buildReport({...topic,migration:{...topic.migration,new_monthly:19000}}).migration.payback_months,null);
+  const noPayback=buildReport({...topic,pricing_facts:[],migration:{...topic.migration,new_monthly:19000}});
+  assert.equal(noPayback.migration.payback_months,null);
+  assert.ok(publicPricingMarkdown(noPayback,'en').includes('**No positive payback**'));
+  assert.ok(publicPricingMarkdown(noPayback,'zh').includes('**无正回本期**'));
+  assert.ok(!publicPricingMarkdown(noPayback,'en').includes('pending / 未实测'));
   assert.throws(()=>buildReport({...topic,priced_examples:[{usage:1,free_units:1,rate:null}]}),/verified finite/);
 });
 

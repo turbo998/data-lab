@@ -61,16 +61,18 @@ function pricingRows(report) {
 
 function publicPricingMarkdown(report,lang) {
   if (!report.pricing_facts) return '';
+  const payback = report.migration.payback_months === null ? (lang==='zh'?'无正回本期':'No positive payback') : `${format(report.migration.payback_months)} ${lang==='zh'?'个月':'months'}`;
   const intro = lang==='zh' ? '这些是公开挂牌/示例价格观察，不是客户报价；不同计费单位不能当等价算力。' : 'Prices are public list/example observations, not customer quotes or equivalent compute units.';
   const assumptions = lang==='zh' ? `合成假设：一次性迁移 USD ${format(report.migration.one_time)}，旧平台月费 USD ${format(report.migration.old_monthly)}，新平台月费 USD ${format(report.migration.new_monthly)}，旧平台重叠运行 ${format(report.migration.overlap_months)} 个月。` : `Synthetic assumptions: one-time USD ${format(report.migration.one_time)}, old monthly USD ${format(report.migration.old_monthly)}, new monthly USD ${format(report.migration.new_monthly)}, old-platform overlap ${format(report.migration.overlap_months)} months.`;
-  const result = lang==='zh' ? `迁移加双跑成本 USD **${format(report.migration.transition)}**；稳定月度节省 USD **${format(report.migration.saving)}**；从新平台开始运行起的简单回本期 **${format(report.migration.payback_months)} 个月**。${format(report.migration.horizon_months)} 个月内：旧路径 USD **${format(report.migration.old_horizon)}**，迁移路径 USD **${format(report.migration.new_horizon)}**。无正节省时无正回本期；未包含折现、增长、税费和风险。` : `Transition cost USD **${format(report.migration.transition)}**; steady monthly saving USD **${format(report.migration.saving)}**; simple payback from new-platform start **${format(report.migration.payback_months)} months**. At ${format(report.migration.horizon_months)} months: old USD **${format(report.migration.old_horizon)}**, migrated USD **${format(report.migration.new_horizon)}**. No positive savings means no positive payback; discounting, growth, tax and risk excluded.`;
+  const result = lang==='zh' ? `迁移加双跑成本 USD **${format(report.migration.transition)}**；稳定月度节省 USD **${format(report.migration.saving)}**；从新平台开始运行起的简单回本期：**${payback}**。${format(report.migration.horizon_months)} 个月内：旧路径 USD **${format(report.migration.old_horizon)}**，迁移路径 USD **${format(report.migration.new_horizon)}**。无正节省时无正回本期；未包含折现、增长、税费和风险。` : `Transition cost USD **${format(report.migration.transition)}**; steady monthly saving USD **${format(report.migration.saving)}**; simple payback from new-platform start: **${payback}**. At ${format(report.migration.horizon_months)} months: old USD **${format(report.migration.old_horizon)}**, migrated USD **${format(report.migration.new_horizon)}**. No positive savings means no positive payback; discounting, growth, tax and risk excluded.`;
   return `\n### Public rate observations / 公开计费基线\n\n${intro}\n\n| Platform / 平台 | Meter / 计费项 | Public price / 公开价 | Scope / 范围与来源 |\n| --- | --- | --- | --- |\n${pricingRows(report).map(row=>`| ${row.join(' | ')} |`).join('\n')}\n\n| Modeled query bill / 合成查询账单 | Usage / 假设量 | Free / 免费量 | Billed / 计费量 | USD |\n| --- | --- | --- | --- | --- |\n${report.priced_examples.map(row=>`| ${row.name} | ${format(row.usage)} ${row.unit} | ${format(row.free_units)} | ${format(row.billed_units)} | ${format(row.total_usd)} |`).join('\n')}\n\n### Migration horizon / 迁移期限\n\n${assumptions}\n\n${result}\n`;
 }
 
 function publicPricingHtml(report,lang) {
   if (!report.pricing_facts) return '';
+  const payback = report.migration.payback_months === null ? (lang==='zh'?'无正回本期':'No positive payback') : `${format(report.migration.payback_months)} ${lang==='zh'?'个月':'months'}`;
   const caution = lang==='zh' ? '公开挂牌/示例价格不是客户报价，也不是等价算力单位。' : 'List/example observations, not equivalent compute units or customer quotes.';
-  const result = lang==='zh' ? `迁移加双跑 $${format(report.migration.transition)} · 稳定月度节省 $${format(report.migration.saving)} · 简单回本 ${format(report.migration.payback_months)} 个月。` : `Transition $${format(report.migration.transition)} · Monthly saving $${format(report.migration.saving)} · Simple payback ${format(report.migration.payback_months)} months.`;
+  const result = lang==='zh' ? `迁移加双跑 $${format(report.migration.transition)} · 稳定月度节省 $${format(report.migration.saving)} · 简单回本：${payback}。` : `Transition $${format(report.migration.transition)} · Monthly saving $${format(report.migration.saving)} · Simple payback: ${payback}.`;
   const horizon = lang==='zh' ? `${format(report.migration.horizon_months)} 个月合成总成本：旧路径 $${format(report.migration.old_horizon)}，迁移路径 $${format(report.migration.new_horizon)}。不是厂商节省结论。` : `${format(report.migration.horizon_months)}-month modeled cost: old $${format(report.migration.old_horizon)}, migrated $${format(report.migration.new_horizon)}. Synthetic assumptions, not vendor savings.`;
   return `<h3>Public rate observations / 公开计费基线</h3><p>${caution}</p>${table(['Platform / 平台','Meter / 计费项','Public price / 公开价','Scope / 范围与来源'],pricingRows(report))}<h3>Modeled query bill / 合成查询账单</h3>${table(['Example / 示例','Usage / 假设量','Free / 免费量','Billed / 计费量','USD'],report.priced_examples.map(row=>[row.name,`${format(row.usage)} ${row.unit}`,format(row.free_units),format(row.billed_units),format(row.total_usd)]))}<h3>Migration horizon / 迁移期限</h3><p>${result}</p><p>${horizon}</p>`;
 }
@@ -160,7 +162,7 @@ ${text.cost_note}
 | --- | --- | --- |
 ${report.costs.map(row => `| ${format(row.volume)} | ${format(row.a)} | ${format(row.b)} |`).join('\n')}
 
-${text.crossover_label}: **${format(report.break_even)}** ${text.volume_unit}. ${text.crossover_note}
+${text.crossover_label}: **${report.break_even === null ? text.no_crossover : format(report.break_even)}** ${text.volume_unit}. ${text.crossover_note}
 
 ${text.acceptance}
 ${publicPricingMarkdown(report,lang)}
@@ -217,7 +219,7 @@ function cards(topic, lang, report) {
     `<div class="grid three"><div><h3>${escape(text.priorities[0])}</h3><p>${escape(text.rules[0])}</p></div><div><h3>Contract</h3><pre>${escape(JSON.stringify({topic:topic.slug,provenance:'synthetic',cloud_benchmark_executed:false},null,2))}</pre></div><div><h3>Evidence</h3><p>Latency: pending</p><p>Tokens: pending</p><p>${escape(text.summary[0].replace(/\*\*/g,''))}</p></div></div><p class="note">${escape(text.disclaimer)} Hardware: local static renderer; no cloud/model execution.</p>`,
     `<blockquote>${escape(text.qa[0][0])}</blockquote>${text.summary.slice(0,3).map(item=>`<div class="panel"><span class="eyebrow">choice · Confirm</span><p>${escape(item.replace(/\*\*/g,''))}</p><small>Model confidence: not measured. Architecture guidance, not automatic execution.</small></div>`).join('')}`,
     table(text.card_headers,text.card_cases)+`<div class="grid"><p class="note">${escape(text.boundary)}</p><p class="note">${escape(text.card_failure)}</p></div>`,
-    `<pre class="code">${escape(contract)}</pre><p class="arrow">↓ design verifier requirements / budget arithmetic</p><pre class="code">require trusted identity + source watermark\nrequire approved semantic/contract version\nunknown evidence stays unknown; no write authority\nA = fixed_A + volume * unit_A\nB = fixed_B + volume * unit_B\n&lt;answer&gt; ${escape(format(report.break_even))} ${escape(text.volume_unit)}\nCloud latency is null; customer policy tests required.</pre>`,
+    `<pre class="code">${escape(contract)}</pre><p class="arrow">↓ design verifier requirements / budget arithmetic</p><pre class="code">require trusted identity + source watermark\nrequire approved semantic/contract version\nunknown evidence stays unknown; no write authority\nA = fixed_A + volume * unit_A\nB = fixed_B + volume * unit_B\n&lt;answer&gt; ${escape(report.break_even === null ? text.no_crossover : format(report.break_even))} ${escape(text.volume_unit)}\nCloud latency is null; customer policy tests required.</pre>`,
     table(['INPUT','0.75 × unit cost','1.00 × unit cost','1.25 × unit cost'],[['A (synthetic USD)',...report.sensitivity.map(row=>format(row.a))],['B (synthetic USD)',...report.sensitivity.map(row=>format(row.b))]])+`<p class="note">${escape(text.sensitivity_note)} No model robustness claim.</p>`,
     table([text.volume_label,'Primary P95 (ms)','Baseline P95 (ms)','Repeats'],report.latency.map(row=>[format(row.volume),'pending','pending','0']))+`<p class="note">${escape(text.acceptance)} No paired latency bars: no measured coordinates are available.</p>`,
     `<div class="grid"><div class="panel good"><h3>✅ Good fit</h3>${text.good.map(item=>`<p>${escape(item)}</p>`).join('')}</div><div class="panel bad"><h3>⛔ Not for</h3>${text.bad.map(item=>`<p>${escape(item)}</p>`).join('')}</div></div><div class="code"><p>${escape(text.review_note)}</p><p>Readiness: design study only. provenance=synthetic; independently_reproduced=false.</p><p>Source facts: ${escape(topic.sources.map(source=>`[${source.id}]`).join(' '))}. Official icons retain Microsoft terms.</p></div>`
@@ -259,7 +261,7 @@ function buildIndex() {
   }
 }
 
-module.exports = {costScenario,breakEven,buildReport,renderTopic,buildIndex};
+module.exports = {costScenario,breakEven,buildReport,renderTopic,buildIndex,publicPricingMarkdown};
 if (require.main === module) {
   const files = process.argv.slice(2);
   if (!files.length) throw new Error('Pass one or more topic JSON files');
