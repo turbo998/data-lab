@@ -21,6 +21,7 @@
 | [金融监管报送选型 FAQ：血缘图不是完整证据，时间旅行不是长期不可变档案](../regulatory-report-evidence-selection-faq.md) | 依赖图、文件哈希和运营恢复分别提供不同证据；任何单一功能都不自动证明完整报送合规。 |
 | [零售智能问数选型 FAQ：先统一净销售额与门店权限，再比较 Fabric、Genie 和 Cortex](../retail-governed-data-agents-selection-faq.md) | 只读分析不执行订单、调价、会员合并；未知权限或过期数据必须拒绝或降级。 |
 | [零售实时推荐选型 FAQ：召回、排序与可购买资格分层，推荐结果不是库存或价格承诺](../retail-retrieval-ranking-eligibility-selection-faq.md) | 推荐不是库存/价格承诺；缺候选或缺score不放宽权限，不串用户个性化结果。 |
+| [零售客服 Data+AI 选型 FAQ：政策解释不授权退款，用户确认也不能替代订单权限与业务审批](../retail-support-entitlement-actions-selection-faq.md) | 政策引用、用户确认、API接受与业务成功分别验证；未知执行结果不能用新请求或虚假成功掩盖。 |
 | [B2B SaaS 嵌入式分析选型 FAQ：签发 token 不等于租户隔离，数据权限与容量隔离要分开](../saas-embedded-tenant-isolation-selection-faq.md) | 浏览器不能自选租户权限；token 正确不证明数据隔离或计算配额已经生效。 |
 | [供应链数据共享选型 FAQ：明细数据产品、受控汇总和跨区域副本不是同一种合同](../supplier-data-sharing-contracts-selection-faq.md) | 明细与汇总不能互换；零拷贝不等于零费用，邀请/撤销不证明全部消费者或副本状态。 |
 | [多租户分析 FinOps 选型 FAQ：查询归属不是客户账单，预算告警不是总费用硬上限](../tenant-analytics-chargeback-selection-faq.md) | 平台用量不是客户售价；残差不是idle证明，未知价格不等于零，预算告警不自动提供总账硬cap。 |

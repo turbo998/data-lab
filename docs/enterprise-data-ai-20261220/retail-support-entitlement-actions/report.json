@@ -1,0 +1,90 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-support-entitlement-actions",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 800,
+    "b_fixed": 2600,
+    "a_unit": 6,
+    "b_unit": 2,
+    "volumes": [
+      100,
+      450,
+      1800
+    ]
+  },
+  "break_even": 450,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 1400,
+      "b": 2800
+    },
+    {
+      "volume": 450,
+      "a": 3500,
+      "b": 3500
+    },
+    {
+      "volume": 1800,
+      "a": 11600,
+      "b": 6200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 450,
+      "a": 2825,
+      "b": 3275
+    },
+    {
+      "multiplier": 1,
+      "volume": 450,
+      "a": 3500,
+      "b": 3500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 450,
+      "a": 4175,
+      "b": 3725
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 450,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11"
+  ]
+}
