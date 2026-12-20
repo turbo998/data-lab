@@ -21,6 +21,7 @@
 | [医药商业合规分析选型 FAQ：区域行权限、成本列保护与对外披露是三条独立门禁](../pharma-commercial-governance-selection-faq.md) | 可查询不等于可披露或付款；异常不等于违规，分析不处理患者级诊断或自动处罚。 |
 | [金融监管报送选型 FAQ：血缘图不是完整证据，时间旅行不是长期不可变档案](../regulatory-report-evidence-selection-faq.md) | 依赖图、文件哈希和运营恢复分别提供不同证据；任何单一功能都不自动证明完整报送合规。 |
 | [零售智能问数选型 FAQ：先统一净销售额与门店权限，再比较 Fabric、Genie 和 Cortex](../retail-governed-data-agents-selection-faq.md) | 只读分析不执行订单、调价、会员合并；未知权限或过期数据必须拒绝或降级。 |
+| [零售批流湖仓选型 FAQ：铜银金是质量分层，Lambda/Kappa 是处理路径，实时不取消重算](../retail-medallion-batch-stream-contract-selection-faq.md) | 质量分层、处理路径与事务授权不同；实时聚合、checkpoint或target lag不证明完整Gold或业务成功。 |
 | [零售实时推荐选型 FAQ：召回、排序与可购买资格分层，推荐结果不是库存或价格承诺](../retail-retrieval-ranking-eligibility-selection-faq.md) | 推荐不是库存/价格承诺；缺候选或缺score不放宽权限，不串用户个性化结果。 |
 | [零售客服 Data+AI 选型 FAQ：政策解释不授权退款，用户确认也不能替代订单权限与业务审批](../retail-support-entitlement-actions-selection-faq.md) | 政策引用、用户确认、API接受与业务成功分别验证；未知执行结果不能用新请求或虚假成功掩盖。 |
 | [B2B SaaS 嵌入式分析选型 FAQ：签发 token 不等于租户隔离，数据权限与容量隔离要分开](../saas-embedded-tenant-isolation-selection-faq.md) | 浏览器不能自选租户权限；token 正确不证明数据隔离或计算配额已经生效。 |
