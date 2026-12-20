@@ -20,6 +20,7 @@
 | [零售智能问数选型 FAQ：先统一净销售额与门店权限，再比较 Fabric、Genie 和 Cortex](../retail-governed-data-agents-selection-faq.md) | 只读分析不执行订单、调价、会员合并；未知权限或过期数据必须拒绝或降级。 |
 | [零售实时推荐选型 FAQ：召回、排序与可购买资格分层，推荐结果不是库存或价格承诺](../retail-retrieval-ranking-eligibility-selection-faq.md) | 推荐不是库存/价格承诺；缺候选或缺score不放宽权限，不串用户个性化结果。 |
 | [B2B SaaS 嵌入式分析选型 FAQ：签发 token 不等于租户隔离，数据权限与容量隔离要分开](../saas-embedded-tenant-isolation-selection-faq.md) | 浏览器不能自选租户权限；token 正确不证明数据隔离或计算配额已经生效。 |
+| [供应链数据共享选型 FAQ：明细数据产品、受控汇总和跨区域副本不是同一种合同](../supplier-data-sharing-contracts-selection-faq.md) | 明细与汇总不能互换；零拷贝不等于零费用，邀请/撤销不证明全部消费者或副本状态。 |
 
 ## Reproduce / 本地复现
 
