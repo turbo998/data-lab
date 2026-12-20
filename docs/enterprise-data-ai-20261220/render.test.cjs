@@ -54,6 +54,12 @@ test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven 
       assert.equal((cards.match(/data-card="/g)||[]).length,7);
       assert.ok(!cards.includes('<script'));
       assert.ok(cards.includes("default-src 'none'; style-src 'unsafe-inline'"));
+      const encodedContract=cards.match(/<pre class="code">([\s\S]*?)<\/pre>/)[1];
+      const decodedContract=encodedContract.replace(/&(quot|amp|lt|gt|#39);/g,match=>({'&quot;':'"','&amp;':'&','&lt;':'<','&gt;':'>','&#39;':"'"}[match]));
+      const contract=JSON.parse(decodedContract);
+      assert.equal(contract.topic,topic.slug);
+      assert.equal(contract.latency_ms,null);
+      assert.equal(contract.evidence.length,2);
       const html=fs.readFileSync(path.join(dir,`workbench.${lang}.html`),'utf8');
       const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
       const digest=crypto.createHash('sha256').update(js).digest('base64');

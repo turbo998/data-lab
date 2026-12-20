@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "connected-vehicle-operations",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1500,
+    "b_fixed": 4500,
+    "a_unit": 1,
+    "b_unit": 0.5,
+    "volumes": [
+      1000,
+      6000,
+      24000
+    ]
+  },
+  "break_even": 6000,
+  "costs": [
+    {
+      "volume": 1000,
+      "a": 2500,
+      "b": 5000
+    },
+    {
+      "volume": 6000,
+      "a": 7500,
+      "b": 7500
+    },
+    {
+      "volume": 24000,
+      "a": 25500,
+      "b": 16500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 6000,
+      "a": 6000,
+      "b": 6750
+    },
+    {
+      "multiplier": 1,
+      "volume": 6000,
+      "a": 7500,
+      "b": 7500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 6000,
+      "a": 9000,
+      "b": 8250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 6000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 24000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9"
+  ]
+}
