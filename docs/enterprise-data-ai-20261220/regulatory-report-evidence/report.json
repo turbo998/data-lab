@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "regulatory-report-evidence",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 600,
+    "b_fixed": 1800,
+    "a_unit": 5,
+    "b_unit": 1,
+    "volumes": [
+      100,
+      300,
+      1200
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 1100,
+      "b": 1900
+    },
+    {
+      "volume": 300,
+      "a": 2100,
+      "b": 2100
+    },
+    {
+      "volume": 1200,
+      "a": 6600,
+      "b": 3000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 1725,
+      "b": 2025
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 2100,
+      "b": 2100
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 2475,
+      "b": 2175
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10"
+  ]
+}

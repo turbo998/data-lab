@@ -55,7 +55,7 @@ test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven 
       assert.equal((md.match(/```mermaid/g)||[]).length,3);
       assert.ok(md.includes('- [ ]'));
       const cards=fs.readFileSync(path.join(dir,`cards.${lang}.html`),'utf8');
-      assert.equal((cards.match(/data-card="/g)||[]).length,7);
+      assert.deepEqual(Array.from(cards.matchAll(/<article class="card" data-card="(\d+)">/g),match=>Number(match[1])),[1,2,3,4,5,6,7]);
       assert.ok(!cards.includes('<script'));
       assert.ok(cards.includes("default-src 'none'; style-src 'unsafe-inline'"));
       const encodedContract=cards.match(/<pre class="code">([\s\S]*?)<\/pre>/)[1];
