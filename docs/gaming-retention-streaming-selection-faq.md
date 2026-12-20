@@ -126,6 +126,7 @@ sequenceDiagram
 
 PoC 目标（非测量）：重复、乱序、迟到、bot/内部流量、维表变更、未成熟 cohort、回填与故障恢复；按实际持续/峰值事件量测 P95 freshness、迟到排除、sink 去重和全链路成本。
 
+
 ## 🛠️ 售前与生产落地 Checklist
 
 - [ ] 定义 cohort、新用户、自然日/滚动窗口、时区与排除政策

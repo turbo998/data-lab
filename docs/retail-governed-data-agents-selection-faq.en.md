@@ -128,6 +128,7 @@ Hypothetical cost crossover: **40,000** requests/month. Only two linear budgets 
 
 PoC targets, not measurements: refund, revoked user, cross-store, tax, currency and translation errors. At 1/10/50 concurrent users capture P50/P95, refusal rate, SQL/metric correctness and total request cost. SQL execution success is not business correctness.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Sign off net sales, same-store cohort, refund dates, currency and business timezone

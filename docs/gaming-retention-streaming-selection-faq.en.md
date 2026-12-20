@@ -126,6 +126,7 @@ Hypothetical cost crossover: **225** million events/month. Only two budget lines
 
 PoC targets, not measurements: duplicates/out-of-order/late events, bots/internal traffic, dimension updates, immature cohorts, replay and recovery. Measure P95 freshness, late exclusions, sink deduplication and full cost under actual peak/sustained volume.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Define cohorts/new users/calendar or rolling windows/timezone/exclusions

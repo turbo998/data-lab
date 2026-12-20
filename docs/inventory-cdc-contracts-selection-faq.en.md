@@ -131,6 +131,7 @@ Hypothetical cost crossover: **200** million changes/month. Only compares hypoth
 
 PoC targets, not measurements: identical snapshots, updates, physical deletes, duplicates, DDL and recovery. Reconcile keys/source positions and measure P95 freshness and source WAL under sustained/peak load.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Define stock semantics, keys, units, source positions and target watermarks

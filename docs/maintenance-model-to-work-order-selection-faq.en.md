@@ -125,6 +125,7 @@ Hypothetical cost crossover: **1,000** assets/month. A budget crossing proves ne
 
 PoC targets, not measurements: independent asset/time splits, future-feature leakage, repair state, missing telemetry, duplicate orders and rollback. Measure useful lead time, false/missed alerts, acceptance and scoring P95, not claimed downtime savings.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Define asset/failure modes/repair labels/feature availability time

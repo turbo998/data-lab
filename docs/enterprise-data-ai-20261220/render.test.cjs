@@ -25,6 +25,18 @@ test('report does not turn missing performance into measured zero', () => {
   assert.deepEqual(report.sensitivity.map(row=>row.a),[2600,3200,3800]);
 });
 
+test('public query example applies free quota and migration includes overlap cost', () => {
+  const topic={slug:'economics',verified_on:'2026-12-21',cost:model,sources:[],pricing_facts:[{price:null}],priced_examples:[{usage:0.5,free_units:1,rate:6.25},{usage:500,free_units:1,rate:6.25}],migration:{one_time:60000,old_monthly:18000,new_monthly:15000,overlap_months:2,horizon_months:12}};
+  const report=buildReport(topic);
+  assert.equal(report.pricing_facts[0].price,null);
+  assert.deepEqual(report.priced_examples.map(row=>row.total_usd),[0,3118.75]);
+  assert.equal(report.migration.payback_months,32);
+  assert.equal(report.migration.old_horizon,216000);
+  assert.equal(report.migration.new_horizon,276000);
+  assert.equal(buildReport({...topic,migration:{...topic.migration,new_monthly:19000}}).migration.payback_months,null);
+  assert.throws(()=>buildReport({...topic,priced_examples:[{usage:1,free_units:1,rate:null}]}),/verified finite/);
+});
+
 test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven cards and sealed files', () => {
   const topicFiles=fs.readdirSync(__dirname).filter(filename=>filename.endsWith('.topic.json'));
   assert.ok(topicFiles.length>0,'No topics generated');

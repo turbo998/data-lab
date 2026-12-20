@@ -130,6 +130,7 @@ Hypothetical cost crossover: **1,600** review cases/month. Equal budgets do not 
 
 PoC targets, not measurements: regional/cost-column access, issuer/guest/CI-CD paths, index noninheritance, caches/exports, detokenization and approval retries. Measure correctness, denial, propagation and full cost separately.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Use synthetic transactions/contracts, excluding patient/clinician records

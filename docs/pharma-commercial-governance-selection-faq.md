@@ -130,6 +130,7 @@ sequenceDiagram
 
 PoC 目标（非测量）：区域越权、成本列、label issuer/guest 路径、CI/CD 后政策、索引不继承、导出/缓存、tokenization 回解与审批重试；分别测正确率、拒绝行为、策略传播时间与完整成本。
 
+
 ## 🛠️ 售前与生产落地 Checklist
 
 - [ ] 用合成交易/合同样本，默认排除患者/医生个人记录

@@ -130,6 +130,7 @@ Hypothetical cost crossover: **233,333.33** sessions/month. Monthly cost and ins
 
 PoC targets, not measurements: customer switching, wrong routing, publisher expansion, token expiry, parameter tampering, caches/exports. Test 1/5/20 starts per second while independently recording sustained concurrency, tenant P95 and throttling.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Define logical customer versus directory/account/region boundaries

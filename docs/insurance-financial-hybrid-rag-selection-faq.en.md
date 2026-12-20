@@ -130,6 +130,7 @@ Hypothetical cost crossover: **30,000** requests/month. Only a linear budget com
 
 PoC targets, not measurements: same entity/different periods, changed units, revoked users, malicious document instructions, deletion and branch conflicts. At 1/10/50 concurrent users measure P95, metric/citation correctness and full cost. Missing measurements remain null.
 
+
 ## 🛠️ Presales and production checklist
 
 - [ ] Approve metric definitions, period, currency, units and reporting scope

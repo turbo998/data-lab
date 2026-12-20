@@ -25,7 +25,7 @@ function breakEven(model) {
 }
 
 function buildReport(topic) {
-  return {
+  const report = {
     kind: 'architecture_selection', provenance: 'synthetic', independently_reproduced: false,
     cloud_benchmark_executed: false, topic: topic.slug, verified_on: topic.verified_on,
     model: topic.cost,
@@ -35,6 +35,44 @@ function buildReport(topic) {
     latency: topic.cost.volumes.map(volume => ({volume, primary_ms: null, baseline_ms: null, repetitions: 0})),
     source_ids: topic.sources.map(source => source.id)
   };
+  if (topic.pricing_facts) {
+    if (!topic.pricing_facts.every(fact => fact.price === null || (Number.isFinite(fact.price) && fact.price >= 0))) throw new Error('Public price must be finite nonnegative or explicitly unverified null');
+    report.pricing_facts = topic.pricing_facts;
+    report.priced_examples = topic.priced_examples.map(example => {
+      if (![example.usage,example.free_units,example.rate].every(value => Number.isFinite(value) && value >= 0)) throw new Error('Priced examples require verified finite nonnegative inputs');
+      const billed_units = Math.max(example.usage - example.free_units,0);
+      const total_usd = billed_units * example.rate;
+      if (!Number.isFinite(total_usd)) throw new Error('Priced example exceeds numeric range');
+      return {...example,billed_units,total_usd};
+    });
+    const migration = topic.migration;
+    if (![migration.one_time,migration.old_monthly,migration.new_monthly,migration.overlap_months,migration.horizon_months].every(value => Number.isFinite(value) && value >= 0)) throw new Error('Migration assumptions require finite nonnegative inputs');
+    const transition = migration.one_time + migration.old_monthly * migration.overlap_months;
+    const saving = migration.old_monthly - migration.new_monthly;
+    report.migration = {...migration,transition,saving,payback_months:saving>0?transition/saving:null,old_horizon:migration.old_monthly*migration.horizon_months,new_horizon:transition+migration.new_monthly*migration.horizon_months};
+    if (!Object.values(report.migration).every(value => value === null || Number.isFinite(value))) throw new Error('Migration calculation exceeds numeric range');
+  }
+  return report;
+}
+
+function pricingRows(report) {
+  return report.pricing_facts.map(fact => [fact.platform,fact.meter,fact.price === null ? 'not verified / 未核价' : `${format(fact.price)} ${fact.unit}`,`${fact.region}; ${fact.conditions}; [${fact.source_id}]`]);
+}
+
+function publicPricingMarkdown(report,lang) {
+  if (!report.pricing_facts) return '';
+  const intro = lang==='zh' ? '这些是公开挂牌/示例价格观察，不是客户报价；不同计费单位不能当等价算力。' : 'Prices are public list/example observations, not customer quotes or equivalent compute units.';
+  const assumptions = lang==='zh' ? `合成假设：一次性迁移 USD ${format(report.migration.one_time)}，旧平台月费 USD ${format(report.migration.old_monthly)}，新平台月费 USD ${format(report.migration.new_monthly)}，旧平台重叠运行 ${format(report.migration.overlap_months)} 个月。` : `Synthetic assumptions: one-time USD ${format(report.migration.one_time)}, old monthly USD ${format(report.migration.old_monthly)}, new monthly USD ${format(report.migration.new_monthly)}, old-platform overlap ${format(report.migration.overlap_months)} months.`;
+  const result = lang==='zh' ? `迁移加双跑成本 USD **${format(report.migration.transition)}**；稳定月度节省 USD **${format(report.migration.saving)}**；从新平台开始运行起的简单回本期 **${format(report.migration.payback_months)} 个月**。${format(report.migration.horizon_months)} 个月内：旧路径 USD **${format(report.migration.old_horizon)}**，迁移路径 USD **${format(report.migration.new_horizon)}**。无正节省时无正回本期；未包含折现、增长、税费和风险。` : `Transition cost USD **${format(report.migration.transition)}**; steady monthly saving USD **${format(report.migration.saving)}**; simple payback from new-platform start **${format(report.migration.payback_months)} months**. At ${format(report.migration.horizon_months)} months: old USD **${format(report.migration.old_horizon)}**, migrated USD **${format(report.migration.new_horizon)}**. No positive savings means no positive payback; discounting, growth, tax and risk excluded.`;
+  return `\n### Public rate observations / 公开计费基线\n\n${intro}\n\n| Platform / 平台 | Meter / 计费项 | Public price / 公开价 | Scope / 范围与来源 |\n| --- | --- | --- | --- |\n${pricingRows(report).map(row=>`| ${row.join(' | ')} |`).join('\n')}\n\n| Modeled query bill / 合成查询账单 | Usage / 假设量 | Free / 免费量 | Billed / 计费量 | USD |\n| --- | --- | --- | --- | --- |\n${report.priced_examples.map(row=>`| ${row.name} | ${format(row.usage)} ${row.unit} | ${format(row.free_units)} | ${format(row.billed_units)} | ${format(row.total_usd)} |`).join('\n')}\n\n### Migration horizon / 迁移期限\n\n${assumptions}\n\n${result}\n`;
+}
+
+function publicPricingHtml(report,lang) {
+  if (!report.pricing_facts) return '';
+  const caution = lang==='zh' ? '公开挂牌/示例价格不是客户报价，也不是等价算力单位。' : 'List/example observations, not equivalent compute units or customer quotes.';
+  const result = lang==='zh' ? `迁移加双跑 $${format(report.migration.transition)} · 稳定月度节省 $${format(report.migration.saving)} · 简单回本 ${format(report.migration.payback_months)} 个月。` : `Transition $${format(report.migration.transition)} · Monthly saving $${format(report.migration.saving)} · Simple payback ${format(report.migration.payback_months)} months.`;
+  const horizon = lang==='zh' ? `${format(report.migration.horizon_months)} 个月合成总成本：旧路径 $${format(report.migration.old_horizon)}，迁移路径 $${format(report.migration.new_horizon)}。不是厂商节省结论。` : `${format(report.migration.horizon_months)}-month modeled cost: old $${format(report.migration.old_horizon)}, migrated $${format(report.migration.new_horizon)}. Synthetic assumptions, not vendor savings.`;
+  return `<h3>Public rate observations / 公开计费基线</h3><p>${caution}</p>${table(['Platform / 平台','Meter / 计费项','Public price / 公开价','Scope / 范围与来源'],pricingRows(report))}<h3>Modeled query bill / 合成查询账单</h3>${table(['Example / 示例','Usage / 假设量','Free / 免费量','Billed / 计费量','USD'],report.priced_examples.map(row=>[row.name,`${format(row.usage)} ${row.unit}`,format(row.free_units),format(row.billed_units),format(row.total_usd)]))}<h3>Migration horizon / 迁移期限</h3><p>${result}</p><p>${horizon}</p>`;
 }
 
 const theme = `
@@ -125,6 +163,7 @@ ${report.costs.map(row => `| ${format(row.volume)} | ${format(row.a)} | ${format
 ${text.crossover_label}: **${format(report.break_even)}** ${text.volume_unit}. ${text.crossover_note}
 
 ${text.acceptance}
+${publicPricingMarkdown(report,lang)}
 
 ## ${headings[5]}
 
@@ -167,7 +206,7 @@ render();`;
   const digest = Buffer.from(crypto.createHash('sha256').update(js).digest()).toString('base64');
   const fields = ['a_fixed','b_fixed','a_unit','b_unit'];
   const fieldLabels = lang === 'zh' ? ['A 固定费 (USD/月)','B 固定费 (USD/月)','A 变动费 (USD/用量单位)','B 变动费 (USD/用量单位)'] : ['A fixed (USD/month)','B fixed (USD/month)','A variable (USD/unit)','B variable (USD/unit)'];
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escape(text.title)}</title><style>${theme}</style></head><body><main><p class="eyebrow">ENTERPRISE DATA + AI · SYNTHETIC DESIGN WORKBENCH</p><h1>${escape(text.title)}</h1><p class="note">${escape(text.disclaimer)}</p><nav><a href="workbench.${other}.html">${lang === 'zh' ? 'English' : '中文'}</a> · <a href="cards.${locale}.html">7-Card</a> · <a href="https://github.com/turbo998/data-lab/blob/main/docs/${topic.slug}-selection-faq${lang === 'zh' ? '' : '.en'}.md">FAQ</a></nav><section class="panel"><h2>${escape(text.workbench_title)}</h2><div class="grid"><div><label>${escape(text.priority_label)} <select id="priority">${text.priorities.map((priority,i)=>`<option value="${i}">${escape(priority)}</option>`).join('')}</select></label><p id="recommendation" class="note" aria-live="polite"></p><p>${escape(text.rule_note)}</p></div><div><label>${escape(text.volume_label)} <input id="volume" type="number" min="0" value="${topic.cost.volumes[1]}"></label>${fields.map((field,i)=>`<label>${escape(fieldLabels[i])} <input id="${field}" type="number" min="0" step="any" value="${topic.cost[field]}"></label>`).join('')}<p id="cost-result" class="result" aria-live="polite"></p></div></div><p>${escape(text.cost_note)}</p><p>${escape(text.crossover_note)}</p></section><section class="panel"><h2>${escape(text.diagram_title)}</h2>${svg.replace('<svg ', '<svg class="arch" ')}<p>${escape(text.boundary)}</p></section><section class="panel"><h2>${escape(text.matrix_title)}</h2>${table(text.headers,text.matrix)}<p>${escape(text.matrix_note)}</p></section><section class="panel"><h2>${escape(text.acceptance_title)}</h2><p>${escape(text.acceptance)}</p><ul>${text.checklist.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></section><section class="panel"><h2>${escape(text.radar_title)}</h2><p>${escape(text.radar)}</p>${sourceList(topic)}</section><footer>${escape(text.review_note)} · ${topic.verified_on} · report.json SHA-256: ${sha(JSON.stringify(report,null,2)+'\n')}</footer></main><script>${js}</script></body></html>`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escape(text.title)}</title><style>${theme}</style></head><body><main><p class="eyebrow">ENTERPRISE DATA + AI · SYNTHETIC DESIGN WORKBENCH</p><h1>${escape(text.title)}</h1><p class="note">${escape(text.disclaimer)}</p><nav><a href="workbench.${other}.html">${lang === 'zh' ? 'English' : '中文'}</a> · <a href="cards.${locale}.html">7-Card</a> · <a href="https://github.com/turbo998/data-lab/blob/main/docs/${topic.slug}-selection-faq${lang === 'zh' ? '' : '.en'}.md">FAQ</a></nav><section class="panel"><h2>${escape(text.workbench_title)}</h2><div class="grid"><div><label>${escape(text.priority_label)} <select id="priority">${text.priorities.map((priority,i)=>`<option value="${i}">${escape(priority)}</option>`).join('')}</select></label><p id="recommendation" class="note" aria-live="polite"></p><p>${escape(text.rule_note)}</p></div><div><label>${escape(text.volume_label)} <input id="volume" type="number" min="0" value="${topic.cost.volumes[1]}"></label>${fields.map((field,i)=>`<label>${escape(fieldLabels[i])} <input id="${field}" type="number" min="0" step="any" value="${topic.cost[field]}"></label>`).join('')}<p id="cost-result" class="result" aria-live="polite"></p></div></div><p>${escape(text.cost_note)}</p><p>${escape(text.crossover_note)}</p>${publicPricingHtml(report,lang)}</section><section class="panel"><h2>${escape(text.diagram_title)}</h2>${svg.replace('<svg ', '<svg class="arch" ')}<p>${escape(text.boundary)}</p></section><section class="panel"><h2>${escape(text.matrix_title)}</h2>${table(text.headers,text.matrix)}<p>${escape(text.matrix_note)}</p></section><section class="panel"><h2>${escape(text.acceptance_title)}</h2><p>${escape(text.acceptance)}</p><ul>${text.checklist.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></section><section class="panel"><h2>${escape(text.radar_title)}</h2><p>${escape(text.radar)}</p>${sourceList(topic)}</section><footer>${escape(text.review_note)} · ${topic.verified_on} · report.json SHA-256: ${sha(JSON.stringify(report,null,2)+'\n')}</footer></main><script>${js}</script></body></html>`;
 }
 
 function cards(topic, lang, report) {

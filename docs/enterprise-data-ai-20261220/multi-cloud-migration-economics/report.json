@@ -1,0 +1,204 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "multi-cloud-migration-economics",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 2500,
+    "b_fixed": 500,
+    "a_unit": 1,
+    "b_unit": 6,
+    "volumes": [
+      100,
+      400,
+      1600
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2600,
+      "b": 1100
+    },
+    {
+      "volume": 400,
+      "a": 2900,
+      "b": 2900
+    },
+    {
+      "volume": 1600,
+      "a": 4100,
+      "b": 10100
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 2800,
+      "b": 2300
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 2900,
+      "b": 2900
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 3000,
+      "b": 3500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11",
+    "P12",
+    "P13"
+  ],
+  "pricing_facts": [
+    {
+      "platform": "Microsoft Fabric",
+      "meter": "F64 provisioned capacity",
+      "price": null,
+      "unit": "USD/hour",
+      "region": "eastus query",
+      "conditions": "Pricing page returned placeholders; guessed armSkuName=F64 API filter returned zero rows. Not proof of no price; no rate inferred.",
+      "source_id": "P1"
+    },
+    {
+      "platform": "Microsoft Fabric",
+      "meter": "Eventhouse Capacity Usage CU",
+      "price": 0.18,
+      "unit": "USD/metered CU-hour",
+      "region": "eastus",
+      "conditions": "Public Consumption meter observation, not F64 capacity quote. On-demand API rates already include their mapped multiplier.",
+      "source_id": "P3"
+    },
+    {
+      "platform": "Databricks",
+      "meter": "Data Warehousing starting price",
+      "price": 0.22,
+      "unit": "USD/DBU",
+      "region": "not selected",
+      "conditions": "Advertised starting price, not selected cloud/tier/region or Azure Databricks quote; actual SKU and infrastructure inclusion must be checked.",
+      "source_id": "P4"
+    },
+    {
+      "platform": "Google BigQuery",
+      "meter": "On-demand queries",
+      "price": 6.25,
+      "unit": "USD/TiB scanned",
+      "region": "us-central1 displayed",
+      "conditions": "First 1 TiB/account/month free; query minimums and billed bytes matter; excludes storage/AI/BI Engine.",
+      "source_id": "P2"
+    },
+    {
+      "platform": "Google BigQuery",
+      "meter": "Enterprise slots PAYG",
+      "price": 0.06,
+      "unit": "USD/slot-hour",
+      "region": "us-central1 displayed",
+      "conditions": "Public default rate; not equivalent to CU or DBU; commitment/consumption model and allocation need matching.",
+      "source_id": "P2"
+    },
+    {
+      "platform": "AWS Athena",
+      "meter": "Engine 3 scanned-data example",
+      "price": 5,
+      "unit": "USD/TB in official example",
+      "region": "example, not separately selected",
+      "conditions": "Public pricing example; normalize billing bytes and region before comparing. S3/Glue/network extra; DuckDB preview uses a different meter.",
+      "source_id": "P5"
+    },
+    {
+      "platform": "Snowflake",
+      "meter": "Enterprise on-demand credit",
+      "price": 3,
+      "unit": "USD/credit",
+      "region": "AWS US East Northern Virginia displayed",
+      "conditions": "Public pricing guide rate, not contract quote. Warehouse/serverless/cloud-service/storage costs and resume minima separate.",
+      "source_id": "P6"
+    }
+  ],
+  "priced_examples": [
+    {
+      "name": "BigQuery below account quota",
+      "usage": 0.5,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB/account/month",
+      "source_id": "P2",
+      "assumption": "Synthetic total billable-byte workload; no storage/AI/BI Engine or reservations.",
+      "billed_units": 0,
+      "total_usd": 0
+    },
+    {
+      "name": "BigQuery analytical workload",
+      "usage": 100,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB/account/month",
+      "source_id": "P2",
+      "assumption": "Synthetic total after per-query minimum/rounding rules, one account.",
+      "billed_units": 99,
+      "total_usd": 618.75
+    },
+    {
+      "name": "BigQuery larger analytical workload",
+      "usage": 500,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB/account/month",
+      "source_id": "P2",
+      "assumption": "Synthetic total after per-query minimum/rounding rules, one account.",
+      "billed_units": 499,
+      "total_usd": 3118.75
+    }
+  ],
+  "migration": {
+    "one_time": 60000,
+    "old_monthly": 18000,
+    "new_monthly": 15000,
+    "overlap_months": 2,
+    "horizon_months": 12,
+    "transition": 96000,
+    "saving": 3000,
+    "payback_months": 32,
+    "old_horizon": 216000,
+    "new_horizon": 276000
+  }
+}
