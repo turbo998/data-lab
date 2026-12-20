@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "gaming-retention-streaming",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 900,
+    "b_fixed": 2700,
+    "a_unit": 12,
+    "b_unit": 4,
+    "volumes": [
+      50,
+      225,
+      900
+    ]
+  },
+  "break_even": 225,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 1500,
+      "b": 2900
+    },
+    {
+      "volume": 225,
+      "a": 3600,
+      "b": 3600
+    },
+    {
+      "volume": 900,
+      "a": 11700,
+      "b": 6300
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 225,
+      "a": 2925,
+      "b": 3375
+    },
+    {
+      "multiplier": 1,
+      "volume": 225,
+      "a": 3600,
+      "b": 3600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 225,
+      "a": 4275,
+      "b": 3825
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 225,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 900,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10"
+  ]
+}

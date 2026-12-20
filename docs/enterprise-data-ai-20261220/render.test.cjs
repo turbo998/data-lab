@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const vm = require('node:vm');
 const {costScenario,breakEven,buildReport} = require('./render.cjs');
 const model = {a_fixed:800,b_fixed:2000,a_unit:0.06,b_unit:0.03,volumes:[10000,40000,100000]};
 
@@ -47,6 +48,21 @@ test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven 
       assert.ok(html.includes(`script-src 'sha256-${digest}'`));
       assert.ok(!html.match(/(?:fetch\(|XMLHttpRequest|https?:\/\/[^"']+\.(?:js|css))/));
       assert.ok(html.includes("input.value.trim()===''?NaN"));
+      const ids = ['volume','a_fixed','b_fixed','a_unit','b_unit','priority','cost-result','recommendation'];
+      const elements = Object.fromEntries(ids.map(id => [id,{value:id === 'priority' ? '0' : id === 'volume' ? String(topic.cost.volumes[1]) : String(topic.cost[id]),textContent:'',addEventListener(){}}]));
+      const context = vm.createContext({URLSearchParams,window:{location:{search:''},matchMedia:()=>({matches:false})},document:{documentElement:{setAttribute(){}},getElementById:id=>elements[id],querySelectorAll:()=>ids.map(id=>elements[id])}});
+      vm.runInContext(js,context);
+      const expected=costScenario(topic.cost,topic.cost.volumes[1]);
+      assert.ok(elements['cost-result'].textContent.includes(`A: $${expected.a.toFixed(2)} / B: $${expected.b.toFixed(2)}`));
+      elements.volume.value='';
+      elements.priority.value='1';
+      vm.runInContext('render()',context);
+      assert.equal(elements['cost-result'].textContent,topic[lang === 'en' ? 'en' : 'zh'].invalid);
+      assert.equal(elements.recommendation.textContent,topic[lang === 'en' ? 'en' : 'zh'].rules[1],'Selection must still update when budget input is invalid');
+      elements.volume.value='1e308';
+      elements.a_unit.value='1e308';
+      vm.runInContext('render()',context);
+      assert.equal(elements['cost-result'].textContent,topic[lang === 'en' ? 'en' : 'zh'].invalid);
     }
     const seal=JSON.parse(fs.readFileSync(path.join(dir,'seal.json'),'utf8'));
     assert.ok(!Object.hasOwn(seal.files,'seal.json'),'A seal cannot recursively hash itself');

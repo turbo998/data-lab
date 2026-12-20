@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Gaming retention and streaming attribution FAQ: fix cohort and lateness policy before choosing Kappa, Lambda or a platform](../gaming-retention-streaming-selection-faq.en.md) | Fabric RTI fits Microsoft BI teams building operational event dashboards; gold business rules still govern finalized retention.[G1] |
 | [Insurance financial-research hybrid RAG FAQ: SQL computes metrics, authorized documents explain them](../insurance-financial-hybrid-rag-selection-faq.en.md) | Microsoft customers: Fabric gold metrics plus Foundry IQ (Azure AI Search), validating native ACL support per source/API.[R1][R2] |
 | [Manufacturing inventory CDC FAQ: validate deletes and schema contracts before comparing mirroring, Kafka and managed ingestion](../inventory-cdc-contracts-selection-faq.en.md) | Shortlist Fabric Mirroring for supported sources and a Fabric analytics destination. Database mirroring replicates; metadata mirroring references shortcuts. Do not label both zero-copy.[C1] |
 | [Retail Data Agent selection FAQ: govern net sales and store access before comparing Fabric, Genie and Cortex](../retail-governed-data-agents-selection-faq.en.md) | Prefer Fabric when approved Power BI metrics and Microsoft identities already exist. Reuse net-sales definitions and RLS; GA Data Agent does not make the Foundry Fabric IQ connection GA.[S1][S2] |
