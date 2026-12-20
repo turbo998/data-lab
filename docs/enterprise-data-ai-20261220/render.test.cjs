@@ -86,6 +86,10 @@ test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven 
       assert.equal((md.match(/^## /gm)||[]).length,6);
       assert.equal((md.match(/```mermaid/g)||[]).length,3);
       assert.ok(md.includes('- [ ]'));
+      const svg=fs.readFileSync(path.join(dir,`architecture.${lang}.svg`),'utf8');
+      const canvasHeight=Number(svg.match(/<svg\b[^>]*\bheight="(\d+)"/)[1]);
+      const rectangles=Array.from(svg.matchAll(/<rect\b[^>]*\by="(\d+)"[^>]*\bheight="(\d+)"/g),match=>({y:Number(match[1]),height:Number(match[2])}));
+      assert.ok(rectangles.every(rect=>rect.y+rect.height<=canvasHeight),'Architecture comparison rows must fit the SVG canvas');
       const cards=fs.readFileSync(path.join(dir,`cards.${lang}.html`),'utf8');
       assert.deepEqual(Array.from(cards.matchAll(/<article class="card" data-card="(\d+)">/g),match=>Number(match[1])),[1,2,3,4,5,6,7]);
       assert.ok(!cards.includes('<script'));

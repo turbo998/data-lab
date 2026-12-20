@@ -1,0 +1,94 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-hybrid-retrieval-substrates",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1800,
+    "b_fixed": 3600,
+    "a_unit": 8,
+    "b_unit": 3,
+    "volumes": [
+      100,
+      360,
+      1440
+    ]
+  },
+  "break_even": 360,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2600,
+      "b": 3900
+    },
+    {
+      "volume": 360,
+      "a": 4680,
+      "b": 4680
+    },
+    {
+      "volume": 1440,
+      "a": 13320,
+      "b": 7920
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 360,
+      "a": 3960,
+      "b": 4410
+    },
+    {
+      "multiplier": 1,
+      "volume": 360,
+      "a": 4680,
+      "b": 4680
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 360,
+      "a": 5400,
+      "b": 4950
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 360,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1440,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15"
+  ]
+}

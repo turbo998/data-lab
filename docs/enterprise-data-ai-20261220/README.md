@@ -9,6 +9,7 @@
 | [车联网运营看板选型 FAQ：最后已知状态、历史遥测与实际车辆状态不能混为一谈](../connected-vehicle-operations-selection-faq.md) | 最后已知数据不是当前车辆事实；缺报/过期保持unknown，分析不控制或操作车辆。 |
 | [全渠道 Customer 360 选型 FAQ：画像匹配不是登录身份，合并客户不自动合并用途授权](../customer360-identity-consent-selection-faq.md) | 画像ID不验证登录者；匹配与merge不自动授权新用途、跨账户访问或营销触达。 |
 | [供应链需求预测选型 FAQ：预测销量不是采购量，缺货、缺数与真实零需求要分开](../demand-forecast-to-procurement-selection-faq.md) | 预测不是采购或付款授权；缺货/缺数不默认为零需求，业务计划必须独立审核。 |
+| [企业混合检索底座选型 FAQ：向量找相似，SQL算指标，权限与引用不能交给相似度决定](../enterprise-hybrid-retrieval-substrates-selection-faq.md) | 相似度、metadata字段与guardrail不是授权或事实正确性证明；结构化约束、版本与引用分别验收。 |
 | [游戏留存与实时归因选型 FAQ：先固定 cohort 与迟到事件政策，再选择 Kappa、Lambda 和五平台](../gaming-retention-streaming-selection-faq.md) | 未成熟 cohort 不计作流失；归因不是因果，运营看板不授权触达或奖励。 |
 | [保险投研混合 RAG 选型 FAQ：指标由 SQL 计算，解释由授权文档引用，二者不能互相代替](../insurance-financial-hybrid-rag-selection-faq.md) | 授权指标 + 授权文档才可组合；无证据不补造金额，研究答案不执行投资或监管报送。 |
 | [制造库存同步选型 FAQ：镜像、Kafka CDC 与托管接入先验删除/变更契约，再谈实时](../inventory-cdc-contracts-selection-faq.md) | 复制成功不是库存承诺；缺删除、缺水位或未对账时暂停下游自动补货。 |
