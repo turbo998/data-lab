@@ -14,6 +14,7 @@
 | [银行支付反欺诈选型 FAQ：在线风险服务与分析问数分离，超时和缺特征不能默认为安全](../payment-fraud-online-decision-selection-faq.md) | Microsoft 路径：Azure ML 在线模型与受控特征服务承担同步风险评分；Fabric/Eventhouse/Data Agent 负责异步分析与调查问数。不要让通用问数 agent 进入每笔支付的授权关键路径。[F1][F2][F3] |
 | [医药商业合规分析选型 FAQ：区域行权限、成本列保护与对外披露是三条独立门禁](../pharma-commercial-governance-selection-faq.md) | Fabric：内部商业团队已有 Power BI/Entra 时入围；行/列数据权限、item protection 与对外输出分开设计。Protection policies 不支持 guest/external 用户，也不覆盖所有 Power BI item，不能将 label 当跨企业共享万能控制。[H1][H2] |
 | [零售智能问数选型 FAQ：先统一净销售额与门店权限，再比较 Fabric、Genie 和 Cortex](../retail-governed-data-agents-selection-faq.md) | 优先 Fabric：已有 Power BI 指标与 Microsoft 身份体系、主要需求是门店经理问数。复用净销售额、退货口径和 RLS；Data Agent GA 不代表 Foundry Fabric IQ 接入也 GA。[S1][S2] |
+| [零售实时推荐选型 FAQ：召回、排序与可购买资格分层，推荐结果不是库存或价格承诺](../retail-retrieval-ranking-eligibility-selection-faq.md) | Microsoft：Fabric 金层商品/指标 + Azure AI Search hybrid candidates + 独立 ranking/eligibility 服务；已有 Microsoft 数据团队时入围，但向量检索不是完整个性化推荐。[S1][S2][S3] |
 | [B2B SaaS 嵌入式分析选型 FAQ：签发 token 不等于租户隔离，数据权限与容量隔离要分开](../saas-embedded-tenant-isolation-selection-faq.md) | Fabric / Power BI：已有语义模型、客户需要熟悉的 BI 体验时优先。小范围共享模型可评估 dynamic RLS；独立客户模型/工作区用于更强管理隔离。新方案按官方建议评估独立 customer service principals，profiles 仍可选且非弃用。[E1][E2][E3] |
 
 ## Reproduce / 本地复现
