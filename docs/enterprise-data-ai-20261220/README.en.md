@@ -30,6 +30,7 @@
 | [SaaS schema evolution FAQ: format compatibility is not metric, permission or retrieval compatibility](../saas-schema-semantic-evolution-selection-faq.en.md) | Format compatibility, DDL success and correct upgrades differ; defaults/rollback deletions cannot hide access, unknowns, historical consumers or new writes. |
 | [Supplier data sharing FAQ: detailed products, controlled aggregates and cross-region copies have different contracts](../supplier-data-sharing-contracts-selection-faq.en.md) | Details/aggregates differ; zero-copy is not zero cost, and invitations/revocation do not prove every consumer/copy state. |
 | [Tenant analytics FinOps FAQ: query attribution is not a customer invoice; budget alerts are not total-bill caps](../tenant-analytics-chargeback-selection-faq.en.md) | Usage is not customer pricing; residuals aren't idle proof, unknown prices aren't zero, and alerts don't create total-bill caps. |
+| [Treasury forecasting FAQ: expected receipts are not cash, and Finance insights retirement does not remove core cash management](../treasury-cashflow-forecast-contract-selection-faq.en.md) | Actual cash, expected flows and authorized actions are distinct contracts; forecasts are neither settlement nor execution. |
 
 ## Reproduce / 本地复现
 

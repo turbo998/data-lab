@@ -30,6 +30,7 @@
 | [多租户 SaaS 数据升级选型 FAQ：schema 兼容不等于指标、权限与检索兼容](../saas-schema-semantic-evolution-selection-faq.md) | 兼容格式、成功DDL与正确业务升级是不同状态；权限、未知值、历史读者与新写入不能被默认值或回退删除掩盖。 |
 | [供应链数据共享选型 FAQ：明细数据产品、受控汇总和跨区域副本不是同一种合同](../supplier-data-sharing-contracts-selection-faq.md) | 明细与汇总不能互换；零拷贝不等于零费用，邀请/撤销不证明全部消费者或副本状态。 |
 | [多租户分析 FinOps 选型 FAQ：查询归属不是客户账单，预算告警不是总费用硬上限](../tenant-analytics-chargeback-selection-faq.md) | 平台用量不是客户售价；残差不是idle证明，未知价格不等于零，预算告警不自动提供总账硬cap。 |
+| [企业资金预测选型 FAQ：预计回款不是可用现金，Finance insights 退役必须与核心现金管理区分](../treasury-cashflow-forecast-contract-selection-faq.md) | 实际现金、预计收付与授权动作是三份合同；forecast、聊天建议和支付成功不能互相替代。 |
 
 ## Reproduce / 本地复现
 
