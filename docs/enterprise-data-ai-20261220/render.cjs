@@ -204,9 +204,23 @@ function renderTopic(file) {
   console.log(`Rendered ${topic.slug}: bilingual FAQ, SVG, workbench, 7-card, sealed synthetic report`);
 }
 
-module.exports = {costScenario,breakEven,buildReport,renderTopic};
+function buildIndex() {
+  const topics = fs.readdirSync(ROOT).filter(filename => filename.endsWith('.topic.json')).map(filename => JSON.parse(fs.readFileSync(path.join(ROOT,filename),'utf8'))).filter(topic => fs.existsSync(path.join(ROOT,topic.slug,'seal.json')));
+  for (const lang of ['zh','en']) {
+    const locale = lang === 'zh' ? 'zh-CN' : 'en';
+    const title = lang === 'zh' ? '企业 Data+AI 架构选型研究 · 2026-12-20' : 'Enterprise Data+AI architecture selection · 2026-12-20';
+    const caution = lang === 'zh' ? '公开官方来源 + 明确合成成本假设；未开展云端性能测试。每篇回答一个真实业务架构决策。' : 'Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.';
+    const rows = topics.map(topic => [topic[lang].title,topic[lang].summary[0].replace(/\*\*/g,'')]);
+    const body = topics.map(topic => `<section class="panel"><h2>${escape(topic[lang].title)}</h2><p>${escape(topic[lang].summary[0].replace(/\*\*/g,''))}</p><p><a href="${topic.slug}/workbench.${locale}.html">H5 workbench / 选型工作台</a> · <a href="${topic.slug}/cards.${locale}.html">7-Card</a> · <a href="${topic.slug}/architecture.${locale}.svg">SVG</a> · <a href="https://github.com/turbo998/data-lab/blob/main/docs/${topic.slug}-selection-faq${lang==='zh'?'':'.en'}.md">FAQ</a></p></section>`).join('');
+    fs.writeFileSync(path.join(ROOT,`index${lang==='zh'?'':'.en'}.html`),`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(title)}</title><style>${theme}</style></head><body><main><p class="eyebrow">ENTERPRISE DATA + AI · DESIGN STUDIES</p><h1>${escape(title)}</h1><p class="note">${escape(caution)}</p><nav><a href="index${lang==='zh'?'.en':''}.html">${lang==='zh'?'English':'中文'}</a></nav>${body}<footer>AI-assisted research · provenance=synthetic · independently_reproduced=false · <a href="assets/NOTICE.md">Official icon terms</a></footer></main></body></html>`);
+    fs.writeFileSync(path.join(ROOT,`README${lang==='zh'?'':'.en'}.md`),`# ${title}\n\n> ${caution}\n\n[${lang==='zh'?'English':'中文'}](README${lang==='zh'?'.en':''}.md) · [H5](index${lang==='zh'?'':'.en'}.html)\n\n| Topic / 专题 | Decision / 核心边界 |\n| --- | --- |\n${rows.map((row,i)=>`| [${row[0]}](../${topics[i].slug}-selection-faq${lang==='zh'?'':'.en'}.md) | ${row[1]} |`).join('\n')}\n\n## Reproduce / 本地复现\n\n\`node docs\\enterprise-data-ai-20261220\\render.cjs <topic.json>\`\n\n\`node --test docs\\enterprise-data-ai-20261220\\render.test.cjs\`\n\nAll report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).\n`);
+  }
+}
+
+module.exports = {costScenario,breakEven,buildReport,renderTopic,buildIndex};
 if (require.main === module) {
   const files = process.argv.slice(2);
   if (!files.length) throw new Error('Pass one or more topic JSON files');
   files.forEach(renderTopic);
+  buildIndex();
 }

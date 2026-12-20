@@ -1,0 +1,18 @@
+# Enterprise Data+AI architecture selection · 2026-12-20
+
+> Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.
+
+[中文](README.md) · [H5](index.en.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [Manufacturing inventory CDC FAQ: validate deletes and schema contracts before comparing mirroring, Kafka and managed ingestion](../inventory-cdc-contracts-selection-faq.en.md) | Shortlist Fabric Mirroring for supported sources and a Fabric analytics destination. Database mirroring replicates; metadata mirroring references shortcuts. Do not label both zero-copy.[C1] |
+| [Retail Data Agent selection FAQ: govern net sales and store access before comparing Fabric, Genie and Cortex](../retail-governed-data-agents-selection-faq.en.md) | Prefer Fabric when approved Power BI metrics and Microsoft identities already exist. Reuse net-sales definitions and RLS; GA Data Agent does not make the Foundry Fabric IQ connection GA.[S1][S2] |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261220\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).

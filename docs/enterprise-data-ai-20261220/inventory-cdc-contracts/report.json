@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "inventory-cdc-contracts",
+  "verified_on": "2026-12-20",
+  "model": {
+    "a_fixed": 500,
+    "b_fixed": 2500,
+    "a_unit": 15,
+    "b_unit": 5,
+    "volumes": [
+      50,
+      200,
+      800
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 1250,
+      "b": 2750
+    },
+    {
+      "volume": 200,
+      "a": 3500,
+      "b": 3500
+    },
+    {
+      "volume": 800,
+      "a": 12500,
+      "b": 6500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 2750,
+      "b": 3250
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 3500,
+      "b": 3500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 4250,
+      "b": 3750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10"
+  ]
+}
