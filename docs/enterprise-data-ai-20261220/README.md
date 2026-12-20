@@ -16,6 +16,7 @@
 | [设备预测性维保选型 FAQ：异常分数不是故障原因，模型评分与工单审批分开闭环](../maintenance-model-to-work-order-selection-faq.md) | 异常或预测不直接控制设备；维修、停机与备件操作必须经过原业务和现场安全流程。 |
 | [企业 Data+AI 灾备选型 FAQ：表能读不等于应用恢复，跨区复制也会复制坏数据](../multi-cloud-data-ai-recovery-contract-selection-faq.md) | 复制、数据可读与业务恢复是不同状态；坏数据可复制，权限/模型/任务缺口不能用成功查询掩盖。 |
 | [五云湖仓迁移与 TCO 选型 FAQ：月费更低不保证第一年省钱，开放表格式不迁移业务语义](../multi-cloud-migration-economics-selection-faq.md) | 开放格式不等于开放语义/权限；未匹配负载或缺报价时不承诺省钱和性能。 |
+| [中英企业问数选型 FAQ：翻译不等于同口径，语义层与身份不能由聊天历史自动继承](../multilingual-data-agent-semantic-contract-selection-faq.md) | 翻译、语义context与schema选择都不改变身份或权限；语言流畅、query可执行与完整正确结果是不同门禁。 |
 | [银行支付反欺诈选型 FAQ：在线风险服务与分析问数分离，超时和缺特征不能默认为安全](../payment-fraud-online-decision-selection-faq.md) | 模型评分不是支付授权；超时/未知不填零风险，真实支付操作由已批准业务政策控制。 |
 | [医药商业合规分析选型 FAQ：区域行权限、成本列保护与对外披露是三条独立门禁](../pharma-commercial-governance-selection-faq.md) | 可查询不等于可披露或付款；异常不等于违规，分析不处理患者级诊断或自动处罚。 |
 | [金融监管报送选型 FAQ：血缘图不是完整证据，时间旅行不是长期不可变档案](../regulatory-report-evidence-selection-faq.md) | 依赖图、文件哈希和运营恢复分别提供不同证据；任何单一功能都不自动证明完整报送合规。 |

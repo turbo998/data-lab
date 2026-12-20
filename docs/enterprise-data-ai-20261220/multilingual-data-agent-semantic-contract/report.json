@@ -1,0 +1,90 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "multilingual-data-agent-semantic-contract",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 800,
+    "b_fixed": 2200,
+    "a_unit": 7,
+    "b_unit": 3,
+    "volumes": [
+      100,
+      350,
+      1400
+    ]
+  },
+  "break_even": 350,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 1500,
+      "b": 2500
+    },
+    {
+      "volume": 350,
+      "a": 3250,
+      "b": 3250
+    },
+    {
+      "volume": 1400,
+      "a": 10600,
+      "b": 6400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 350,
+      "a": 2637.5,
+      "b": 2987.5
+    },
+    {
+      "multiplier": 1,
+      "volume": 350,
+      "a": 3250,
+      "b": 3250
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 350,
+      "a": 3862.5,
+      "b": 3512.5
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 350,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11"
+  ]
+}
