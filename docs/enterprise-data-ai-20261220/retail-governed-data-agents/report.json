@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-governed-data-agents",
+  "verified_on": "2026-12-20",
+  "model": {
+    "a_fixed": 800,
+    "b_fixed": 2000,
+    "a_unit": 0.06,
+    "b_unit": 0.03,
+    "volumes": [
+      10000,
+      40000,
+      100000
+    ]
+  },
+  "break_even": 40000,
+  "costs": [
+    {
+      "volume": 10000,
+      "a": 1400,
+      "b": 2300
+    },
+    {
+      "volume": 40000,
+      "a": 3200,
+      "b": 3200
+    },
+    {
+      "volume": 100000,
+      "a": 6800,
+      "b": 5000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 40000,
+      "a": 2600,
+      "b": 2900
+    },
+    {
+      "multiplier": 1,
+      "volume": 40000,
+      "a": 3200,
+      "b": 3200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 40000,
+      "a": 3800,
+      "b": 3500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 40000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+  ]
+}

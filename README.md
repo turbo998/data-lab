@@ -4,6 +4,11 @@
 > [仓库分类与维护边界](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.md) · 数据平台实验主入口；跨仓工作坊副本视为兼容快照，不独立演进。
 <!-- /repository-portfolio-navigation -->
 
+## 企业 Data+AI 新研究（2026-12-20）
+
+[零售问数与门店权限 FAQ](docs/retail-governed-data-agents-selection-faq.md) · [交互式选型工作台](docs/enterprise-data-ai-20261220/retail-governed-data-agents/workbench.zh-CN.html) · [七卡架构报告](docs/enterprise-data-ai-20261220/retail-governed-data-agents/cards.zh-CN.html) · [English](docs/retail-governed-data-agents-selection-faq.en.md)。
+仅使用公开官方文档与明确标注的合成成本假设，不沿用历史模拟指标，不宣称云端实测性能或厂商报价。
+
 > **语言版本 / Language**: **🇨🇳 中文 (`README.md`)** | **[🇬🇧 English (`README.en.md`)](README.en.md)**  
 > **⚡ 快捷入口 / Quick Access**: **[💎 Diamond 企业级演示中心](demos/diamond-hub.html)** · **[📺 TCL × Fabric 6幕指挥舱](demos/tcl-fabric/index.html)** · **[🛒 Zava × Databricks & Fabric 沙盘](demos/databricks-fabric/index.html)** · **[⚔️ Databricks vs Fabric 10维战卡](demos/databricks-fabric/battlecard.html)** · **[🧭 五云交互选型与 TCO 工作台](index.html)** · **[📊 7-Card 基准测试报告](benchmark-cards.html)**
 

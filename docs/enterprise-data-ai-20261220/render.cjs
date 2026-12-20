@@ -1,0 +1,212 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const ROOT = __dirname;
+const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sha = data => crypto.createHash('sha256').update(data).digest('hex');
+const format = value => value === null ? 'pending / 未实测' : Number(value).toLocaleString('en-US', {maximumFractionDigits: 2});
+
+function costScenario(model, volume, multiplier = 1) {
+  for (const value of [volume, multiplier, model.a_fixed, model.b_fixed, model.a_unit, model.b_unit]) {
+    if (!Number.isFinite(value) || value < 0) throw new Error('Cost inputs must be finite and nonnegative');
+  }
+  const a = model.a_fixed + volume * model.a_unit * multiplier;
+  const b = model.b_fixed + volume * model.b_unit * multiplier;
+  if (![a,b].every(Number.isFinite)) throw new Error('Cost calculation exceeds finite numeric range');
+  return {volume,a,b};
+}
+
+function breakEven(model) {
+  const denominator = model.a_unit - model.b_unit;
+  if (denominator === 0) return null;
+  const value = (model.b_fixed - model.a_fixed) / denominator;
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function buildReport(topic) {
+  return {
+    kind: 'architecture_selection', provenance: 'synthetic', independently_reproduced: false,
+    cloud_benchmark_executed: false, topic: topic.slug, verified_on: topic.verified_on,
+    model: topic.cost,
+    break_even: breakEven(topic.cost),
+    costs: topic.cost.volumes.map(volume => costScenario(topic.cost, volume)),
+    sensitivity: [0.75, 1, 1.25].map(multiplier => ({multiplier, ...costScenario(topic.cost, topic.cost.volumes[1], multiplier)})),
+    latency: topic.cost.volumes.map(volume => ({volume, primary_ms: null, baseline_ms: null, repetitions: 0})),
+    source_ids: topic.sources.map(source => source.id)
+  };
+}
+
+const theme = `
+:root{color-scheme:light;--cp-bg:#f7f4ef;--cp-bg-elevated:#fcfbf8;--cp-surface:#ffffff;--cp-surface-soft:#f5f5f5;--cp-border:#dedede;--cp-border-strong:#919191;--cp-text:#242424;--cp-text-muted:#5c5c5c;--cp-text-soft:#6f6f6f;--cp-accent:#b11f4b;--cp-accent-hover:#9a1a41;--cp-accent-soft:rgba(177,31,75,.08);--cp-accent-fg:#ffffff;--cp-success:#16a34a;--cp-danger:#dc2626;--cp-warning:#f59e0b;--cp-link:#0078d4;--cp-shadow:0 18px 48px rgba(0,0,0,.12);--cp-overlay:rgba(255,255,255,.8);--cp-panel:rgba(255,255,255,.86);--cp-panel-strong:rgba(255,255,255,.96);--cp-sheen:rgba(255,255,255,.55);--cp-highlight:rgba(177,31,75,.12)}
+html[data-theme="dark"]{color-scheme:dark;--cp-bg:#3d3b3a;--cp-bg-elevated:#343231;--cp-surface:#292929;--cp-surface-soft:#2e2e2e;--cp-border:#474747;--cp-border-strong:#5f5f5f;--cp-text:#dedede;--cp-text-muted:#919191;--cp-text-soft:#b0b0b0;--cp-accent:#fd8ea1;--cp-accent-hover:#fb7b91;--cp-accent-soft:rgba(253,142,161,.14);--cp-accent-fg:#1a1a1a;--cp-success:#4ade80;--cp-danger:#f87171;--cp-warning:#fbbf24;--cp-link:#4da6ff;--cp-shadow:0 18px 48px rgba(0,0,0,.32);--cp-overlay:rgba(41,41,41,.88);--cp-panel:rgba(41,41,41,.72);--cp-panel-strong:rgba(41,41,41,.96);--cp-sheen:rgba(255,255,255,.04);--cp-highlight:rgba(253,142,161,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);font-family:"Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6}main{max-width:1160px;margin:auto;padding:32px 24px}a{color:var(--cp-link)}h1{font-size:clamp(28px,4vw,42px);line-height:1.2}h2{font-size:24px}h3{font-size:18px}.eyebrow{color:var(--cp-accent);letter-spacing:.12em;font-weight:700;font-size:13px}.panel{border:1px solid var(--cp-border);border-radius:16px;background:var(--cp-surface);padding:24px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.note{background:var(--cp-accent-soft);padding:16px;border-left:4px solid var(--cp-accent)}.muted{color:var(--cp-text-muted)}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--cp-border);vertical-align:top}th{color:var(--cp-text-muted)}.scroll{overflow:auto}label{display:block;margin:12px 0}input,select,button{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--cp-border-strong);background:var(--cp-surface);color:var(--cp-text)}input{width:160px}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--cp-accent);outline-offset:3px}pre{overflow:auto;white-space:pre-wrap;font-family:Consolas,"Courier New",Courier,monospace}.result{font-size:22px;font-weight:700}svg.arch{width:100%;height:auto}footer{margin-top:28px;color:var(--cp-text-muted)}@media(max-width:720px){main{padding:20px 12px}.grid,.three{grid-template-columns:1fr}.panel{padding:16px}th,td{padding:8px}}
+`;
+
+function table(headers, rows) {
+  return `<div class="scroll"><table><thead><tr>${headers.map(header => `<th scope="col">${escape(header)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function sourceList(topic) {
+  return `<ol>${topic.sources.map(source => `<li><a href="${escape(source.url)}">[${escape(source.id)}] ${escape(source.title)}</a> — ${escape(source.note)}</li>`).join('')}</ol>`;
+}
+
+function architecture(topic, lang) {
+  const labels = topic[lang].flow;
+  const iconPath = path.join(ROOT, 'assets', 'fabric.svg');
+  if (!fs.existsSync(iconPath)) throw new Error('Missing verified official Fabric icon');
+  const icon = Buffer.from(fs.readFileSync(iconPath)).toString('base64');
+  const nodes = labels.map((label, i) => {
+    const x = 40 + (i % 3) * 390;
+    const y = 170 + Math.floor(i / 3) * 240;
+    return `<g><rect x="${x}" y="${y}" width="330" height="130" rx="12" fill="#fff" stroke="#94a3b8"/><text x="${x + 20}" y="${y + 36}" font-size="16" font-weight="700">${i + 1}</text>${label.split(' / ').map((line, j) => `<text x="${x + 20}" y="${y + 65 + 26 * j}" font-size="17">${escape(line)}</text>`).join('')}</g>`;
+  }).join('');
+  const comparisons = topic[lang].matrix.map((row,i) => `<g><rect x="40" y="${810+i*92}" width="1110" height="78" rx="10" fill="#fff" stroke="#94a3b8"/><text x="60" y="${842+i*92}" font-size="17" font-weight="700">${escape(row[0])}</text><text x="60" y="${870+i*92}" font-size="15">${escape(row[1])}</text></g>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1310" viewBox="0 0 1200 1310" role="img" aria-labelledby="title desc"><title id="title">${escape(topic[lang].title)}</title><desc id="desc">${escape(topic[lang].architecture_note)}</desc><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6" fill="#475569"/></marker></defs><rect width="1200" height="1310" fill="#f8fafc"/><image href="data:image/svg+xml;base64,${icon}" x="40" y="36" width="48" height="48"/><text x="110" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="27" fill="#0f172a">${escape(topic[lang].diagram_title)}</text><foreignObject x="40" y="90" width="1110" height="65"><div xmlns="http://www.w3.org/1999/xhtml" style="font:17px Segoe UI,Arial,sans-serif;color:#475569">${escape(topic[lang].architecture_note)}</div></foreignObject><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">${nodes}</g><g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"><path d="M370 235 H430"/><path d="M760 235 H820"/><path d="M985 300 V370 H205 V410"/><path d="M370 475 H430"/><path d="M760 475 H820"/></g><rect x="40" y="630" width="1110" height="100" rx="12" fill="#0f172a"/><foreignObject x="64" y="646" width="1060" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="font:19px Segoe UI,Arial,sans-serif;color:#fff">${escape(topic[lang].boundary)}</div></foreignObject><text x="64" y="715" font-size="14" fill="#cbd5e1">Official Microsoft icon; other components are labeled architecture blocks, not substitute product icons.</text><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a"><text x="40" y="785" font-size="23" font-weight="700">${escape(topic[lang].matrix_title)}</text>${comparisons}</g></svg>`;
+}
+
+function markdown(topic, lang, report) {
+  const text = topic[lang];
+  const suffix = lang === 'zh' ? '' : '.en';
+  const other = lang === 'zh' ? '.en' : '';
+  const asset = `enterprise-data-ai-20261220/${topic.slug}`;
+  const headings = lang === 'zh' ? ['📌 核心选型结论速览','🎯 客户与架构师 Q&A','🧭 架构、决策树与时序','📊 平台与架构选型矩阵','🧪 业务规模、TCO 拐点与七卡报告','🛠️ 售前与生产落地 Checklist'] : ['📌 Executive selection boundaries','🎯 Customer and architect Q&A','🧭 Architecture, decision tree and sequence','📊 Platform and architecture decision matrix','🧪 Workload scale, TCO crossover and seven-card report','🛠️ Presales and production checklist'];
+  return `# ${text.title}
+
+> [${lang === 'zh' ? 'English' : '中文'}](${topic.slug}-selection-faq${other}.md) · [H5](${asset}/workbench.${lang === 'zh' ? 'zh-CN' : 'en'}.html) · [7-Card](${asset}/cards.${lang === 'zh' ? 'zh-CN' : 'en'}.html)
+> ${text.disclaimer} Verified: ${topic.verified_on}. \`provenance=synthetic\`, \`independently_reproduced=false\`, \`cloud_benchmark_executed=false\`.
+
+## ${headings[0]}
+
+${text.summary.map(value => `- ${value}`).join('\n')}
+
+## ${headings[1]}
+
+${text.qa.map(([q,a], i) => `### Q${i + 1}: ${q}\n\n${a}`).join('\n\n')}
+
+## ${headings[2]}
+
+${text.architecture_note}
+
+\`\`\`mermaid
+${text.decision}
+\`\`\`
+
+\`\`\`mermaid
+${text.architecture}
+\`\`\`
+
+\`\`\`mermaid
+${text.sequence}
+\`\`\`
+
+![${text.diagram_title}](${asset}/architecture.${lang === 'zh' ? 'zh-CN' : 'en'}.svg)
+
+**${text.boundary}**
+
+## ${headings[3]}
+
+| ${text.headers.join(' | ')} |
+| ${text.headers.map(() => '---').join(' | ')} |
+${text.matrix.map(row => `| ${row.join(' | ')} |`).join('\n')}
+
+${text.matrix_note}
+
+## ${headings[4]}
+
+${text.cost_note}
+
+\`A = ${topic.cost.a_fixed} + volume × ${topic.cost.a_unit}; B = ${topic.cost.b_fixed} + volume × ${topic.cost.b_unit}\`
+
+| ${text.volume_label} | A (USD/month, synthetic) | B (USD/month, synthetic) |
+| --- | --- | --- |
+${report.costs.map(row => `| ${format(row.volume)} | ${format(row.a)} | ${format(row.b)} |`).join('\n')}
+
+${text.crossover_label}: **${format(report.break_even)}** ${text.volume_unit}. ${text.crossover_note}
+
+${text.acceptance}
+
+## ${headings[5]}
+
+${text.checklist.map(item => `- [ ] ${item}`).join('\n')}
+
+### ${lang === 'zh' ? '每日能力突破雷达（已核验与未核验分开）' : 'Daily capability radar (verified vs unverified)'}
+
+${text.radar}
+
+### Sources / 来源
+
+${topic.sources.map(source => `- **[${source.id}] [${source.title}](${source.url})** — ${source.note}; accessed ${topic.verified_on}.`).join('\n')}
+
+> ${text.review_note} AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+`;
+}
+
+function workbench(topic, lang, report, svg) {
+  const text = topic[lang];
+  const locale = lang === 'zh' ? 'zh-CN' : 'en';
+  const other = lang === 'zh' ? 'en' : 'zh-CN';
+  const data = JSON.stringify({cost: topic.cost, rules: text.rules}).replace(/</g, '\\u003c');
+  const js = `
+(() => { const param=new URLSearchParams(window.location.search).get("scoutTheme"); const theme=param||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); document.documentElement.setAttribute("data-theme",theme); })();
+const DATA=${data};
+function render(){
+ const fields=['volume','a_fixed','b_fixed','a_unit','b_unit'];
+ const values=fields.map(id=>{const input=document.getElementById(id);return input.value.trim()===''?NaN:Number(input.value)});
+ const output=document.getElementById('cost-result');
+ if(values.some(value=>!Number.isFinite(value)||value<0)){output.textContent=${JSON.stringify(text.invalid)};return;}
+ const [volume,af,bf,au,bu]=values;
+ const a=af+volume*au,b=bf+volume*bu;
+ if(![a,b].every(Number.isFinite)){output.textContent=${JSON.stringify(text.invalid)};return;}
+ const cross=au===bu?null:(bf-af)/(au-bu);
+ output.textContent='A: $'+a.toFixed(2)+' / B: $'+b.toFixed(2)+' · '+${JSON.stringify(text.crossover_label)}+': '+(cross===null||!Number.isFinite(cross)||cross<0?${JSON.stringify(text.no_crossover)}:cross.toLocaleString('en-US',{maximumFractionDigits:2}));
+ document.getElementById('recommendation').textContent=DATA.rules[document.getElementById('priority').value];
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',render));
+render();`;
+  const digest = Buffer.from(crypto.createHash('sha256').update(js).digest()).toString('base64');
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escape(text.title)}</title><style>${theme}</style></head><body><main><p class="eyebrow">ENTERPRISE DATA + AI · SYNTHETIC DESIGN WORKBENCH</p><h1>${escape(text.title)}</h1><p class="note">${escape(text.disclaimer)}</p><nav><a href="workbench.${other}.html">${lang === 'zh' ? 'English' : '中文'}</a> · <a href="cards.${locale}.html">7-Card</a> · <a href="../../${topic.slug}-selection-faq${lang === 'zh' ? '' : '.en'}.md">FAQ</a></nav><section class="panel"><h2>${escape(text.workbench_title)}</h2><div class="grid"><div><label>${escape(text.priority_label)} <select id="priority">${text.priorities.map((priority,i)=>`<option value="${i}">${escape(priority)}</option>`).join('')}</select></label><p id="recommendation" class="note" aria-live="polite"></p><p>${escape(text.rule_note)}</p></div><div><label>${escape(text.volume_label)} <input id="volume" type="number" min="0" value="${topic.cost.volumes[1]}"></label>${['a_fixed','b_fixed','a_unit','b_unit'].map(field=>`<label>${escape(field)} <input id="${field}" type="number" min="0" step="any" value="${topic.cost[field]}"></label>`).join('')}<p id="cost-result" class="result" aria-live="polite"></p></div></div><p>${escape(text.cost_note)}</p><p>${escape(text.crossover_note)}</p></section><section class="panel"><h2>${escape(text.diagram_title)}</h2>${svg.replace('<svg ', '<svg class="arch" ')}<p>${escape(text.boundary)}</p></section><section class="panel"><h2>${escape(text.matrix_title)}</h2>${table(text.headers,text.matrix)}<p>${escape(text.matrix_note)}</p></section><section class="panel"><h2>${escape(text.acceptance_title)}</h2><p>${escape(text.acceptance)}</p><ul>${text.checklist.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></section><section class="panel"><h2>${escape(text.radar_title)}</h2><p>${escape(text.radar)}</p>${sourceList(topic)}</section><footer>${escape(text.review_note)} · ${topic.verified_on} · report.json SHA-256: ${sha(JSON.stringify(report,null,2)+'\n')}</footer></main><script>${js}</script></body></html>`;
+}
+
+function cards(topic, lang, report) {
+  const text = topic[lang];
+  const locale = lang === 'zh' ? 'zh-CN' : 'en';
+  const content = [
+    `<div class="grid three"><div><h3>${escape(text.priorities[0])}</h3><p>${escape(text.rules[0])}</p></div><div><h3>Contract</h3><pre>${escape(JSON.stringify({topic:topic.slug,provenance:'synthetic',cloud_benchmark_executed:false},null,2))}</pre></div><div><h3>Evidence</h3><p>Latency: pending</p><p>Tokens: pending</p><p>${escape(text.summary[0])}</p></div></div><p class="note">${escape(text.disclaimer)} Hardware: local static renderer; no cloud/model execution.</p>`,
+    `<blockquote>${escape(text.qa[0][0])}</blockquote>${text.summary.slice(0,3).map(item=>`<div class="panel"><span class="eyebrow">choice · Confirm</span><p>${escape(item)}</p><small>Model confidence: not measured. Architecture guidance, not automatic execution.</small></div>`).join('')}`,
+    table(text.card_headers,text.card_cases)+`<div class="grid"><p class="note">${escape(text.boundary)}</p><p class="note">${escape(text.card_failure)}</p></div>`,
+    `<pre class="code">${escape(JSON.stringify({cost:topic.cost,identity:'effective caller',query:'read-only',latency_ms:null},null,2))}</pre><p class="arrow">↓ deterministic arithmetic / policy verification</p><pre class="code">A = fixed_A + volume * unit_A\nB = fixed_B + volume * unit_B\n&lt;answer&gt; ${escape(format(report.break_even))} ${escape(text.volume_unit)}\nUnknown latency stays null. Authorization is tested separately.</pre>`,
+    table(['INPUT','0.75 × unit cost','1.00 × unit cost','1.25 × unit cost'],[['A (synthetic USD)',...report.sensitivity.map(row=>format(row.a))],['B (synthetic USD)',...report.sensitivity.map(row=>format(row.b))]])+`<p class="note">${escape(text.sensitivity_note)} No model robustness claim.</p>`,
+    table([text.volume_label,'Primary P95 (ms)','Baseline P95 (ms)','Repeats'],report.latency.map(row=>[format(row.volume),'pending','pending','0']))+`<p class="note">${escape(text.acceptance)} No paired latency bars: no measured coordinates are available.</p>`,
+    `<div class="grid"><div class="panel good"><h3>✅ Good fit</h3>${text.good.map(item=>`<p>${escape(item)}</p>`).join('')}</div><div class="panel bad"><h3>⛔ Not for</h3>${text.bad.map(item=>`<p>${escape(item)}</p>`).join('')}</div></div><div class="code"><p>${escape(text.review_note)}</p><p>Readiness: design study only. provenance=synthetic; independently_reproduced=false.</p><p>Source facts: ${escape(topic.sources.map(source=>`[${source.id}]`).join(' '))}. Official icons retain Microsoft terms.</p></div>`
+  ];
+  const extra = `.deck{max-width:948px}.card{width:900px;height:1125px;padding:40px;margin:32px auto;display:flex;flex-direction:column;overflow:hidden;background:var(--cp-surface);border:1px solid var(--cp-border);border-top:10px solid #3B82F6}.card h1{font-size:38px}.evidence{flex:1}.code{background:#0F172A;color:#fff;padding:24px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:17px}.arrow{color:#3B82F6;font-size:26px}.card footer{border-top:1px solid var(--cp-border);padding-top:16px}.good{border-top:5px solid var(--cp-success)}.bad{border-top:5px solid var(--cp-danger)}@media(max-width:960px){.deck{overflow:auto}.card{margin:16px 0}}@media print{.card{break-after:page;margin:0;border:0}body{background:#fff}.deck{padding:0}}`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(text.title)} · 7-Card</title><style>${theme}${extra}</style></head><body><main class="deck">${content.map((body,i)=>`<article class="card" data-card="${i+1}"><p class="eyebrow">${i+1} / 7 · ${['HANDS-ON · DATA + AI','SCENARIO: '+topic.slug,'WHAT I TESTED · DESIGN CASES','UNDER THE HOOD','ROBUSTNESS CHECK · COST ASSUMPTIONS','LATENCY · NOT MEASURED','MY TAKE'][i]}</p><h1>${escape(text.card_titles[i])}</h1><p class="muted">SYNTHETIC DESIGN STUDY · ${topic.verified_on}</p><div class="evidence">${body}</div><footer>${escape(text.disclaimer)} · ${i+1} / 7</footer></article>`).join('')}</main></body></html>`;
+}
+
+function renderTopic(file) {
+  const topic = JSON.parse(fs.readFileSync(file,'utf8'));
+  if (!/^[a-z0-9-]+$/.test(topic.slug)) throw new Error('Unsafe topic slug');
+  const out = path.join(ROOT,topic.slug);
+  fs.mkdirSync(out,{recursive:true});
+  const report = buildReport(topic);
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+  for (const lang of ['zh','en']) {
+    const locale = lang === 'zh' ? 'zh-CN' : 'en';
+    const svg = architecture(topic,lang);
+    fs.writeFileSync(path.join(out,`architecture.${locale}.svg`),svg);
+    fs.writeFileSync(path.join(out,`workbench.${locale}.html`),workbench(topic,lang,report,svg));
+    fs.writeFileSync(path.join(out,`cards.${locale}.html`),cards(topic,lang,report));
+    fs.writeFileSync(path.join(ROOT,'..',`${topic.slug}-selection-faq${lang === 'zh' ? '' : '.en'}.md`),markdown(topic,lang,report));
+  }
+  const filenames = fs.readdirSync(out).filter(filename => filename !== 'seal.json').sort();
+  fs.writeFileSync(path.join(out,'seal.json'),JSON.stringify({files:Object.fromEntries(filenames.map(filename=>[filename,sha(fs.readFileSync(path.join(out,filename)))]))},null,2)+'\n');
+  console.log(`Rendered ${topic.slug}: bilingual FAQ, SVG, workbench, 7-card, sealed synthetic report`);
+}
+
+module.exports = {costScenario,breakEven,buildReport,renderTopic};
+if (require.main === module) {
+  const files = process.argv.slice(2);
+  if (!files.length) throw new Error('Pass one or more topic JSON files');
+  files.forEach(renderTopic);
+}
