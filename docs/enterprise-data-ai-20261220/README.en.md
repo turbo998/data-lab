@@ -21,6 +21,7 @@
 | [Retail recommendation FAQ: separate retrieval, ranking and eligibility; recommendations are not stock or price promises](../retail-retrieval-ranking-eligibility-selection-faq.en.md) | Recommendations are not stock/price commitments; missing scores/candidates never widen scope or cross-user personalization. |
 | [B2B SaaS embedded analytics FAQ: token issuance is not tenant isolation](../saas-embedded-tenant-isolation-selection-faq.en.md) | The browser cannot choose tenant permissions; a valid token proves neither data isolation nor resource quotas. |
 | [Supplier data sharing FAQ: detailed products, controlled aggregates and cross-region copies have different contracts](../supplier-data-sharing-contracts-selection-faq.en.md) | Details/aggregates differ; zero-copy is not zero cost, and invitations/revocation do not prove every consumer/copy state. |
+| [Tenant analytics FinOps FAQ: query attribution is not a customer invoice; budget alerts are not total-bill caps](../tenant-analytics-chargeback-selection-faq.en.md) | Usage is not customer pricing; residuals aren't idle proof, unknown prices aren't zero, and alerts don't create total-bill caps. |
 
 ## Reproduce / 本地复现
 

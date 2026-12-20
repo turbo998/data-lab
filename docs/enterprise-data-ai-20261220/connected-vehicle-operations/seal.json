@@ -1,11 +1,11 @@
 {
   "files": {
-    "architecture.en.svg": "9555e7c254d532dde283e3d59f14cbe87c81e44b8e95ab1e69dc89d0bb99e967",
-    "architecture.zh-CN.svg": "774525261df1a9f52ea01c3caecbeb7feec68916a1812bf0e716b094a0617fb3",
+    "architecture.en.svg": "fdbfd07dce0b34785234584cb4b35223398b6006e21ba44c10d851597a14b9de",
+    "architecture.zh-CN.svg": "63bd76abb6b7c06058e6f7e3361ae661830123b7188a147bafa576ca6ba82cff",
     "cards.en.html": "5eaecabf8cfb133d1dd648fe7034f16ab8f4a5412b5a65fd5f4c67f058236beb",
     "cards.zh-CN.html": "5f99cd85ec063f5544fae62d3ea6fead40f1c6b4888ed95e1057db4296b8b844",
     "report.json": "21e5c9aafb420da69b5128607165cd770d5b25beb227b1d7ae6de90b94e9ac3f",
-    "workbench.en.html": "d499472245d2858700054dcfd5c9e2d2b3b8f33868d42bffe0d6bd91e3659d3a",
-    "workbench.zh-CN.html": "2699cedce0b2c6522a43d53d390013085239c64066a0b1a894f8b49b206008fe"
+    "workbench.en.html": "faa27d517a4df38184933fb8cb1eaa07934659f1c184843569ace1e37cf1382e",
+    "workbench.zh-CN.html": "f4179912d254592e042778468744b70a7bd3c6a83f29a85c25504214e55b255c"
   }
 }

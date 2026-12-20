@@ -1,0 +1,132 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "tenant-analytics-chargeback",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1500,
+    "b_fixed": 4500,
+    "a_unit": 8,
+    "b_unit": 2,
+    "volumes": [
+      100,
+      500,
+      2000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2300,
+      "b": 4700
+    },
+    {
+      "volume": 500,
+      "a": 5500,
+      "b": 5500
+    },
+    {
+      "volume": 2000,
+      "a": 17500,
+      "b": 8500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 4500,
+      "b": 5250
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 5500,
+      "b": 5500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 6500,
+      "b": 5750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+  ],
+  "chargeback": {
+    "currency": "USD",
+    "invoice_usd": 1000,
+    "assigned_usd": 750,
+    "known_unmapped_usd": 50,
+    "residual_usd": 250,
+    "unpriced_rows": 1,
+    "unmapped_rows": 1,
+    "status": "review",
+    "tenants": {
+      "tenant-a": 400,
+      "tenant-b": 350
+    },
+    "rows": [
+      {
+        "id": "a-charge",
+        "tenant_id": "tenant-a",
+        "amount_usd": 500
+      },
+      {
+        "id": "a-adjustment",
+        "tenant_id": "tenant-a",
+        "amount_usd": -100
+      },
+      {
+        "id": "b-charge",
+        "tenant_id": "tenant-b",
+        "amount_usd": 350
+      },
+      {
+        "id": "unmapped-charge",
+        "tenant_id": null,
+        "amount_usd": 50
+      },
+      {
+        "id": "unpriced",
+        "tenant_id": "tenant-b",
+        "amount_usd": null
+      }
+    ]
+  }
+}

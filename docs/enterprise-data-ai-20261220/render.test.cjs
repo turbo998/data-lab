@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
-const {costScenario,breakEven,buildReport,publicPricingMarkdown} = require('./render.cjs');
+const {costScenario,breakEven,reconcileLedger,buildReport,publicPricingMarkdown} = require('./render.cjs');
 const model = {a_fixed:800,b_fixed:2000,a_unit:0.06,b_unit:0.03,volumes:[10000,40000,100000]};
 
 test('synthetic crossover preserves both costs and invalid inputs are explicit', () => {
@@ -23,6 +23,38 @@ test('report does not turn missing performance into measured zero', () => {
   assert.equal(report.provenance,'synthetic');
   assert.ok(report.latency.every(row=>row.primary_ms===null && row.baseline_ms===null && row.repetitions===0));
   assert.deepEqual(report.sensitivity.map(row=>row.a),[2600,3200,3800]);
+});
+
+test('synthetic reconciliation preserves refunds, unpriced records and unclassified residuals', () => {
+  const ledger=reconcileLedger({currency:'USD',invoice_cents:100000,rows:[
+    {id:'a-charge',tenant_id:'tenant-a',amount_cents:50000},
+    {id:'a-adjustment',tenant_id:'tenant-a',amount_cents:-10000},
+    {id:'b-charge',tenant_id:'tenant-b',amount_cents:35000},
+    {id:'unmapped-charge',tenant_id:null,amount_cents:5000},
+    {id:'unpriced',tenant_id:'tenant-b',amount_cents:null}
+  ]});
+  assert.deepEqual(ledger.tenants,{'tenant-a':400,'tenant-b':350});
+  assert.equal(ledger.assigned_usd,750);
+  assert.equal(ledger.residual_usd,250);
+  assert.equal(ledger.known_unmapped_usd,50);
+  assert.equal(ledger.unpriced_rows,1);
+  assert.equal(ledger.unmapped_rows,1);
+  assert.equal(ledger.rows.at(-1).amount_usd,null);
+  assert.equal(ledger.status,'review');
+});
+
+test('known zero is priced, overassignment needs review and malformed ledger rows fail explicitly', () => {
+  const row={id:'one',tenant_id:'tenant-a',amount_cents:0};
+  const example={currency:'USD',invoice_cents:0,rows:[row]};
+  const zero=reconcileLedger(example);
+  assert.equal(zero.unpriced_rows,0);
+  assert.equal(zero.status,'reconciled');
+  const over=reconcileLedger({...example,rows:[{...row,amount_cents:100}]});
+  assert.equal(over.residual_usd,-1);
+  assert.equal(over.status,'review');
+  assert.throws(()=>reconcileLedger({...example,rows:[row,row]}),/unique/);
+  assert.throws(()=>reconcileLedger({...example,rows:[{id:'missing',tenant_id:'tenant-a'}]}),/explicit unpriced null/);
+  assert.throws(()=>reconcileLedger({...example,rows:[{...row,amount_cents:1e308}]}),/safe integer/);
 });
 
 test('public query example applies free quota and migration includes overlap cost', () => {

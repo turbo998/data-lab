@@ -24,6 +24,43 @@ function breakEven(model) {
   return Number.isFinite(value) && value >= 0 ? value : null;
 }
 
+function reconcileLedger(example) {
+  if (!example || example.currency !== 'USD' || !Number.isSafeInteger(example.invoice_cents) || example.invoice_cents < 0 || !Array.isArray(example.rows)) {
+    throw new Error('Synthetic ledger requires USD, nonnegative safe integer invoice cents and rows');
+  }
+  const add = (a,b) => {
+    const total = a+b;
+    if (!Number.isSafeInteger(total)) throw new Error('Ledger total exceeds safe integer cents');
+    return total;
+  };
+  const ids = new Set();
+  const tenants = new Map();
+  let assigned = 0, knownUnmapped = 0, unpricedRows = 0, unmappedRows = 0;
+  const rows = example.rows.map(row => {
+    if (!row || typeof row.id !== 'string' || !row.id.trim() || ids.has(row.id)) throw new Error('Ledger row IDs must be nonempty and unique');
+    if (row.tenant_id !== null && (typeof row.tenant_id !== 'string' || !row.tenant_id.trim())) throw new Error('Ledger tenant must be a nonempty mapped ID or explicit null');
+    if (!Object.hasOwn(row,'amount_cents') || (row.amount_cents !== null && !Number.isSafeInteger(row.amount_cents))) throw new Error('Ledger amount must be signed safe integer cents or explicit unpriced null');
+    ids.add(row.id);
+    if (row.tenant_id === null) unmappedRows++;
+    if (row.amount_cents === null) unpricedRows++;
+    else if (row.tenant_id === null) knownUnmapped = add(knownUnmapped,row.amount_cents);
+    else {
+      assigned = add(assigned,row.amount_cents);
+      tenants.set(row.tenant_id,add(tenants.get(row.tenant_id) ?? 0,row.amount_cents));
+    }
+    return {id:row.id,tenant_id:row.tenant_id,amount_usd:row.amount_cents === null ? null : row.amount_cents/100};
+  });
+  const residual = add(example.invoice_cents,-assigned);
+  return {
+    currency:'USD',invoice_usd:example.invoice_cents/100,
+    assigned_usd:assigned/100,known_unmapped_usd:knownUnmapped/100,residual_usd:residual/100,
+    unpriced_rows:unpricedRows,unmapped_rows:unmappedRows,
+    status:unpricedRows || unmappedRows || residual !== 0 ? 'review' : 'reconciled',
+    tenants:Object.fromEntries([...tenants].sort(([a],[b])=>a.localeCompare(b)).map(([tenant,cents])=>[tenant,cents/100])),
+    rows
+  };
+}
+
 function buildReport(topic) {
   const report = {
     kind: 'architecture_selection', provenance: 'synthetic', independently_reproduced: false,
@@ -52,7 +89,30 @@ function buildReport(topic) {
     report.migration = {...migration,transition,saving,payback_months:saving>0?transition/saving:null,old_horizon:migration.old_monthly*migration.horizon_months,new_horizon:transition+migration.new_monthly*migration.horizon_months};
     if (!Object.values(report.migration).every(value => value === null || Number.isFinite(value))) throw new Error('Migration calculation exceeds numeric range');
   }
+  if (Object.hasOwn(topic,'chargeback')) report.chargeback = reconcileLedger(topic.chargeback);
   return report;
+}
+
+function ledgerSummary(report,lang) {
+  if (!report.chargeback) return '';
+  const ledger = report.chargeback;
+  return lang === 'zh'
+    ? `本地合成整数分账本，非真实云账单：账单 $${format(ledger.invoice_usd)}，已归属 $${format(ledger.assigned_usd)}，剩余 $${format(ledger.residual_usd)}（未分类，不自动等于idle），已知未映射 $${format(ledger.known_unmapped_usd)}；未定价 ${ledger.unpriced_rows} 条，未映射 ${ledger.unmapped_rows} 条。状态：${ledger.status}。不执行身份验证、税费处理或原生高精度计费转换。`
+    : `Local synthetic integer-cent ledger, not a cloud invoice: invoice $${format(ledger.invoice_usd)}, assigned $${format(ledger.assigned_usd)}, residual $${format(ledger.residual_usd)} (unclassified, not automatically idle), known unmapped $${format(ledger.known_unmapped_usd)}; unpriced rows ${ledger.unpriced_rows}, unmapped rows ${ledger.unmapped_rows}. Status: ${ledger.status}. No identity verification, taxes or native high-precision billing conversion.`;
+}
+
+function ledgerRows(report) {
+  return report.chargeback.rows.map(row=>[row.id,row.tenant_id ?? 'unmapped / 未映射',row.amount_usd === null ? 'unpriced / 未定价' : format(row.amount_usd)]);
+}
+
+function ledgerMarkdown(report,lang) {
+  if (!report.chargeback) return '';
+  return `\n### Local synthetic reconciliation / 本地合成对账\n\n${ledgerSummary(report,lang)}\n\n| Record / 记录 | Mapped tenant / 租户映射 | Signed USD / 有符号金额 |\n| --- | --- | --- |\n${ledgerRows(report).map(row=>`| ${row.join(' | ')} |`).join('\n')}\n\n| Tenant / 租户 | Known assigned USD / 已知归属 |\n| --- | --- |\n${Object.entries(report.chargeback.tenants).map(([tenant,usd])=>`| ${tenant} | ${format(usd)} |`).join('\n')}\n`;
+}
+
+function ledgerHtml(report,lang) {
+  if (!report.chargeback) return '';
+  return `<h3>Local synthetic reconciliation / 本地合成对账</h3><p class="note">${escape(ledgerSummary(report,lang))}</p>${table(['Record / 记录','Mapped tenant / 租户映射','Signed USD / 有符号金额'],ledgerRows(report))}${table(['Tenant / 租户','Known assigned USD / 已知归属'],Object.entries(report.chargeback.tenants).map(([tenant,usd])=>[tenant,format(usd)]))}`;
 }
 
 function pricingRows(report) {
@@ -60,21 +120,21 @@ function pricingRows(report) {
 }
 
 function publicPricingMarkdown(report,lang) {
-  if (!report.pricing_facts) return '';
+  if (!report.pricing_facts) return ledgerMarkdown(report,lang);
   const payback = report.migration.payback_months === null ? (lang==='zh'?'无正回本期':'No positive payback') : `${format(report.migration.payback_months)} ${lang==='zh'?'个月':'months'}`;
   const intro = lang==='zh' ? '这些是公开挂牌/示例价格观察，不是客户报价；不同计费单位不能当等价算力。' : 'Prices are public list/example observations, not customer quotes or equivalent compute units.';
   const assumptions = lang==='zh' ? `合成假设：一次性迁移 USD ${format(report.migration.one_time)}，旧平台月费 USD ${format(report.migration.old_monthly)}，新平台月费 USD ${format(report.migration.new_monthly)}，旧平台重叠运行 ${format(report.migration.overlap_months)} 个月。` : `Synthetic assumptions: one-time USD ${format(report.migration.one_time)}, old monthly USD ${format(report.migration.old_monthly)}, new monthly USD ${format(report.migration.new_monthly)}, old-platform overlap ${format(report.migration.overlap_months)} months.`;
   const result = lang==='zh' ? `迁移加双跑成本 USD **${format(report.migration.transition)}**；稳定月度节省 USD **${format(report.migration.saving)}**；从新平台开始运行起的简单回本期：**${payback}**。${format(report.migration.horizon_months)} 个月内：旧路径 USD **${format(report.migration.old_horizon)}**，迁移路径 USD **${format(report.migration.new_horizon)}**。无正节省时无正回本期；未包含折现、增长、税费和风险。` : `Transition cost USD **${format(report.migration.transition)}**; steady monthly saving USD **${format(report.migration.saving)}**; simple payback from new-platform start: **${payback}**. At ${format(report.migration.horizon_months)} months: old USD **${format(report.migration.old_horizon)}**, migrated USD **${format(report.migration.new_horizon)}**. No positive savings means no positive payback; discounting, growth, tax and risk excluded.`;
-  return `\n### Public rate observations / 公开计费基线\n\n${intro}\n\n| Platform / 平台 | Meter / 计费项 | Public price / 公开价 | Scope / 范围与来源 |\n| --- | --- | --- | --- |\n${pricingRows(report).map(row=>`| ${row.join(' | ')} |`).join('\n')}\n\n| Modeled query bill / 合成查询账单 | Usage / 假设量 | Free / 免费量 | Billed / 计费量 | USD |\n| --- | --- | --- | --- | --- |\n${report.priced_examples.map(row=>`| ${row.name} | ${format(row.usage)} ${row.unit} | ${format(row.free_units)} | ${format(row.billed_units)} | ${format(row.total_usd)} |`).join('\n')}\n\n### Migration horizon / 迁移期限\n\n${assumptions}\n\n${result}\n`;
+  return `\n### Public rate observations / 公开计费基线\n\n${intro}\n\n| Platform / 平台 | Meter / 计费项 | Public price / 公开价 | Scope / 范围与来源 |\n| --- | --- | --- | --- |\n${pricingRows(report).map(row=>`| ${row.join(' | ')} |`).join('\n')}\n\n| Modeled query bill / 合成查询账单 | Usage / 假设量 | Free / 免费量 | Billed / 计费量 | USD |\n| --- | --- | --- | --- | --- |\n${report.priced_examples.map(row=>`| ${row.name} | ${format(row.usage)} ${row.unit} | ${format(row.free_units)} | ${format(row.billed_units)} | ${format(row.total_usd)} |`).join('\n')}\n\n### Migration horizon / 迁移期限\n\n${assumptions}\n\n${result}\n${ledgerMarkdown(report,lang)}`;
 }
 
 function publicPricingHtml(report,lang) {
-  if (!report.pricing_facts) return '';
+  if (!report.pricing_facts) return ledgerHtml(report,lang);
   const payback = report.migration.payback_months === null ? (lang==='zh'?'无正回本期':'No positive payback') : `${format(report.migration.payback_months)} ${lang==='zh'?'个月':'months'}`;
   const caution = lang==='zh' ? '公开挂牌/示例价格不是客户报价，也不是等价算力单位。' : 'List/example observations, not equivalent compute units or customer quotes.';
   const result = lang==='zh' ? `迁移加双跑 $${format(report.migration.transition)} · 稳定月度节省 $${format(report.migration.saving)} · 简单回本：${payback}。` : `Transition $${format(report.migration.transition)} · Monthly saving $${format(report.migration.saving)} · Simple payback: ${payback}.`;
   const horizon = lang==='zh' ? `${format(report.migration.horizon_months)} 个月合成总成本：旧路径 $${format(report.migration.old_horizon)}，迁移路径 $${format(report.migration.new_horizon)}。不是厂商节省结论。` : `${format(report.migration.horizon_months)}-month modeled cost: old $${format(report.migration.old_horizon)}, migrated $${format(report.migration.new_horizon)}. Synthetic assumptions, not vendor savings.`;
-  return `<h3>Public rate observations / 公开计费基线</h3><p>${caution}</p>${table(['Platform / 平台','Meter / 计费项','Public price / 公开价','Scope / 范围与来源'],pricingRows(report))}<h3>Modeled query bill / 合成查询账单</h3>${table(['Example / 示例','Usage / 假设量','Free / 免费量','Billed / 计费量','USD'],report.priced_examples.map(row=>[row.name,`${format(row.usage)} ${row.unit}`,format(row.free_units),format(row.billed_units),format(row.total_usd)]))}<h3>Migration horizon / 迁移期限</h3><p>${result}</p><p>${horizon}</p>`;
+  return `<h3>Public rate observations / 公开计费基线</h3><p>${caution}</p>${table(['Platform / 平台','Meter / 计费项','Public price / 公开价','Scope / 范围与来源'],pricingRows(report))}<h3>Modeled query bill / 合成查询账单</h3>${table(['Example / 示例','Usage / 假设量','Free / 免费量','Billed / 计费量','USD'],report.priced_examples.map(row=>[row.name,`${format(row.usage)} ${row.unit}`,format(row.free_units),format(row.billed_units),format(row.total_usd)]))}<h3>Migration horizon / 迁移期限</h3><p>${result}</p><p>${horizon}</p>${ledgerHtml(report,lang)}`;
 }
 
 const theme = `
@@ -102,7 +162,7 @@ function architecture(topic, lang) {
     return `<g><rect x="${x}" y="${y}" width="330" height="130" rx="12" fill="#fff" stroke="#94a3b8"/><text x="${x + 20}" y="${y + 36}" font-size="16" font-weight="700">${i + 1}</text>${label.split(' / ').map((line, j) => `<text x="${x + 20}" y="${y + 65 + 26 * j}" font-size="17">${escape(line)}</text>`).join('')}</g>`;
   }).join('');
   const comparisons = topic[lang].matrix.map((row,i) => `<g><rect x="40" y="${810+i*92}" width="1110" height="78" rx="10" fill="#fff" stroke="#94a3b8"/><text x="60" y="${842+i*92}" font-size="17" font-weight="700">${escape(row[0])}</text><text x="60" y="${870+i*92}" font-size="15">${escape(row[1])}</text></g>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1310" viewBox="0 0 1200 1310" role="img" aria-labelledby="title desc"><title id="title">${escape(topic[lang].title)}</title><desc id="desc">${escape(topic[lang].architecture_note)}</desc><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6" fill="#475569"/></marker></defs><rect width="1200" height="1310" fill="#f8fafc"/><image href="data:image/svg+xml;base64,${icon}" x="40" y="36" width="48" height="48"/>  <text x="110" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="27" fill="#0f172a">${escape(topic[lang].diagram_title)}</text><text x="110" y="94" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#475569">Microsoft Fabric candidate (official icon); platform alternatives below</text><foreignObject x="40" y="112" width="1110" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="font:17px Segoe UI,Arial,sans-serif;color:#475569">${escape(topic[lang].architecture_note)}</div></foreignObject><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">${nodes}</g><g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"><path d="M370 235 H430"/><path d="M760 235 H820"/><path d="M985 300 V370 H205 V410"/><path d="M370 475 H430"/><path d="M760 475 H820"/></g><rect x="40" y="630" width="1110" height="100" rx="12" fill="#0f172a"/><foreignObject x="64" y="646" width="1060" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="font:19px Segoe UI,Arial,sans-serif;color:#fff">${escape(topic[lang].boundary)}</div></foreignObject><text x="64" y="715" font-size="14" fill="#cbd5e1">Official Microsoft icon; other components are labeled architecture blocks, not substitute product icons.</text><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a"><text x="40" y="785" font-size="23" font-weight="700">${escape(topic[lang].matrix_title)}</text>${comparisons}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1310" viewBox="0 0 1200 1310" role="img" aria-labelledby="title desc"><title id="title">${escape(topic[lang].title)}</title><desc id="desc">${escape(topic[lang].architecture_note)}</desc><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6" fill="#475569"/></marker></defs><rect width="1200" height="1310" fill="#f8fafc"/><image href="data:image/svg+xml;base64,${icon}" x="40" y="36" width="48" height="48"/>  <text x="110" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="27" fill="#0f172a">${escape(topic[lang].diagram_title)}</text><text x="110" y="94" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#475569">Microsoft Fabric candidate (official icon); platform alternatives below</text><foreignObject x="40" y="112" width="1110" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="font:17px Segoe UI,Arial,sans-serif;color:#475569">${escape(topic[lang].architecture_note)}</div></foreignObject><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">${nodes}</g><g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"><path d="M370 235 H430"/><path d="M760 235 H820"/><path d="M985 300 V370 H205 V410"/><path d="M370 475 H430"/><path d="M760 475 H820"/></g><rect x="40" y="630" width="1110" height="100" rx="12" fill="#0f172a"/><foreignObject x="64" y="646" width="1060" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="font:19px Segoe UI,Arial,sans-serif;color:#fff">${escape(topic[lang].boundary)}</div></foreignObject><text x="64" y="715" font-size="14" fill="#cbd5e1">Official Microsoft icon; other components are labeled architecture blocks, not substitute product icons.</text><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a"><text x="40" y="785" font-size="23" font-weight="700">${escape(topic[lang].matrix_title)}</text>${comparisons}</g></svg>`;
 }
 
 function markdown(topic, lang, report) {
@@ -214,7 +274,8 @@ render();`;
 function cards(topic, lang, report) {
   const text = topic[lang];
   const locale = lang === 'zh' ? 'zh-CN' : 'en';
-  const contract = `{\n  "kind": "illustrative design contract",\n  "topic": ${JSON.stringify(topic.slug)},\n  "scope": ${JSON.stringify(text.flow[0].split(' / ')[0])},\n  "evidence": ${JSON.stringify([text.flow[1].split(' / ')[0],text.flow[3].split(' / ')[0]])},\n  "identity": "effective caller",\n  "business_action": "separate approved service",\n  "latency_ms": null\n}`;
+  const billing = report.chargeback ? `  "chargeback": ${JSON.stringify({invoice_usd:report.chargeback.invoice_usd,assigned_usd:report.chargeback.assigned_usd,residual_usd:report.chargeback.residual_usd})},\n` : '';
+  const contract = `{\n  "kind": "illustrative design contract",\n  "topic": ${JSON.stringify(topic.slug)},\n  "scope": ${JSON.stringify(text.flow[0].split(' / ')[0])},\n  "evidence": ${JSON.stringify([text.flow[1].split(' / ')[0],text.flow[3].split(' / ')[0]])},\n  "identity": "effective caller",\n  "business_action": "separate approved service",\n${billing}  "latency_ms": null\n}`;
   const content = [
     `<div class="grid three"><div><h3>${escape(text.priorities[0])}</h3><p>${escape(text.rules[0])}</p></div><div><h3>Contract</h3><pre>${escape(JSON.stringify({topic:topic.slug,provenance:'synthetic',cloud_benchmark_executed:false},null,2))}</pre></div><div><h3>Evidence</h3><p>Latency: pending</p><p>Tokens: pending</p><p>${escape(text.summary[0].replace(/\*\*/g,''))}</p></div></div><p class="note">${escape(text.disclaimer)} Hardware: local static renderer; no cloud/model execution.</p>`,
     `<blockquote>${escape(text.qa[0][0])}</blockquote>${text.summary.slice(0,3).map(item=>`<div class="panel"><span class="eyebrow">choice · Confirm</span><p>${escape(item.replace(/\*\*/g,''))}</p><small>Model confidence: not measured. Architecture guidance, not automatic execution.</small></div>`).join('')}`,
@@ -224,6 +285,7 @@ function cards(topic, lang, report) {
     table([text.volume_label,'Primary P95 (ms)','Baseline P95 (ms)','Repeats'],report.latency.map(row=>[format(row.volume),'pending','pending','0']))+`<p class="note">${escape(text.acceptance)} No paired latency bars: no measured coordinates are available.</p>`,
     `<div class="grid"><div class="panel good"><h3>✅ Good fit</h3>${text.good.map(item=>`<p>${escape(item)}</p>`).join('')}</div><div class="panel bad"><h3>⛔ Not for</h3>${text.bad.map(item=>`<p>${escape(item)}</p>`).join('')}</div></div><div class="code"><p>${escape(text.review_note)}</p><p>Readiness: design study only. provenance=synthetic; independently_reproduced=false.</p><p>Source facts: ${escape(topic.sources.map(source=>`[${source.id}]`).join(' '))}. Official icons retain Microsoft terms.</p></div>`
   ];
+  if (report.chargeback) content[0] += `<p class="note">${escape(ledgerSummary(report,lang))}</p>`;
   const extra = `.deck{max-width:948px}.card{width:900px;height:1125px;padding:40px;margin:32px auto;display:flex;flex-direction:column;overflow:hidden;background:var(--cp-surface);border:1px solid var(--cp-border);border-top:10px solid #3B82F6}.card h1{font-size:38px}.evidence{flex:1}.card[data-card="2"] .panel{margin:12px 0;padding:18px}.card[data-card="2"] .panel p{margin:10px 0}.code{background:#0F172A;color:#fff;padding:24px;border-radius:12px;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:17px}.arrow{color:#3B82F6;font-size:26px}.card footer{border-top:1px solid var(--cp-border);padding-top:16px}.good{border-top:5px solid var(--cp-success)}.bad{border-top:5px solid var(--cp-danger)}@media(max-width:960px){.deck{overflow:auto}.card{margin:16px 0}}@media print{.card{break-after:page;margin:0;border:0}body{background:#fff}.deck{padding:0}}`;
   return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(text.title)} · 7-Card</title><style>${theme}${extra}</style></head><body><main class="deck">${content.map((body,i)=>`<article class="card" data-card="${i+1}"><p class="eyebrow">${i+1} / 7 · ${['HANDS-ON · DATA + AI','SCENARIO: '+topic.slug,'WHAT I TESTED · DESIGN CASES','UNDER THE HOOD','ROBUSTNESS CHECK · COST ASSUMPTIONS','LATENCY · NOT MEASURED','MY TAKE'][i]}</p><h1>${escape(text.card_titles[i])}</h1><p class="muted">SYNTHETIC DESIGN STUDY · ${topic.verified_on}</p><div class="evidence">${body}</div><footer>${escape(text.disclaimer)} · <a href="workbench.${locale}.html">Sources / 来源与工作台</a> · ${i+1} / 7</footer></article>`).join('')}</main></body></html>`;
 }
@@ -261,7 +323,7 @@ function buildIndex() {
   }
 }
 
-module.exports = {costScenario,breakEven,buildReport,renderTopic,buildIndex,publicPricingMarkdown};
+module.exports = {costScenario,breakEven,reconcileLedger,buildReport,renderTopic,buildIndex,publicPricingMarkdown};
 if (require.main === module) {
   const files = process.argv.slice(2);
   if (!files.length) throw new Error('Pass one or more topic JSON files');
