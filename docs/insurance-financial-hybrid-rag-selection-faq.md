@@ -112,7 +112,7 @@ sequenceDiagram
 | GCP / AWS [R7][R8] | BigQuery hybrid SQL；Bedrock KB + 受治理指标 | 实际 engine/source/filter 权限与输出引用测试 | 托管能力不同；不是统一 ACL 通道 | 模型/索引/SQL/网络全链路核价；preview 单列 |
 | 自建 [R4][R9] | PostgreSQL pgvector / Qdrant + 指标服务 | recall、过滤选择性、撤权与删除；无通用规模阈值 | 负责解析 同步 排序 备份 安全与 on-call | 少组件不等于低 TCO；包括业务库资源隔离与维护工时 |
 
-检索相关度、授权与财务计算是三项不同质量门禁；权限元数据的可信来源、传播新鲜度和查询执行身份也必须拆开。
+检索相关度、授权与财务计算是三项不同质量门禁；权限元数据的可信来源、传播新鲜度和查询执行身份也必须拆开。Databricks 官方进一步明确：源表 ABAC 不应用到 AI Search 索引，索引同步所有源行且 serving 不执行该行过滤/列掩码；必须单独设计索引访问范围。[R11]
 
 ## 🧪 业务规模、TCO 拐点与七卡报告
 
@@ -157,5 +157,6 @@ PoC 目标（非测量）：同企业不同期间、金额单位变化、权限�
 - **[R8] [Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html)** — Unstructured preprocessing, embedding/index mapping and runtime retrieval; managed orchestration does not imply universal document ACL passthrough.; accessed 2026-12-20.
 - **[R9] [Qdrant multitenancy](https://qdrant.tech/documentation/manage-data/multitenancy/)** — Payload partitioning, user-defined shards and tiered multitenancy; payload isolation design is not a substitute for trusted application authentication.; accessed 2026-12-20.
 - **[R10] [Azure search what's new](https://learn.microsoft.com/en-us/azure/search/whats-new)** — November 2026 rename to Foundry IQ (Azure AI Search); endpoints/SDKs unchanged; Dedicated vs GA Serverless network capabilities differ.; accessed 2026-12-20.
+- **[R11] [Unity Catalog ABAC requirements and AI Search](https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements)** — Official limitation: source ABAC does not apply to AI Search indexes; indexes sync all source rows and do not enforce those row filters/column masks during serving.; accessed 2026-12-20.
 
 > 面向保险与金融企业的技术架构学习；不是投资建议、监管认证或生产安全保证。 AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

@@ -10,6 +10,7 @@
 | [保险投研混合 RAG 选型 FAQ：指标由 SQL 计算，解释由授权文档引用，二者不能互相代替](../insurance-financial-hybrid-rag-selection-faq.md) | Azure / Microsoft 团队：Fabric 金层指标 + Foundry IQ（Azure AI Search）文档检索，适合已建立 Microsoft 身份/文档治理的客户；按原生 ACL 支持的具体来源/API 验收。[R1][R2] |
 | [制造库存同步选型 FAQ：镜像、Kafka CDC 与托管接入先验删除/变更契约，再谈实时](../inventory-cdc-contracts-selection-faq.md) | Fabric Mirroring 入围：现有支持的交易库、分析主要落 Fabric、希望少管理接入组件。数据库镜像是复制，元数据镜像才通过 shortcut 引用；不要都叫零拷贝。[C1] |
 | [设备预测性维保选型 FAQ：异常分数不是故障原因，模型评分与工单审批分开闭环](../maintenance-model-to-work-order-selection-faq.md) | Fabric：Eventhouse/金层分析 + 可版本化 MLflow 批量评分 + 受控工单流程入围。不要新建 Fabric Anomaly Detector：12-01 起不可创建，2027-01-01 后事件停止。[M1][M2][M3] |
+| [医药商业合规分析选型 FAQ：区域行权限、成本列保护与对外披露是三条独立门禁](../pharma-commercial-governance-selection-faq.md) | Fabric：内部商业团队已有 Power BI/Entra 时入围；行/列数据权限、item protection 与对外输出分开设计。Protection policies 不支持 guest/external 用户，也不覆盖所有 Power BI item，不能将 label 当跨企业共享万能控制。[H1][H2] |
 | [零售智能问数选型 FAQ：先统一净销售额与门店权限，再比较 Fabric、Genie 和 Cortex](../retail-governed-data-agents-selection-faq.md) | 优先 Fabric：已有 Power BI 指标与 Microsoft 身份体系、主要需求是门店经理问数。复用净销售额、退货口径和 RLS；Data Agent GA 不代表 Foundry Fabric IQ 接入也 GA。[S1][S2] |
 | [B2B SaaS 嵌入式分析选型 FAQ：签发 token 不等于租户隔离，数据权限与容量隔离要分开](../saas-embedded-tenant-isolation-selection-faq.md) | Fabric / Power BI：已有语义模型、客户需要熟悉的 BI 体验时优先。小范围共享模型可评估 dynamic RLS；独立客户模型/工作区用于更强管理隔离。新方案按官方建议评估独立 customer service principals，profiles 仍可选且非弃用。[E1][E2][E3] |
 

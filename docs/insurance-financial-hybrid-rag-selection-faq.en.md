@@ -112,7 +112,7 @@ sequenceDiagram
 | GCP / AWS [R7][R8] | BigQuery hybrid SQL; Bedrock KB + governed metrics | Actual engine/source/filter identity and citations | Managed capabilities differ; no universal ACL channel | Full model/index/SQL/network bill; preview separately listed |
 | Custom [R4][R9] | PostgreSQL pgvector / Qdrant + metric service | Recall, filters, revocation/deletion; no universal scale boundary | Own parsing/sync/ranking/backup/access/on-call | Include resource isolation and engineering hours, not only hosting |
 
-Retrieval relevance, authorization and financial calculations are separate gates. Permission provenance, propagation freshness and effective runtime identity are also distinct.
+Retrieval relevance, authorization and financial calculations are separate gates. Permission provenance, propagation freshness and effective runtime identity are also distinct. Databricks explicitly states that source ABAC does not apply to AI Search indexes: they sync all source rows and do not enforce those row filters/column masks while serving. Design index access separately.[R11]
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
@@ -157,5 +157,6 @@ Verified: November 2026 Azure AI Search rename to Foundry IQ leaves endpoints/SD
 - **[R8] [Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html)** — Unstructured preprocessing, embedding/index mapping and runtime retrieval; managed orchestration does not imply universal document ACL passthrough.; accessed 2026-12-20.
 - **[R9] [Qdrant multitenancy](https://qdrant.tech/documentation/manage-data/multitenancy/)** — Payload partitioning, user-defined shards and tiered multitenancy; payload isolation design is not a substitute for trusted application authentication.; accessed 2026-12-20.
 - **[R10] [Azure search what's new](https://learn.microsoft.com/en-us/azure/search/whats-new)** — November 2026 rename to Foundry IQ (Azure AI Search); endpoints/SDKs unchanged; Dedicated vs GA Serverless network capabilities differ.; accessed 2026-12-20.
+- **[R11] [Unity Catalog ABAC requirements and AI Search](https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements)** — Official limitation: source ABAC does not apply to AI Search indexes; indexes sync all source rows and do not enforce those row filters/column masks during serving.; accessed 2026-12-20.
 
 > Technical architecture learning for financial/insurance enterprises; not investment advice, regulatory certification or production assurance. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
