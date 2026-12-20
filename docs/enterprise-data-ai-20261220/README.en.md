@@ -9,6 +9,7 @@
 | [Insurance financial-research hybrid RAG FAQ: SQL computes metrics, authorized documents explain them](../insurance-financial-hybrid-rag-selection-faq.en.md) | Microsoft customers: Fabric gold metrics plus Foundry IQ (Azure AI Search), validating native ACL support per source/API.[R1][R2] |
 | [Manufacturing inventory CDC FAQ: validate deletes and schema contracts before comparing mirroring, Kafka and managed ingestion](../inventory-cdc-contracts-selection-faq.en.md) | Shortlist Fabric Mirroring for supported sources and a Fabric analytics destination. Database mirroring replicates; metadata mirroring references shortcuts. Do not label both zero-copy.[C1] |
 | [Retail Data Agent selection FAQ: govern net sales and store access before comparing Fabric, Genie and Cortex](../retail-governed-data-agents-selection-faq.en.md) | Prefer Fabric when approved Power BI metrics and Microsoft identities already exist. Reuse net-sales definitions and RLS; GA Data Agent does not make the Foundry Fabric IQ connection GA.[S1][S2] |
+| [B2B SaaS embedded analytics FAQ: token issuance is not tenant isolation](../saas-embedded-tenant-isolation-selection-faq.en.md) | Fabric / Power BI fits existing semantic models. Evaluate dynamic RLS versus customer workspaces/models. New solutions should assess dedicated customer principals; profiles remain optional and are not deprecated.[E1][E2][E3] |
 
 ## Reproduce / 本地复现
 

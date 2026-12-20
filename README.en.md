@@ -6,6 +6,8 @@
 
 ## New enterprise Data+AI research (2026-12-20)
 
+[Bilingual topic index and H5 workbenches](docs/enterprise-data-ai-20261220/index.en.html) · [中文总入口](docs/enterprise-data-ai-20261220/index.html).
+
 [Retail Q&A and store-access FAQ](docs/retail-governed-data-agents-selection-faq.en.md) · [Interactive selection workbench](docs/enterprise-data-ai-20261220/retail-governed-data-agents/workbench.en.html) · [Seven-card architecture report](docs/enterprise-data-ai-20261220/retail-governed-data-agents/cards.en.html) · [中文](docs/retail-governed-data-agents-selection-faq.md).
 Public official documentation and explicitly synthetic cost assumptions only; historical simulation metrics are not reused, and no cloud benchmark or vendor price is claimed.
 

@@ -6,6 +6,8 @@
 
 ## 企业 Data+AI 新研究（2026-12-20）
 
+[双语专题总入口与 H5 工作台](docs/enterprise-data-ai-20261220/index.html) · [English index](docs/enterprise-data-ai-20261220/index.en.html)。
+
 [零售问数与门店权限 FAQ](docs/retail-governed-data-agents-selection-faq.md) · [交互式选型工作台](docs/enterprise-data-ai-20261220/retail-governed-data-agents/workbench.zh-CN.html) · [七卡架构报告](docs/enterprise-data-ai-20261220/retail-governed-data-agents/cards.zh-CN.html) · [English](docs/retail-governed-data-agents-selection-faq.en.md)。
 仅使用公开官方文档与明确标注的合成成本假设，不沿用历史模拟指标，不宣称云端实测性能或厂商报价。
 

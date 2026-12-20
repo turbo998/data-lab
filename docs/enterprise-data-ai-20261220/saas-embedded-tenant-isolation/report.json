@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-embedded-tenant-isolation",
+  "verified_on": "2026-12-20",
+  "model": {
+    "a_fixed": 700,
+    "b_fixed": 2100,
+    "a_unit": 0.01,
+    "b_unit": 0.004,
+    "volumes": [
+      50000,
+      250000,
+      1000000
+    ]
+  },
+  "break_even": 233333.3333333333,
+  "costs": [
+    {
+      "volume": 50000,
+      "a": 1200,
+      "b": 2300
+    },
+    {
+      "volume": 250000,
+      "a": 3200,
+      "b": 3100
+    },
+    {
+      "volume": 1000000,
+      "a": 10700,
+      "b": 6100
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 250000,
+      "a": 2575,
+      "b": 2850
+    },
+    {
+      "multiplier": 1,
+      "volume": 250000,
+      "a": 3200,
+      "b": 3100
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 250000,
+      "a": 3825,
+      "b": 3350
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 250000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10"
+  ]
+}
