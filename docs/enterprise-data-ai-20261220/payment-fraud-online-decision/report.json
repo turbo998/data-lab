@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "payment-fraud-online-decision",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1200,
+    "b_fixed": 3600,
+    "a_unit": 4,
+    "b_unit": 1,
+    "volumes": [
+      200,
+      800,
+      3200
+    ]
+  },
+  "break_even": 800,
+  "costs": [
+    {
+      "volume": 200,
+      "a": 2000,
+      "b": 3800
+    },
+    {
+      "volume": 800,
+      "a": 4400,
+      "b": 4400
+    },
+    {
+      "volume": 3200,
+      "a": 14000,
+      "b": 6800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 800,
+      "a": 3600,
+      "b": 4200
+    },
+    {
+      "multiplier": 1,
+      "volume": 800,
+      "a": 4400,
+      "b": 4400
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 800,
+      "a": 5200,
+      "b": 4600
+    }
+  ],
+  "latency": [
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 3200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+  ]
+}
