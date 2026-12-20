@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [保险投研混合 RAG 选型 FAQ：指标由 SQL 计算，解释由授权文档引用，二者不能互相代替](../insurance-financial-hybrid-rag-selection-faq.md) | Azure / Microsoft 团队：Fabric 金层指标 + Foundry IQ（Azure AI Search）文档检索，适合已建立 Microsoft 身份/文档治理的客户；按原生 ACL 支持的具体来源/API 验收。[R1][R2] |
 | [制造库存同步选型 FAQ：镜像、Kafka CDC 与托管接入先验删除/变更契约，再谈实时](../inventory-cdc-contracts-selection-faq.md) | Fabric Mirroring 入围：现有支持的交易库、分析主要落 Fabric、希望少管理接入组件。数据库镜像是复制，元数据镜像才通过 shortcut 引用；不要都叫零拷贝。[C1] |
 | [零售智能问数选型 FAQ：先统一净销售额与门店权限，再比较 Fabric、Genie 和 Cortex](../retail-governed-data-agents-selection-faq.md) | 优先 Fabric：已有 Power BI 指标与 Microsoft 身份体系、主要需求是门店经理问数。复用净销售额、退货口径和 RLS；Data Agent GA 不代表 Foundry Fabric IQ 接入也 GA。[S1][S2] |
 
