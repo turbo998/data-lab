@@ -13,6 +13,7 @@
 | [保险投研混合 RAG 选型 FAQ：指标由 SQL 计算，解释由授权文档引用，二者不能互相代替](../insurance-financial-hybrid-rag-selection-faq.md) | 授权指标 + 授权文档才可组合；无证据不补造金额，研究答案不执行投资或监管报送。 |
 | [制造库存同步选型 FAQ：镜像、Kafka CDC 与托管接入先验删除/变更契约，再谈实时](../inventory-cdc-contracts-selection-faq.md) | 复制成功不是库存承诺；缺删除、缺水位或未对账时暂停下游自动补货。 |
 | [设备预测性维保选型 FAQ：异常分数不是故障原因，模型评分与工单审批分开闭环](../maintenance-model-to-work-order-selection-faq.md) | 异常或预测不直接控制设备；维修、停机与备件操作必须经过原业务和现场安全流程。 |
+| [企业 Data+AI 灾备选型 FAQ：表能读不等于应用恢复，跨区复制也会复制坏数据](../multi-cloud-data-ai-recovery-contract-selection-faq.md) | 复制、数据可读与业务恢复是不同状态；坏数据可复制，权限/模型/任务缺口不能用成功查询掩盖。 |
 | [五云湖仓迁移与 TCO 选型 FAQ：月费更低不保证第一年省钱，开放表格式不迁移业务语义](../multi-cloud-migration-economics-selection-faq.md) | 开放格式不等于开放语义/权限；未匹配负载或缺报价时不承诺省钱和性能。 |
 | [银行支付反欺诈选型 FAQ：在线风险服务与分析问数分离，超时和缺特征不能默认为安全](../payment-fraud-online-decision-selection-faq.md) | 模型评分不是支付授权；超时/未知不填零风险，真实支付操作由已批准业务政策控制。 |
 | [医药商业合规分析选型 FAQ：区域行权限、成本列保护与对外披露是三条独立门禁](../pharma-commercial-governance-selection-faq.md) | 可查询不等于可披露或付款；异常不等于违规，分析不处理患者级诊断或自动处罚。 |

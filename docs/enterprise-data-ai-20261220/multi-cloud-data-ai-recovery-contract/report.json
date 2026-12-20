@@ -1,0 +1,90 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "multi-cloud-data-ai-recovery-contract",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1000,
+    "b_fixed": 6000,
+    "a_unit": 6,
+    "b_unit": 2,
+    "volumes": [
+      500,
+      1250,
+      5000
+    ]
+  },
+  "break_even": 1250,
+  "costs": [
+    {
+      "volume": 500,
+      "a": 4000,
+      "b": 7000
+    },
+    {
+      "volume": 1250,
+      "a": 8500,
+      "b": 8500
+    },
+    {
+      "volume": 5000,
+      "a": 31000,
+      "b": 16000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1250,
+      "a": 6625,
+      "b": 7875
+    },
+    {
+      "multiplier": 1,
+      "volume": 1250,
+      "a": 8500,
+      "b": 8500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1250,
+      "a": 10375,
+      "b": 9125
+    }
+  ],
+  "latency": [
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1250,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11"
+  ]
+}
