@@ -24,6 +24,7 @@
 | [零售实时推荐选型 FAQ：召回、排序与可购买资格分层，推荐结果不是库存或价格承诺](../retail-retrieval-ranking-eligibility-selection-faq.md) | 推荐不是库存/价格承诺；缺候选或缺score不放宽权限，不串用户个性化结果。 |
 | [零售客服 Data+AI 选型 FAQ：政策解释不授权退款，用户确认也不能替代订单权限与业务审批](../retail-support-entitlement-actions-selection-faq.md) | 政策引用、用户确认、API接受与业务成功分别验证；未知执行结果不能用新请求或虚假成功掩盖。 |
 | [B2B SaaS 嵌入式分析选型 FAQ：签发 token 不等于租户隔离，数据权限与容量隔离要分开](../saas-embedded-tenant-isolation-selection-faq.md) | 浏览器不能自选租户权限；token 正确不证明数据隔离或计算配额已经生效。 |
+| [多租户 SaaS 数据升级选型 FAQ：schema 兼容不等于指标、权限与检索兼容](../saas-schema-semantic-evolution-selection-faq.md) | 兼容格式、成功DDL与正确业务升级是不同状态；权限、未知值、历史读者与新写入不能被默认值或回退删除掩盖。 |
 | [供应链数据共享选型 FAQ：明细数据产品、受控汇总和跨区域副本不是同一种合同](../supplier-data-sharing-contracts-selection-faq.md) | 明细与汇总不能互换；零拷贝不等于零费用，邀请/撤销不证明全部消费者或副本状态。 |
 | [多租户分析 FinOps 选型 FAQ：查询归属不是客户账单，预算告警不是总费用硬上限](../tenant-analytics-chargeback-selection-faq.md) | 平台用量不是客户售价；残差不是idle证明，未知价格不等于零，预算告警不自动提供总账硬cap。 |
 
