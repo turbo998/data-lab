@@ -15,6 +15,7 @@
 | [保险投研混合 RAG 选型 FAQ：指标由 SQL 计算，解释由授权文档引用，二者不能互相代替](../insurance-financial-hybrid-rag-selection-faq.md) | 授权指标 + 授权文档才可组合；无证据不补造金额，研究答案不执行投资或监管报送。 |
 | [制造库存同步选型 FAQ：镜像、Kafka CDC 与托管接入先验删除/变更契约，再谈实时](../inventory-cdc-contracts-selection-faq.md) | 复制成功不是库存承诺；缺删除、缺水位或未对账时暂停下游自动补货。 |
 | [设备预测性维保选型 FAQ：异常分数不是故障原因，模型评分与工单审批分开闭环](../maintenance-model-to-work-order-selection-faq.md) | 异常或预测不直接控制设备；维修、停机与备件操作必须经过原业务和现场安全流程。 |
+| [制造批次追溯 Data+AI 选型 FAQ：业务流转事实不是数据血缘，SOP 引用不授权处置库存](../manufacturing-lot-traceability-actions-selection-faq.md) | 数据血缘、business关系与SOP引用不是同一证据；摘要或缺失边不证明完整影响范围，也不授权库存处置。 |
 | [企业 Data+AI 灾备选型 FAQ：表能读不等于应用恢复，跨区复制也会复制坏数据](../multi-cloud-data-ai-recovery-contract-selection-faq.md) | 复制、数据可读与业务恢复是不同状态；坏数据可复制，权限/模型/任务缺口不能用成功查询掩盖。 |
 | [五云湖仓迁移与 TCO 选型 FAQ：月费更低不保证第一年省钱，开放表格式不迁移业务语义](../multi-cloud-migration-economics-selection-faq.md) | 开放格式不等于开放语义/权限；未匹配负载或缺报价时不承诺省钱和性能。 |
 | [中英企业问数选型 FAQ：翻译不等于同口径，语义层与身份不能由聊天历史自动继承](../multilingual-data-agent-semantic-contract-selection-faq.md) | 翻译、语义context与schema选择都不改变身份或权限；语言流畅、query可执行与完整正确结果是不同门禁。 |

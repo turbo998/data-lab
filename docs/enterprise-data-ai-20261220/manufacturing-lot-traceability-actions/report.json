@@ -1,0 +1,92 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-lot-traceability-actions",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1200,
+    "b_fixed": 4200,
+    "a_unit": 8,
+    "b_unit": 2,
+    "volumes": [
+      100,
+      500,
+      2000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2000,
+      "b": 4400
+    },
+    {
+      "volume": 500,
+      "a": 5200,
+      "b": 5200
+    },
+    {
+      "volume": 2000,
+      "a": 17200,
+      "b": 8200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 4200,
+      "b": 4950
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 5200,
+      "b": 5200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 6200,
+      "b": 5450
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "T13"
+  ]
+}
