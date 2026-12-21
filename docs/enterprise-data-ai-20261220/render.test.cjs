@@ -94,6 +94,20 @@ test('public query example applies free quota and migration includes overlap cos
   assert.throws(()=>buildReport({...topic,priced_examples:[{usage:1,free_units:1,rate:null}]}),/verified finite/);
 });
 
+test('migration horizons render without requiring or inventing public price observations', () => {
+  const topic={slug:'migration-only',verified_on:'2026-12-22',cost:model,sources:[],migration:{one_time:100,old_monthly:100,new_monthly:50,overlap_months:2,horizon_months:12}};
+  const report=buildReport(topic);
+  assert.equal(report.migration.transition,300);
+  assert.equal(report.migration.payback_months,6);
+  assert.equal(report.migration.old_horizon,1200);
+  assert.equal(report.migration.new_horizon,900);
+  assert.ok(publicPricingMarkdown(report,'en').includes('**6 months**'));
+  assert.ok(publicPricingMarkdown(report,'zh').includes('**6 个月**'));
+  assert.ok(!publicPricingMarkdown(report,'en').includes('Public rate observations'));
+  assert.equal(buildReport({...topic,migration:{...topic.migration,new_monthly:100}}).migration.payback_months,null);
+  assert.throws(()=>buildReport({...topic,migration:null}),/Migration assumptions/);
+});
+
 test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven cards and sealed files', () => {
   const roots=fs.readdirSync(path.dirname(__dirname),{withFileTypes:true}).filter(entry=>entry.isDirectory() && /^enterprise-data-ai-\d{8}$/.test(entry.name)).map(entry=>path.join(path.dirname(__dirname),entry.name));
   const topicFiles=roots.flatMap(root=>fs.readdirSync(root).filter(filename=>filename.endsWith('.topic.json')).map(filename=>({root,filename})));
