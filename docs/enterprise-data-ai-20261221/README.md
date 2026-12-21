@@ -24,6 +24,7 @@
 | [零售商品主数据与AI上下文选型 FAQ：商品同义词不是SKU合并，包装、单位与批准对照表先于问数](../retail-product-master-context-crosswalk-selection-faq.md) | 名称相似、语义关系或catalog质量分数都不证明商品身份；批准的粒度、单位与生效期决定能否合并计算。 |
 | [SaaS经营看板与AI问数缓存选型 FAQ：Live、Snapshot和Query Cache不同，命中率不能代替权限与新鲜度](../saas-analytics-live-snapshot-cache-selection-faq.md) | 缓存命中、页面live标签与更快响应都不证明同一权限、最新源数据或实时业务结果；snapshot是独立受控数据资产。 |
 | [B2B SaaS按量计费选型 FAQ：使用日志不是账单，分析湖仓、合同额度与计量提交账本分开](../saas-billable-usage-submission-ledger-selection-faq.md) | 分析计数、计量Accepted、客户发票和实际收款不是同一状态；报表重算不能自动重发外部usage。 |
+| [SaaS经营分析Serving选型 FAQ：看板、自由问数与批处理分池，RT标签不是端到端SLO](../saas-interactive-analytics-workload-isolation-selection-faq.md) | 资源分类不是tenant授权，低执行latency不是源数据实时；回退、排队和失败不能从端到端结果分母中消失。 |
 | [SaaS订单处理与运营看板选型 FAQ：平台有OLTP不代表分析副本能处理订单，零ETL也不是零延迟](../saas-oltp-analytics-serving-boundary-selection-faq.md) | 同vendor、SQL join或zero-ETL不等于一个原子事务；订单确认和最终状态验证必须回到权威业务路径。 |
 | [SaaS客户退租Data+AI架构选型 FAQ：先阻断访问，再分别完成源、索引、缓存与保留期核销](../saas-tenant-offboarding-data-lifecycle-selection-faq.md) | 撤权、逻辑删除、检索不可见、保留到期与物理清除是不同状态；任一query空结果不证明全域擦除。 |
 | [制造财务与供应链SAP Data+AI选型 FAQ：数据产品共享、落地复制与事务回写分开设计](../sap-business-data-product-platform-selection-selection-faq.md) | Zero-copy、语义metadata与bidirectional产品分享不保证零lag、全权限透传、零总费用或可直接事务回写。 |
