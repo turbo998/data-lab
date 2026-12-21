@@ -116,7 +116,7 @@ function ledgerHtml(report,lang) {
 }
 
 function pricingRows(report) {
-  return report.pricing_facts.map(fact => [fact.platform,fact.meter,fact.price === null ? 'not verified / 未核价' : `${format(fact.price)} ${fact.unit}`,`${fact.region}; ${fact.conditions}; [${fact.source_id}]`]);
+  return report.pricing_facts.map(fact => [fact.platform,fact.meter,fact.price === null ? 'not verified / 未核价' : `${String(fact.price)} ${fact.unit}`,`${fact.region}; ${fact.conditions}; [${fact.source_id}]`]);
 }
 
 function publicPricingMarkdown(report,lang) {

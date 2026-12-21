@@ -1,0 +1,185 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "ecommerce-log-query-meter-economics",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 2500,
+    "b_fixed": 6500,
+    "a_unit": 20,
+    "b_unit": 10,
+    "volumes": [
+      50,
+      400,
+      1200
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 3500,
+      "b": 7000
+    },
+    {
+      "volume": 400,
+      "a": 10500,
+      "b": 10500
+    },
+    {
+      "volume": 1200,
+      "a": 26500,
+      "b": 18500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 8500,
+      "b": 9500
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 10500,
+      "b": 10500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 12500,
+      "b": 11500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9"
+  ],
+  "pricing_facts": [
+    {
+      "platform": "Microsoft Fabric",
+      "meter": "Data Warehouse OD On-Demand Usage CU",
+      "price": 0.234,
+      "unit": "USD / catalog 1 Hour per CU meter",
+      "region": "eastus",
+      "conditions": "Consumption;Fabric Capacity;effective2026-10-01;OD multiplier already included;not F64 instance price",
+      "source_id": "L1"
+    },
+    {
+      "platform": "BigQuery",
+      "meter": "On-demand queries",
+      "price": 6.25,
+      "unit": "USD / TiB above eligible allowance",
+      "region": "Iowa(us-central1) pricing-page default",
+      "conditions": "First1TiB/month/account if eligible/unused;minimums/cache/other costs separate",
+      "source_id": "L3"
+    },
+    {
+      "platform": "Athena engine3",
+      "meter": "Official printed-TB scan example",
+      "price": 5,
+      "unit": "USD / printed TB in example",
+      "region": "Pricing-page example;regional quote not independently obtained",
+      "conditions": "Not DuckDB Preview or capacity;no TB/TiB equivalence assumed;S3/Glue extra",
+      "source_id": "L5"
+    },
+    {
+      "platform": "Databricks SQL",
+      "meter": "Selected cloud/plan/warehouse price",
+      "price": null,
+      "unit": "USD / selected billing meter",
+      "region": "Not quoted",
+      "conditions": "Dynamic numeric table unavailable;unknown isn't zero/free",
+      "source_id": "L6"
+    },
+    {
+      "platform": "Snowflake",
+      "meter": "Contract USD per credit",
+      "price": null,
+      "unit": "USD / credit",
+      "region": "Contract/cloud/region not quoted",
+      "conditions": "Credit usage semantics verified;dollar rate unresolved",
+      "source_id": "L7"
+    }
+  ],
+  "priced_examples": [
+    {
+      "name": "BQ10TiB,eligible1TiB allowance unused",
+      "usage": 10,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB",
+      "billed_units": 9,
+      "total_usd": 56.25
+    },
+    {
+      "name": "BQ10TiB,allowance already consumed",
+      "usage": 10,
+      "free_units": 0,
+      "rate": 6.25,
+      "unit": "TiB",
+      "billed_units": 10,
+      "total_usd": 62.5
+    },
+    {
+      "name": "Fabric DW OD100 assumed CU-hours,catalog rate final",
+      "usage": 100,
+      "free_units": 0,
+      "rate": 0.234,
+      "unit": "catalog CU-hours",
+      "billed_units": 100,
+      "total_usd": 23.400000000000002
+    },
+    {
+      "name": "Athena engine3,10 assumed printed TB,official example rate",
+      "usage": 10,
+      "free_units": 0,
+      "rate": 5,
+      "unit": "printed TB;not normalized to BQ bytes",
+      "billed_units": 10,
+      "total_usd": 50
+    }
+  ],
+  "migration": {
+    "one_time": 120000,
+    "old_monthly": 25000,
+    "new_monthly": 18000,
+    "overlap_months": 3,
+    "horizon_months": 12,
+    "transition": 195000,
+    "saving": 7000,
+    "payback_months": 27.857142857142858,
+    "old_horizon": 300000,
+    "new_horizon": 411000
+  }
+}

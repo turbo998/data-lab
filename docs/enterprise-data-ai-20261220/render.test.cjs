@@ -84,6 +84,8 @@ test('public query example applies free quota and migration includes overlap cos
   assert.equal(report.migration.payback_months,32);
   assert.equal(report.migration.old_horizon,216000);
   assert.equal(report.migration.new_horizon,276000);
+  const preciseRate=buildReport({...topic,pricing_facts:[{platform:'example',meter:'final rate',price:0.234,unit:'USD / CU-hour',region:'example',conditions:'representation test',source_id:'test'}]});
+  assert.ok(publicPricingMarkdown(preciseRate,'en').includes('0.234 USD / CU-hour'),'Published unit rates must not be rounded to two decimal places');
   const noPayback=buildReport({...topic,pricing_facts:[],migration:{...topic.migration,new_monthly:19000}});
   assert.equal(noPayback.migration.payback_months,null);
   assert.ok(publicPricingMarkdown(noPayback,'en').includes('**No positive payback**'));
