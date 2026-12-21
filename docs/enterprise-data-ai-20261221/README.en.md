@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [Insurance claims close FAQ: separate paid and reserve movements; historical queries are not an approved financial close](../insurance-claims-close-reconciliation-selection-faq.en.md) | Table history, close evidence and posting approval differ; zero control differences don't remove unknowns/unmapped/uncovered scopes. |
+| [Procurement invoice matching FAQ: align PO, receipts and invoices before treating CDC recovery as business completeness](../procurement-invoice-receipt-matching-selection-faq.en.md) | Running CDC, matching prices or plausible explanations prove neither complete receipts nor payment authority. |
 
 ## Reproduce / 本地复现
 

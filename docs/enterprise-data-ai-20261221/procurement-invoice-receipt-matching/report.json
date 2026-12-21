@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "procurement-invoice-receipt-matching",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 1600,
+    "b_fixed": 5200,
+    "a_unit": 10,
+    "b_unit": 4,
+    "volumes": [
+      100,
+      600,
+      2000
+    ]
+  },
+  "break_even": 600,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2600,
+      "b": 5600
+    },
+    {
+      "volume": 600,
+      "a": 7600,
+      "b": 7600
+    },
+    {
+      "volume": 2000,
+      "a": 21600,
+      "b": 13200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 600,
+      "a": 6100,
+      "b": 7000
+    },
+    {
+      "multiplier": 1,
+      "volume": 600,
+      "a": 7600,
+      "b": 7600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 600,
+      "a": 9100,
+      "b": 8200
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ]
+}
