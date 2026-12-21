@@ -1,0 +1,93 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-data-ai-budget-admission",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 12000,
+    "a_unit": 16,
+    "b_unit": 4,
+    "volumes": [
+      100,
+      750,
+      2500
+    ],
+    "assumed_tenant_budget_usd": 10000,
+    "assumed_settled_usd": 8800,
+    "assumed_in_flight_reserved_usd": 900,
+    "assumed_next_request_estimate_usd": 500
+  },
+  "break_even": 750,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 4600,
+      "b": 12400
+    },
+    {
+      "volume": 750,
+      "a": 15000,
+      "b": 15000
+    },
+    {
+      "volume": 2500,
+      "a": 43000,
+      "b": 22000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 750,
+      "a": 12000,
+      "b": 14250
+    },
+    {
+      "multiplier": 1,
+      "volume": 750,
+      "a": 15000,
+      "b": 15000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 750,
+      "a": 18000,
+      "b": 15750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 750,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+  ]
+}

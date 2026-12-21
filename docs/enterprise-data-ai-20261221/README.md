@@ -10,6 +10,7 @@
 | [企业合同文档入湖与RAG选型 FAQ：OCR文本不是合同事实，页码、版本、脚注与处理缺口先对账](../contract-document-page-evidence-ingestion-selection-faq.md) | OCR成功、图表summary或检测到签名都不证明合同完整/适用/有法律效力；页范围和版本不得丢失。 |
 | [B2B客户报表分发选型 FAQ：看板权限不会自动跟随PDF，导出、文件访问与交付回执分开治理](../customer-report-artifact-distribution-selection-faq.md) | 看板filter、export成功或signed URL都不等于收件人当前有权看到文件；已下载内容不能靠撤销查询权限自动收回。 |
 | [电商日志问数成本选型 FAQ：CU、DBU、credit与TiB不是等价算力，公开单价不能直接排TCO赢家](../ecommerce-log-query-meter-economics-selection-faq.md) | 公开rate、合成工作量与真实用量是三类数据；未测原生meter转换和同scope输出，不做五平台最低价或性能排名。 |
+| [企业AI问数成本治理选型 FAQ：告警、拒绝新请求、取消执行与最终账单是四种不同控制](../enterprise-data-ai-budget-admission-selection-faq.md) | 告警、拒绝新请求、取消已运行工作与最终美元账单是不同语义；在途与未计价成本不能静默归零。 |
 | [金融Data+AI私网接入选型 FAQ：入站、出站、身份与处理地点是四张图，Private Link不能一键包办](../finance-data-ai-private-connectivity-planes-selection-faq.md) | 网络连通、privateIP、稳定出口IP或无inbound listener都不等于源授权、零公网、数据驻留或端到端支持。 |
 | [企业财务日报编排选型 FAQ：Retry、Repair与Backfill不是同一操作，调度成功也不保证业务只执行一次](../finance-reporting-workflow-retry-contracts-selection-faq.md) | 任务定义commit、调度重试和业务结果批准是不同状态；未知外部结果不能用新run全量重跑当作已恢复。 |
 | [医院运营Data+AI选型 FAQ：预约不等于就诊，FHIR资源条数不能直接当门诊服务量](../hospital-operations-appointment-encounter-contracts-selection-faq.md) | FHIR资源条数、预约与实际就诊不同；标准结构、平台治理或去标识化都不自动定义用途授权与业务服务量。 |
