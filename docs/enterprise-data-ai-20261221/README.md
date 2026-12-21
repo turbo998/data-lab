@@ -15,6 +15,7 @@
 | [医院运营Data+AI选型 FAQ：预约不等于就诊，FHIR资源条数不能直接当门诊服务量](../hospital-operations-appointment-encounter-contracts-selection-faq.md) | FHIR资源条数、预约与实际就诊不同；标准结构、平台治理或去标识化都不自动定义用途授权与业务服务量。 |
 | [保险理赔关账 Data+AI 选型 FAQ：已付、准备金变动与总账控制分开，历史查询不等于批准的关账证据](../insurance-claims-close-reconciliation-selection-faq.md) | 表历史、关账证据与财务批准不是一回事；控制差为零也不消除未定价、未映射或未覆盖scope。 |
 | [采购发票三方匹配选型 FAQ：PO、收货与发票要先对齐，CDC恢复不等于补齐业务历史](../procurement-invoice-receipt-matching-selection-faq.md) | CDC在运行、单价匹配或AI解释合理，都不证明收货数量完整，更不等于付款批准。 |
+| [零售Data+AI应用发布选型 FAQ：Git合并、数据层升级与应用切流是三件事，编译绿不代表生产可用](../retail-data-ai-release-promotion-selection-faq.md) | Git merge、编译、目标环境绑定、数据验证与应用切流是不同状态；代码回滚不自动回滚业务数据。 |
 | [零售导购A/B上线选型 FAQ：模型评分不等于转化增量，分组、真实曝光与订单结果要对齐](../retail-experiment-exposure-evidence-selection-faq.md) | 模型run、shadow请求与客户真实曝光不同；没有分母、窗口和数据质量证据，不宣称业务增量。 |
 | [零售Gold跨五云多引擎选型 FAQ：能读同一份表不等于任意引擎都能写，开放格式也不迁移权限与口径](../retail-gold-multi-engine-table-interoperability-selection-faq.md) | 格式兼容、metadata存在或一条SELECT成功都不证明双向写、实时一致、权限继承或完整退出能力。 |
 | [零售媒体联合分析选型 FAQ：共享数据、受限计算与结果激活是三份合同，Clean Room名称不自动授权输出](../retail-media-clean-room-output-contracts-selection-faq.md) | Read-only、no-copy、no-trust或prompt limit不等于匿名化、聚合输出或activation授权；必须核验具体产品变体与配置。 |

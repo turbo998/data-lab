@@ -1,0 +1,52 @@
+{
+  "provenance": "synthetic",
+  "observed_binding_mismatches": [],
+  "checks": [
+    {
+      "name": "compile",
+      "status": "passed",
+      "binding_matches": true,
+      "mismatched_fields": [],
+      "satisfied": true
+    },
+    {
+      "name": "query_validation",
+      "status": "missing",
+      "binding_matches": false,
+      "mismatched_fields": [],
+      "satisfied": false
+    },
+    {
+      "name": "data_assertions",
+      "status": "missing",
+      "binding_matches": false,
+      "mismatched_fields": [],
+      "satisfied": false
+    },
+    {
+      "name": "permission_scope",
+      "status": "missing",
+      "binding_matches": false,
+      "mismatched_fields": [],
+      "satisfied": false
+    },
+    {
+      "name": "app_health",
+      "status": "missing",
+      "binding_matches": false,
+      "mismatched_fields": [],
+      "satisfied": false
+    },
+    {
+      "name": "rollback_compatibility",
+      "status": "missing",
+      "binding_matches": false,
+      "mismatched_fields": [],
+      "satisfied": false
+    }
+  ],
+  "decision": "hold",
+  "production_release_authorized": false,
+  "cloud_checks_executed": false,
+  "limitations": "Local consistency of supplied synthetic evidence only. Revision labels and passed statuses are not independently authenticated. No cloud compilation, SQL validation, data/permission tests, health checks, rollout or owner approval are executed."
+}
