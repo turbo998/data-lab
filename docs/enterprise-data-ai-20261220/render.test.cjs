@@ -4,8 +4,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
+const os = require('node:os');
+const {execFileSync} = require('node:child_process');
 const {costScenario,breakEven,reconcileLedger,buildReport,publicPricingMarkdown} = require('./render.cjs');
 const model = {a_fixed:800,b_fixed:2000,a_unit:0.06,b_unit:0.03,volumes:[10000,40000,100000]};
+
+test('the original renderer CLI still renders supplied topic files in its own dated directory', () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(),'data-ai-render-cli-'));
+  try {
+    const root = path.join(temporary,'docs','enterprise-data-ai-20261220');
+    fs.mkdirSync(path.join(root,'assets'),{recursive:true});
+    for (const filename of ['render.cjs','retail-governed-data-agents.topic.json',path.join('assets','fabric.svg'),path.join('assets','NOTICE.md')]) {
+      fs.copyFileSync(path.join(__dirname,filename),path.join(root,filename));
+    }
+    execFileSync(process.execPath,[path.join(root,'render.cjs'),path.join(root,'retail-governed-data-agents.topic.json')],{timeout:30000});
+    assert.ok(fs.existsSync(path.join(root,'retail-governed-data-agents','seal.json')));
+    assert.ok(fs.existsSync(path.join(root,'..','retail-governed-data-agents-selection-faq.en.md')));
+    assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('2026-12-20'));
+  } finally {
+    fs.rmSync(temporary,{recursive:true,force:true});
+  }
+});
 
 test('synthetic crossover preserves both costs and invalid inputs are explicit', () => {
   assert.equal(breakEven(model),40000);

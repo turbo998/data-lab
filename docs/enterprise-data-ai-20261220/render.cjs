@@ -337,6 +337,6 @@ module.exports = {costScenario,breakEven,reconcileLedger,buildReport,renderTopic
 if (require.main === module) {
   const files = process.argv.slice(2);
   if (!files.length) throw new Error('Pass one or more topic JSON files');
-  files.forEach(renderTopic);
+  files.forEach(file => renderTopic(file));
   buildIndex();
 }

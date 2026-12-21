@@ -1,0 +1,26 @@
+{
+  "provenance": "synthetic",
+  "index_convention": "zero_based_original_source_page",
+  "source_page_count": 3,
+  "selected_indexes": [
+    0,
+    1,
+    2
+  ],
+  "returned_indexes": [
+    0,
+    2
+  ],
+  "missing_indexes": [
+    1
+  ],
+  "unexpected_indexes": [],
+  "failed_indexes": [
+    1
+  ],
+  "status": "blocked",
+  "full_document_coverage": false,
+  "semantic_correctness_verified": false,
+  "contract_validity_verified": false,
+  "limitations": "Local index/completeness checks only. They do not execute OCR, authenticate source access, verify extracted meaning, signatures, contract applicability or legal validity."
+}

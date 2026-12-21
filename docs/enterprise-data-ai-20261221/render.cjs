@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {renderTopic,buildIndex} = require('../enterprise-data-ai-20261220/render.cjs');
 const {closeAt} = require('./close-reconciliation.cjs');
+const {pageCoverage} = require('./document-page-coverage.cjs');
 
 const files = process.argv.slice(2);
 if (!files.length) throw new Error('Pass one or more current-shift topic JSON files');
@@ -12,6 +13,11 @@ for (const file of files) {
     const out = path.join(__dirname,topic.slug);
     fs.mkdirSync(out,{recursive:true});
     fs.writeFileSync(path.join(out,'reconciliation.json'),JSON.stringify(closeAt(topic.close_example),null,2)+'\n');
+  }
+  if (topic.page_example) {
+    const out = path.join(__dirname,topic.slug);
+    fs.mkdirSync(out,{recursive:true});
+    fs.writeFileSync(path.join(out,'page-coverage.json'),JSON.stringify(pageCoverage(topic.page_example),null,2)+'\n');
   }
   renderTopic(file,__dirname);
 }
