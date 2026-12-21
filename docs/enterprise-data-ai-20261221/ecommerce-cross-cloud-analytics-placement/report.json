@@ -1,0 +1,96 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "ecommerce-cross-cloud-analytics-placement",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 2000,
+    "b_fixed": 5160,
+    "a_unit": 1.8,
+    "b_unit": 0.2,
+    "volumes": [
+      200,
+      1975,
+      10000
+    ],
+    "assumed_example_queries": 200,
+    "assumed_remote_return_gib_per_query": 10,
+    "assumed_initial_regional_copy_gib": 1000,
+    "assumed_daily_change_gib": 20,
+    "assumed_days": 30,
+    "assumed_transfer_usd_per_gib": 0.1,
+    "assumed_a_base_usd": 2000,
+    "assumed_b_base_usd": 5000,
+    "assumed_a_compute_usd_per_query": 0.8,
+    "assumed_b_compute_usd_per_query": 0.2
+  },
+  "break_even": 1975,
+  "costs": [
+    {
+      "volume": 200,
+      "a": 2360,
+      "b": 5200
+    },
+    {
+      "volume": 1975,
+      "a": 5555,
+      "b": 5555
+    },
+    {
+      "volume": 10000,
+      "a": 20000,
+      "b": 7160
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1975,
+      "a": 4666.25,
+      "b": 5456.25
+    },
+    {
+      "multiplier": 1,
+      "volume": 1975,
+      "a": 5555,
+      "b": 5555
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1975,
+      "a": 6443.75,
+      "b": 5653.75
+    }
+  ],
+  "latency": [
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1975,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 10000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+  ]
+}

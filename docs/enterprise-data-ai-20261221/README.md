@@ -9,6 +9,7 @@
 | [客服会话质量分析选型 FAQ：脱敏作业成功不等于可发布，原文、审阅文本与聚合指标分层](../contact-center-transcript-release-gates-selection-faq.md) | 任务成功、零检测和masked文本不是匿名化或发布授权；失败/缺chunk/版本不符必须保留明确状态。 |
 | [企业合同文档入湖与RAG选型 FAQ：OCR文本不是合同事实，页码、版本、脚注与处理缺口先对账](../contract-document-page-evidence-ingestion-selection-faq.md) | OCR成功、图表summary或检测到签名都不证明合同完整/适用/有法律效力；页范围和版本不得丢失。 |
 | [B2B客户报表分发选型 FAQ：看板权限不会自动跟随PDF，导出、文件访问与交付回执分开治理](../customer-report-artifact-distribution-selection-faq.md) | 看板filter、export成功或signed URL都不等于收件人当前有权看到文件；已下载内容不能靠撤销查询权限自动收回。 |
+| [电商跨云经营分析选型 FAQ：就地查询、区域Gold副本与聚合交换，按真实数据路径而非zero-copy标签选](../ecommerce-cross-cloud-analytics-placement-selection-faq.md) | Zero-copy不证明零数据移动、零费用、零cache/临时结果或全权限透传；扫描bytes、wire bytes与账单分母不同。 |
 | [电商日志问数成本选型 FAQ：CU、DBU、credit与TiB不是等价算力，公开单价不能直接排TCO赢家](../ecommerce-log-query-meter-economics-selection-faq.md) | 公开rate、合成工作量与真实用量是三类数据；未测原生meter转换和同scope输出，不做五平台最低价或性能排名。 |
 | [企业AI问数成本治理选型 FAQ：告警、拒绝新请求、取消执行与最终账单是四种不同控制](../enterprise-data-ai-budget-admission-selection-faq.md) | 告警、拒绝新请求、取消已运行工作与最终美元账单是不同语义；在途与未计价成本不能静默归零。 |
 | [金融Data+AI私网接入选型 FAQ：入站、出站、身份与处理地点是四张图，Private Link不能一键包办](../finance-data-ai-private-connectivity-planes-selection-faq.md) | 网络连通、privateIP、稳定出口IP或无inbound listener都不等于源授权、零公网、数据驻留或端到端支持。 |
