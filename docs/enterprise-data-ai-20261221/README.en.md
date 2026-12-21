@@ -9,6 +9,7 @@
 | [Contact-center analytics FAQ: successful redaction jobs do not authorize release; separate raw, reviewed and aggregate data](../contact-center-transcript-release-gates-selection-faq.en.md) | Job success, zero findings and masked text prove neither anonymity nor release authority; errors/missing chunks/version mismatches remain explicit. |
 | [Insurance claims close FAQ: separate paid and reserve movements; historical queries are not an approved financial close](../insurance-claims-close-reconciliation-selection-faq.en.md) | Table history, close evidence and posting approval differ; zero control differences don't remove unknowns/unmapped/uncovered scopes. |
 | [Procurement invoice matching FAQ: align PO, receipts and invoices before treating CDC recovery as business completeness](../procurement-invoice-receipt-matching-selection-faq.en.md) | Running CDC, matching prices or plausible explanations prove neither complete receipts nor payment authority. |
+| [Retail product master FAQ: synonyms do not merge SKUs; packaging, units and approved crosswalks precede AI context](../retail-product-master-context-crosswalk-selection-faq.en.md) | Similar names, semantic links or catalog scores don't establish identity; approved grain, units and validity determine aggregation. |
 
 ## Reproduce / 本地复现
 
