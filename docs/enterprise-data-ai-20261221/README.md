@@ -12,6 +12,7 @@
 | [零售导购A/B上线选型 FAQ：模型评分不等于转化增量，分组、真实曝光与订单结果要对齐](../retail-experiment-exposure-evidence-selection-faq.md) | 模型run、shadow请求与客户真实曝光不同；没有分母、窗口和数据质量证据，不宣称业务增量。 |
 | [零售商品主数据与AI上下文选型 FAQ：商品同义词不是SKU合并，包装、单位与批准对照表先于问数](../retail-product-master-context-crosswalk-selection-faq.md) | 名称相似、语义关系或catalog质量分数都不证明商品身份；批准的粒度、单位与生效期决定能否合并计算。 |
 | [B2B SaaS按量计费选型 FAQ：使用日志不是账单，分析湖仓、合同额度与计量提交账本分开](../saas-billable-usage-submission-ledger-selection-faq.md) | 分析计数、计量Accepted、客户发票和实际收款不是同一状态；报表重算不能自动重发外部usage。 |
+| [SaaS订单处理与运营看板选型 FAQ：平台有OLTP不代表分析副本能处理订单，零ETL也不是零延迟](../saas-oltp-analytics-serving-boundary-selection-faq.md) | 同vendor、SQL join或zero-ETL不等于一个原子事务；订单确认和最终状态验证必须回到权威业务路径。 |
 
 ## Reproduce / 本地复现
 

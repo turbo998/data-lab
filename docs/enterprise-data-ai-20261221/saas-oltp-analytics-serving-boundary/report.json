@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-oltp-analytics-serving-boundary",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 3500,
+    "b_fixed": 9500,
+    "a_unit": 40,
+    "b_unit": 20,
+    "volumes": [
+      20,
+      300,
+      800
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 4300,
+      "b": 9900
+    },
+    {
+      "volume": 300,
+      "a": 15500,
+      "b": 15500
+    },
+    {
+      "volume": 800,
+      "a": 35500,
+      "b": 25500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 12500,
+      "b": 14000
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 15500,
+      "b": 15500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 18500,
+      "b": 17000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9"
+  ]
+}
