@@ -1,0 +1,78 @@
+{
+  "provenance": "synthetic",
+  "production_certification": false,
+  "effective_through": "2026-12-20T23:59:59Z",
+  "known_through": "2026-12-21T02:00:00Z",
+  "status": "review",
+  "groups": [
+    {
+      "company": "synthetic-insurer",
+      "currency": "USD",
+      "bucket": "reserve_movement",
+      "known_subtotal_cents": 120000,
+      "unpriced_ids": [],
+      "row_ids": [
+        "reserve-opening",
+        "reserve-review"
+      ]
+    },
+    {
+      "company": "synthetic-insurer",
+      "currency": "USD",
+      "bucket": "paid_movement",
+      "known_subtotal_cents": 30000,
+      "unpriced_ids": [],
+      "row_ids": [
+        "paid"
+      ]
+    },
+    {
+      "company": "synthetic-insurer",
+      "currency": "EUR",
+      "bucket": "reserve_movement",
+      "known_subtotal_cents": 0,
+      "unpriced_ids": [
+        "unpriced"
+      ],
+      "row_ids": [
+        "unpriced"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "company": "synthetic-insurer",
+      "currency": "USD",
+      "bucket": "reserve_movement",
+      "control_cents": 120000,
+      "observed_cents": 120000,
+      "difference_cents": 0
+    },
+    {
+      "company": "synthetic-insurer",
+      "currency": "USD",
+      "bucket": "paid_movement",
+      "control_cents": 30000,
+      "observed_cents": 30000,
+      "difference_cents": 0
+    },
+    {
+      "company": "synthetic-insurer",
+      "currency": "EUR",
+      "bucket": "reserve_movement",
+      "control_cents": 50000,
+      "observed_cents": null,
+      "difference_cents": null
+    }
+  ],
+  "excluded": [
+    {
+      "id": "late-correction",
+      "after_effective_cutoff": false,
+      "not_yet_known": true
+    }
+  ],
+  "unmapped_claim_ids": [],
+  "uncontrolled_scopes": [],
+  "limitations": "Local signed-cent movement reconciliation only. No actuarial reserve estimation, FX conversion, general-ledger posting, authentication, legal compliance or multi-table cloud transaction proof."
+}

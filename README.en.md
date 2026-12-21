@@ -4,7 +4,13 @@
 > [Repository catalog and maintenance boundaries](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.en.md) · Primary entry for data-platform experiments; cross-repository workshop copies are compatibility snapshots, not independent implementations.
 <!-- /repository-portfolio-navigation -->
 
-## New enterprise Data+AI research (2026-12-20)
+## Current enterprise Data+AI research (2026-12-21)
+
+[Bilingual six-section FAQs, architecture diagrams and H5 index](docs/enterprise-data-ai-20261221/README.en.md) · [中文](docs/enterprise-data-ai-20261221/README.md).
+
+[Insurance claims close and two-clock reconciliation](docs/insurance-claims-close-reconciliation-selection-faq.en.md) separates paid movements, reserves, GL controls and approved versions. Includes a synthetic local journal demo, not actuarial advice, financial posting or a cloud benchmark.
+
+## Enterprise Data+AI archive (2026-12-20)
 
 [Bilingual topic index and H5 workbenches](docs/enterprise-data-ai-20261220/index.en.html) · [中文总入口](docs/enterprise-data-ai-20261220/index.html).
 

@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "insurance-claims-close-reconciliation",
+  "verified_on": "2026-12-21",
+  "model": {
+    "a_fixed": 2400,
+    "b_fixed": 6400,
+    "a_unit": 14,
+    "b_unit": 6,
+    "volumes": [
+      100,
+      500,
+      2000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 3800,
+      "b": 7000
+    },
+    {
+      "volume": 500,
+      "a": 9400,
+      "b": 9400
+    },
+    {
+      "volume": 2000,
+      "a": 30400,
+      "b": 18400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 7650,
+      "b": 8650
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 9400,
+      "b": 9400
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 11150,
+      "b": 10150
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+  ]
+}

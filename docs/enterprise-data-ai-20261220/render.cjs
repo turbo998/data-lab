@@ -167,11 +167,11 @@ function architecture(topic, lang) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${canvasHeight}" viewBox="0 0 1200 ${canvasHeight}" role="img" aria-labelledby="title desc"><title id="title">${escape(topic[lang].title)}</title><desc id="desc">${escape(topic[lang].architecture_note)}</desc><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6" fill="#475569"/></marker></defs><rect width="1200" height="${canvasHeight}" fill="#f8fafc"/><image href="data:image/svg+xml;base64,${icon}" x="40" y="36" width="48" height="48"/>  <text x="110" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="27" fill="#0f172a">${escape(topic[lang].diagram_title)}</text><text x="110" y="94" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#475569">Microsoft Fabric candidate (official icon); platform alternatives below</text><foreignObject x="40" y="112" width="1110" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="font:17px Segoe UI,Arial,sans-serif;color:#475569">${escape(topic[lang].architecture_note)}</div></foreignObject><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">${nodes}</g><g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"><path d="M370 235 H430"/><path d="M760 235 H820"/><path d="M985 300 V370 H205 V410"/><path d="M370 475 H430"/><path d="M760 475 H820"/></g><rect x="40" y="630" width="1110" height="100" rx="12" fill="#0f172a"/><foreignObject x="64" y="646" width="1060" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="font:19px Segoe UI,Arial,sans-serif;color:#fff">${escape(topic[lang].boundary)}</div></foreignObject><text x="64" y="715" font-size="14" fill="#cbd5e1">Official Microsoft icon; other components are labeled architecture blocks, not substitute product icons.</text><g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a"><text x="40" y="785" font-size="23" font-weight="700">${escape(topic[lang].matrix_title)}</text>${comparisons}</g></svg>`;
 }
 
-function markdown(topic, lang, report) {
+function markdown(topic, lang, report, root = ROOT) {
   const text = topic[lang];
   const suffix = lang === 'zh' ? '' : '.en';
   const other = lang === 'zh' ? '.en' : '';
-  const asset = `enterprise-data-ai-20261220/${topic.slug}`;
+  const asset = `${path.basename(root)}/${topic.slug}`;
   const headings = lang === 'zh' ? ['📌 核心选型结论速览','🎯 客户与架构师 Q&A','🧭 架构、决策树与时序','📊 平台与架构选型矩阵','🧪 业务规模、TCO 拐点与七卡报告','🛠️ 售前与生产落地 Checklist'] : ['📌 Executive selection boundaries','🎯 Customer and architect Q&A','🧭 Architecture, decision tree and sequence','📊 Platform and architecture decision matrix','🧪 Workload scale, TCO crossover and seven-card report','🛠️ Presales and production checklist'];
   return `# ${text.title}
 
@@ -292,10 +292,10 @@ function cards(topic, lang, report) {
   return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(text.title)} · 7-Card</title><style>${theme}${extra}</style></head><body><main class="deck">${content.map((body,i)=>`<article class="card" data-card="${i+1}"><p class="eyebrow">${i+1} / 7 · ${['HANDS-ON · DATA + AI','SCENARIO: '+topic.slug,'WHAT I TESTED · DESIGN CASES','UNDER THE HOOD','ROBUSTNESS CHECK · COST ASSUMPTIONS','LATENCY · NOT MEASURED','MY TAKE'][i]}</p><h1>${escape(text.card_titles[i])}</h1><p class="muted">SYNTHETIC DESIGN STUDY · ${topic.verified_on}</p><div class="evidence">${body}</div><footer>${escape(text.disclaimer)} · <a href="workbench.${locale}.html">Sources / 来源与工作台</a> · ${i+1} / 7</footer></article>`).join('')}</main></body></html>`;
 }
 
-function renderTopic(file) {
+function renderTopic(file, root = ROOT) {
   const topic = JSON.parse(fs.readFileSync(file,'utf8'));
   if (!/^[a-z0-9-]+$/.test(topic.slug)) throw new Error('Unsafe topic slug');
-  const out = path.join(ROOT,topic.slug);
+  const out = path.join(root,topic.slug);
   fs.mkdirSync(out,{recursive:true});
   const report = buildReport(topic);
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
@@ -305,23 +305,31 @@ function renderTopic(file) {
     fs.writeFileSync(path.join(out,`architecture.${locale}.svg`),svg);
     fs.writeFileSync(path.join(out,`workbench.${locale}.html`),workbench(topic,lang,report,svg));
     fs.writeFileSync(path.join(out,`cards.${locale}.html`),cards(topic,lang,report));
-    fs.writeFileSync(path.join(ROOT,'..',`${topic.slug}-selection-faq${lang === 'zh' ? '' : '.en'}.md`),markdown(topic,lang,report));
+    fs.writeFileSync(path.join(root,'..',`${topic.slug}-selection-faq${lang === 'zh' ? '' : '.en'}.md`),markdown(topic,lang,report,root));
   }
   const filenames = fs.readdirSync(out).filter(filename => filename !== 'seal.json').sort();
   fs.writeFileSync(path.join(out,'seal.json'),JSON.stringify({files:Object.fromEntries(filenames.map(filename=>[filename,sha(fs.readFileSync(path.join(out,filename)))]))},null,2)+'\n');
   console.log(`Rendered ${topic.slug}: bilingual FAQ, SVG, workbench, 7-card, sealed synthetic report`);
 }
 
-function buildIndex() {
-  const topics = fs.readdirSync(ROOT).filter(filename => filename.endsWith('.topic.json')).map(filename => JSON.parse(fs.readFileSync(path.join(ROOT,filename),'utf8'))).filter(topic => fs.existsSync(path.join(ROOT,topic.slug,'seal.json')));
+function buildIndex(root = ROOT) {
+  const directory = path.basename(root);
+  const date = directory.match(/^enterprise-data-ai-(\d{4})(\d{2})(\d{2})$/);
+  if (!date) throw new Error('Research output directory must identify a dated shift');
+  const shift = `${date[1]}-${date[2]}-${date[3]}`;
+  fs.mkdirSync(path.join(root,'assets'),{recursive:true});
+  for (const filename of ['fabric.svg','NOTICE.md']) {
+    if (path.resolve(root) !== ROOT) fs.copyFileSync(path.join(ROOT,'assets',filename),path.join(root,'assets',filename));
+  }
+  const topics = fs.readdirSync(root).filter(filename => filename.endsWith('.topic.json')).map(filename => JSON.parse(fs.readFileSync(path.join(root,filename),'utf8'))).filter(topic => fs.existsSync(path.join(root,topic.slug,'seal.json')));
   for (const lang of ['zh','en']) {
     const locale = lang === 'zh' ? 'zh-CN' : 'en';
-    const title = lang === 'zh' ? '企业 Data+AI 架构选型研究 · 2026-12-20' : 'Enterprise Data+AI architecture selection · 2026-12-20';
+    const title = lang === 'zh' ? `企业 Data+AI 架构选型研究 · ${shift}` : `Enterprise Data+AI architecture selection · ${shift}`;
     const caution = lang === 'zh' ? '公开官方来源 + 明确合成成本假设；未开展云端性能测试。每篇回答一个真实业务架构决策。' : 'Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.';
     const rows = topics.map(topic => [topic[lang].title,topic[lang].boundary]);
     const body = topics.map(topic => `<details class="panel"><summary><h2>${escape(topic[lang].title)}</h2></summary><p>${escape(topic[lang].boundary)}</p><p><a href="${topic.slug}/workbench.${locale}.html">H5 workbench / 选型工作台</a> · <a href="${topic.slug}/cards.${locale}.html">7-Card</a> · <a href="${topic.slug}/architecture.${locale}.svg">SVG</a> · <a href="https://github.com/turbo998/data-lab/blob/main/docs/${topic.slug}-selection-faq${lang==='zh'?'':'.en'}.md">FAQ</a></p></details>`).join('');
-    fs.writeFileSync(path.join(ROOT,`index${lang==='zh'?'':'.en'}.html`),`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(title)}</title><style>${theme}</style></head><body><main><p class="eyebrow">ENTERPRISE DATA + AI · DESIGN STUDIES</p><h1>${escape(title)}</h1><p class="note">${escape(caution)}</p><nav><a href="index${lang==='zh'?'.en':''}.html">${lang==='zh'?'English':'中文'}</a></nav>${body}<footer>AI-assisted research · provenance=synthetic · independently_reproduced=false · <a href="assets/NOTICE.md">Official icon terms</a></footer></main></body></html>`);
-    fs.writeFileSync(path.join(ROOT,`README${lang==='zh'?'':'.en'}.md`),`# ${title}\n\n> ${caution}\n\n[${lang==='zh'?'English':'中文'}](README${lang==='zh'?'.en':''}.md) · [H5](index${lang==='zh'?'':'.en'}.html)\n\n| Topic / 专题 | Decision / 核心边界 |\n| --- | --- |\n${rows.map((row,i)=>`| [${row[0]}](../${topics[i].slug}-selection-faq${lang==='zh'?'':'.en'}.md) | ${row[1]} |`).join('\n')}\n\n## Reproduce / 本地复现\n\n\`node docs\\enterprise-data-ai-20261220\\render.cjs <topic.json>\`\n\n\`node --test docs\\enterprise-data-ai-20261220\\render.test.cjs\`\n\nAll report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).\n`);
+    fs.writeFileSync(path.join(root,`index${lang==='zh'?'':'.en'}.html`),`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(title)}</title><style>${theme}</style></head><body><main><p class="eyebrow">ENTERPRISE DATA + AI · DESIGN STUDIES</p><h1>${escape(title)}</h1><p class="note">${escape(caution)}</p><nav><a href="index${lang==='zh'?'.en':''}.html">${lang==='zh'?'English':'中文'}</a></nav>${body}<footer>AI-assisted research · provenance=synthetic · independently_reproduced=false · <a href="assets/NOTICE.md">Official icon terms</a></footer></main></body></html>`);
+    fs.writeFileSync(path.join(root,`README${lang==='zh'?'':'.en'}.md`),`# ${title}\n\n> ${caution}\n\n[${lang==='zh'?'English':'中文'}](README${lang==='zh'?'.en':''}.md) · [H5](index${lang==='zh'?'':'.en'}.html)\n\n| Topic / 专题 | Decision / 核心边界 |\n| --- | --- |\n${rows.map((row,i)=>`| [${row[0]}](../${topics[i].slug}-selection-faq${lang==='zh'?'':'.en'}.md) | ${row[1]} |`).join('\n')}\n\n## Reproduce / 本地复现\n\n\`node docs\\${directory}\\render.cjs <topic.json>\`\n\n\`node --test docs\\enterprise-data-ai-20261220\\render.test.cjs\`\n\nAll report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).\n`);
   }
 }
 

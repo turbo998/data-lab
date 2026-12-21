@@ -1,0 +1,17 @@
+# Enterprise Data+AI architecture selection · 2026-12-21
+
+> Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.
+
+[中文](README.md) · [H5](index.en.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [Insurance claims close FAQ: separate paid and reserve movements; historical queries are not an approved financial close](../insurance-claims-close-reconciliation-selection-faq.en.md) | Table history, close evidence and posting approval differ; zero control differences don't remove unknowns/unmapped/uncovered scopes. |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261221\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).

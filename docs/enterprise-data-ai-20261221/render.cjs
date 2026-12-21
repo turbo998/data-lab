@@ -1,0 +1,18 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const {renderTopic,buildIndex} = require('../enterprise-data-ai-20261220/render.cjs');
+const {closeAt} = require('./close-reconciliation.cjs');
+
+const files = process.argv.slice(2);
+if (!files.length) throw new Error('Pass one or more current-shift topic JSON files');
+for (const file of files) {
+  const topic = JSON.parse(fs.readFileSync(file,'utf8'));
+  if (!/^[a-z0-9-]+$/.test(topic.slug)) throw new Error('Unsafe topic slug');
+  if (topic.close_example) {
+    const out = path.join(__dirname,topic.slug);
+    fs.mkdirSync(out,{recursive:true});
+    fs.writeFileSync(path.join(out,'reconciliation.json'),JSON.stringify(closeAt(topic.close_example),null,2)+'\n');
+  }
+  renderTopic(file,__dirname);
+}
+buildIndex(__dirname);

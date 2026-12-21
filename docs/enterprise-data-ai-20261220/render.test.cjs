@@ -74,15 +74,17 @@ test('public query example applies free quota and migration includes overlap cos
 });
 
 test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven cards and sealed files', () => {
-  const topicFiles=fs.readdirSync(__dirname).filter(filename=>filename.endsWith('.topic.json'));
+  const roots=fs.readdirSync(path.dirname(__dirname),{withFileTypes:true}).filter(entry=>entry.isDirectory() && /^enterprise-data-ai-\d{8}$/.test(entry.name)).map(entry=>path.join(path.dirname(__dirname),entry.name));
+  const topicFiles=roots.flatMap(root=>fs.readdirSync(root).filter(filename=>filename.endsWith('.topic.json')).map(filename=>({root,filename})));
   assert.ok(topicFiles.length>0,'No topics generated');
-  for (const file of topicFiles) {
-    const topic=JSON.parse(fs.readFileSync(path.join(__dirname,file),'utf8'));
-    const dir=path.join(__dirname,topic.slug);
+  for (const {root,filename} of topicFiles) {
+    const topic=JSON.parse(fs.readFileSync(path.join(root,filename),'utf8'));
+    const dir=path.join(root,topic.slug);
     const report=JSON.parse(fs.readFileSync(path.join(dir,'report.json'),'utf8'));
     assert.deepEqual(report,buildReport(topic));
     for (const lang of ['zh-CN','en']) {
-      const md=fs.readFileSync(path.join(__dirname,'..',`${topic.slug}-selection-faq${lang==='en'?'.en':''}.md`),'utf8');
+      const md=fs.readFileSync(path.join(root,'..',`${topic.slug}-selection-faq${lang==='en'?'.en':''}.md`),'utf8');
+      assert.ok(md.includes(`${path.basename(root)}/${topic.slug}/workbench.${lang}.html`),'FAQ assets must refer to the correct shift');
       assert.equal((md.match(/^## /gm)||[]).length,6);
       assert.equal((md.match(/```mermaid/g)||[]).length,3);
       assert.ok(md.includes('- [ ]'));

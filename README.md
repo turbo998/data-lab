@@ -4,7 +4,13 @@
 > [仓库分类与维护边界](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.md) · 数据平台实验主入口；跨仓工作坊副本视为兼容快照，不独立演进。
 <!-- /repository-portfolio-navigation -->
 
-## 企业 Data+AI 新研究（2026-12-20）
+## 企业 Data+AI 本班研究（2026-12-21）
+
+[双语六段 FAQ、架构图与 H5 总览](docs/enterprise-data-ai-20261221/README.md) · [English](docs/enterprise-data-ai-20261221/README.en.md)。
+
+[保险理赔关账与双时点对账](docs/insurance-claims-close-reconciliation-selection-faq.md)：区分已付、准备金变动、总账控制和批准版本。附本地合成分录演示；不是精算、财务过账或云端性能测试。
+
+## 企业 Data+AI 研究归档（2026-12-20）
 
 [双语专题总入口与 H5 工作台](docs/enterprise-data-ai-20261220/index.html) · [English index](docs/enterprise-data-ai-20261220/index.en.html)。
 
