@@ -15,6 +15,7 @@
 | [Retail product master FAQ: synonyms do not merge SKUs; packaging, units and approved crosswalks precede AI context](../retail-product-master-context-crosswalk-selection-faq.en.md) | Similar names, semantic links or catalog scores don't establish identity; approved grain, units and validity determine aggregation. |
 | [B2B SaaS usage billing FAQ: logs are not invoices; separate analytics, contract allowances and submission ledgers](../saas-billable-usage-submission-ledger-selection-faq.en.md) | Analytic counts, accepted metering, invoices and settlement differ; analytics reruns must not automatically resubmit usage. |
 | [SaaS order-serving FAQ: transactional products do not turn analytical replicas into order APIs, and zero-ETL is not zero lag](../saas-oltp-analytics-serving-boundary-selection-faq.en.md) | One vendor, SQL joins or zero-ETL aren't one atomic transaction; confirm orders and final state on authoritative business paths. |
+| [Supply-chain data readiness FAQ: green pipelines do not approve inventory reports; validate quality, completeness and freshness separately](../supply-chain-data-product-release-readiness-selection-faq.en.md) | Successful jobs, compliant post-drop rows or absent metrics don't prove complete inventory; explain coverage and freshness together. |
 
 ## Reproduce / 本地复现
 
