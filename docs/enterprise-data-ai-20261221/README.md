@@ -19,6 +19,7 @@
 | [保险理赔关系证据选型 FAQ：图谱、SQL关系查询、Ontology与文档RAG不是同一种数据产品](../insurance-claims-relationship-evidence-selection-faq.md) | 共享联系对象不等于同一身份或欺诈，Ontology/context与RAG不是已审关系事实，图query也不是业务决定。 |
 | [采购发票三方匹配选型 FAQ：PO、收货与发票要先对齐，CDC恢复不等于补齐业务历史](../procurement-invoice-receipt-matching-selection-faq.md) | CDC在运行、单价匹配或AI解释合理，都不证明收货数量完整，更不等于付款批准。 |
 | [零售经营分析Agent选型 FAQ：SQL取数、Python计算、沙箱权限与报告交付分开设计](../retail-analyst-sql-python-tool-boundaries-selection-faq.md) | Read-only SQL、代码沙箱、无额外权限与报告可分享不是同一保证；模型自检或exit0也不等于业务结果正确。 |
+| [零售同店经营问数选型 FAQ：先固定门店名单和可比期间，再让Data Agent解释增长](../retail-comparable-store-cohort-analytics-selection-faq.md) | 销售总额、同店、每营业日与净收入不能仅作同义词；不同门店集合或不完整基数不能被自然语言包装成同店增长。 |
 | [零售Data Agent迁移选型 FAQ：表能搬、YAML能读，不代表指标、权限与问答行为可直接搬](../retail-data-agent-semantic-exit-contract-selection-faq.md) | 开放表格式、可读YAML、导入成功或prompt复用，都不自动保留业务指标、有效权限、执行行为和应用交付合同。 |
 | [零售Data+AI应用发布选型 FAQ：Git合并、数据层升级与应用切流是三件事，编译绿不代表生产可用](../retail-data-ai-release-promotion-selection-faq.md) | Git merge、编译、目标环境绑定、数据验证与应用切流是不同状态；代码回滚不自动回滚业务数据。 |
 | [零售导购A/B上线选型 FAQ：模型评分不等于转化增量，分组、真实曝光与订单结果要对齐](../retail-experiment-exposure-evidence-selection-faq.md) | 模型run、shadow请求与客户真实曝光不同；没有分母、窗口和数据质量证据，不宣称业务增量。 |
