@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-media-clean-room-output-contracts",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 9000,
+    "a_unit": 30,
+    "b_unit": 15,
+    "volumes": [
+      100,
+      400,
+      1200
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 6000,
+      "b": 10500
+    },
+    {
+      "volume": 400,
+      "a": 15000,
+      "b": 15000
+    },
+    {
+      "volume": 1200,
+      "a": 39000,
+      "b": 27000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 12000,
+      "b": 13500
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 15000,
+      "b": 15000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 18000,
+      "b": 16500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10"
+  ]
+}
