@@ -16,6 +16,7 @@
 | [企业财务日报编排选型 FAQ：Retry、Repair与Backfill不是同一操作，调度成功也不保证业务只执行一次](../finance-reporting-workflow-retry-contracts-selection-faq.md) | 任务定义commit、调度重试和业务结果批准是不同状态；未知外部结果不能用新run全量重跑当作已恢复。 |
 | [医院运营Data+AI选型 FAQ：预约不等于就诊，FHIR资源条数不能直接当门诊服务量](../hospital-operations-appointment-encounter-contracts-selection-faq.md) | FHIR资源条数、预约与实际就诊不同；标准结构、平台治理或去标识化都不自动定义用途授权与业务服务量。 |
 | [保险理赔关账 Data+AI 选型 FAQ：已付、准备金变动与总账控制分开，历史查询不等于批准的关账证据](../insurance-claims-close-reconciliation-selection-faq.md) | 表历史、关账证据与财务批准不是一回事；控制差为零也不消除未定价、未映射或未覆盖scope。 |
+| [保险理赔关系证据选型 FAQ：图谱、SQL关系查询、Ontology与文档RAG不是同一种数据产品](../insurance-claims-relationship-evidence-selection-faq.md) | 共享联系对象不等于同一身份或欺诈，Ontology/context与RAG不是已审关系事实，图query也不是业务决定。 |
 | [采购发票三方匹配选型 FAQ：PO、收货与发票要先对齐，CDC恢复不等于补齐业务历史](../procurement-invoice-receipt-matching-selection-faq.md) | CDC在运行、单价匹配或AI解释合理，都不证明收货数量完整，更不等于付款批准。 |
 | [零售经营分析Agent选型 FAQ：SQL取数、Python计算、沙箱权限与报告交付分开设计](../retail-analyst-sql-python-tool-boundaries-selection-faq.md) | Read-only SQL、代码沙箱、无额外权限与报告可分享不是同一保证；模型自检或exit0也不等于业务结果正确。 |
 | [零售Data+AI应用发布选型 FAQ：Git合并、数据层升级与应用切流是三件事，编译绿不代表生产可用](../retail-data-ai-release-promotion-selection-faq.md) | Git merge、编译、目标环境绑定、数据验证与应用切流是不同状态；代码回滚不自动回滚业务数据。 |
