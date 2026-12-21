@@ -10,6 +10,7 @@
 | [Insurance claims close FAQ: separate paid and reserve movements; historical queries are not an approved financial close](../insurance-claims-close-reconciliation-selection-faq.en.md) | Table history, close evidence and posting approval differ; zero control differences don't remove unknowns/unmapped/uncovered scopes. |
 | [Procurement invoice matching FAQ: align PO, receipts and invoices before treating CDC recovery as business completeness](../procurement-invoice-receipt-matching-selection-faq.en.md) | Running CDC, matching prices or plausible explanations prove neither complete receipts nor payment authority. |
 | [Retail product master FAQ: synonyms do not merge SKUs; packaging, units and approved crosswalks precede AI context](../retail-product-master-context-crosswalk-selection-faq.en.md) | Similar names, semantic links or catalog scores don't establish identity; approved grain, units and validity determine aggregation. |
+| [B2B SaaS usage billing FAQ: logs are not invoices; separate analytics, contract allowances and submission ledgers](../saas-billable-usage-submission-ledger-selection-faq.en.md) | Analytic counts, accepted metering, invoices and settlement differ; analytics reruns must not automatically resubmit usage. |
 
 ## Reproduce / 本地复现
 
