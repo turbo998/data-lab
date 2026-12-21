@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-tenant-offboarding-data-lifecycle",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 5000,
+    "b_fixed": 14000,
+    "a_unit": 40,
+    "b_unit": 10,
+    "volumes": [
+      50,
+      300,
+      1200
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 7000,
+      "b": 14500
+    },
+    {
+      "volume": 300,
+      "a": 17000,
+      "b": 17000
+    },
+    {
+      "volume": 1200,
+      "a": 53000,
+      "b": 26000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 14000,
+      "b": 16250
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 17000,
+      "b": 17000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 20000,
+      "b": 17750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10"
+  ]
+}
