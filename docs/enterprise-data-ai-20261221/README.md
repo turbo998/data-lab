@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [客服会话质量分析选型 FAQ：脱敏作业成功不等于可发布，原文、审阅文本与聚合指标分层](../contact-center-transcript-release-gates-selection-faq.md) | 任务成功、零检测和masked文本不是匿名化或发布授权；失败/缺chunk/版本不符必须保留明确状态。 |
 | [保险理赔关账 Data+AI 选型 FAQ：已付、准备金变动与总账控制分开，历史查询不等于批准的关账证据](../insurance-claims-close-reconciliation-selection-faq.md) | 表历史、关账证据与财务批准不是一回事；控制差为零也不消除未定价、未映射或未覆盖scope。 |
 | [采购发票三方匹配选型 FAQ：PO、收货与发票要先对齐，CDC恢复不等于补齐业务历史](../procurement-invoice-receipt-matching-selection-faq.md) | CDC在运行、单价匹配或AI解释合理，都不证明收货数量完整，更不等于付款批准。 |
 
