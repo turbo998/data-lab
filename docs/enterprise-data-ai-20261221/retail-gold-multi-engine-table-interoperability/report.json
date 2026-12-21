@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-gold-multi-engine-table-interoperability",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 2400,
+    "b_fixed": 8400,
+    "a_unit": 24,
+    "b_unit": 9,
+    "volumes": [
+      50,
+      400,
+      1200
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 3600,
+      "b": 8850
+    },
+    {
+      "volume": 400,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "volume": 1200,
+      "a": 31200,
+      "b": 19200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 9600,
+      "b": 11100
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 14400,
+      "b": 12900
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7"
+  ]
+}
