@@ -1,0 +1,117 @@
+{
+  "provenance": "synthetic",
+  "input": {
+    "http_status": 200,
+    "events": [
+      {
+        "type": "response.created",
+        "sequence_number": 0,
+        "response": {
+          "id": "synthetic-response",
+          "conversation_id": "synthetic-conversation",
+          "status": "in_progress",
+          "output": []
+        }
+      },
+      {
+        "type": "response.output_item.added",
+        "sequence_number": 1,
+        "output_index": 0,
+        "item": {
+          "id": "synthetic-message",
+          "type": "message",
+          "phase": "final_answer",
+          "status": "in_progress",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "Synthetic draft, not a completed business answer.",
+              "annotations": []
+            }
+          ]
+        }
+      },
+      {
+        "type": "response.output_item.updated",
+        "sequence_number": 2,
+        "output_index": 0,
+        "item": {
+          "id": "synthetic-message",
+          "type": "message",
+          "phase": "final_answer",
+          "status": "in_progress",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "Revised synthetic draft, replacing rather than appending the prior snapshot.",
+              "annotations": []
+            }
+          ]
+        }
+      },
+      {
+        "type": "response.failed",
+        "sequence_number": 3,
+        "response": {
+          "id": "synthetic-response",
+          "conversation_id": "synthetic-conversation",
+          "status": "failed",
+          "error": {
+            "code": "synthetic_error",
+            "message": "Synthetic reference failure; no cloud request was executed.",
+            "retryable": false
+          },
+          "output": [
+            {
+              "id": "synthetic-message",
+              "type": "message",
+              "phase": "final_answer",
+              "status": "incomplete",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Partial synthetic content must not be delivered as final success.",
+                  "annotations": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "result": {
+    "provenance": "synthetic",
+    "acceptance": "accepted",
+    "response_id": "synthetic-response",
+    "conversation_id": "synthetic-conversation",
+    "response_status": "failed",
+    "output_items": [
+      {
+        "id": "synthetic-message",
+        "type": "message",
+        "phase": "final_answer",
+        "status": "incomplete",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Partial synthetic content must not be delivered as final success.",
+            "annotations": []
+          }
+        ]
+      }
+    ],
+    "final_text_available": false,
+    "final_text_parts": [],
+    "needs_get_recovery": false,
+    "safe_to_repost": false,
+    "error": {
+      "code": "synthetic_error",
+      "message": "Synthetic reference failure; no cloud request was executed.",
+      "retryable": false
+    },
+    "business_delivery_authorized": false,
+    "cloud_request_executed": false,
+    "limitations": "Offline reduction of a declared Genie One JSON-event subset only. No HTTP/SSE byte framing, networking, authentication, persistence, full provider schema, all-cloud adapter, cancellation or business-data/authorization proof. Empty observations leave acceptance unknown; terminal snapshots replace previews, and final text is not business approval."
+  }
+}
