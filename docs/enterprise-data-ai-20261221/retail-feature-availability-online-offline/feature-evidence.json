@@ -1,0 +1,133 @@
+{
+  "provenance": "synthetic",
+  "input": {
+    "prediction_id": "synthetic-prediction-1",
+    "tenant_id": "synthetic-retailer",
+    "entity_id": "basket-a",
+    "feature_view_version": "v1",
+    "prediction_at": "2026-12-01T10:00:00Z",
+    "features": [
+      "purchases_7d",
+      "refunds_7d",
+      "pending_count",
+      "unobserved_count"
+    ],
+    "rows": [
+      {
+        "id": "observed",
+        "tenant_id": "synthetic-retailer",
+        "entity_id": "basket-a",
+        "feature_name": "purchases_7d",
+        "feature_view_version": "v1",
+        "event_at": "2026-12-01T09:50:00Z",
+        "available_at": "2026-12-01T09:51:00Z",
+        "value": 3
+      },
+      {
+        "id": "late-correction",
+        "tenant_id": "synthetic-retailer",
+        "entity_id": "basket-a",
+        "feature_name": "purchases_7d",
+        "feature_view_version": "v1",
+        "event_at": "2026-12-01T09:50:00Z",
+        "available_at": "2026-12-01T10:30:00Z",
+        "value": 9
+      },
+      {
+        "id": "future-event",
+        "tenant_id": "synthetic-retailer",
+        "entity_id": "basket-a",
+        "feature_name": "purchases_7d",
+        "feature_view_version": "v1",
+        "event_at": "2026-12-01T10:20:00Z",
+        "available_at": "2026-12-01T10:21:00Z",
+        "value": 11
+      },
+      {
+        "id": "known-zero",
+        "tenant_id": "synthetic-retailer",
+        "entity_id": "basket-a",
+        "feature_name": "refunds_7d",
+        "feature_view_version": "v1",
+        "event_at": "2026-12-01T09:55:00Z",
+        "available_at": "2026-12-01T09:56:00Z",
+        "value": 0
+      },
+      {
+        "id": "unknown",
+        "tenant_id": "synthetic-retailer",
+        "entity_id": "basket-a",
+        "feature_name": "pending_count",
+        "feature_view_version": "v1",
+        "event_at": "2026-12-01T09:58:00Z",
+        "available_at": "2026-12-01T09:59:00Z",
+        "value": null
+      },
+      {
+        "id": "other-version",
+        "tenant_id": "synthetic-retailer",
+        "entity_id": "basket-a",
+        "feature_name": "purchases_7d",
+        "feature_view_version": "v2",
+        "event_at": "2026-12-01T09:55:00Z",
+        "available_at": "2026-12-01T09:56:00Z",
+        "value": 55
+      },
+      {
+        "id": "other-tenant",
+        "tenant_id": "synthetic-other",
+        "entity_id": "basket-a",
+        "feature_name": "purchases_7d",
+        "feature_view_version": "v1",
+        "event_at": "2026-12-01T09:55:00Z",
+        "available_at": "2026-12-01T09:56:00Z",
+        "value": 99
+      }
+    ]
+  },
+  "result": {
+    "provenance": "synthetic",
+    "prediction_id": "synthetic-prediction-1",
+    "tenant_id": "synthetic-retailer",
+    "entity_id": "basket-a",
+    "feature_view_version": "v1",
+    "prediction_at": "2026-12-01T10:00:00Z",
+    "lookups": [
+      {
+        "feature_name": "purchases_7d",
+        "status": "available",
+        "selected_row_id": "observed",
+        "value": 3,
+        "event_at": "2026-12-01T09:50:00Z",
+        "available_at": "2026-12-01T09:51:00Z"
+      },
+      {
+        "feature_name": "refunds_7d",
+        "status": "available",
+        "selected_row_id": "known-zero",
+        "value": 0,
+        "event_at": "2026-12-01T09:55:00Z",
+        "available_at": "2026-12-01T09:56:00Z"
+      },
+      {
+        "feature_name": "pending_count",
+        "status": "unknown",
+        "selected_row_id": "unknown",
+        "value": null,
+        "event_at": "2026-12-01T09:58:00Z",
+        "available_at": "2026-12-01T09:59:00Z"
+      },
+      {
+        "feature_name": "unobserved_count",
+        "status": "missing",
+        "selected_row_id": null,
+        "value": null,
+        "event_at": null,
+        "available_at": null
+      }
+    ],
+    "cloud_lookup_executed": false,
+    "training_or_serving_certification": false,
+    "limitations": "Local temporal/key consistency for caller-supplied historical numeric observations at UTC-second precision. No authenticated source/availability proof, feature-value correctness, TTL, label/transform leakage audit, model training, online-store lookup, freshness SLO or prediction-accuracy validation."
+  }
+}

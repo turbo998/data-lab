@@ -21,6 +21,7 @@
 | [零售经营分析Agent选型 FAQ：SQL取数、Python计算、沙箱权限与报告交付分开设计](../retail-analyst-sql-python-tool-boundaries-selection-faq.md) | Read-only SQL、代码沙箱、无额外权限与报告可分享不是同一保证；模型自检或exit0也不等于业务结果正确。 |
 | [零售Data+AI应用发布选型 FAQ：Git合并、数据层升级与应用切流是三件事，编译绿不代表生产可用](../retail-data-ai-release-promotion-selection-faq.md) | Git merge、编译、目标环境绑定、数据验证与应用切流是不同状态；代码回滚不自动回滚业务数据。 |
 | [零售导购A/B上线选型 FAQ：模型评分不等于转化增量，分组、真实曝光与订单结果要对齐](../retail-experiment-exposure-evidence-selection-faq.md) | 模型run、shadow请求与客户真实曝光不同；没有分母、窗口和数据质量证据，不宣称业务增量。 |
+| [电商模型输入选型 FAQ：离线Point-in-Time、线上Latest与Exact-Time查询不是同一种特征可用性](../retail-feature-availability-online-offline-selection-faq.md) | Historical PIT、online latest、exact-time key与actual served features不同；低fetch latency不能证明新鲜度、当时可用或模型准确率。 |
 | [零售Gold跨五云多引擎选型 FAQ：能读同一份表不等于任意引擎都能写，开放格式也不迁移权限与口径](../retail-gold-multi-engine-table-interoperability-selection-faq.md) | 格式兼容、metadata存在或一条SELECT成功都不证明双向写、实时一致、权限继承或完整退出能力。 |
 | [零售媒体联合分析选型 FAQ：共享数据、受限计算与结果激活是三份合同，Clean Room名称不自动授权输出](../retail-media-clean-room-output-contracts-selection-faq.md) | Read-only、no-copy、no-trust或prompt limit不等于匿名化、聚合输出或activation授权；必须核验具体产品变体与配置。 |
 | [零售商品主数据与AI上下文选型 FAQ：商品同义词不是SKU合并，包装、单位与批准对照表先于问数](../retail-product-master-context-crosswalk-selection-faq.md) | 名称相似、语义关系或catalog质量分数都不证明商品身份；批准的粒度、单位与生效期决定能否合并计算。 |

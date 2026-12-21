@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-feature-availability-online-offline",
+  "verified_on": "2026-12-22",
+  "model": {
+    "a_fixed": 5000,
+    "b_fixed": 19000,
+    "a_unit": 33,
+    "b_unit": 5,
+    "volumes": [
+      100,
+      500,
+      2000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 8300,
+      "b": 19500
+    },
+    {
+      "volume": 500,
+      "a": 21500,
+      "b": 21500
+    },
+    {
+      "volume": 2000,
+      "a": 71000,
+      "b": 29000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 17375,
+      "b": 20875
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 21500,
+      "b": 21500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 25625,
+      "b": 22125
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+  ]
+}
