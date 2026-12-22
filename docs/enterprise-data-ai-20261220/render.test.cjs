@@ -143,9 +143,17 @@ test('all built topics have bilingual six-section FAQs, valid CSP hashes, seven 
       assert.ok(html.includes(`script-src 'sha256-${digest}'`));
       assert.ok(!html.match(/(?:fetch\(|XMLHttpRequest|https?:\/\/[^"']+\.(?:js|css))/));
       assert.ok(html.includes("input.value.trim()===''?NaN"));
-      const ids = ['volume','a_fixed','b_fixed','a_unit','b_unit','priority','cost-result','recommendation'];
-      const elements = Object.fromEntries(ids.map(id => [id,{value:id === 'priority' ? '0' : id === 'volume' ? String(topic.cost.volumes[1]) : String(topic.cost[id]),textContent:'',addEventListener(){}}]));
-      const context = vm.createContext({URLSearchParams,window:{location:{search:''},matchMedia:()=>({matches:false})},document:{documentElement:{setAttribute(){}},getElementById:id=>elements[id],querySelectorAll:()=>ids.map(id=>elements[id])}});
+      const ids = [...new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g),match=>match[1]))];
+      const elements = Object.fromEntries(ids.map(id => [id,{value:'',textContent:'',dataset:{},addEventListener(){}}]));
+      const controls = [];
+      for (const match of html.matchAll(/<(input|select)\b[^>]*>/g)) {
+        const id=match[0].match(/\bid="([^"]+)"/)?.[1];
+        if (!id) continue;
+        controls.push(id);
+        elements[id].value=match[0].match(/\bvalue="([^"]*)"/)?.[1] ?? '';
+      }
+      elements.priority.value='0';
+      const context = vm.createContext({URLSearchParams,window:{location:{search:''},matchMedia:()=>({matches:false})},document:{documentElement:{setAttribute(){}},getElementById:id=>elements[id],querySelectorAll:()=>controls.map(id=>elements[id])}});
       vm.runInContext(js,context);
       const expected=costScenario(topic.cost,topic.cost.volumes[1]);
       assert.ok(elements['cost-result'].textContent.includes(`A: $${expected.a.toFixed(2)} / B: $${expected.b.toFixed(2)}`));

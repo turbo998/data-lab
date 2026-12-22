@@ -13,6 +13,7 @@
 | [保险单据 Data+AI 选型 FAQ：表格识别成功，为什么 800、80、880 不能直接相加赔付？](../insurance-document-table-evidence-selection-faq.md) | 解析完成、坐标存在、confidence高或表格JSON合法，都不证明金额、承保责任、真实单据、权限或理赔批准正确。 |
 | [制造库存 CDC 选型 FAQ：加一列为何要重灌，复制绿灯为何不等于库存可用？](../manufacturing-cdc-schema-reseed-selection-faq.md) | CDC在跑、DDL能识别或快照结束，都不证明目标历史值完整、源权限继承或库存承诺可执行。 |
 | [制造需求预测选型 FAQ：预测销量 100，为什么不能直接下单补货 80？](../manufacturing-demand-forecast-planning-boundary-selection-faq.md) | 预测值、名义区间或SQL函数成功，不证明真实需求、客户覆盖率、库存服务水平或采购批准。 |
+| [制造业 ERP 问数选型 FAQ：零复制联邦查询，为什么仍可能挤占生产数据库？](../manufacturing-erp-federation-source-budget-selection-faq.md) | 零复制不是零源负载；源CPU秒不是响应时延；只读拓扑、执行路径、复制与对象引用各有合同。 |
 | [制造库存看板选型 FAQ：昨天库存 1000、今天 100，为什么本期库存不是 1100？](../manufacturing-inventory-snapshot-semiadditive-selection-faq.md) | 库存余额不能跨日期直接求和；原生窗口、最后非空或gap fill都不能证明期末快照完整或业务批准补值。 |
 | [支付反欺诈架构选型 FAQ：流处理 exactly-once，为什么仍不能保证只发出一次业务动作？](../payments-fraud-stream-replay-decisions-selection-faq.md) | Exactly-once状态、投递去重、分析lag和业务副作用是不同合同；历史回放不拥有再次执行支付/冻结/通知的权限。 |
 | [医药商业渠道选型 FAQ：收到追溯事件，为何还不能说药品已售出、已回款或已合规？](../pharma-channel-trace-commercial-contracts-selection-faq.md) | 标准事件、readonly share或schema校验通过不证明销量、收入、回款、患者使用或法规合规；更正和导出副本要有独立合同。 |

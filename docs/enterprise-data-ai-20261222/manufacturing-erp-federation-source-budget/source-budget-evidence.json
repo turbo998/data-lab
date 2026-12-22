@@ -1,0 +1,38 @@
+{
+  "provenance": "synthetic",
+  "input": {
+    "users": 100,
+    "visuals_per_refresh": 6,
+    "refreshes_per_hour": 12,
+    "source_calls_per_visual": 1,
+    "cache_hit_fraction": 0.5,
+    "source_cpu_ms_per_call": 20,
+    "analysis_cpu_seconds_per_hour": 120
+  },
+  "result": {
+    "modeled_logical_requests_per_hour": 7200,
+    "modeled_source_calls_per_hour": 3600,
+    "modeled_source_cpu_seconds_per_hour": 72,
+    "remaining_assumed_cpu_seconds_per_hour": 48,
+    "state": "within_assumption_budget"
+  },
+  "no_cache": {
+    "input": {
+      "users": 100,
+      "visuals_per_refresh": 6,
+      "refreshes_per_hour": 12,
+      "source_calls_per_visual": 1,
+      "cache_hit_fraction": 0,
+      "source_cpu_ms_per_call": 20,
+      "analysis_cpu_seconds_per_hour": 120
+    },
+    "result": {
+      "modeled_logical_requests_per_hour": 7200,
+      "modeled_source_calls_per_hour": 7200,
+      "modeled_source_cpu_seconds_per_hour": 144,
+      "remaining_assumed_cpu_seconds_per_hour": -24,
+      "state": "exceeds_assumption_budget"
+    }
+  },
+  "scope": "Assumed logical demand/source CPU arithmetic only; no queries, physical-call observations or ERP SLO prediction"
+}
