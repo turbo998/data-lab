@@ -21,6 +21,7 @@
 | [制造需求预测选型 FAQ：预测销量 100，为什么不能直接下单补货 80？](../manufacturing-demand-forecast-planning-boundary-selection-faq.md) | 预测值、名义区间或SQL函数成功，不证明真实需求、客户覆盖率、库存服务水平或采购批准。 |
 | [制造业 ERP 问数选型 FAQ：零复制联邦查询，为什么仍可能挤占生产数据库？](../manufacturing-erp-federation-source-budget-selection-faq.md) | 零复制不是零源负载；源CPU秒不是响应时延；只读拓扑、执行路径、复制与对象引用各有合同。 |
 | [制造库存看板选型 FAQ：昨天库存 1000、今天 100，为什么本期库存不是 1100？](../manufacturing-inventory-snapshot-semiadditive-selection-faq.md) | 库存余额不能跨日期直接求和；原生窗口、最后非空或gap fill都不能证明期末快照完整或业务批准补值。 |
+| [制造业维护分析选型 FAQ：发现异常，为什么不等于预测故障，更不能自动批准维修工单？](../manufacturing-maintenance-advisory-business-gates-selection-faq.md) | 异常分数不是故障概率；托管推理不是业务验证；建议不是工单/设备操作批准；既有安全系统与正式操作流程不由本架构取代。 |
 | [制造业 Gold 发布选型 FAQ：各条流水线都绿了，为什么库存经营数据产品仍可能不能发布？](../manufacturing-multisource-gold-release-gates-selection-faq.md) | pipeline绿不是全业务正确；DROP成功不是完整总额；native快照不自动同步外部截止；manifest不是跨系统ACID或授权。 |
 | [制造伙伴数据共享选型 FAQ：零复制、只读和撤权，为什么不等于控制对方全部下游数据？](../manufacturing-partner-sharing-recipient-governance-selection-faq.md) | 只读不是不可派生；源撤权不是全副本处置证明；零复制/权限传播必须限定到平台、路径与地域。 |
 | [支付反欺诈架构选型 FAQ：流处理 exactly-once，为什么仍不能保证只发出一次业务动作？](../payments-fraud-stream-replay-decisions-selection-faq.md) | Exactly-once状态、投递去重、分析lag和业务副作用是不同合同；历史回放不拥有再次执行支付/冻结/通知的权限。 |
