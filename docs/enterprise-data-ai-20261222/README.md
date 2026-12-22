@@ -11,6 +11,7 @@
 | [财务自然语言问数选型 FAQ：“本月净收入”为什么不能只靠换一个更强的 Data Agent？](../finance-data-agent-semantic-execution-selection-selection-faq.md) | metadata不是权限；示例不是全量准确率；返回SQL不是执行完成；模板/ontology定义修改不等于财务写权限。 |
 | [金融 Data+AI 灾备选型 FAQ：数据副本还在，为什么报表、权限与问数服务仍可能没恢复？](../finance-data-ai-regional-recovery-boundary-selection-faq.md) | AZ高可用不是区域DR；数据副本不是完整应用；原生恢复点不是金融业务水位；任何保护/地域不匹配都不能靠降级解决。 |
 | [金融经营问数选型 FAQ：把欧元金额显示成美元，为什么不等于完成换汇？](../finance-fx-rate-grain-reporting-policy-selection-faq.md) | 符号不是汇率；完整算术不是会计批准；显式key练习不推断日期/政策；未知金额或汇率不变成零。 |
+| [财务KPI口径发布选型 FAQ：数据没变，为什么仪表盘和Data Agent仍可能报出不同的净收入？](../finance-kpi-semantic-definition-release-contract-selection-faq.md) | 相同数据/指标名不保证相同口径；编译通过不等于业务/权限正确；定义回滚不等于数据或历史权限回滚。 |
 | [金融报送可重现选型 FAQ：能查历史、快照只读，为什么还不等于一个完整的受控报送档案？](../finance-regulatory-report-reproducible-evidence-selection-faq.md) | 历史可查不等于长期档案；只读不是WORM；锁定数据不证明语义/审批正确；manifest不替代实际控制或法律意见。 |
 | [金融投研混合 RAG 选型 FAQ：撤销文档权限后，旧摘要、引用和指标还能继续展示吗？](../financial-research-retrieval-revocation-selection-faq.md) | 应用能访问索引、引用存在或源SQL已授权，都不证明文档片段、旧摘要、缓存和导出产物当前可向该用户展示。 |
 | [游戏与 SaaS 留存选型 FAQ：D7 还没到，为什么不能把留存率写成 0%？](../gaming-retention-cohort-maturity-selection-faq.md) | 未观察完整不是0；跨日边界不是满24小时；滚动活跃、固定群组留存和收入留存不能共用一个模糊指标。 |
