@@ -16,11 +16,11 @@
 
 ### Q1: Why are inventory dashboards easy to aggregate incorrectly?
 
-Sales or issue cost is a period flow; stock is a balance at a time. Two closing valuations of1000 and100 do not mean inventory1100; closing is100. Warehouse totals require a common cutoff, currency/valuation and nonoverlapping ownership. Transfers, consignment and pending returns need explicit contracts. A chart's default SUM is not a metric definition.
+Sales or issue cost is a period flow; stock is a balance at a time. Two closing valuations of 1000 and 100 do not mean inventory 1100; closing is 100. Warehouse totals require a common cutoff, currency/valuation and nonoverlapping ownership. Transfers, consignment and pending returns need explicit contracts. A chart's default SUM is not a metric definition.
 
 ### Q2: How explain average stock and turnover?
 
-For exactly two complete daily closings with equal weights, the sample mean is(1000+100)/2=$550. It is not automatically time-weighted inventory or an accounting-approved monthly average. With hypothetical same-period issue cost$1000, turnover under this convention is about1.82 for that period, not automatically annualized. Recompute overall ratios from compatible costs/average stock rather than averaging warehouse ratios.
+For exactly two complete daily closings with equal weights, the sample mean is(1000+100)/2=$550. It is not automatically time-weighted inventory or an accounting-approved monthly average. With hypothetical same-period issue cost $1000, turnover under this convention is about 1.82 for that period, not automatically annualized. Recompute overall ratios from compatible costs/average stock rather than averaging warehouse ratios.
 
 ### Q3: Is last non-null always correct when month-end is missing?
 
@@ -128,7 +128,7 @@ The two-day values are explicit synthetic explanation, not native execution. An 
 
 ### Daily capability radar (verified vs unverified)
 
-Current checks: Databricks' November25 page documents default-last semiadditive rollup, first/last and independent offsets; Snowflake includes non_additive_dimensions; Fabric separates DAX-generation GA from configuration/template Preview. Capability tracking, not same-day releases or inventory validation. [P2][P3][P4]
+Current checks: Databricks' November 25 page documents default-last semiadditive rollup, first/last and independent offsets; Snowflake includes non_additive_dimensions; Fabric separates DAX-generation GA from configuration/template Preview. Capability tracking, not same-day releases or inventory validation. [P2][P3][P4]
 
 ### Sources / 来源
 

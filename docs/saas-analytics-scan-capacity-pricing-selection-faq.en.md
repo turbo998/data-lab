@@ -6,7 +6,7 @@
 ## 📌 Executive selection boundaries
 
 - **Workload before billing mode**: consider scan pricing for occasional, prunable queries that tolerate queues; test capacity for steady demand or explicit isolation. Name the engine and mode.
-- **Separate rates from synthetic budgets**: BigQuery's displayed Iowa rates are $6.25/TiB and Standard $0.04/slot-hour; Athena worked examples use engine3 $5/TB and $0.30/DPU-hour. These are not matched workload tests. [P1][P2]
+- **Separate rates from synthetic budgets**: BigQuery's displayed Iowa rates are $6.25/TiB and Standard $0.04/slot-hour; Athena worked examples use engine 3 $5/TB and $0.30/DPU-hour. These are not matched workload tests. [P1][P2]
 - **Fabric is not only provisioned capacity**: F0/category on-demand billing is Preview; enabled categories on hybrid capacities run outside shared CUs and bill separately. Spark configuration differs. [P3]
 - **Pause, cancel and limits do not erase consumption**: Fabric settles accumulated work; Snowflake has a 60-second provisioning minimum; canceled scan queries can still bill. [P1][P2][P4][P6]
 - **Unknown quotes stay null**: Fabric's dynamic page returned dollar-dash placeholders; Databricks USD/DBU and Snowflake USD/credit were not region/contract quoted.
@@ -20,23 +20,23 @@ Specify tenant query counts, simultaneous arrivals, columns/partitions scanned, 
 
 ### Q2: How read BigQuery scan and slot prices?
 
-On-demand charges processed TiB; the displayed Iowa USD rate is6.25/TiB with the first1 TiB/month/account free. MB rounding, per-table/query minima, cache and cancellation rules still apply. Standard capacity displays0.04/slot-hour; default minimum duration differs from opt-in Fluid scaling. Both modes use slots, virtual compute units rather than a fixed CPU exchangeable with CU/DBU. Unassigned projects can default to on-demand unless reservation assignments are inherited. [P1][P8]
+On-demand charges processed TiB; the displayed Iowa USD rate is 6.25/TiB with the first 1 TiB/month/account free. MB rounding, per-table/query minima, cache and cancellation rules still apply. Standard capacity displays 0.04/slot-hour; default minimum duration differs from opt-in Fluid scaling. Both modes use slots, virtual compute units rather than a fixed CPU exchangeable with CU/DBU. Unassigned projects can default to on-demand unless reservation assignments are inherited. [P1][P8]
 
 ### Q3: Is every Athena query still $5/TB?
 
-No. Current per-scan pricing applies to engine v3, which also offers Capacity Reservations. The DuckDB engine is Preview and bills query compute time with separate minima. $5/TB and$0.30/DPU-hour are official worked-example rates, not every-region/every-engine quotes. S3 storage/requests/results, Glue Catalog and federated Lambda can add charges. Canceled queries bill scanned work; uncharged failed queries do not make surrounding services free. [P2]
+No. Current per-scan pricing applies to engine v3, which also offers Capacity Reservations. The DuckDB engine is Preview and bills query compute time with separate minima. $5/TB and $0.30/DPU-hour are official worked-example rates, not every-region/every-engine quotes. S3 storage/requests/results, Glue Catalog and federated Lambda can add charges. Canceled queries bill scanned work; uncharged failed queries do not make surrounding services free. [P2]
 
 ### Q4: How do Fabric F0 and category billing change the decision?
 
-F0 has no provisioned CUs but charges supported consumption, not free Fabric. F2+ can move enabled categories outside shared capacity into separate meters; avoid double counting operations or omitting the remaining capacity bill. These features are Preview and require source-category, region quota and role checks; Spark has separate configuration. Retail API meter rates already include multipliers. Spend limits evaluate rolling24-hour usage every5 minutes and reject new work while running work continues; they are not hard billing caps. [P3]
+F0 has no provisioned CUs but charges supported consumption, not free Fabric. F2+ can move enabled categories outside shared capacity into separate meters; avoid double counting operations or omitting the remaining capacity bill. These features are Preview and require source-category, region quota and role checks; Spark has separate configuration. Retail API meter rates already include multipliers. Spend limits evaluate rolling 24-hour usage every 5 minutes and reject new work while running work continues; they are not hard billing caps. [P3]
 
 ### Q5: Why might frequent suspension not minimize Databricks/Snowflake cost?
 
-Databricks serverless IWM queues and scales resources; cluster size and cluster count address different constraints. Inspect query-profile spill and queues rather than applying classic/pro guidance universally. [P5] Snowflake bills at least60 seconds per provisioning, then per second. A61-second run followed by another run under60 seconds bills121 seconds. Suspending loses warehouse data cache, so include resumed first-query experience and reads. [P6]
+Databricks serverless IWM queues and scales resources; cluster size and cluster count address different constraints. Inspect query-profile spill and queues rather than applying classic/pro guidance universally. [P5] Snowflake bills at least 60 seconds per provisioning, then per second. A61-second run followed by another run under 60 seconds bills 121 seconds. Suspending loses warehouse data cache, so include resumed first-query experience and reads. [P6]
 
 ### Q6: What do the public-rate examples calculate?
 
-Hypothetical BigQuery101 TiB billed-analysis usage with an available account allowance yields100×6.25=$625. A separate Athena engine3 example of100 TB billed scans yields100×5=$500. TB/TiB and scan/cache/pruning semantics differ. Another BQ assumption uses100 allocated slots×176 hours×0.04=$704; Athena8 reserved DPU×176 hours×the example0.30=$422.40. These are not measured compute equivalents for identical SQL and exclude storage, ingestion, network, BI/AI, operations and tax.
+Hypothetical BigQuery 101 TiB billed-analysis usage with an available account allowance yields 100×6.25=$625. A separate Athena engine 3 example of 100 TB billed scans yields 100×5=$500. TB/TiB and scan/cache/pruning semantics differ. Another BQ assumption uses 100 allocated slots×176 hours×0.04=$704; Athena 8 reserved DPU×176 hours×the example 0.30=$422.40. These are not measured compute equivalents for identical SQL and exclude storage, ingestion, network, BI/AI, operations and tax.
 
 ### Q7: How establish a real TCO/performance crossover?
 
@@ -100,7 +100,7 @@ sequenceDiagram
 | Databricks SQL [P5] | Existing UC/engineering/SQL apps | Serverless/pro/classic; size vs count | IWM/queues/spill/endpoints/business revisions | DBU/infra contract unknown; matched load pending |
 | Snowflake [P6] | Existing warehouse/governed SQL | Active per-cluster credits;60s provisioning floor | Auto-suspend/resume/data cache/concurrency | USD/credit unquoted; cold/warm/storage separate |
 | BigQuery [P1][P8] | Elastic scan or slot-based analysis | TiB vs slot-time; assignments select path | Pruning/reservations/billing accounts | Iowa rates not performance; minima/queues measured |
-| AWS Athena [P2] | S3 lakehouse/intermittent SQL | Engine3 scan/reservation; DuckDB Preview differs | Workgroups/catalog/results/engine/quotas | Examples not all-region quotes; S3/Glue/Lambda extra |
+| AWS Athena [P2] | S3 lakehouse/intermittent SQL | Engine 3 scan/reservation; DuckDB Preview differs | Workgroups/catalog/results/engine/quotas | Examples not all-region quotes; S3/Glue/Lambda extra |
 
 No fixed conversion among CU, DBU, credit, slot or DPU. Do not equate TB/TiB or rank unmatched engine examples as price/performance results.
 
@@ -154,7 +154,7 @@ Prices are public list/example observations, not customer quotes or equivalent c
 
 ### Daily capability radar (verified vs unverified)
 
-Current capability checks, not same-day launch claims: Fabric's December2 docs mark F0/category billing Preview and warn meter rates already include multipliers. Athena's current pricing page includes DuckDB Preview, invalidating a universal $5/TB description. Both BQ modes use slots. [P1][P2][P3][P8] Exact regional Azure prices remain unverified.
+Current capability checks, not same-day launch claims: Fabric's December 2 docs mark F0/category billing Preview and warn meter rates already include multipliers. Athena's current pricing page includes DuckDB Preview, invalidating a universal $5/TB description. Both BQ modes use slots. [P1][P2][P3][P8] Exact regional Azure prices remain unverified.
 
 ### Sources / 来源
 

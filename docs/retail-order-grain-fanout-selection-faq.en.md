@@ -32,7 +32,7 @@ No. Ontology context is Preview and is not the execution endpoint; sources execu
 
 ### Q5: Can Databricks one-to-many replace Gold?
 
-It can simplify some cross-grain measures, not remove business modeling. one_to_many requires Runtime18.1+ and YAML1.1; sibling facts aggregate separately before blending. Nested expansion may still require distinct business keys. Default many_to_one and first-match handling are not data repair. rely.at_most_one_match is not runtime validated and false assertions can return incorrect measures. Decide materialization from reuse, audit and measured workload. [P3]
+It can simplify some cross-grain measures, not remove business modeling. one_to_many requires Runtime 18.1+ and YAML1.1; sibling facts aggregate separately before blending. Nested expansion may still require distinct business keys. Default many_to_one and first-match handling are not data repair. rely.at_most_one_match is not runtime validated and false assertions can return incorrect measures. Decide materialization from reuse, audit and measured workload. [P3]
 
 ### Q6: What remains for Snowflake, GCP and AWS?
 
@@ -137,7 +137,7 @@ order-grain.cjs checks only explicit synthetic integer-cent cases. No native clo
 
 ### Daily capability radar (verified vs unverified)
 
-Official pages checked 2026-12-22: Fabric's December10 Ontology context page explicitly retains Preview, source-native SQL/KQL/DAX execution and ten-minute context retrieval. Databricks joins now document one_to_many independent aggregation and unvalidated rely assertions. These are capabilities to validate, not claims of a same-day launch or enabled tenant feature. [P2][P3]
+Official pages checked 2026-12-22: Fabric's December 10 Ontology context page explicitly retains Preview, source-native SQL/KQL/DAX execution and ten-minute context retrieval. Databricks joins now document one_to_many independent aggregation and unvalidated rely assertions. These are capabilities to validate, not claims of a same-day launch or enabled tenant feature. [P2][P3]
 
 ### Sources / 来源
 

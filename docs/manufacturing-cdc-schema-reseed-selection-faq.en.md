@@ -10,7 +10,7 @@
 - **Managed connectors retain recovery duties**: Lakeflow PostgreSQL is Public Preview; Openflow renames soft-delete the old column and add a new one. [P3][P4]
 - **Kafka does not insure every DDL**: Debezium PostgreSQL emits no DDL events; teams still own schemas, sinks, keys, replay and WAL. [P7]
 - **Reset is not universal**: Copy job Reset preserves target rows; the documented Fivetran rename re-sync truncates the target. [P8][P9]
-- **300 seconds is synthetic planning**: 1.2M rows /10K per second=120s; 500 incoming/s creates60K backlog;1500 apply/s leaves1000 net/s, requiring60s, plus120s validation.
+- **300 seconds is synthetic planning**: 1.2M rows /10K per second=120s; 500 incoming/s creates 60K backlog;1500 apply/s leaves 1000 net/s, requiring 60s, plus 120s validation.
 
 ## 🎯 Customer and architect Q&A
 
@@ -36,7 +36,7 @@ Debezium suits teams owning multi-consumer replay/retention plus Kafka, connecto
 
 ### Q6: Why divide backlog by net rather than gross apply rate?
 
-Writes continue while catching up. Assuming CDC application pauses for the120-second snapshot,500 events/s accumulate60000 events. Net headroom1500-500=1000 events/s clears them in60s, not40s. Add120s validation for300s total. With positive backlog and apply<=incoming, catchup has no finite time and remains null. Constant rates omit skew, retries, network variability, source impact and extra snapshots; this is neither WAL safety nor vendor RTO.
+Writes continue while catching up. Assuming CDC application pauses for the 120-second snapshot,500 events/s accumulate 60000 events. Net headroom 1500-500=1000 events/s clears them in 60s, not 40s. Add 120s validation for 300s total. With positive backlog and apply<=incoming, catchup has no finite time and remains null. Constant rates omit skew, retries, network variability, source impact and extra snapshots; this is neither WAL safety nor vendor RTO.
 
 ### Q7: What evidence permits downstream promotion?
 
@@ -44,7 +44,7 @@ Record old/new schema, snapshot generation, comparable source checkpoint, waterm
 
 ### Q8: How include recovery in five-platform TCO?
 
-A is a lower-fixed dedicated managed-ingestion budget; B a higher-fixed replayable CDC service, not vendor labels. N=million changes/month; A4000+80N and B12000+40N cross atN200. Review source load, gateways/slots, snapshot reads, backfills, targets, network, on-call and drills. Provider billing units do not imply equal throughput, and hypothetical budget lines do not identify a cheaper native platform.
+A is a lower-fixed dedicated managed-ingestion budget; B a higher-fixed replayable CDC service, not vendor labels. N=million changes/month; A4000+80N and B12000+40N cross atN 200. Review source load, gateways/slots, snapshot reads, backfills, targets, network, on-call and drills. Provider billing units do not imply equal throughput, and hypothetical budget lines do not identify a cheaper native platform.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -124,7 +124,7 @@ Synthetic USD/month; N=million changes/month. A lower-fixed dedicated managed pa
 
 Synthetic steady-state crossover: **200** million changes/month. N200 is only a budget intersection. Reseeds, long transactions, retention and consumers change total cost; it is not a native throughput threshold.
 
-reseed-budget.cjs checks120s snapshot+60s net catchup+120s validation=300s under constant assumptions. No cloud replication, DDL, WAL, rights or failover was tested; native latency stays null.
+reseed-budget.cjs checks 120s snapshot+60s net catchup+120s validation=300s under constant assumptions. No cloud replication, DDL, WAL, rights or failover was tested; native latency stays null.
 
 
 ## 🛠️ Presales and production checklist
@@ -140,7 +140,7 @@ reseed-budget.cjs checks120s snapshot+60s net catchup+120s validation=300s under
 
 ### Daily capability radar (verified vs unverified)
 
-Checked2026-12-22: the December3 Lakeflow PG page retains Public Preview and qualified inline DDL. Current Openflow text supports primary-key changes when a valid replication key remains, unlike older search snippets. Fabric Copy job explicitly says Reset preserves destination data. Capability tracking, not a same-day release claim. [P3][P4][P8]
+Checked 2026-12-22: the December 3 Lakeflow PG page retains Public Preview and qualified inline DDL. Current Openflow text supports primary-key changes when a valid replication key remains, unlike older search snippets. Fabric Copy job explicitly says Reset preserves destination data. Capability tracking, not a same-day release claim. [P3][P4][P8]
 
 ### Sources / 来源
 

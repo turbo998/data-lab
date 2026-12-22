@@ -86,7 +86,7 @@
       "**GA is source-qualified**: several Azure Search ACL features are GA in REST2026-10-01; Purview/OneLake retain separate Preview scope, as does Google's documented data-source access control. [P1][P5]",
       "**App access is not user access**: Databricks App principals and Cortex Search owner's rights need audience-specific review, separate from structured SQL rights. [P3][P4]",
       "**Test retrieval, citations, caches and sessions**: current permissions and saved-artifact audience policy are distinct; unknown/stale evidence must not become a permissive default.",
-      "**Synthetic crossover is500 thousand/month**: A6000+24N and B12000+12N compare governance-service assumptions, not vector vendors, measured performance or security scores."
+      "**Synthetic crossover is 500 thousand/month**: A6000+24N and B12000+12N compare governance-service assumptions, not vector vendors, measured performance or security scores."
     ],
     "qa": [
       ["Is a denied new search sufficient after a team change?", "No. Inventory originals, child chunks, reranker inputs, summaries, citation previews, conversation history, downloads and application caches. New retrieval authorization differs from saved-artifact audience/retention policy. Content owners decide what may remain, be redisplayed, removed or reviewed. A search index cannot automatically recall copies already legitimately exported. This study designs acceptance without touching users or deleting anything."],
@@ -121,7 +121,7 @@
     "crossover_label": "Synthetic steady-state crossover", "crossover_note": "N500 reflects these budgets only. Corpus, ACL churn, embeddings, real-time checks and replicas change it; not a vector-count threshold.",
     "acceptance": "Only generation, arithmetic, seals and pages are checked. No identity/ACL/vector/cloud runs occurred; no revocation latency, leakage rate, accuracy or security certification.",
     "checklist": ["Record effective identities on both query paths", "Verify exact source/API/GA or Preview scope", "Preserve trusted ACL provenance per chunk", "Distinguish app principals from end audiences", "Test revocation/denial/sync failures/empty ambiguity", "Define saved-answer/cache/citation/export audiences", "Measure matched recall/P95/load/revocation observations", "Retain unknowns and content-owner approval"],
-    "radar": "Checked2026-12-22: Azure's December17 page specifies several ACL GA features in REST2026-10-01 with separate Purview/OneLake Preview scope. Databricks' December15 App page confirms AI Search naming and app-principal grants. AWS documents connector-specific real-time checks and empty Retrieve ambiguity. Not all same-day launches or tenant-tested revocations. [P1][P3][P6]",
+    "radar": "Checked 2026-12-22: Azure's December 17 page specifies several ACL GA features in REST2026-10-01 with separate Purview/OneLake Preview scope. Databricks' December 15 App page confirms AI Search naming and app-principal grants. AWS documents connector-specific real-time checks and empty Retrieve ambiguity. Not all same-day launches or tenant-tested revocations. [P1][P3][P6]",
     "review_note": "Public financial-research architecture and hypothetical budgets; no real identities/customer corpus/vector-model benchmark or authorization certification.",
     "workbench_title": "Compare existing-stack and dedicated retrieval assumptions",
     "priority_label": "Permission path to verify",
@@ -132,11 +132,11 @@
     "matrix_title": "Five clouds and self-managed retrieval have different ACL contracts",
     "acceptance_title": "Current identity, permission freshness and saved audiences",
     "radar_title": "Current ACL availability, service identities and empty-result semantics",
-    "card_titles": ["Structured metrics and document retrieval need2 authorization evidence paths", "New retrieval and old summaries need separate revocation checks", "Five clouds and self-managed search do not inherit identical rights", "Separate identity control, retrieval data and artifact lifecycle", "Synthetic budgets cross at500 thousand hybrid questions/month", "No identity tests means no measured revocation latency", "Verify audiences and revocation before scaling research Q&A"],
+    "card_titles": ["Structured metrics and document retrieval need 2 authorization evidence paths", "New retrieval and old summaries need separate revocation checks", "Five clouds and self-managed search do not inherit identical rights", "Separate identity control, retrieval data and artifact lifecycle", "Synthetic budgets cross at 500 thousand hybrid questions/month", "No identity tests means no measured revocation latency", "Verify audiences and revocation before scaling research Q&A"],
     "card_headers": ["SCENARIO", "QUESTION/TASK", "DESIGN ANSWER", "ACTION"],
     "card_cases": [["SQL allowed", "Documents allowed?", "✕ Separate path", "Check ACL"], ["App grants", "Every user allowed?", "✕ Identity differs", "Scope backend"], ["New denial", "Old answer safe?", "✕ Saved audience", "Review"], ["Empty Retrieve", "Document absent?", "✕ ACL failure possible", "Uncertainty"], ["Partition key", "Tenant RBAC?", "✕ Not equivalent", "Verify"]],
     "card_failure": "✕ marks design misconceptions, not executed access attacks. Missing measurements are not zero and design is not certification.",
-    "sensitivity_note": "Only synthetic unit budgets vary0.75/1/1.25; no revocation latency, recall, leakage or model robustness claim.",
+    "sensitivity_note": "Only synthetic unit budgets vary 0.75/1/1.25; no revocation latency, recall, leakage or model robustness claim.",
     "good": ["Metric/document evidence reviews", "Governed retrieval within existing platforms", "Revocation and saved-output acceptance design"],
     "bad": ["Retrieval ACL as user authentication", "App/owner grants as end-user rights", "Assuming index deletion recalls every export"]
   }

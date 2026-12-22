@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "pharma-channel-trace-commercial-contracts",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1000,
+    "b_fixed": 6000,
+    "a_unit": 120,
+    "b_unit": 20,
+    "volumes": [
+      10,
+      50,
+      200
+    ]
+  },
+  "break_even": 50,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 2200,
+      "b": 6200
+    },
+    {
+      "volume": 50,
+      "a": 7000,
+      "b": 7000
+    },
+    {
+      "volume": 200,
+      "a": 25000,
+      "b": 10000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 50,
+      "a": 5500,
+      "b": 6750
+    },
+    {
+      "multiplier": 1,
+      "volume": 50,
+      "a": 7000,
+      "b": 7000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 50,
+      "a": 8500,
+      "b": 7250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ]
+}

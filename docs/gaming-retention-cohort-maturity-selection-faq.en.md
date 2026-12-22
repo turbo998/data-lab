@@ -16,7 +16,7 @@
 
 ### Q1: What exactly does D1 or D7 mean?
 
-Define the new-user event, return event, cross-device identity, test/bot exclusions, tenant and region. Registration, first login, first purchase and reactivation differ. Calendar D1 is the next business day; rolling24 hours and any return by D7 are other definitions. Version the name, numerator, denominator, calendar and rules together.
+Define the new-user event, return event, cross-device identity, test/bot exclusions, tenant and region. Registration, first login, first purchase and reactivation differ. Calendar D1 is the next business day; rolling 24 hours and any return by D7 are other definitions. Version the name, numerator, denominator, calendar and rules together.
 
 ### Q2: Why should recent D7 cohorts be blank rather than zero?
 
@@ -24,7 +24,7 @@ The target day may not have ended or its ingestion watermark may be incomplete. 
 
 ### Q3: Why can timezone changes alter D1?
 
-A23:55 signup followed by00:05 activity crosses a local date after only10 minutes. Preserve UTC instants and derive business dates under a fixed product/user-zone and daylight-saving policy. BigQuery DATE(timestamp,zone) differs from default UTC and TIMESTAMP DAY is24 hours. Snowflake/Redshift DATEDIFF counts selected boundaries rather than universally completed elapsed days. [P5–P8] Databricks NTZ conversion and omitted session-zone assumptions also require type-specific tests. [P3]
+A23:55 signup followed by 00:05 activity crosses a local date after only 10 minutes. Preserve UTC instants and derive business dates under a fixed product/user-zone and daylight-saving policy. BigQuery DATE(timestamp,zone) differs from default UTC and TIMESTAMP DAY is 24 hours. Snowflake/Redshift DATEDIFF counts selected boundaries rather than universally completed elapsed days. [P5–P8] Databricks NTZ conversion and omitted session-zone assumptions also require type-specific tests. [P3]
 
 ### Q4: What do native windows and agents simplify?
 
@@ -89,7 +89,7 @@ sequenceDiagram
 
 ![Gaming/SaaS cohorts and observation maturity](enterprise-data-ai-20261222/gaming-retention-cohort-maturity/architecture.en.svg)
 
-**Incomplete observation is not zero; crossing midnight is not24 hours, and rolling activity, fixed-cohort and revenue retention need distinct names.**
+**Incomplete observation is not zero; crossing midnight is not 24 hours, and rolling activity, fixed-cohort and revenue retention need distinct names.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -98,7 +98,7 @@ sequenceDiagram
 | Fabric/Power BI [P1][P2] | DAX/product metrics/agents | Inclusive dates; agents do not certify maturity | Explicit cohorts/returns/watermarks/source rights | Refresh/capacity/licenses/AI/revisions; matched maturity |
 | Databricks [P3][P4] | Event-scale UC/recomputations | NTZ/session zones and window anchors | Identity/dedup/late revisions/metric views | Pipelines/history/SQL/governance; P95 pending |
 | Snowflake [P5] | Existing warehouse/Cortex | DATEDIFF boundaries are not elapsed-day policy | Cohort Gold/calendar/rule revisions/rights | Warehouse/precompute/history/corrections; load tests |
-| GCP BigQuery [P6][P7] | Events and elastic SQL | DATE(zone) versus24-hour TIMESTAMP days | Dedup/partitioned cohorts/maturity/context | Scans/slots/ingestion/recompute/governance |
+| GCP BigQuery [P6][P7] | Events and elastic SQL | DATE(zone) versus 24-hour TIMESTAMP days | Dedup/partitioned cohorts/maturity/context | Scans/slots/ingestion/recompute/governance |
 | AWS Redshift [P8] | AWS warehouse/product BI | Boundary counts and midnight defaults | Event keys/calendar/cohorts/audiences/revisions | Compute/history/BI/backfill/on-call; matched scope |
 
 Business contracts and native time tools, not growth or platform-accuracy rankings. Improve the existing stack before building five duplicate implementations.
@@ -117,7 +117,7 @@ Synthetic USD/month: A on-demand cohort queries, B dedicated cohorts; N=thousand
 
 Synthetic steady-state crossover: **900** thousand matched retention queries/month. N900 is only the budget intersection, not a player-count, concurrency or mandatory precomputation threshold.
 
-100 users and20 returns are synthetic explanation, not telemetry or native query results. No cloud, identity-resolution or growth experiment ran; calendars/watermarks/rights/P95 need an approved PoC.
+100 users and 20 returns are synthetic explanation, not telemetry or native query results. No cloud, identity-resolution or growth experiment ran; calendars/watermarks/rights/P95 need an approved PoC.
 
 
 ## 🛠️ Presales and production checklist
@@ -133,7 +133,7 @@ Synthetic steady-state crossover: **900** thousand matched retention queries/mon
 
 ### Daily capability radar (verified vs unverified)
 
-Current capability tracking: Fabric's semantic-source docs still describe December2026 Q&A retirement and an indexing-setting transition; verify the actual tenant rather than inventing an enabled replacement. Databricks documents anchor/inclusive/exclusive and version conditions. These are configuration observations, not measured retention gains. [P2][P4]
+Current capability tracking: Fabric's semantic-source docs still describe December 2026 Q&A retirement and an indexing-setting transition; verify the actual tenant rather than inventing an enabled replacement. Databricks documents anchor/inclusive/exclusive and version conditions. These are configuration observations, not measured retention gains. [P2][P4]
 
 ### Sources / 来源
 

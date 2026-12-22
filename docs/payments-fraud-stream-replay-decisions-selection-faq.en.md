@@ -28,11 +28,11 @@ Fabric's cited page covers Business, Fabric and Azure events as at-least-once/un
 
 ### Q4: Does micro-batch deduplication replace a business ledger?
 
-No. foreachBatch has at-least-once writes and sink-specific batchId deduplication; new checkpoints, recomputation, multiple streams and multiple sinks have different identities. A batch key does not deduplicate the same business action arriving in another batch. Current Runtime18.2+ standard-mode Python isolation also changes startup and driver resource needs. Test the chosen runtime; micro-batching is not continuous processing. [P3]
+No. foreachBatch has at-least-once writes and sink-specific batchId deduplication; new checkpoints, recomputation, multiple streams and multiple sinks have different identities. A batch key does not deduplicate the same business action arriving in another batch. Current Runtime 18.2+ standard-mode Python isolation also changes startup and driver resource needs. Test the chosen runtime; micro-batching is not continuous processing. [P3]
 
 ### Q5: Where do Snowflake and BigQuery fit?
 
-Dynamic Tables can prepare governed analytical/features data, but target lag is best-effort staleness with a60-second minimum, not a payment deadline; DOWNSTREAM without consumers does not auto-refresh. [P4] BigQuery now supports continuous SQL and multiple targets, not only batch analytics. The documented path lacks source RLS/CLS, requires service accounts for Pub/Sub exports and has target/region restrictions. [P5][P6] Use appropriate event/signal contracts separately from authoritative payment actions.
+Dynamic Tables can prepare governed analytical/features data, but target lag is best-effort staleness with a 60-second minimum, not a payment deadline; DOWNSTREAM without consumers does not auto-refresh. [P4] BigQuery now supports continuous SQL and multiple targets, not only batch analytics. The documented path lacks source RLS/CLS, requires service accounts for Pub/Sub exports and has target/region restrictions. [P5][P6] Use appropriate event/signal contracts separately from authoritative payment actions.
 
 ### Q6: Does Managed Flink checkpoint every external action?
 
@@ -143,7 +143,7 @@ No stream engine, payment, model or real authorization ran. Only public architec
 
 ### Daily capability radar (verified vs unverified)
 
-Current official checks: Databricks' December18 foreachBatch page describes Runtime18.2+ Python isolation and startup/driver effects. BigQuery continuous SQL has multiple targets with source-security/identity limits; AWS enhanced snapshots have separate runtime/mode conditions. Architectural impacts, not universal same-day launches or cross-cloud measurements. [P3][P5][P6][P7]
+Current official checks: Databricks' December 18 foreachBatch page describes Runtime 18.2+ Python isolation and startup/driver effects. BigQuery continuous SQL has multiple targets with source-security/identity limits; AWS enhanced snapshots have separate runtime/mode conditions. Architectural impacts, not universal same-day launches or cross-cloud measurements. [P3][P5][P6][P7]
 
 ### Sources / 来源
 

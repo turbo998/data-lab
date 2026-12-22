@@ -10,7 +10,7 @@
 - **GA is source-qualified**: several Azure Search ACL features are GA in REST2026-10-01; Purview/OneLake retain separate Preview scope, as does Google's documented data-source access control. [P1][P5]
 - **App access is not user access**: Databricks App principals and Cortex Search owner's rights need audience-specific review, separate from structured SQL rights. [P3][P4]
 - **Test retrieval, citations, caches and sessions**: current permissions and saved-artifact audience policy are distinct; unknown/stale evidence must not become a permissive default.
-- **Synthetic crossover is500 thousand/month**: A6000+24N and B12000+12N compare governance-service assumptions, not vector vendors, measured performance or security scores.
+- **Synthetic crossover is 500 thousand/month**: A6000+24N and B12000+12N compare governance-service assumptions, not vector vendors, measured performance or security scores.
 
 ## 🎯 Customer and architect Q&A
 
@@ -143,7 +143,7 @@ Only generation, arithmetic, seals and pages are checked. No identity/ACL/vector
 
 ### Daily capability radar (verified vs unverified)
 
-Checked2026-12-22: Azure's December17 page specifies several ACL GA features in REST2026-10-01 with separate Purview/OneLake Preview scope. Databricks' December15 App page confirms AI Search naming and app-principal grants. AWS documents connector-specific real-time checks and empty Retrieve ambiguity. Not all same-day launches or tenant-tested revocations. [P1][P3][P6]
+Checked 2026-12-22: Azure's December 17 page specifies several ACL GA features in REST2026-10-01 with separate Purview/OneLake Preview scope. Databricks' December 15 App page confirms AI Search naming and app-principal grants. AWS documents connector-specific real-time checks and empty Retrieve ambiguity. Not all same-day launches or tenant-tested revocations. [P1][P3][P6]
 
 ### Sources / 来源
 

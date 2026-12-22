@@ -8,7 +8,7 @@
 - **Choose A for current-organization restatement**: useful to current owners, explicitly labeled rather than presented as historical organization.
 - **Choose B for business-effective reporting**: SCD2 ranges/version keys answer where a sale should belong at transaction time; late corrections may change current recomputation.
 - **Choose C for prior knowledge**: retain system-known time and report/data/semantic revisions to explain what was known then; one SCD2 timeline is insufficient.
-- **Same money, different grouping**: a synthetic December15 $100 sale belongs to East as known on December16, but West as known on December21 after a late December1-effective correction. Total remains $100.
+- **Same money, different grouping**: a synthetic December 15 $100 sale belongs to East as known on December 16, but West as known on December 21 after a late December 1-effective correction. Total remains $100.
 - **Compare layers fairly**: Fabric offers an SCD2 pattern, Databricks native bitemporal AUTO CDC, Snowflake temporal matching, and BigQuery/Redshift change/ETL building blocks. [P1–P6]
 - **Historical data does not restore historical rights**: current users still require current authorization and approved artifact audiences.
 
@@ -20,7 +20,7 @@ Owners choose the report's purpose. Current restatement supports current account
 
 ### Q2: Why is one timestamp insufficient?
 
-The store was recorded as East until December20, when a December1-effective West correction arrived. A December15 sale remains East as known on December16 and becomes West as known on December21. Do not replace effective time with arrival or inject later knowledge into earlier decisions. If only published reports need freezing, controlled snapshots plus versioned assets may be simpler than universal bitemporal modeling.
+The store was recorded as East until December 20, when a December 1-effective West correction arrived. A December 15 sale remains East as known on December 16 and becomes West as known on December 21. Do not replace effective time with arrival or inject later knowledge into earlier decisions. If only published reports need freezing, controlled snapshots plus versioned assets may be simpler than universal bitemporal modeling.
 
 ### Q3: How differ SCD2, bitemporal history and storage time travel?
 
@@ -28,7 +28,7 @@ SCD2 preserves versions, surrogate keys and one validity timeline whose meaning 
 
 ### Q4: How compare Fabric and Databricks without overstating tutorials?
 
-Fabric's Dataflow Gen2 pattern names source, dimension, detection and update duties; teams still own keys, effective time and late corrections. It is not automatic two-clock history. [P1] Databricks documents bitemporal AUTO CDC with business SEQUENCE BY, SYSTEM SEQUENCE BY and four interval columns preserving earlier beliefs. Sources must provide trusted times. FROM SNAPSHOT cannot directly target bitemporal history; derive a change feed first, and check multi-flow/history-selection/null-update limits. Do not infer universal GA or interoperability from a keyword. [P2][P3]
+Fabric's Dataflow Gen 2 pattern names source, dimension, detection and update duties; teams still own keys, effective time and late corrections. It is not automatic two-clock history. [P1] Databricks documents bitemporal AUTO CDC with business SEQUENCE BY, SYSTEM SEQUENCE BY and four interval columns preserving earlier beliefs. Sources must provide trusted times. FROM SNAPSHOT cannot directly target bitemporal history; derive a change feed first, and check multi-flow/history-selection/null-update limits. Do not infer universal GA or interoperability from a keyword. [P2][P3]
 
 ### Q5: Does Snowflake ASOF create a bitemporal model?
 
@@ -36,7 +36,7 @@ No. It selects a closest timestamp match under explicit comparisons/grouping; it
 
 ### Q6: Must BigQuery/AWS customers migrate all history?
 
-Assess existing models first. BigQuery APPENDS and explicitly enabled CHANGES have different scope and compute/storage costs; historical access has current permission restrictions, not automatic two-axis business semantics. [P5] Redshift's foundational SCD2 pattern offers surrogate/effective/expiry keys and ETL integrity, but day-based loading examples should not be copied as second-level intervals and are not a new2026 managed capability. [P6] Versioning an existing product may be safer than migrating all master data.
+Assess existing models first. BigQuery APPENDS and explicitly enabled CHANGES have different scope and compute/storage costs; historical access has current permission restrictions, not automatic two-axis business semantics. [P5] Redshift's foundational SCD2 pattern offers surrogate/effective/expiry keys and ETL integrity, but day-based loading examples should not be copied as second-level intervals and are not a new 2026 managed capability. [P6] Versioning an existing product may be safer than migrating all master data.
 
 ### Q7: How test boundaries, gaps and late corrections?
 
@@ -138,7 +138,7 @@ Local selection checks prior/current beliefs, half-open boundaries, unknowns, ov
 
 ### Daily capability radar (verified vs unverified)
 
-Checked2026-12-23: current AUTO CDC docs explicitly include native bitemporal history and FROM SNAPSHOT/other limitations, improving older SCD1/2-only comparisons without inferring an unstated GA status. ASOF still needs tie/range design. The AWS2023 pattern is foundational reference, not a new daily launch. [P2][P3][P4][P6]
+Checked 2026-12-23: current AUTO CDC docs explicitly include native bitemporal history and FROM SNAPSHOT/other limitations, improving older SCD1/2-only comparisons without inferring an unstated GA status. ASOF still needs tie/range design. The AWS2023 pattern is foundational reference, not a new daily launch. [P2][P3][P4][P6]
 
 ### Sources / 来源
 
