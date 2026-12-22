@@ -28,6 +28,7 @@
 | [支付反欺诈架构选型 FAQ：流处理 exactly-once，为什么仍不能保证只发出一次业务动作？](../payments-fraud-stream-replay-decisions-selection-faq.md) | Exactly-once状态、投递去重、分析lag和业务副作用是不同合同；历史回放不拥有再次执行支付/冻结/通知的权限。 |
 | [医药商业渠道选型 FAQ：收到追溯事件，为何还不能说药品已售出、已回款或已合规？](../pharma-channel-trace-commercial-contracts-selection-faq.md) | 标准事件、readonly share或schema校验通过不证明销量、收入、回款、患者使用或法规合规；更正和导出副本要有独立合同。 |
 | [零售 CRM 激活选型 FAQ：湖仓里算出客群，为什么不能直接把问数答案写回业务系统？](../retail-analytics-crm-activation-contract-selection-faq.md) | 客群结果不是执行授权；ingestion不等于writeback；upsert不等于完整幂等；规则触发不等于目标业务完成。 |
+| [零售客户数据删除选型 FAQ：Gold里查不到，为什么历史副本和RAG片段可能还没结束生命周期？](../retail-data-erasure-derived-copy-lifecycle-selection-faq.md) | 查不到不是全副本清除；逻辑删除不是立即物理处置；父文档删除不是所有chunk完成；法定/不可变保留不能绕过。 |
 | [零售集团五平台选型 FAQ：用了开放表格式，为什么迁移指标、权限和问数应用仍要花钱？](../retail-five-platform-open-table-migration-selection-faq.md) | 开放格式不是全应用可移植；读取不是写入权限；转换成功不是字段/水位完整；月费下降不是期限内回本。 |
 | [零售智能导购检索选型 FAQ：SKU、权限过滤与候选预算，为什么比“向量库能搜”更重要？](../retail-hybrid-retrieval-filter-budget-selection-faq.md) | top-k不是全库总数；少结果不是无政策；检索score不是概率、权限或价格；过滤不能因召回不足被移除。 |
 | [零售经营问数选型 FAQ：2 笔各 100 美元订单，关联促销后为何变成 300 美元？](../retail-order-grain-fanout-selection-faq.md) | 关联成功、查询可编译、键声明或Ontology关系都不证明金额正确；重叠campaign成员金额不能直接相加。 |
