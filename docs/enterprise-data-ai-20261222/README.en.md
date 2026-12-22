@@ -29,6 +29,7 @@
 | [Retail recommendation FAQ: why can fast feature reads still return stale or historically unavailable data?](../retail-recommendation-feature-time-serving-selection-faq.en.md) | Fast is not fresh; event time is not availability; stored history is not all PIT semantics; scores do not approve transactions or access. |
 | [Retail history FAQ: when a store changes territory, should its past sales move too?](../retail-territory-history-bitemporal-selection-faq.en.md) | Storage snapshots, a latest SCD row or closest ASOF match do not jointly certify business validity, prior knowledge, semantics and current rights. |
 | [SaaS analytics FAQ: why can two serverless services charge for scanned data versus active compute time?](../saas-analytics-scan-capacity-pricing-selection-faq.en.md) | Serverless is not a billing unit; a low rate, budget intersection, successful pause or spend limit does not certify an SLO or hard invoice cap. |
+| [SaaS embedded analytics FAQ: why can isolated customer data still compete for the same compute?](../saas-embedded-analytics-workload-isolation-selection-faq.en.md) | Data isolation is not compute reservation; tags are not authorization; scaling maxima are not tenant SLAs; rejection is not zero data. |
 
 ## Reproduce / 本地复现
 
