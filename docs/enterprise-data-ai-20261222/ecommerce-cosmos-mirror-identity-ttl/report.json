@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "ecommerce-cosmos-mirror-identity-ttl",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 2000,
+    "b_fixed": 8000,
+    "a_unit": 100,
+    "b_unit": 40,
+    "volumes": [
+      10,
+      100,
+      500
+    ]
+  },
+  "break_even": 100,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 3000,
+      "b": 8400
+    },
+    {
+      "volume": 100,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "volume": 500,
+      "a": 52000,
+      "b": 28000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 100,
+      "a": 9500,
+      "b": 11000
+    },
+    {
+      "multiplier": 1,
+      "volume": 100,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 100,
+      "a": 14500,
+      "b": 13000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ]
+}

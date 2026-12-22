@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [电商订单湖仓选型 FAQ：Cosmos DB 的同名 id、TTL 和镜像，为什么不能按关系表直觉处理？](../ecommerce-cosmos-mirror-identity-ttl-selection-faq.md) | id相同不等于同一源item；目标可读JSON不证明源capture；Mirror、feed模式、TTL与历史/处置合同不能混称。 |
 | [企业 Data Agent 应用选型 FAQ：HTTP 200、SQL 成功，为什么还不能展示“全量总额”？](../enterprise-data-agent-result-completeness-selection-faq.md) | HTTP200、SUCCEEDED、truncated=false或全部分页，都不能单独证明业务口径、权限、源完整性与全量总额正确。 |
 | [金融投研混合 RAG 选型 FAQ：撤销文档权限后，旧摘要、引用和指标还能继续展示吗？](../financial-research-retrieval-revocation-selection-faq.md) | 应用能访问索引、引用存在或源SQL已授权，都不证明文档片段、旧摘要、缓存和导出产物当前可向该用户展示。 |
 | [游戏与 SaaS 留存选型 FAQ：D7 还没到，为什么不能把留存率写成 0%？](../gaming-retention-cohort-maturity-selection-faq.md) | 未观察完整不是0；跨日边界不是满24小时；滚动活跃、固定群组留存和收入留存不能共用一个模糊指标。 |

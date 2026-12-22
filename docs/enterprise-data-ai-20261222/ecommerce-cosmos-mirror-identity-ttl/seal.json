@@ -1,0 +1,11 @@
+{
+  "files": {
+    "architecture.en.svg": "18ab0ca5e8bb04a52f7ab90807408793b041112e695866aae9a604df43dd3676",
+    "architecture.zh-CN.svg": "8d5a9b9a3ba37cada2959d5a830908fb04deea3eca68602d3fabd237d557a12f",
+    "cards.en.html": "fccbe60e8c6b4d2c3ddab3974fb61e0786641b3c905155fed565cad5d6637a28",
+    "cards.zh-CN.html": "bffd806beb287a86b5bf2cb34fe28d16c1c8ee968a0952cdfe77be09bf21c11b",
+    "report.json": "56028f8291a2c866fb0a5536ca70806b82be2db52a053693e9b21f44dacfcd85",
+    "workbench.en.html": "a7132bfa50b657fa753be5e81c769d2687c1dd3deb8a9810a43f258e31099724",
+    "workbench.zh-CN.html": "c4383824f6901e6f684f7a88e61e635b1846cb85d0e10dd6e3ea42fa73306ba0"
+  }
+}

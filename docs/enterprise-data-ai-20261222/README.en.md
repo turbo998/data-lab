@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Cosmos order analytics FAQ: why do repeated IDs, TTL and mirroring need different contracts from relational rows?](../ecommerce-cosmos-mirror-identity-ttl-selection-faq.en.md) | Same id does not imply the same item; JSON writes do not prove source capture, and Mirror, feed mode, TTL and disposition are separate contracts. |
 | [Enterprise Data Agent FAQ: why do HTTP200 and successful SQL not prove a complete business total?](../enterprise-data-agent-result-completeness-selection-faq.en.md) | HTTP200, SUCCEEDED, truncated=false or complete pagination alone does not certify business scope, rights, source completeness or correct totals. |
 | [Financial research RAG FAQ: after document access is revoked, may old summaries, citations and metrics still be shown?](../financial-research-retrieval-revocation-selection-faq.en.md) | Application index access, a citation or authorized source SQL does not prove that chunks, old summaries, caches or exports may currently be shown to this user. |
 | [Gaming and SaaS retention FAQ: why is an unfinished D7 observation not 0% retention?](../gaming-retention-cohort-maturity-selection-faq.en.md) | Incomplete observation is not zero; crossing midnight is not 24 hours, and rolling activity, fixed-cohort and revenue retention need distinct names. |
