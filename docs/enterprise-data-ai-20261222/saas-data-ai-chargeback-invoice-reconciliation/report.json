@@ -1,0 +1,128 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-data-ai-chargeback-invoice-reconciliation",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1800,
+    "b_fixed": 7800,
+    "a_unit": 180,
+    "b_unit": 60,
+    "volumes": [
+      10,
+      50,
+      200
+    ]
+  },
+  "break_even": 50,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 3600,
+      "b": 8400
+    },
+    {
+      "volume": 50,
+      "a": 10800,
+      "b": 10800
+    },
+    {
+      "volume": 200,
+      "a": 37800,
+      "b": 19800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 50,
+      "a": 8550,
+      "b": 10050
+    },
+    {
+      "multiplier": 1,
+      "volume": 50,
+      "a": 10800,
+      "b": 10800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 50,
+      "a": 13050,
+      "b": 11550
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "chargeback": {
+    "currency": "USD",
+    "invoice_usd": 1000,
+    "assigned_usd": 750,
+    "known_unmapped_usd": 50,
+    "residual_usd": 250,
+    "unpriced_rows": 1,
+    "unmapped_rows": 1,
+    "status": "review",
+    "tenants": {
+      "tenant-a": 400,
+      "tenant-b": 350
+    },
+    "rows": [
+      {
+        "id": "a-compute",
+        "tenant_id": "tenant-a",
+        "amount_usd": 500
+      },
+      {
+        "id": "a-correction",
+        "tenant_id": "tenant-a",
+        "amount_usd": -100
+      },
+      {
+        "id": "b-compute",
+        "tenant_id": "tenant-b",
+        "amount_usd": 350
+      },
+      {
+        "id": "unmapped-cost",
+        "tenant_id": null,
+        "amount_usd": 50
+      },
+      {
+        "id": "unpriced-usage",
+        "tenant_id": "tenant-b",
+        "amount_usd": null
+      }
+    ]
+  }
+}
