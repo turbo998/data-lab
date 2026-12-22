@@ -1,0 +1,190 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-analytics-scan-capacity-pricing",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1000,
+    "b_fixed": 5000,
+    "a_unit": 5,
+    "b_unit": 1,
+    "volumes": [
+      100,
+      1000,
+      10000
+    ]
+  },
+  "break_even": 1000,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 1500,
+      "b": 5100
+    },
+    {
+      "volume": 1000,
+      "a": 6000,
+      "b": 6000
+    },
+    {
+      "volume": 10000,
+      "a": 51000,
+      "b": 15000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1000,
+      "a": 4750,
+      "b": 5750
+    },
+    {
+      "multiplier": 1,
+      "volume": 1000,
+      "a": 6000,
+      "b": 6000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1000,
+      "a": 7250,
+      "b": 6250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 10000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "pricing_facts": [
+    {
+      "platform": "BigQuery",
+      "meter": "On-demand query analysis",
+      "price": 6.25,
+      "unit": "USD/TiB",
+      "region": "Iowa us-central1 displayed selection",
+      "conditions": "First 1 TiB/month/account free; billing minima and exclusions apply; public USD list observation, not customer quote",
+      "source_id": "P1"
+    },
+    {
+      "platform": "BigQuery",
+      "meter": "Standard capacity default PAYG",
+      "price": 0.04,
+      "unit": "USD/slot-hour",
+      "region": "Iowa us-central1 displayed selection",
+      "conditions": "Allocated capacity-time assumption; default minimum duration versus opt-in Fluid scaling must be distinguished",
+      "source_id": "P1"
+    },
+    {
+      "platform": "Athena",
+      "meter": "Engine v3 scanned data",
+      "price": 5,
+      "unit": "USD/TB",
+      "region": "Official pricing worked example; regional quote not pinned",
+      "conditions": "Only engine v3 per-scan path; not DuckDB Preview or every engine; per-query rounding/minimum and S3/Glue extras",
+      "source_id": "P2"
+    },
+    {
+      "platform": "Athena",
+      "meter": "Engine v3 Capacity Reservation",
+      "price": 0.3,
+      "unit": "USD/DPU-hour",
+      "region": "Official pricing worked example; regional quote not pinned",
+      "conditions": "Example rate, not regional quote; provisioned DPU duration, not query CPU seconds",
+      "source_id": "P2"
+    },
+    {
+      "platform": "Fabric",
+      "meter": "Regional SKU/on-demand meter",
+      "price": null,
+      "unit": "USD/CU-hour",
+      "region": "Not verified",
+      "conditions": "Dynamic public page returned dollar-dash placeholders; exact SKU/region/category meter not quoted",
+      "source_id": "P7"
+    },
+    {
+      "platform": "Databricks",
+      "meter": "SQL SKU/cloud/contract",
+      "price": null,
+      "unit": "USD/DBU plus applicable infrastructure",
+      "region": "Not verified",
+      "conditions": "Serverless/pro/classic and contract differ; no normalized compute conversion",
+      "source_id": "P5"
+    },
+    {
+      "platform": "Snowflake",
+      "meter": "Warehouse credits",
+      "price": null,
+      "unit": "USD/credit",
+      "region": "Not verified",
+      "conditions": "Warehouse credit consumption is not the contracted dollar rate; cloud/region/edition remain unquoted",
+      "source_id": "P6"
+    }
+  ],
+  "priced_examples": [
+    {
+      "name": "BQ hypothetical 101 TiB monthly billed-analysis workload",
+      "usage": 101,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB",
+      "billed_units": 100,
+      "total_usd": 625
+    },
+    {
+      "name": "Athena engine3 hypothetical 100 TB billed scanned workload",
+      "usage": 100,
+      "free_units": 0,
+      "rate": 5,
+      "unit": "TB",
+      "billed_units": 100,
+      "total_usd": 500
+    },
+    {
+      "name": "BQ Standard hypothetical 100 slots x 176 allocated hours",
+      "usage": 17600,
+      "free_units": 0,
+      "rate": 0.04,
+      "unit": "slot-hour",
+      "billed_units": 17600,
+      "total_usd": 704
+    },
+    {
+      "name": "Athena engine3 hypothetical 8 DPU x 176 reserved hours",
+      "usage": 1408,
+      "free_units": 0,
+      "rate": 0.3,
+      "unit": "DPU-hour",
+      "billed_units": 1408,
+      "total_usd": 422.4
+    }
+  ]
+}
