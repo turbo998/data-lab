@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "gaming-retention-cohort-maturity",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 2000,
+    "b_fixed": 6500,
+    "a_unit": 8,
+    "b_unit": 3,
+    "volumes": [
+      100,
+      900,
+      3000
+    ]
+  },
+  "break_even": 900,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 2800,
+      "b": 6800
+    },
+    {
+      "volume": 900,
+      "a": 9200,
+      "b": 9200
+    },
+    {
+      "volume": 3000,
+      "a": 26000,
+      "b": 15500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 900,
+      "a": 7400,
+      "b": 8525
+    },
+    {
+      "multiplier": 1,
+      "volume": 900,
+      "a": 9200,
+      "b": 9200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 900,
+      "a": 11000,
+      "b": 9875
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 900,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 3000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ]
+}
