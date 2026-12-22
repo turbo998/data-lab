@@ -16,6 +16,7 @@
 | [制造需求预测选型 FAQ：预测销量 100，为什么不能直接下单补货 80？](../manufacturing-demand-forecast-planning-boundary-selection-faq.md) | 预测值、名义区间或SQL函数成功，不证明真实需求、客户覆盖率、库存服务水平或采购批准。 |
 | [制造业 ERP 问数选型 FAQ：零复制联邦查询，为什么仍可能挤占生产数据库？](../manufacturing-erp-federation-source-budget-selection-faq.md) | 零复制不是零源负载；源CPU秒不是响应时延；只读拓扑、执行路径、复制与对象引用各有合同。 |
 | [制造库存看板选型 FAQ：昨天库存 1000、今天 100，为什么本期库存不是 1100？](../manufacturing-inventory-snapshot-semiadditive-selection-faq.md) | 库存余额不能跨日期直接求和；原生窗口、最后非空或gap fill都不能证明期末快照完整或业务批准补值。 |
+| [制造伙伴数据共享选型 FAQ：零复制、只读和撤权，为什么不等于控制对方全部下游数据？](../manufacturing-partner-sharing-recipient-governance-selection-faq.md) | 只读不是不可派生；源撤权不是全副本处置证明；零复制/权限传播必须限定到平台、路径与地域。 |
 | [支付反欺诈架构选型 FAQ：流处理 exactly-once，为什么仍不能保证只发出一次业务动作？](../payments-fraud-stream-replay-decisions-selection-faq.md) | Exactly-once状态、投递去重、分析lag和业务副作用是不同合同；历史回放不拥有再次执行支付/冻结/通知的权限。 |
 | [医药商业渠道选型 FAQ：收到追溯事件，为何还不能说药品已售出、已回款或已合规？](../pharma-channel-trace-commercial-contracts-selection-faq.md) | 标准事件、readonly share或schema校验通过不证明销量、收入、回款、患者使用或法规合规；更正和导出副本要有独立合同。 |
 | [零售经营问数选型 FAQ：2 笔各 100 美元订单，关联促销后为何变成 300 美元？](../retail-order-grain-fanout-selection-faq.md) | 关联成功、查询可编译、键声明或Ontology关系都不证明金额正确；重叠campaign成员金额不能直接相加。 |

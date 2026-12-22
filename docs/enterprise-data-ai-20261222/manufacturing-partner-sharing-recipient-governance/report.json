@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-partner-sharing-recipient-governance",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 6000,
+    "b_fixed": 1000,
+    "a_unit": 20,
+    "b_unit": 120,
+    "volumes": [
+      10,
+      50,
+      250
+    ]
+  },
+  "break_even": 50,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 6200,
+      "b": 2200
+    },
+    {
+      "volume": 50,
+      "a": 7000,
+      "b": 7000
+    },
+    {
+      "volume": 250,
+      "a": 11000,
+      "b": 31000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 50,
+      "a": 6750,
+      "b": 5500
+    },
+    {
+      "multiplier": 1,
+      "volume": 50,
+      "a": 7000,
+      "b": 7000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 50,
+      "a": 7250,
+      "b": 8500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 250,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+  ]
+}
