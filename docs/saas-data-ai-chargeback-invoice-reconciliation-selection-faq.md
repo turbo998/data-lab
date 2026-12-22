@@ -20,7 +20,7 @@
 
 ### Q2: Databricks不是只有usage乘list price，为什么仍须谨慎？
 
-当前有system.billing.cost Beta，提供list/effective cost与add-on；related_usage_record_id连接usage.record_id，一条usage可有多条cost，直接join后再sum usage_quantity会重复量。[P3][P4] 按各自原生粒度分别汇总，保留RETRACTION/RESTATEMENT与正负金额，不只取ORIGINAL、不取ABS。价格修正也可能没有对应usage修正，不能要求二者更正一一出现。Azure usage和reseller的list-only记录effective_cost可为NULL；若需要list估算须显式换口径/标签，不能COALESCE后宣称实际账单。本文未启用Beta或读取企业合同。
+当前有system.billing.cost Beta，提供list/effective cost与add-on；related_usage_record_id连接usage.record_id，一条usage可有多条cost，直接join后再sum usage_quantity会重复量。[P3][P4] 按各自原生粒度分别汇总，保留RETRACTION/RESTATEMENT与正负金额，不只取ORIGINAL、不取ABS。价格修正也可能没有对应usage修正，不能要求二者更正一一出现。Azure usage和reseller的list-only记录effective_cost可为NULL；若需要list估算须显式换口径/标签，不能COALESCE后宣称实际账单。该表明确不含credits、support、commitment amortization、税费等发票级调整，因此effective合计也不等于发票；合成-100只示范有符号更正，不声称此表含退款。本文未启用Beta或读取企业合同。
 
 ### Q3: BigQuery查询项目显示0，是否说明租户免费？
 
@@ -123,7 +123,7 @@ synthetic USD/月；N活跃分账租户，固定同scope、币种、价格依据
 
 合成分账实施预算交点: **50** active chargeback tenants/month. 50租户只对应显式预算线；不是vendor费率、真实发票金额或必然自动化阈值。
 
-本地有符号整数分样本含退款/未映射/未定价，结果必须review；无原生计费解析、合同/税费验证、账户查询、Preview启用或客户收费。BigQuery JOBS仅官方检索，P5相关全文已核。
+本地有符号整数分样本含更正/未映射/未定价，结果必须review；无原生计费解析、合同/税费验证、账户查询、Preview启用或客户收费。BigQuery JOBS仅官方检索，P5相关全文已核。
 
 ### Local synthetic reconciliation / 本地合成对账
 
@@ -163,7 +163,7 @@ synthetic USD/月；N活跃分账租户，固定同scope、币种、价格依据
 - **[P1] [Fabric capacity metrics app](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app)** — The default 3.0 report and redesigned Preview report differ. Capacity/operation metrics, including distinct on-demand/AI categories, are not automatically a customer-dollar invoice or a complete billing-period ledger. No app or billing data was accessed.; accessed 2026-12-23.
 - **[P2] [Snowflake QUERY_ATTRIBUTION_HISTORY](https://docs.snowflake.com/en/sql-reference/account-usage/query_attribution_history)** — Query compute attribution excludes idle warehouse time and other service/storage/transfer/AI costs; query acceleration is separate. This view does not cover Adaptive Warehouse jobs: the documented QUERY_METERING_HISTORY path must be considered instead. Field-specific null semantics and freshness matter.; accessed 2026-12-23.
 - **[P3] [Databricks billable usage system table](https://docs.databricks.com/aws/en/admin/system-tables/billing)** — Usage has units, SKU, available metadata/tags and ORIGINAL/RETRACTION/RESTATEMENT records. Preserve corrections and qualify populated fields rather than assuming every principal/job supplies a customer tenant.; accessed 2026-12-23.
-- **[P4] [Databricks billing cost system table Beta](https://docs.databricks.com/aws/en/admin/system-tables/cost)** — Beta cost table includes list/effective costs and add-on rows; join related_usage_record_id to usage.record_id with one-to-many awareness. Corrections can reprice cost without a matching usage correction. Azure usage/reseller list-only records can have null effective_cost: not zero or verified invoice cost. No Preview was enabled.; accessed 2026-12-23.
+- **[P4] [Databricks billing cost system table Beta](https://docs.databricks.com/aws/en/admin/system-tables/cost)** — Beta cost table includes list/effective costs and add-on rows; join related_usage_record_id to usage.record_id with one-to-many awareness. Corrections can reprice cost without a matching usage correction. Azure usage/reseller list-only records can have null effective_cost. It excludes credits, support, commitment amortization, taxes and other invoice adjustments, so totals do not match an invoice. No Preview was enabled.; accessed 2026-12-23.
 - **[P5] [BigQuery reservation monitoring and billed attribution Preview](https://docs.cloud.google.com/bigquery/docs/reservations-monitoring)** — Default informational Analysis Slots Attribution is non-chargeable while compute is billed centrally. Opt-in billed cost attribution is Preview with same-billing-account and allocation rules; unused capacity can remain with administration, storage remains with dataset projects. Full relevant sections were retrieved; nothing enabled.; accessed 2026-12-23.
 - **[P6] [Amazon Redshift SYS_SERVERLESS_USAGE](https://docs.aws.amazon.com/redshift/latest/dg/SYS_SERVERLESS_USAGE.html)** — Serverless scope only. compute_seconds and charged_seconds differ; charged values are finalized after transactions and can be zero while work is still active. Query/runtime observations are not complete invoices.; accessed 2026-12-23.
 - **[P7] [AWS Data Exports overview](https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html)** — CUR 2.0 is a detailed billing-export option, distinct from legacy CUR and other supported export formats. No billing export, account access or customer cost data was created or retrieved.; accessed 2026-12-23.

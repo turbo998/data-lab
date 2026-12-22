@@ -32,6 +32,7 @@
 | [零售实时推荐选型 FAQ：特征读取很快，为什么仍可能用到过期或当时未知的数据？](../retail-recommendation-feature-time-serving-selection-faq.md) | 快速读取不是新鲜数据；事件时间不是可用时间；历史存储不是完整PIT语义；推荐分数不是交易/授权批准。 |
 | [零售历史口径选型 FAQ：门店改属大区，过去的销售额要跟着搬吗？](../retail-territory-history-bitemporal-selection-faq.md) | 存储快照、最新SCD行或最近ASOF匹配，都不自动证明业务生效、当时已知、语义版本和当前权限同时正确。 |
 | [SaaS 客户分析选型 FAQ：同叫 serverless，为何一个按扫描量、另一个按活跃计算时间付费？](../saas-analytics-scan-capacity-pricing-selection-faq.md) | Serverless不是计费单位；低单价、预算线交点、暂停成功或spend limit都不能证明满足用户SLO或硬账单封顶。 |
+| [SaaS Data+AI 分账 FAQ：查询能归因，为什么仍对不上发票、也不能直接向租户收费？](../saas-data-ai-chargeback-invoice-reconciliation-selection-faq.md) | 用量不是美元；query归因不是全量发票；项目不是应用租户；残差不自动等于idle；客户收费另需合同授权。 |
 | [SaaS 嵌入式分析选型 FAQ：客户数据互不可见，为什么仍会被别人的大查询拖慢？](../saas-embedded-analytics-workload-isolation-selection-faq.md) | 数据隔离不是计算预约；query tag不是授权；autoscale上限不是每租户SLA；排队/拒绝不等于金额零。 |
 
 ## Reproduce / 本地复现
