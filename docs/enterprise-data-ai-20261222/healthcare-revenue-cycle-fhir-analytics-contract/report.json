@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "healthcare-revenue-cycle-fhir-analytics-contract",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 2500,
+    "b_fixed": 9500,
+    "a_unit": 90,
+    "b_unit": 20,
+    "volumes": [
+      10,
+      100,
+      500
+    ]
+  },
+  "break_even": 100,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 3400,
+      "b": 9700
+    },
+    {
+      "volume": 100,
+      "a": 11500,
+      "b": 11500
+    },
+    {
+      "volume": 500,
+      "a": 47500,
+      "b": 19500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 100,
+      "a": 9250,
+      "b": 11000
+    },
+    {
+      "multiplier": 1,
+      "volume": 100,
+      "a": 11500,
+      "b": 11500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 100,
+      "a": 13750,
+      "b": 12000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+  ]
+}

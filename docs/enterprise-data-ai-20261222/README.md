@@ -11,6 +11,7 @@
 | [金融经营问数选型 FAQ：把欧元金额显示成美元，为什么不等于完成换汇？](../finance-fx-rate-grain-reporting-policy-selection-faq.md) | 符号不是汇率；完整算术不是会计批准；显式key练习不推断日期/政策；未知金额或汇率不变成零。 |
 | [金融投研混合 RAG 选型 FAQ：撤销文档权限后，旧摘要、引用和指标还能继续展示吗？](../financial-research-retrieval-revocation-selection-faq.md) | 应用能访问索引、引用存在或源SQL已授权，都不证明文档片段、旧摘要、缓存和导出产物当前可向该用户展示。 |
 | [游戏与 SaaS 留存选型 FAQ：D7 还没到，为什么不能把留存率写成 0%？](../gaming-retention-cohort-maturity-selection-faq.md) | 未观察完整不是0；跨日边界不是满24小时；滚动活跃、固定群组留存和收入留存不能共用一个模糊指标。 |
+| [医疗收入周期分析选型 FAQ：FHIR 导出成功，为什么不等于已到账或经营分析已就绪？](../healthcare-revenue-cycle-fhir-analytics-contract-selection-faq.md) | FHIR交换成功不是到账、指标完整或合规批准；JSON解析不是FHIR CDC；来源参数与交付生命周期不能跨平台套用。 |
 | [保险单据 Data+AI 选型 FAQ：表格识别成功，为什么 800、80、880 不能直接相加赔付？](../insurance-document-table-evidence-selection-faq.md) | 解析完成、坐标存在、confidence高或表格JSON合法，都不证明金额、承保责任、真实单据、权限或理赔批准正确。 |
 | [制造库存 CDC 选型 FAQ：加一列为何要重灌，复制绿灯为何不等于库存可用？](../manufacturing-cdc-schema-reseed-selection-faq.md) | CDC在跑、DDL能识别或快照结束，都不证明目标历史值完整、源权限继承或库存承诺可执行。 |
 | [制造需求预测选型 FAQ：预测销量 100，为什么不能直接下单补货 80？](../manufacturing-demand-forecast-planning-boundary-selection-faq.md) | 预测值、名义区间或SQL函数成功，不证明真实需求、客户覆盖率、库存服务水平或采购批准。 |
