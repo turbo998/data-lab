@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-hybrid-retrieval-filter-budget",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 2000,
+    "b_fixed": 8000,
+    "a_unit": 35,
+    "b_unit": 5,
+    "volumes": [
+      20,
+      200,
+      1000
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 2700,
+      "b": 8100
+    },
+    {
+      "volume": 200,
+      "a": 9000,
+      "b": 9000
+    },
+    {
+      "volume": 1000,
+      "a": 37000,
+      "b": 13000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 7250,
+      "b": 8750
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 9000,
+      "b": 9000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 10750,
+      "b": 9250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+  ]
+}
