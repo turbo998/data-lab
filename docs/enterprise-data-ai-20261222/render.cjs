@@ -71,6 +71,14 @@ updateSourceBudget();
     fs.writeFileSync(file, html);
     seal.files[filename] = crypto.createHash('sha256').update(html).digest('hex');
   }
+  const evidence = fs.readFileSync(path.join(out, 'source-budget-evidence.json'));
+  const reportPath = path.join(out, 'report.json');
+  const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+  report.source_budget_model = JSON.parse(evidence.toString('utf8'));
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
+  for (const filename of ['report.json', 'source-budget-evidence.json']) {
+    seal.files[filename] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, filename))).digest('hex');
+  }
   fs.writeFileSync(sealPath, JSON.stringify(seal, null, 2) + '\n');
 }
 
