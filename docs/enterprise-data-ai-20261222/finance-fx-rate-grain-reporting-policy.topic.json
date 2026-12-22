@@ -1,0 +1,159 @@
+{
+  "slug": "finance-fx-rate-grain-reporting-policy",
+  "verified_on": "2026-12-23",
+  "cost": {"a_fixed": 1500, "b_fixed": 7500, "a_unit": 30, "b_unit": 10, "volumes": [30, 300, 1500]},
+  "fx_examples": [
+    {"label": "explicit_daily_assignment", "input": {"target_currency": "USD", "rows": [
+      {"id": "posting-1", "currency": "EUR", "amount_minor": "10000", "rate_key": "2026-03-01-v1"},
+      {"id": "posting-2", "currency": "EUR", "amount_minor": "10000", "rate_key": "2026-03-31-v1"}
+    ], "rates": [
+      {"key": "2026-03-01-v1", "from_currency": "EUR", "to_currency": "USD", "quote_scaled_10000": "11000"},
+      {"key": "2026-03-31-v1", "from_currency": "EUR", "to_currency": "USD", "quote_scaled_10000": "12000"}
+    ]}},
+    {"label": "uniform_closing_assignment_what_if", "input": {"target_currency": "USD", "rows": [
+      {"id": "posting-1", "currency": "EUR", "amount_minor": "10000", "rate_key": "2026-03-31-v1"},
+      {"id": "posting-2", "currency": "EUR", "amount_minor": "10000", "rate_key": "2026-03-31-v1"}
+    ], "rates": [
+      {"key": "2026-03-31-v1", "from_currency": "EUR", "to_currency": "USD", "quote_scaled_10000": "12000"}
+    ]}},
+    {"label": "explicit_line_rounding", "input": {"target_currency": "USD", "rows": [
+      {"id": "a", "currency": "EUR", "amount_minor": "1", "rate_key": "rounding-example"},
+      {"id": "b", "currency": "EUR", "amount_minor": "1", "rate_key": "rounding-example"}
+    ], "rates": [
+      {"key": "rounding-example", "from_currency": "EUR", "to_currency": "USD", "quote_scaled_10000": "15000"}
+    ]}},
+    {"label": "aggregate_first_rounding_what_if", "input": {"target_currency": "USD", "rows": [
+      {"id": "combined", "currency": "EUR", "amount_minor": "2", "rate_key": "rounding-example"}
+    ], "rates": [
+      {"key": "rounding-example", "from_currency": "EUR", "to_currency": "USD", "quote_scaled_10000": "15000"}
+    ]}}
+  ],
+  "sources": [
+    {"id": "P1", "title": "Power BI dynamic format strings and separate conversion measures", "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings", "note": "Formatting preserves numeric measure type; the example separately creates exchange-rate and converted-amount measures. Sample yearly averages/defaults are not a universal accounting policy."},
+    {"id": "P2", "title": "ISSELECTEDMEASURE for calculation-item scope", "url": "https://learn.microsoft.com/en-us/dax/isselectedmeasure-function-dax", "note": "Calculation items can check explicit measure membership. It is not a general RLS policy or automatically approved currency-conversion rule."},
+    {"id": "P3", "title": "Unity Catalog metric views", "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views", "note": "Current docs centralize measures, dimensions, joins, parameters and materialization, with separate agent metadata. Relationship/user-join features have their own Beta labels; no automatic FX-rate service is established here."},
+    {"id": "P4", "title": "Snowflake semantic views", "url": "https://docs.snowflake.com/en/user-guide/views-semantic/overview", "note": "Facts, metrics, dimensions and relationships define business meaning; Cortex integrations consume definitions. Semantic metadata is not an authoritative FX feed or accounting approval."},
+    {"id": "P5", "title": "Looker value_format_name", "url": "https://docs.cloud.google.com/looker/docs/reference/param-field-value-format-name", "note": "Explicitly display-only; does not change database values. Default number rounding on measures occurs after aggregation, which is not the same as a chosen line-level financial rounding policy."},
+    {"id": "P6", "title": "QuickSight currency display format API", "url": "https://docs.aws.amazon.com/quicksight/latest/APIReference/API_CurrencyDisplayFormatConfiguration.html", "note": "Symbol, scale, separators and decimal-place settings describe display configuration. This API is not evidence that an FX provider, date-selection rule or converted financial fact has been supplied."}
+  ],
+  "zh": {
+    "title": "金融经营问数选型 FAQ：把欧元金额显示成美元，为什么不等于完成换汇？",
+    "disclaimer": "合成汇率、金额与预算；非真实行情、会计准则意见、财务报送、分录过账或云模型benchmark。",
+    "summary": [
+      "**先锁金额的单位与口径**：原币金额、报告币金额、恒定汇率分析是不同指标；日期、方向、批准版本、舍入粒度由Finance owner明确。",
+      "**选A：灵活低频多币种探索**，在受治理语义层按获准粒度查汇率并计算；选B：月结/高频复用与可复核版本，物化带rate/policy revision的转换事实。",
+      "**格式不是换汇**：Power BI动态格式、Looker value_format_name、QuickSight currency display处理展示；实际换算仍需数值表达式和汇率数据。[P1][P5][P6]",
+      "**先匹配再汇总**：合成两笔EUR100，分别用USD/EUR=1.10和1.20得USD230；全部用1.20得240。哪种适合某报表由获准政策决定，不靠Agent猜。",
+      "**缺汇率不是1也不是0**：重复、多候选、币种方向错误和未知目标都要显式阻断/标记，不丢行后给一个漂亮总额。",
+      "**五平台是执行与治理底座**：Fabric/Power BI、Databricks、Snowflake、BigQuery+Looker、AWS分析+QuickSight都仍需同一业务汇率合同与端到端验收。"
+    ],
+    "qa": [
+      ["美元符号为什么不能证明数字已换算？", "格式控制显示，数值表达式决定金额。Power BI文档先单独建立Exchange Rate与Converted Sales Amount，再设置动态格式；FORMAT还会把结果转为字符串，而动态格式保留数值类型。[P1] Looker明确value_format_name不改变数据库值；QuickSight该API只有symbol/scale/小数/分隔等显示配置。[P5][P6] 金融集团问“美元收入”时，答案要含报告币、汇率政策、日期与版本，不能只把EUR100的前缀换成USD。也不据此声称这些产品整体没有换算实现能力。"],
+      ["应该在语义层换，还是入湖仓时先物化？", "A适合获准目标币种/时间口径变化频繁、低频探索且团队能管理语义模型的场景；每次执行要保持正确rate join、粒度和权限。B适合固定发布口径、多工具复用、审阅月结版本，把原币、转换金额、rate key、policy revision和重算generation一起保存。两条都需原始事实、获准汇率与对账；物化不自动等于已获财务签字，语义层也不自动等于无法复核。比较前先规定同一报告范围、可见水位、修订/重开与审阅证据。"],
+      ["日汇率、期末汇率、平均汇率与恒定汇率如何进模型？", "把rate type、quote direction、有效日期/期间、实体、目标币与批准版本作为显式合同；日历月和财务期间也须区分。本轮假设两笔EUR100分别选1.10与1.20，显式分配得USD230；统一分配1.20得240。反例说明政策改变会改变值，不规定收入/余额在所有法域应采用哪种汇率。恒定汇率分析应单列指标与固定基期规则，不伪装成实际账面数。会计/监管要求由Finance/合规专业人员批准，本研究不提供会计意见。"],
+      ["钱只有两位小数，为什么总计还是差一分？", "舍入阶段也是口径。合成两条原币1分、rate=1.5，逐行按half-away-from-zero得到2+2=4目标分；先合并为2分再换算得3分。两种算术都可复现，但不能混用后把差异归咎云平台。Looker默认measure格式在聚合后舍入，不代表它执行了Finance批准的逐行舍入。[P5] 本地练习只支持明确的相同两位minor scale、四位scaled正向汇率与逐行半远离零；不推广到任意币种小数位、三角汇兑或生产会计精度。"],
+      ["缺汇率、反向报价、重复候选和退款怎么处理？", "保留未定价行及原因，完整总额为null/blocked而非把缺失当1、0或内连接丢掉。重复key即使值相同也不任取第一条；反向USD/EUR不能未经政策自动倒数；退款保留负号。本地translateAssignedRates用整数minor与scaled quote做显式key算术，测试覆盖这些边界；它不解析key中的日期，不验证市场源、批准状态或政策合法性。真正的生产管线还要验证日期匹配、发布版本、精度与财政日历，不能拿此练习当会计或汇率服务。"],
+      ["Data Agent与五个平台各负责什么？", "语义层统一金额定义与适用对象，Agent选择已治理指标而非自行生成隐含FX假设。Power BI calculation items可按ISSELECTEDMEASURE限定指标，不把汇率套到人数/比例。[P2] Databricks metric views集中measures/dimensions/joins与当前参数/物化能力，Snowflake semantic views区分facts/metrics/dimensions；两者都不凭此自动得到权威汇率。[P3][P4] BigQuery+Looker把SQL数值与展示格式分开，AWS SQL/转换事实与QuickSight展示同理。[P5][P6] 任一native FX/data-agent细节未核实时保留待核，不强凑功能等价。"],
+      ["怎样算TCO和验收，才不是只比较一个DAX函数？", "在同一事实范围、获准政策、新鲜度、重算/关账版本与查询组合下，N百万同scope转换处理行/月；合成A=1500+30N、B=7500+10N在300相交。它不是SKU价格或性能阈值。真实成本计汇率供数许可/摄取、模型开发、查询计算、物化存储/刷新、修订回算、权限、对账和审阅运维。PoC测试目标币多选/空白、缺率、多候选、方向、负数、舍入、期间边界、政策修订、已发布快照重现与Agent返回单位。单元测试与封存summary.json只证明本地显式算术，不是五平台实测或财务签字。"]
+    ],
+    "architecture_note": "原币事实与获准汇率先按政策/日期/方向/版本匹配；查询时语义换算或物化转换事实共享同一合同，展示格式最后应用，Agent展示政策与水位。",
+    "diagram_title": "金融FX问数：数值、政策、版本与格式分开",
+    "flow": ["账务事实 / Original amount currency and period", "汇率合同 / Approved type direction date revision", "匹配验证 / Exactly one eligible quote or blocked", "转换产品 / Governed semantic or materialized facts", "展示与问数 / Numeric value plus unit and policy", "财务审核 / Separate signoff and posting authority"],
+    "boundary": "符号不是汇率；完整算术不是会计批准；显式key练习不推断日期/政策；未知金额或汇率不变成零。",
+    "decision": "flowchart TD\n A[金融多币种经营问数] --> B[Finance批准币种/日期/方向/舍入/版本]\n B --> C{灵活低频且可管理语义模型?}\n C -->|是| D[获准粒度的查询时换算]\n C -->|固定发布/高频复用| E[物化转换事实与rate/policy revision]\n D --> F[验证单一rate匹配与数值类型]\n E --> G[验证刷新/修订/快照重现]\n F --> H{缺率/歧义/未知目标?}\n G --> H\n H -->|是| I[显式阻断完整总额并保留原因]\n H -->|否| J[发布带单位/政策/版本的获准指标]\n J --> K[格式最后应用; 财务签字另行完成]",
+    "architecture": "flowchart LR\n L[Original-currency ledger facts] --> V[Policy and rate coverage checks]\n R[Approved FX date/direction/revision] --> V\n P[Finance policy calendar and rounding] --> V\n V --> S[Governed query-time semantic conversion]\n V --> M[Versioned materialized converted facts]\n S --> N[Numeric amount unit policy and watermark]\n M --> N\n N --> F[Display format only]\n F --> A[Authorized BI/Data Agent]\n V --> X[Missing/ambiguous rates block total]\n A --> O[Separate review and posting authority]",
+    "sequence": "sequenceDiagram\n participant U as Finance analyst\n participant A as Governed analytical agent\n participant M as Metric product\n participant R as Rate policy service\n U->>A: Revenue in target currency and policy period\n A->>M: Approved metric with explicit target/revision\n M->>R: Match date/type/direction/approved revision\n alt Missing or ambiguous quote\n R-->>M: Explicit coverage issue\n M-->>A: No complete total; preserve affected rows\n else Qualified quote set\n R-->>M: Exactly matched quotes and policy evidence\n M->>M: Convert at approved grain and round by policy\n M-->>A: Numeric result plus unit/revision/watermark\n end\n A-->>U: Bounded answer; display format after calculation\n Note over A,R: Architecture only, not a financial approval or production FX service",
+    "headers": ["平台路径", "适用画像", "指标与换算边界", "工程与治理", "TCO/验收"],
+    "matrix": [
+      ["Fabric/Power BI [P1][P2]", "既有语义模型与多币种经营报表", "数值measure与动态format分开；限定calculation item指标", "rate/date/方向/政策与上下文；不把缺率变1", "模型/容量/供数/回算/对账；无原生时延结论"],
+      ["Databricks [P3]", "Lakehouse统一指标与多消费工具", "metric view定义measures/joins；参数/物化各有合同", "rate key/维度/修订；新特性按实际状态与runtime核", "pipeline/SQL/存储/治理；汇率源另行提供"],
+      ["Snowflake [P4]", "仓内语义指标与Cortex消费", "facts/metrics/dimensions不自动提供FX政策", "表达式、rate join、授权与发布revision", "warehouse/存储/重算/审阅；不推断自动FX功能"],
+      ["BigQuery+Looker [P5]", "SQL转换事实与LookML治理", "value_format_name仅显示，不改变底层值", "SQL换算/粒度、格式聚合舍入与政策分别验", "SQL扫描/物化/BI开发/供数与重算；非只比符号"],
+      ["AWS+QuickSight [P6]", "AWS数据层与经营分析展示", "currency display API是symbol/scale/decimal配置", "转换事实/计算与数据源合同独立于展示", "SQL/刷新/存储/BI/对账；未核原生功能不冒称缺失"]
+    ],
+    "matrix_note": "比较指标执行/治理分工，不声称任何semantic object自带权威汇率、会计准则合规或自动财务签字。",
+    "cost_note": "synthetic USD/月；N百万同scope转换处理行，固定查询组合/政策/回算与新鲜度。A查询时语义换算，B物化发布；真实供数许可、刷新与审阅成本均需报价。",
+    "volume_label": "百万合格转换处理行/月", "volume_unit": "million matched conversion rows/month",
+    "crossover_label": "合成处理预算交点", "crossover_note": "300百万行/月仅为固定假设预算交点；不代表DAX/SQL吞吐、平台容量限制或会计口径优劣。",
+    "acceptance": "封存合成23000/24000目标minor与4/3舍入反例；无真实FX行情、财务系统、会计政策批准、五云执行或模型benchmark。",
+    "checklist": ["Finance明确原币/报告币/恒定汇率指标", "锁定quote方向、rate type、期间/日历与批准版本", "按获准粒度转换并声明舍入规则", "缺率/重复/方向错保持显式，完整总额不丢行", "负数/退款和政策修订可重现", "金额保持数值，格式不执行换算", "语义规则限定金额类指标且权限一致", "PoC覆盖目标多选/空白、期间、修订、回算与签字边界"],
+    "radar": "当前Databricks指标文档已重定向到Unity Catalog semantics命名空间，列出参数、物化与agent metadata，同时relationships/user joins另标Beta。Snowflake当前semantic view文档区分facts/metrics/dimensions及Cortex消费。它们加强指标治理的接口，但没有在本轮证据中提供自动FX供数/会计批准；不能把当前目录更新说成今日FX新品。[P3][P4]",
+    "review_note": "金融多币种经营指标的架构与合成算术研究；不是会计/投资意见、真实报价、FX服务或账务系统。",
+    "workbench_title": "比较同政策/版本/新鲜度的语义换算与物化预算",
+    "priority_label": "优先确认的金额合同",
+    "priorities": ["数值与格式分离", "汇率粒度与版本", "缺率/歧义处理", "舍入与关账重现"],
+    "rules": ["币种符号只影响展示；实际转换是获准数值表达式加汇率。", "币种/方向/日期/rate type/policy revision是显式合同。", "缺率不等于1或0，多候选不任取第一条；阻断完整总额。", "先确认转换与舍入粒度，再谈重算/快照和Finance签字。"],
+    "rule_note": "只展示架构规则与合成预算，不拉行情、连接财务库、过账或给出会计意见。",
+    "invalid": "请输入有限非负数；未知费率或缺测不是零。", "no_crossover": "无非负交点",
+    "matrix_title": "五平台按数值、语义、物化与展示职责比较",
+    "acceptance_title": "rate覆盖、单位、舍入、修订与签字分开验收",
+    "radar_title": "当前语义层接口不等于权威汇率或政策自动化",
+    "card_titles": ["把欧元符号改美元，不会自动换算金额", "两笔EUR100分配1.10/1.20得USD230，统一1.20得240", "五平台都要显式汇率与金额口径合同", "原币、rate匹配、数值换算与展示格式分层", "合成预算在3亿转换行相交，不是性能阈值", "没有真实行情与云执行，就没有FX或P95对测", "选可复核的金额产品，不让Agent猜政策"],
+    "card_headers": ["SCENARIO", "QUESTION/TASK", "DESIGN ANSWER", "ACTION"],
+    "card_cases": [["USD format", "Converted amount?", "✕ Display only", "Calculate"], ["Missing quote", "Use one?", "✕ Unknown rate", "Block"], ["Duplicate rate", "Pick first?", "✕ Ambiguous", "Review"], ["Refund", "Drop negative?", "✕ Keep sign", "Reconcile"], ["Round stage", "Always same total?", "✕ Policy matters", "Version"]],
+    "card_failure": "✕ 是语义/算术反例，不是平台错误率；230/240与4/3来自封存合成summary，不代表实际财务数字。",
+    "sensitivity_note": "只扰动合成每百万行预算0.75/1/1.25；不伪造汇率行情、会计正确率、Agent准确率或latency。",
+    "good": ["金融集团多币种经营问数", "语义换算与物化转换事实的选型", "rate覆盖、政策版本与舍入的PoC"],
+    "bad": ["只换币种格式就称已换汇", "缺率默认为1或跨币种裸求和", "用本地练习替代会计政策或财务签字"]
+  },
+  "en": {
+    "title": "Financial analytics FAQ: why is displaying euros as dollars not a currency conversion?",
+    "disclaimer": "Synthetic FX, amounts and budgets; not market quotes, accounting advice, regulatory reporting, ledger posting or a cloud/model benchmark.",
+    "summary": [
+      "**Define amount units and policy first**: original currency, reporting currency and constant-currency analysis are distinct metrics with Finance-approved dates, direction, revisions and rounding grain.",
+      "**Choose A for flexible occasional exploration**: governed query-time rate matching/conversion. Choose B for reviewed closes or repeated use: materialized converted facts with rate/policy revisions.",
+      "**Formatting is not conversion**: Power BI dynamic formats, Looker value_format_name and QuickSight currency display configure presentation; values still need expressions and rates. [P1][P5][P6]",
+      "**Match before aggregating**: synthetic EUR100 at 1.10 plus EUR100 at 1.20 gives USD230; assigning 1.20 to both gives 240. Finance, not an agent, selects the applicable policy.",
+      "**Missing rates are neither one nor zero**: duplicates, wrong direction and unknown targets require explicit issues, not dropped rows and a plausible total.",
+      "**Five platforms provide execution/governance**, not automatic authoritative rates or financial signoff."
+    ],
+    "qa": [
+      ["Why does a dollar sign not prove conversion?", "Display formats and numeric expressions are separate. Microsoft's example creates Exchange Rate and Converted Sales Amount before applying dynamic formatting; FORMAT returns text, while dynamic formats preserve numeric types. [P1] Looker explicitly says value_format_name does not change database values. QuickSight's cited API configures symbols/scales/decimals/separators. [P5][P6] An answer needs target units, policy, dates and revision, not a new prefix on EUR100. This does not claim that these products cannot implement conversion."],
+      ["Should conversion happen in semantics or be materialized?", "A suits approved targets/policies that change often, occasional exploration and teams managing semantic models. Every execution must preserve qualified joins, grain and permissions. B suits fixed publication policies, cross-tool reuse and reviewed close versions; retain original/converted amounts, rate keys, policy revisions and recomputation generations. Both need authoritative facts, approved rates and reconciliation. Materialization is not Finance signoff, and query-time semantics is not inherently unreproducible."],
+      ["How do daily, closing, average and constant-currency policies enter the model?", "Explicitly model rate type, quote direction, effective dates/periods, entity, target and approved revision; fiscal periods differ from calendar labels. Our two synthetic EUR100 facts produce USD230 with assigned 1.10/1.20 rates or 240 when both use 1.20. That demonstrates policy sensitivity, not which rate every jurisdiction requires for revenue or balances. Constant-currency analysis needs a separate named metric and frozen base-period rule, not presentation as actual booked amounts. Finance/compliance professionals approve applicable policies; this study is not accounting advice."],
+      ["Why can totals differ despite two displayed decimals?", "Rounding stage is part of the contract. Two synthetic one-minor-unit facts at 1.5 round individually half-away-from-zero to 2+2=4 target minor units; converting their combined two units rounds to 3. Both arithmetic paths are reproducible but cannot be mixed without policy. Looker's display rounding after measure aggregation is not approved line-level financial rounding. [P5] Our local exercise deliberately supports equal two-decimal minor scales, four-place scaled forward quotes and per-line rounding only, not arbitrary currency scales, triangulation or production accounting precision."],
+      ["How should missing, reversed, duplicate rates and refunds behave?", "Retain unpriced rows/reasons and block a complete total, never silently assume one/zero or drop rows through an inner join. Duplicate keys remain ambiguous even when amounts match; never silently invert quote direction; preserve refunds. translateAssignedRates performs integer arithmetic on explicitly assigned keys. It does not interpret dates inside keys, verify market providers/approvals or decide policy legality. Production must separately validate dates, approved revisions, precision and fiscal calendars; this is not an accounting or FX service."],
+      ["What do the agent and five platforms own?", "Agents select governed metrics rather than invent implicit FX assumptions. Power BI calculation items can use ISSELECTEDMEASURE to scope transformations, avoiding headcounts/ratios. [P2] Databricks metric views centralize measures/dimensions/joins and documented parameters/materialization; Snowflake separates facts/metrics/dimensions. Neither supplies authoritative rates by implication. [P3][P4] BigQuery+Looker separates SQL values from formatting, as AWS transformation/SQL layers do from QuickSight display. [P5][P6] Unverified native FX or agent details remain unverified, not equivalent or nonexistent."],
+      ["How should TCO and acceptance be compared?", "Match facts, approved policies, freshness, recomputation/close versions and query mix. N million conversion rows/month gives synthetic A=1500+30N and B=7500+10N, crossing at 300, not an SKU quote or capacity threshold. Include rate-feed licensing/ingestion, model development, queries, materialization/storage/refresh, corrections, permissions, reconciliation and review operations. Test missing/multiple targets, gaps, ambiguous/reversed rates, signed facts, rounding, fiscal boundaries, policy changes, snapshot reproduction and agent units. Unit tests/sealed summary.json prove assigned local arithmetic only, not five-cloud execution or Finance approval."]
+    ],
+    "architecture_note": "Match original facts with approved rate type/date/direction/revision. Query-time and materialized paths share a contract, formatting is last, and agents expose policy and watermarks.",
+    "diagram_title": "Financial FX: values, policies, revisions and formatting",
+    "flow": ["Ledger facts / Original amount currency period", "Rate contract / Approved type direction date revision", "Coverage / Exactly one eligible quote or blocked", "Converted product / Semantics or materialized facts", "BI Agent / Numeric value units policy", "Finance review / Separate signoff and posting"],
+    "boundary": "Symbols are not rates; complete arithmetic is not accounting approval; assigned keys do not validate dates/policies; unknowns never become zero.",
+    "decision": "flowchart TD\n A[Multi-currency financial analytics] --> B[Finance approves units dates direction rounding revision]\n B --> C{Flexible occasional governed exploration?}\n C -->|Yes| D[Query-time conversion at approved grain]\n C -->|Fixed publications or frequent reuse| E[Materialized facts with rate/policy revision]\n D --> F[Validate unique rate coverage and numeric types]\n E --> G[Validate refresh corrections snapshot reproduction]\n F --> H{Missing ambiguous or unknown target?}\n G --> H\n H -->|Yes| I[Block complete total and retain reasons]\n H -->|No| J[Publish qualified metric with units/policy/revision]\n J --> K[Apply display format last; separate Finance approval]",
+    "architecture": "flowchart LR\n L[Original-currency ledger facts] --> V[Policy and rate coverage checks]\n R[Approved FX date/direction/revision] --> V\n P[Finance policy calendar and rounding] --> V\n V --> S[Governed query-time semantic conversion]\n V --> M[Versioned materialized converted facts]\n S --> N[Numeric amount unit policy and watermark]\n M --> N\n N --> F[Display format only]\n F --> A[Authorized BI/Data Agent]\n V --> X[Missing/ambiguous rates block total]\n A --> O[Separate review and posting authority]",
+    "sequence": "sequenceDiagram\n participant U as Finance analyst\n participant A as Governed analytical agent\n participant M as Metric product\n participant R as Rate policy service\n U->>A: Revenue in target currency and policy period\n A->>M: Approved metric with explicit target/revision\n M->>R: Match date/type/direction/approved revision\n alt Missing or ambiguous quote\n R-->>M: Explicit coverage issue\n M-->>A: No complete total; preserve affected rows\n else Qualified quote set\n R-->>M: Exactly matched quotes and policy evidence\n M->>M: Convert at approved grain and round by policy\n M-->>A: Numeric result plus unit/revision/watermark\n end\n A-->>U: Bounded answer; display format after calculation\n Note over A,R: Design only, not financial approval or a production FX service",
+    "headers": ["Platform path", "Customer fit", "Metric/conversion boundary", "Engineering/governance", "TCO/acceptance"],
+    "matrix": [
+      ["Fabric/Power BI [P1][P2]", "Existing semantic models and financial BI", "Numeric measures versus dynamic formats; scoped calculation items", "Rate/date/direction/policy/context; no missing-rate default", "Model/capacity/feed/corrections/reconciliation; latency unmeasured"],
+      ["Databricks [P3]", "Lakehouse metrics across consumers", "Metric-view measures/joins; parameters/materialization qualified", "Rate keys/dimensions/revisions; check feature/runtime status", "Pipelines/SQL/storage/governance; rate source separate"],
+      ["Snowflake [P4]", "Warehouse semantics with Cortex consumers", "Facts/metrics/dimensions do not supply FX policy", "Expressions/rate joins/grants/publication revisions", "Warehouse/storage/recomputation/reviews; no inferred native FX"],
+      ["BigQuery+Looker [P5]", "SQL converted facts with LookML governance", "value_format_name is display-only, not value conversion", "SQL grain and display-versus-policy rounding", "Scans/materialization/BI development/feeds/corrections"],
+      ["AWS+QuickSight [P6]", "AWS data layers and business reporting", "Currency display API sets symbols/scales/decimals", "Converted facts/calculations independent of display", "SQL/refresh/storage/BI/reconciliation; unknown features unverified"]
+    ],
+    "matrix_note": "Compare execution/governance responsibilities, not implicit authoritative rates, accounting compliance or automatic Finance signoff.",
+    "cost_note": "Synthetic USD/month; N million matched conversion rows at fixed query mix/policy/recomputation/freshness. A query-time semantics; B materialized publication. Rate licensing, refresh and reviews need actual quotes.",
+    "volume_label": "Million eligible conversion rows/month", "volume_unit": "million matched conversion rows/month",
+    "crossover_label": "Synthetic processing-budget intersection", "crossover_note": "300 million rows/month is an assumed budget intersection, not DAX/SQL throughput, platform limits or accounting-policy quality.",
+    "acceptance": "Sealed synthetic 23000/24000 target-minor totals and 4/3 rounding cases; no real FX, finance systems, accounting-policy approval, cloud execution or model benchmark.",
+    "checklist": ["Finance defines original/reporting/constant-currency metrics", "Fix quote direction/type/period/calendar/approved revision", "Convert at approved grain with explicit rounding", "Preserve missing/duplicate/direction errors and block full totals", "Reproduce negative facts/refunds and policy revisions", "Keep amounts numeric; formatting does not convert", "Scope semantic transformations to monetary measures with consistent access", "Test target selection/periods/corrections/recomputation/signoff boundaries"],
+    "radar": "Current Databricks docs redirect metric views into Unity Catalog semantics with parameters, materialization and agent metadata, while relationship/user-join pages retain separate Beta labels. Snowflake documents distinct facts/metrics/dimensions and Cortex consumers. These interfaces improve metric governance but do not establish automatic FX feeds/accounting approval. This is current-document verification, not a claimed FX launch today. [P3][P4]",
+    "review_note": "Financial metric architecture and synthetic arithmetic only; not accounting/investment advice, market quotes, an FX service or ledger system.",
+    "workbench_title": "Compare semantic conversion and materialization with matched policy/revisions",
+    "priority_label": "Primary amount contract",
+    "priorities": ["Values versus formatting", "Rate grain and revision", "Missing/ambiguous quotes", "Rounding and close reproduction"],
+    "rules": ["Currency symbols affect display; approved numeric expressions and rates perform conversion.", "Units/direction/dates/rate type/policy revision are explicit contracts.", "Missing is not one/zero and ambiguous is not first-match; block complete totals.", "Approve conversion/rounding grain before recomputation, snapshots and Finance signoff."],
+    "rule_note": "Architecture/synthetic budgets only; no market feeds, finance connections, posting or accounting advice.",
+    "invalid": "Enter finite nonnegative numbers; unknown rates or measurements are not zero.", "no_crossover": "No nonnegative intersection",
+    "matrix_title": "Five platforms by values, semantics, materialization and display",
+    "acceptance_title": "Validate rates, units, rounding, revisions and approval separately",
+    "radar_title": "Current semantic interfaces do not provide authoritative FX policies",
+    "card_titles": ["A dollar format does not convert a euro value", "Two EUR100 facts at 1.10/1.20 give USD230, versus 240 at uniform 1.20", "Five platforms still need explicit rate and amount contracts", "Separate original facts, rate coverage, numeric conversion and display", "Synthetic budgets cross at 300 million rows, not a performance threshold", "No market feed or cloud execution means no FX/P95 comparison", "Choose reproducible amount products, not agent-guessed policies"],
+    "card_headers": ["SCENARIO", "QUESTION/TASK", "DESIGN ANSWER", "ACTION"],
+    "card_cases": [["USD format", "Converted amount?", "✕ Display only", "Calculate"], ["Missing quote", "Use one?", "✕ Unknown rate", "Block"], ["Duplicate rate", "Pick first?", "✕ Ambiguous", "Review"], ["Refund", "Drop negative?", "✕ Keep sign", "Reconcile"], ["Round stage", "Always same total?", "✕ Policy matters", "Version"]],
+    "card_failure": "✕ marks semantic/arithmetic counterexamples, not product failure rates. 230/240 and 4/3 are sealed synthetic examples, not financial results.",
+    "sensitivity_note": "Perturb synthetic per-million row budgets by 0.75/1/1.25 only; no invented FX quotes, accounting accuracy, agent accuracy or latency.",
+    "good": ["Multi-currency financial business analytics", "Semantic versus materialized conversion decisions", "PoCs for rate coverage, revisions and rounding"],
+    "bad": ["Renaming currency formats as conversion", "Missing rates defaulting to one or mixed-currency sums", "Local examples replacing accounting policies or Finance signoff"]
+  }
+}

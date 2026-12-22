@@ -7,6 +7,7 @@ const {recoveryBudget} = require('./reseed-budget.cjs');
 const {territoryAt} = require('./territory-history.cjs');
 const {resultCoverage} = require('./result-coverage.cjs');
 const {SourceBudgetInputError, sourceBudget} = require('./source-budget.cjs');
+const {translateAssignedRates} = require('./fx-translation.cjs');
 
 function addSourceWorksheet(topic) {
   const out = path.join(__dirname, topic.slug);
@@ -71,8 +72,6 @@ updateSourceBudget();
     fs.writeFileSync(file, html);
     seal.files[filename] = crypto.createHash('sha256').update(html).digest('hex');
   }
-  seal.files['summary.json'] = crypto.createHash('sha256')
-    .update(fs.readFileSync(path.join(out, 'summary.json'))).digest('hex');
   fs.writeFileSync(sealPath, JSON.stringify(seal, null, 2) + '\n');
 }
 
@@ -134,8 +133,27 @@ for (const file of files) {
       scope: 'Assumed logical demand/source CPU arithmetic only; no queries, physical-call observations or ERP SLO prediction'
     }, null, 2) + '\n');
   }
+  if (topic.fx_examples) {
+    const out = path.join(__dirname, topic.slug);
+    fs.mkdirSync(out, {recursive: true});
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      cases: topic.fx_examples.map(example => ({
+        label: example.label, input: example.input, result: translateAssignedRates(example.input)
+      })),
+      scope: 'Explicit assigned-rate arithmetic; no market feed, date/policy selection, ledger posting or accounting approval'
+    }, null, 2) + '\n');
+  }
   renderTopic(resolved, __dirname);
   if (topic.federation_example) addSourceWorksheet(topic);
+  if (topic.federation_example || topic.fx_examples) {
+    const out = path.join(__dirname, topic.slug);
+    const sealPath = path.join(out, 'seal.json');
+    const seal = JSON.parse(fs.readFileSync(sealPath, 'utf8'));
+    seal.files['summary.json'] = crypto.createHash('sha256')
+      .update(fs.readFileSync(path.join(out, 'summary.json'))).digest('hex');
+    fs.writeFileSync(sealPath, JSON.stringify(seal, null, 2) + '\n');
+  }
 }
 buildIndex(__dirname);
 for (const [file, label] of [

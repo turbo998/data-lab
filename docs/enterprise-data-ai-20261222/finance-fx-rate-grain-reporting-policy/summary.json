@@ -1,0 +1,155 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cases": [
+    {
+      "label": "explicit_daily_assignment",
+      "input": {
+        "target_currency": "USD",
+        "rows": [
+          {
+            "id": "posting-1",
+            "currency": "EUR",
+            "amount_minor": "10000",
+            "rate_key": "2026-03-01-v1"
+          },
+          {
+            "id": "posting-2",
+            "currency": "EUR",
+            "amount_minor": "10000",
+            "rate_key": "2026-03-31-v1"
+          }
+        ],
+        "rates": [
+          {
+            "key": "2026-03-01-v1",
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "quote_scaled_10000": "11000"
+          },
+          {
+            "key": "2026-03-31-v1",
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "quote_scaled_10000": "12000"
+          }
+        ]
+      },
+      "result": {
+        "state": "complete_assigned_rate_arithmetic",
+        "target_currency": "USD",
+        "translated_amount_minor": "23000",
+        "total_rows": 2,
+        "translated_rows": 2,
+        "issues": [],
+        "scope": "Assigned rate keys only; equal two-decimal minor scales, quote=target/source major units times 10000, line-half-away-from-zero; not accounting-policy or rate approval"
+      }
+    },
+    {
+      "label": "uniform_closing_assignment_what_if",
+      "input": {
+        "target_currency": "USD",
+        "rows": [
+          {
+            "id": "posting-1",
+            "currency": "EUR",
+            "amount_minor": "10000",
+            "rate_key": "2026-03-31-v1"
+          },
+          {
+            "id": "posting-2",
+            "currency": "EUR",
+            "amount_minor": "10000",
+            "rate_key": "2026-03-31-v1"
+          }
+        ],
+        "rates": [
+          {
+            "key": "2026-03-31-v1",
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "quote_scaled_10000": "12000"
+          }
+        ]
+      },
+      "result": {
+        "state": "complete_assigned_rate_arithmetic",
+        "target_currency": "USD",
+        "translated_amount_minor": "24000",
+        "total_rows": 2,
+        "translated_rows": 2,
+        "issues": [],
+        "scope": "Assigned rate keys only; equal two-decimal minor scales, quote=target/source major units times 10000, line-half-away-from-zero; not accounting-policy or rate approval"
+      }
+    },
+    {
+      "label": "explicit_line_rounding",
+      "input": {
+        "target_currency": "USD",
+        "rows": [
+          {
+            "id": "a",
+            "currency": "EUR",
+            "amount_minor": "1",
+            "rate_key": "rounding-example"
+          },
+          {
+            "id": "b",
+            "currency": "EUR",
+            "amount_minor": "1",
+            "rate_key": "rounding-example"
+          }
+        ],
+        "rates": [
+          {
+            "key": "rounding-example",
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "quote_scaled_10000": "15000"
+          }
+        ]
+      },
+      "result": {
+        "state": "complete_assigned_rate_arithmetic",
+        "target_currency": "USD",
+        "translated_amount_minor": "4",
+        "total_rows": 2,
+        "translated_rows": 2,
+        "issues": [],
+        "scope": "Assigned rate keys only; equal two-decimal minor scales, quote=target/source major units times 10000, line-half-away-from-zero; not accounting-policy or rate approval"
+      }
+    },
+    {
+      "label": "aggregate_first_rounding_what_if",
+      "input": {
+        "target_currency": "USD",
+        "rows": [
+          {
+            "id": "combined",
+            "currency": "EUR",
+            "amount_minor": "2",
+            "rate_key": "rounding-example"
+          }
+        ],
+        "rates": [
+          {
+            "key": "rounding-example",
+            "from_currency": "EUR",
+            "to_currency": "USD",
+            "quote_scaled_10000": "15000"
+          }
+        ]
+      },
+      "result": {
+        "state": "complete_assigned_rate_arithmetic",
+        "target_currency": "USD",
+        "translated_amount_minor": "3",
+        "total_rows": 1,
+        "translated_rows": 1,
+        "issues": [],
+        "scope": "Assigned rate keys only; equal two-decimal minor scales, quote=target/source major units times 10000, line-half-away-from-zero; not accounting-policy or rate approval"
+      }
+    }
+  ],
+  "scope": "Explicit assigned-rate arithmetic; no market feed, date/policy selection, ledger posting or accounting approval"
+}

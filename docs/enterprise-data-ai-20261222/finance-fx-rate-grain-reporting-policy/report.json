@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "finance-fx-rate-grain-reporting-policy",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1500,
+    "b_fixed": 7500,
+    "a_unit": 30,
+    "b_unit": 10,
+    "volumes": [
+      30,
+      300,
+      1500
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 30,
+      "a": 2400,
+      "b": 7800
+    },
+    {
+      "volume": 300,
+      "a": 10500,
+      "b": 10500
+    },
+    {
+      "volume": 1500,
+      "a": 46500,
+      "b": 22500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 8250,
+      "b": 9750
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 10500,
+      "b": 10500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 12750,
+      "b": 11250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 30,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ]
+}
