@@ -1,0 +1,72 @@
+{
+  "provenance": "synthetic",
+  "input": {
+    "rows": [
+      {
+        "tenant_id": "demo-retail",
+        "store_id": "store-one",
+        "version_id": "old-belief",
+        "territory": "East",
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_to": null,
+        "known_from": "2026-01-01T00:00:00Z",
+        "known_to": "2026-12-20T00:00:00Z"
+      },
+      {
+        "tenant_id": "demo-retail",
+        "store_id": "store-one",
+        "version_id": "corrected-east",
+        "territory": "East",
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_to": "2026-12-01T00:00:00Z",
+        "known_from": "2026-12-20T00:00:00Z",
+        "known_to": null
+      },
+      {
+        "tenant_id": "demo-retail",
+        "store_id": "store-one",
+        "version_id": "corrected-west",
+        "territory": "West",
+        "valid_from": "2026-12-01T00:00:00Z",
+        "valid_to": null,
+        "known_from": "2026-12-20T00:00:00Z",
+        "known_to": null
+      }
+    ],
+    "queries": [
+      {
+        "tenant_id": "demo-retail",
+        "store_id": "store-one",
+        "business_at": "2026-12-15T00:00:00Z",
+        "known_at": "2026-12-16T00:00:00Z"
+      },
+      {
+        "tenant_id": "demo-retail",
+        "store_id": "store-one",
+        "business_at": "2026-12-15T00:00:00Z",
+        "known_at": "2026-12-21T00:00:00Z"
+      }
+    ]
+  },
+  "results": [
+    {
+      "status": "matched",
+      "territory": "East",
+      "version_ids": [
+        "old-belief"
+      ],
+      "business_at": "2026-12-15T00:00:00Z",
+      "known_at": "2026-12-16T00:00:00Z"
+    },
+    {
+      "status": "matched",
+      "territory": "West",
+      "version_ids": [
+        "corrected-west"
+      ],
+      "business_at": "2026-12-15T00:00:00Z",
+      "known_at": "2026-12-21T00:00:00Z"
+    }
+  ],
+  "scope": "Local selection from explicit version rows, not native CDC construction, SQL execution or historical access authorization"
+}

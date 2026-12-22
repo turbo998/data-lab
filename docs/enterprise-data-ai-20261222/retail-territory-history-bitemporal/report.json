@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-territory-history-bitemporal",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 9000,
+    "a_unit": 6,
+    "b_unit": 3,
+    "volumes": [
+      100,
+      2000,
+      5000
+    ]
+  },
+  "break_even": 2000,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 3600,
+      "b": 9300
+    },
+    {
+      "volume": 2000,
+      "a": 15000,
+      "b": 15000
+    },
+    {
+      "volume": 5000,
+      "a": 33000,
+      "b": 24000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 2000,
+      "a": 12000,
+      "b": 13500
+    },
+    {
+      "multiplier": 1,
+      "volume": 2000,
+      "a": 15000,
+      "b": 15000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 2000,
+      "a": 18000,
+      "b": 16500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ]
+}
