@@ -4,6 +4,7 @@ const {renderTopic, buildIndex} = require('../enterprise-data-ai-20261220/render
 const {auditFanout} = require('./order-grain.cjs');
 const {recoveryBudget} = require('./reseed-budget.cjs');
 const {territoryAt} = require('./territory-history.cjs');
+const {resultCoverage} = require('./result-coverage.cjs');
 
 const files = process.argv.slice(2);
 if (!files.length) throw new Error('Pass current-shift topic JSON files');
@@ -43,6 +44,23 @@ for (const file of files) {
       scope: 'Local selection from explicit version rows, not native CDC construction, SQL execution or historical access authorization'
     }, null, 2) + '\n');
   }
+  if (topic.coverage_examples) {
+    const out = path.join(__dirname, topic.slug);
+    fs.mkdirSync(out, {recursive: true});
+    fs.writeFileSync(path.join(out, 'coverage-evidence.json'), JSON.stringify({
+      provenance: 'synthetic', inputs: topic.coverage_examples,
+      results: topic.coverage_examples.map(resultCoverage),
+      scope: 'Normalized declared metadata only; not a provider SDK, row-payload verification, query correctness or authorization'
+    }, null, 2) + '\n');
+  }
   renderTopic(resolved, __dirname);
 }
 buildIndex(__dirname);
+for (const [file, label] of [
+  ['index.html', '完整最新双语归档（GitHub main）；本站为静态学习快照'],
+  ['index.en.html', 'Full latest bilingual archive on GitHub main; this page is a static study snapshot']
+]) {
+  const index = path.join(__dirname, file);
+  const link = `<p class="note"><a href="https://github.com/turbo998/data-lab/tree/main/docs/enterprise-data-ai-20261222">${label}</a></p>`;
+  fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace('</nav>', `</nav>${link}`));
+}

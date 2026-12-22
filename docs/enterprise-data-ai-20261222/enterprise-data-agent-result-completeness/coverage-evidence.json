@@ -1,0 +1,85 @@
+{
+  "provenance": "synthetic",
+  "inputs": [
+    {
+      "result_id": "demo-result",
+      "state": "SUCCEEDED",
+      "total_rows": "100",
+      "has_more": true,
+      "truncated": false,
+      "fatal_errors": [],
+      "pages": [
+        {
+          "result_id": "demo-result",
+          "page_id": "first",
+          "offset": "0",
+          "row_count": "50"
+        }
+      ]
+    },
+    {
+      "result_id": "demo-result",
+      "state": "SUCCEEDED",
+      "total_rows": "100",
+      "has_more": false,
+      "truncated": false,
+      "fatal_errors": [],
+      "pages": [
+        {
+          "result_id": "demo-result",
+          "page_id": "first",
+          "offset": "0",
+          "row_count": "50"
+        },
+        {
+          "result_id": "demo-result",
+          "page_id": "second",
+          "offset": "50",
+          "row_count": "50"
+        }
+      ]
+    },
+    {
+      "result_id": "demo-result",
+      "state": "SUCCEEDED",
+      "total_rows": "50",
+      "has_more": false,
+      "truncated": true,
+      "fatal_errors": [],
+      "pages": [
+        {
+          "result_id": "demo-result",
+          "page_id": "limited",
+          "offset": "0",
+          "row_count": "50"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "status": "review_required",
+      "reasons": [
+        "more_pages",
+        "coverage_mismatch"
+      ],
+      "declared_received_rows": "50",
+      "expected_total_rows": "100"
+    },
+    {
+      "status": "transport_complete",
+      "reasons": [],
+      "declared_received_rows": "100",
+      "expected_total_rows": "100"
+    },
+    {
+      "status": "review_required",
+      "reasons": [
+        "truncated"
+      ],
+      "declared_received_rows": "50",
+      "expected_total_rows": "50"
+    }
+  ],
+  "scope": "Normalized declared metadata only; not a provider SDK, row-payload verification, query correctness or authorization"
+}

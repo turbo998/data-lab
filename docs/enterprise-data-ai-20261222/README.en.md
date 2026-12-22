@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Enterprise Data Agent FAQ: why do HTTP200 and successful SQL not prove a complete business total?](../enterprise-data-agent-result-completeness-selection-faq.en.md) | HTTP200, SUCCEEDED, truncated=false or complete pagination alone does not certify business scope, rights, source completeness or correct totals. |
 | [Financial research RAG FAQ: after document access is revoked, may old summaries, citations and metrics still be shown?](../financial-research-retrieval-revocation-selection-faq.en.md) | Application index access, a citation or authorized source SQL does not prove that chunks, old summaries, caches or exports may currently be shown to this user. |
 | [Gaming and SaaS retention FAQ: why is an unfinished D7 observation not 0% retention?](../gaming-retention-cohort-maturity-selection-faq.en.md) | Incomplete observation is not zero; crossing midnight is not 24 hours, and rolling activity, fixed-cohort and revenue retention need distinct names. |
 | [Manufacturing CDC FAQ: why can adding a column require reseeding, and why is a green connector not usable inventory?](../manufacturing-cdc-schema-reseed-selection-faq.en.md) | Running CDC, detected DDL or a finished snapshot does not prove historical completeness, inherited rights or executable inventory commitments. |
