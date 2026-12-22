@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-analytics-crm-activation-contract",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1200,
+    "b_fixed": 4200,
+    "a_unit": 9000,
+    "b_unit": 3000,
+    "volumes": [
+      0.1,
+      1,
+      5
+    ]
+  },
+  "break_even": 0.5,
+  "costs": [
+    {
+      "volume": 0.1,
+      "a": 2100,
+      "b": 4500
+    },
+    {
+      "volume": 1,
+      "a": 10200,
+      "b": 7200
+    },
+    {
+      "volume": 5,
+      "a": 46200,
+      "b": 19200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1,
+      "a": 7950,
+      "b": 6450
+    },
+    {
+      "multiplier": 1,
+      "volume": 1,
+      "a": 10200,
+      "b": 7200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1,
+      "a": 12450,
+      "b": 7950
+    }
+  ],
+  "latency": [
+    {
+      "volume": 0.1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+  ]
+}
