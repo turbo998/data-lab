@@ -8,6 +8,7 @@
 | --- | --- |
 | [金融投研混合 RAG 选型 FAQ：撤销文档权限后，旧摘要、引用和指标还能继续展示吗？](../financial-research-retrieval-revocation-selection-faq.md) | 应用能访问索引、引用存在或源SQL已授权，都不证明文档片段、旧摘要、缓存和导出产物当前可向该用户展示。 |
 | [制造库存 CDC 选型 FAQ：加一列为何要重灌，复制绿灯为何不等于库存可用？](../manufacturing-cdc-schema-reseed-selection-faq.md) | CDC在跑、DDL能识别或快照结束，都不证明目标历史值完整、源权限继承或库存承诺可执行。 |
+| [制造库存看板选型 FAQ：昨天库存 1000、今天 100，为什么本期库存不是 1100？](../manufacturing-inventory-snapshot-semiadditive-selection-faq.md) | 库存余额不能跨日期直接求和；原生窗口、最后非空或gap fill都不能证明期末快照完整或业务批准补值。 |
 | [支付反欺诈架构选型 FAQ：流处理 exactly-once，为什么仍不能保证只发出一次业务动作？](../payments-fraud-stream-replay-decisions-selection-faq.md) | Exactly-once状态、投递去重、分析lag和业务副作用是不同合同；历史回放不拥有再次执行支付/冻结/通知的权限。 |
 | [零售经营问数选型 FAQ：2 笔各 100 美元订单，关联促销后为何变成 300 美元？](../retail-order-grain-fanout-selection-faq.md) | 关联成功、查询可编译、键声明或Ontology关系都不证明金额正确；重叠campaign成员金额不能直接相加。 |
 | [零售历史口径选型 FAQ：门店改属大区，过去的销售额要跟着搬吗？](../retail-territory-history-bitemporal-selection-faq.md) | 存储快照、最新SCD行或最近ASOF匹配，都不自动证明业务生效、当时已知、语义版本和当前权限同时正确。 |

@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-inventory-snapshot-semiadditive",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 2500,
+    "b_fixed": 7500,
+    "a_unit": 10,
+    "b_unit": 5,
+    "volumes": [
+      100,
+      1000,
+      5000
+    ]
+  },
+  "break_even": 1000,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 3500,
+      "b": 8000
+    },
+    {
+      "volume": 1000,
+      "a": 12500,
+      "b": 12500
+    },
+    {
+      "volume": 5000,
+      "a": 52500,
+      "b": 32500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1000,
+      "a": 10000,
+      "b": 11250
+    },
+    {
+      "multiplier": 1,
+      "volume": 1000,
+      "a": 12500,
+      "b": 12500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1000,
+      "a": 15000,
+      "b": 13750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ]
+}
