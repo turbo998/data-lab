@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Financial research RAG FAQ: after document access is revoked, may old summaries, citations and metrics still be shown?](../financial-research-retrieval-revocation-selection-faq.en.md) | Application index access, a citation or authorized source SQL does not prove that chunks, old summaries, caches or exports may currently be shown to this user. |
 | [Manufacturing CDC FAQ: why can adding a column require reseeding, and why is a green connector not usable inventory?](../manufacturing-cdc-schema-reseed-selection-faq.en.md) | Running CDC, detected DDL or a finished snapshot does not prove historical completeness, inherited rights or executable inventory commitments. |
 | [Retail analytics FAQ: why do two $100 orders become $300 after joining campaign touches?](../retail-order-grain-fanout-selection-faq.en.md) | A valid join, compiled query, key declaration or Ontology relationship does not certify correct money; overlapping campaign memberships are not additive. |
 
