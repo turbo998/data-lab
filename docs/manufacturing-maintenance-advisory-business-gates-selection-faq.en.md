@@ -1,7 +1,7 @@
 # Manufacturing maintenance analytics FAQ: why is an anomaly neither a failure forecast nor work-order authorization?
 
 > [中文](manufacturing-maintenance-advisory-business-gates-selection-faq.md) · [H5](enterprise-data-ai-20261222/manufacturing-maintenance-advisory-business-gates/workbench.en.html) · [7-Card](enterprise-data-ai-20261222/manufacturing-maintenance-advisory-business-gates/cards.en.html)
-> Asset-operations data and maintenance-advisory architecture only; public sources/synthetic budgets, no devices, control commands, repair instructions, safety-alarm changes, real work orders or models. Verified: 2026-12-23. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Synthetic advisory architecture only; no devices, controls, repair steps, safety changes, real work orders or cloud/model tests. Verified: 2026-12-23. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
@@ -154,4 +154,4 @@ Current Fabric retirement notice takes precedence over old creation steps: no ne
 - **[P8] [AWS IoT SiteWise native anomaly detection](https://aws.amazon.com/blogs/industries/simplifying-industrial-equipment-monitoring-with-native-anomaly-detection-in-aws-iot-sitewise/)** — Official July 2025 GA announcement describes managed multivariate anomaly training/inference, optional labels, configurable monitoring and result/API/dashboard integration. It is not evidence of this customer's failure prediction, achieved downtime reduction or approved work orders; current regional/contract requirements still need validation.; accessed 2026-12-23.
 - **[P9] [SageMaker AI inference options](https://docs.aws.amazon.com/sagemaker/latest/dg/model-deploy-feature-matrix.html)** — Batch transform is an offline inference option; real-time, asynchronous and serverless have different support matrices. Do not infer universal networking/monitoring/scale behavior or new-customer availability of every add-on from the base inference table. No endpoints were created.; accessed 2026-12-23.
 
-> Manufacturing operations/advisory data architecture, not physical procedures, device control, measured failure forecasts, work-order execution or a model benchmark. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> Advisory architecture only; no device actions or measured maintenance outcomes. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

@@ -75,7 +75,7 @@
   },
   "en": {
     "title": "Manufacturing maintenance analytics FAQ: why is an anomaly neither a failure forecast nor work-order authorization?",
-    "disclaimer": "Asset-operations data and maintenance-advisory architecture only; public sources/synthetic budgets, no devices, control commands, repair instructions, safety-alarm changes, real work orders or models.",
+    "disclaimer": "Synthetic advisory architecture only; no devices, controls, repair steps, safety changes, real work orders or cloud/model tests.",
     "summary": [
       "**Separate anomalies, failure forecasts, approved work orders and device operations**: deviation is evidence to review, not failure probability, root cause or action authority.",
       "**Choose A for qualified native/rule-based advisory plus review** when screening is enough; choose B for validated custom models only with credible labels, observation windows and lifecycle ownership. Anomaly-only paths cannot replace required failure prediction on price.",
@@ -115,7 +115,7 @@
     "acceptance": "No devices/sensors, model training, endpoints, monitoring alerts, work orders or control commands. No measured precision/recall, failure lead time, downtime benefit, safety certification or cloud latency. GCP evidence is official-indexed only.",
     "checklist": ["Separate screening, failure forecasting, work orders and device actions", "Check current component lifecycle, not only old tutorials", "Validate assets, event/arrival clocks and input quality", "Preserve label truth/maturity and prevent future leakage", "Record model/rule/input/deploy/recovery evidence", "Owner accepts alert workload, missed risks and scope", "Independent business review uses existing approved procedures", "No device control, safety replacement or repair instructions"],
     "radar": "Current Fabric retirement notice takes precedence over old creation steps: no new items since December 1, events stop after January 1, with Eventhouse data unaffected. [P1] AWS's official transition directs users from discontinued Lookout to alternatives including SiteWise native anomalies. [P7][P8] Current Databricks DQ anomaly does not support event freshness: a green table is not proof of timely asset events. [P3]",
-    "review_note": "Manufacturing operations/advisory data architecture, not physical procedures, device control, measured failure forecasts, work-order execution or a model benchmark.",
+    "review_note": "Advisory architecture only; no device actions or measured maintenance outcomes.",
     "workbench_title": "Qualify business target and lifecycle before comparing advisory implementation budgets",
     "priority_label": "Business boundaries to establish first",
     "priorities": ["Anomaly or failure forecast", "Quality/ground-truth clocks", "Current support/model versions", "Independent review/outcomes"],
@@ -130,7 +130,7 @@
     "card_cases": [["Anomaly score", "Failure chance?", "✕ Different target", "Validate"], ["Table current", "Events fresh?", "✕ Separate clock", "Check"], ["Old tutorial", "Can create now?", "✕ Lifecycle gate", "Qualify"], ["Ticket closed", "Failure proven?", "✕ Outcome labels", "Review"], ["Model answer", "Control device?", "✕ Not authority", "Separate"]],
     "card_failure": "Crosses mark business/architecture counterexamples, not asset failures, model errors, alert outcomes, physical tests or safety certification.",
     "sensitivity_note": "Only assumed per-unit implementation budgets vary by 0.75/1/1.25; no invented failure/alert rates, lead time, downtime benefits or P95.",
-    "good": ["Manufacturing anomaly screening and advisory analytics", "Five-platform lifecycle/label/review/TCO decisions", "Auditable data-to-business-outcome loops"],
-    "bad": ["Treating anomaly probability as failure or repair conclusion", "Retired deployments, future leakage or green table means healthy asset", "Model device control or bypassing approved safety/business procedures"]
+    "good": ["Manufacturing advisory analytics", "Lifecycle, label, review and TCO decisions", "Auditable business-outcome loops"],
+    "bad": ["Anomaly scores treated as failure facts", "Retired deployments or future-label leakage", "Device control or safety/workflow bypass"]
   }
 }
