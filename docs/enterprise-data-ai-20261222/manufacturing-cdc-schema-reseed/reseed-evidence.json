@@ -1,0 +1,19 @@
+{
+  "provenance": "synthetic",
+  "input": {
+    "snapshot_rows": 1200000,
+    "scan_rows_per_second": 10000,
+    "source_events_per_second": 500,
+    "apply_events_per_second": 1500,
+    "validation_seconds": 120
+  },
+  "result": {
+    "snapshot_seconds": 120,
+    "accumulated_events": 60000,
+    "net_apply_events_per_second": 1000,
+    "catchup_seconds": 60,
+    "modeled_elapsed_seconds": 300,
+    "sustainable_after_recovery": true
+  },
+  "scope": "Constant-rate sequential planning only; not cloud throughput, WAL retention or a recovery SLA"
+}

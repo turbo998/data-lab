@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [制造库存 CDC 选型 FAQ：加一列为何要重灌，复制绿灯为何不等于库存可用？](../manufacturing-cdc-schema-reseed-selection-faq.md) | CDC在跑、DDL能识别或快照结束，都不证明目标历史值完整、源权限继承或库存承诺可执行。 |
 | [零售经营问数选型 FAQ：2 笔各 100 美元订单，关联促销后为何变成 300 美元？](../retail-order-grain-fanout-selection-faq.md) | 关联成功、查询可编译、键声明或Ontology关系都不证明金额正确；重叠campaign成员金额不能直接相加。 |
 
 ## Reproduce / 本地复现
