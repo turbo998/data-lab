@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-recommendation-feature-time-serving",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1500,
+    "b_fixed": 7500,
+    "a_unit": 15,
+    "b_unit": 3,
+    "volumes": [
+      50,
+      500,
+      2500
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 2250,
+      "b": 7650
+    },
+    {
+      "volume": 500,
+      "a": 9000,
+      "b": 9000
+    },
+    {
+      "volume": 2500,
+      "a": 39000,
+      "b": 15000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 7125,
+      "b": 8625
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 9000,
+      "b": 9000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 10875,
+      "b": 9375
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ]
+}
