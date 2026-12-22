@@ -1,0 +1,92 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-cdc-replica-event-bus-selection",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 1800,
+    "b_fixed": 8100,
+    "a_unit": 180,
+    "b_unit": 75,
+    "volumes": [
+      10,
+      60,
+      200
+    ]
+  },
+  "break_even": 60,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 3600,
+      "b": 8850
+    },
+    {
+      "volume": 60,
+      "a": 12600,
+      "b": 12600
+    },
+    {
+      "volume": 200,
+      "a": 37800,
+      "b": 23100
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 60,
+      "a": 9900,
+      "b": 11475
+    },
+    {
+      "multiplier": 1,
+      "volume": 60,
+      "a": 12600,
+      "b": 12600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 60,
+      "a": 15300,
+      "b": 13725
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 60,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11",
+    "P12",
+    "P13"
+  ]
+}
