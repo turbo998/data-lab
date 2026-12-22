@@ -4,7 +4,13 @@
 > [Repository catalog and maintenance boundaries](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.en.md) · Primary entry for data-platform experiments; cross-repository workshop copies are compatibility snapshots, not independent implementations.
 <!-- /repository-portfolio-navigation -->
 
-## Current enterprise Data+AI research (2026-12-21)
+## Current enterprise Data+AI research (2026-12-22)
+
+[Bilingual topics, H5 workbenches and seven-card architecture briefs](docs/enterprise-data-ai-20261222/README.en.md) · [中文](docs/enterprise-data-ai-20261222/README.md).
+
+[Retail orders, campaign touches and repeated money](docs/retail-order-grain-fanout-selection-faq.en.md): two $100 orders become $300 after a naive join; distinct monetary values incorrectly yield $100. Includes local synthetic counterexamples and five-platform duties, not cloud performance, model accuracy or vendor savings claims.
+
+## Enterprise Data+AI archive (2026-12-21)
 
 [Bilingual six-section FAQs, architecture diagrams and H5 index](docs/enterprise-data-ai-20261221/README.en.md) · [中文](docs/enterprise-data-ai-20261221/README.md).
 

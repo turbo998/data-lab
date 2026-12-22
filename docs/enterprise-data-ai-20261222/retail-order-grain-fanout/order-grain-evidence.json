@@ -1,0 +1,50 @@
+{
+  "provenance": "synthetic",
+  "input": {
+    "orders": [
+      {
+        "tenant_id": "demo-a",
+        "order_id": "order-one",
+        "currency": "USD",
+        "net_cents": 10000
+      },
+      {
+        "tenant_id": "demo-a",
+        "order_id": "order-two",
+        "currency": "USD",
+        "net_cents": 10000
+      }
+    ],
+    "touches": [
+      {
+        "tenant_id": "demo-a",
+        "touch_id": "touch-one",
+        "order_id": "order-one",
+        "campaign_id": "campaign-a"
+      },
+      {
+        "tenant_id": "demo-a",
+        "touch_id": "touch-two",
+        "order_id": "order-one",
+        "campaign_id": "campaign-b"
+      }
+    ]
+  },
+  "result": [
+    {
+      "tenant_id": "demo-a",
+      "currency": "USD",
+      "order_count": 2,
+      "base_cents": 20000,
+      "naive_row_count": 3,
+      "naive_left_join_cents": 30000,
+      "unassigned_cents": 10000,
+      "bad_sum_distinct_cents": 10000,
+      "overlapping_campaign_membership_cents": {
+        "campaign-a": 10000,
+        "campaign-b": 10000
+      }
+    }
+  ],
+  "scope": "Local integer arithmetic, not cloud SQL, causal attribution or accounting approval"
+}

@@ -4,7 +4,13 @@
 > [仓库分类与维护边界](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.md) · 数据平台实验主入口；跨仓工作坊副本视为兼容快照，不独立演进。
 <!-- /repository-portfolio-navigation -->
 
-## 企业 Data+AI 本班研究（2026-12-21）
+## 企业 Data+AI 本班研究（2026-12-22）
+
+[双语专题、H5 与七卡架构报告](docs/enterprise-data-ai-20261222/README.md) · [English](docs/enterprise-data-ai-20261222/README.en.md)。
+
+[零售订单、促销触点与金额重复](docs/retail-order-grain-fanout-selection-faq.md)：两笔各 100 美元订单，错误关联后出现 300 美元；金额 DISTINCT 又只剩 100。提供本地合成反例与五平台职责比较，不宣称云端性能、模型准确率或厂商节省。
+
+## 企业 Data+AI 研究归档（2026-12-21）
 
 [双语六段 FAQ、架构图与 H5 总览](docs/enterprise-data-ai-20261221/README.md) · [English](docs/enterprise-data-ai-20261221/README.en.md)。
 
