@@ -36,7 +36,7 @@ Neither blanket claim holds. Replication and promotable failover groups differ, 
 
 ### Q6: Which BQ/AWS configurations have different recovery contracts?
 
-BQ multi-region is not cross-region replication; ordinary replication differs from managed total-region-outage DR. Official current excerpts describe Enterprise Plus, backfill/paired reservations and hard/soft failover; hard promotion can proceed with unreplicated data. Direct page retrieval failed, so qualify complete current objects/pairs/limits in the project. [P7][P8] Redshift Multi-AZ is provisioned RG/RA3 AZ availability; cross-region snapshot copies restore a new cluster. [P9][P10] S3/Glue/external schemas/networks/BI/agents/models need separate plans, not one warehouse feature generalized to AWS Lakehouse.
+BQ multi-region is not cross-region replication; ordinary replicas differ from managed DR. The full page is now reviewed: Enterprise Plus/backfill/paired reservations and hard/soft failover differ. Hard promotion can lose unreplicated data/ACLs; soft needs both regions and caught-up replication. Baseline capacity differs from availability-dependent autoscaling, and scheduled queries must be recreated for the new location. [P7][P8] Redshift Multi-AZ is provisioned RG/RA3 AZ availability; cross-region snapshot copies restore a new cluster. [P9][P10] S3/Glue/external schemas/networks/BI/agents/models need separate plans, not one warehouse feature generalized to AWS Lakehouse.
 
 ### Q7: What belongs in recovery TCO and rehearsals?
 
@@ -107,7 +107,7 @@ sequenceDiagram
 | Fabric [P1][P2] | Fabric/Power BI financial analytics | OneLake/Power BI behavior versus item execution recovery | Home/paired regions/external data/code/IDs/schedules/dependencies | BCDR storage/operations/rebuilds/indexes/on-call; not whole-app automatic |
 | Databricks [P3][P4] | Qualified AWS/Azure managed or approved DIY | Gated selected UC/assets; models/indexes outside scope | External metadata-only; row/mask/ABAC Private Preview limits | Replication/standby/exclusions/drills; never remove policies for status |
 | Snowflake [P5][P6] | Matching editions/objects/region groups | Replication versus promotable failover; Cortex replication exists | Group consistency/activation/external identities/apps/sources | Replication/storage/compute/serving/transfers/failback separately |
-| BigQuery [P7][P8] | Qualified managed-DR critical SQL products | Multi-region≠replication; ordinary replicas≠managed outage recovery | Enterprise Plus/backfill/pairs/hard-soft; full page still to verify | Storage/replication/capacity/apps; no measured RPO/RTO |
+| BigQuery [P7][P8] | Qualified managed-DR critical SQL products | Multi-region≠replication; ordinary replicas≠managed outage recovery | Enterprise Plus/backfill/hard-soft/ACLs/schedules/baseline scope | Storage/replication/capacity/apps; full guidance read, RPO/RTO unmeasured |
 | AWS Redshift/Lakehouse [P9][P10] | Critical warehouses and external lake dependencies | Within-region Multi-AZ versus cross-region snapshot restore | Region/point/external schemas/S3/Glue/BI/agents separately | Dual-region/copies/recovery/dependencies/ops; no generalized AZ zero-RPO |
 
 Match business/governance scope before qualified paths; distinguish native SLA/targets/settings from this study's absent measurements.
@@ -126,7 +126,7 @@ Synthetic USD/month; N critical products at matched approved regions/protection/
 
 Synthetic recovery-implementation intersection: **60** matched critical data products/month. 60 products is hypothetical, not a native limit, recovery time or regulatory tolerance.
 
-No standby/replication/routing/recovery/access/loss/timing tests. No measured RPO/RTO, SLA verification or financial compliance approval. BQ managed guidance was indexed-excerpt-only.
+No standby/replication/routing/recovery/access/loss/timing tests. No measured RPO/RTO, SLA verification or financial compliance approval. Full BQ managed guidance was reviewed after connectivity recovered, not rehearsed.
 
 
 ## 🛠️ Presales and production checklist
@@ -152,7 +152,7 @@ Databricks managed DR is gated and includes Genie assets but excludes histories/
 - **[P4] [Databricks managed DR current scope](https://docs.databricks.com/aws/en/admin/managed-disaster-recovery)** — Access is gated. UC managed data/workspace assets are selectable categories; external tables replicate metadata only. Genie Agents are listed but not conversation history; AI Search indexes, model endpoints and other assets are excluded. Row/mask/ABAC replication has Private Preview constraints.; accessed 2026-12-23.
 - **[P5] [Snowflake replication and failover groups](https://docs.snowflake.com/en/user-guide/account-replication-intro)** — Replication versus promotable failover groups, selected-object consistency, edition/region groups and account objects have explicit contracts. Database replication does not prove every external application dependency is recovered.; accessed 2026-12-23.
 - **[P6] [Cortex Search replication behavior](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-replication)** — Search services can replicate with parent databases. Replication-group serving and failover-group suspension until promotion differ; serving charges and replication charges are separate.; accessed 2026-12-23.
-- **[P7] [BigQuery managed disaster recovery](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery)** — Official indexed excerpts reviewed: Enterprise Plus, backfilled datasets/paired reservations and hard versus soft promotion differ. Direct page retrieval failed this round; exact supported objects/pairs/limits need current full-doc and PoC verification.; accessed 2026-12-23.
+- **[P7] [BigQuery managed disaster recovery](https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery)** — Full official page reviewed after connectivity recovered: Enterprise Plus/backfill/paired reservations, hard versus soft promotion, potentially unreplicated ACLs, baseline versus autoscaling capacity and scheduled-query recreation are distinct. No failover was performed.; accessed 2026-12-23.
 - **[P8] [BigQuery ordinary cross-region dataset replication](https://docs.cloud.google.com/bigquery/docs/data-replication)** — Official indexed excerpts distinguish multi-region location from cross-region redundancy and ordinary replication from managed total-region-outage failover. Not independently exercised.; accessed 2026-12-23.
 - **[P9] [Redshift Multi-AZ deployment](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-multi-az.html)** — Provisioned RG/RA3 Multi-AZ protects against AZ failure within a region. Its documented RPO/SLA scope must not be generalized to a full-region outage or the entire AWS analytical application.; accessed 2026-12-23.
 - **[P10] [Redshift cross-region snapshot copies](https://docs.aws.amazon.com/redshift/latest/mgmt/cross-region-snapshot-copy.html)** — Official documentation excerpts describe asynchronous copies and restoring a new cluster in the destination region. This is not the same operation as Multi-AZ endpoint failover.; accessed 2026-12-23.

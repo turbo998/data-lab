@@ -32,7 +32,7 @@
 
 ### Q5: Genie、Cortex Analyst、GCP与AWS怎样比较才不偷换执行阶段？
 
-Genie当前分Chat结构化与Agent mode多步/文件/MCP等路径，示例、trusted assets与evaluation benchmark用途不同；生成SQL只读不代表外接工具都无副作用。[P4] Cortex Analyst此REST方法生成SQL并返回text/suggestions/sql块，VQR为相似问题提供逻辑SQL依据；应用执行与Cortex Agents编排另核，不能把VQR等同直接模板执行。[P5][P6] GCP官方检索内容确认context/SQL/Python工具与多轮状态，直读失败，具体runtime/源/身份仍待项目核。[P7] AWS Quick Topics有dataset enrichment/relationships/instructions、作者/查看者权限，SPICE与Direct Query不能同Topic混用，runtime join有dataset RLS。[P8] 所有路径仍需验证粒度/指标与有效执行身份。
+Genie当前分Chat结构化与Agent mode多步/文件/MCP等路径，示例、trusted assets与evaluation benchmark用途不同；生成SQL只读不代表外接工具都无副作用。[P4] Cortex Analyst此REST方法生成SQL并返回text/suggestions/sql块，VQR为相似问题提供逻辑SQL依据；应用执行与Cortex Agents编排另核，不能把VQR等同直接模板执行。[P5][P6] GCP全文现已核对：context/SQL/Python、stateful/stateless、源Preview与IAM角色不同，Agent Viewer仅查看详情，Chat需Agent User；A2A委派不替代来源/受众验证。[P7] AWS Quick Topics有dataset enrichment/relationships/instructions、作者/查看者权限，SPICE与Direct Query不能同Topic混用，runtime join有dataset RLS。[P8] 所有路径仍需验证粒度/指标与有效执行身份。
 
 ### Q6: 自建Text-to-SQL怎样才是可交付架构，而不是LLM直连？
 
@@ -109,7 +109,7 @@ sequenceDiagram
 | Fabric Data Agent+IQ [P1–P3] | 既有Fabric/Power BI与Entra语义资产 | base GA；DAX生成与Preview直接模板/ontology机制分开 | 用户只读；schema非权限；author与query角色/geo保护核 | 容量/AI/查询/语义维护/评测；import非live同步 |
 | Databricks Genie Agents [P4] | 已有UC/metric与SQL工程团队 | agent-local knowledge/trusted assets；Chat与Agent mode不同 | readonly SQL与外部tool权限分开；benchmark非调优context | warehouse/AI/多步工具/上下文与评测/值班 |
 | Snowflake Cortex Analyst [P5][P6] | 已有semantic view/SQL与API应用 | 此API生成SQL；VQR引导逻辑，不等于直接模板 | 应用执行身份/取全另核；Cortex Agents编排分开 | Analyst/warehouse/语义/VQR/应用网关与运维 |
-| GCP Conversational Analytics [P7] | BigQuery/Looker等来源与API应用 | context+工具/多轮state，源与版本有独立范围 | 官方索引内容核对；完整runtime/identity/retention待验 | API/模型/查询/应用/状态/评测；不冒称同一SQL代理 |
+| GCP Conversational Analytics [P7] | BigQuery/Looker等来源与API应用 | context+工具、stateful/stateless与A2A；源Preview分开 | 全文已核；User/Viewer不同，来源/委派身份与retention仍需实测 | API/模型/查询/应用/状态/评测；不冒称同一SQL代理 |
 | AWS Quick Topics [P8] | Quick Sight数据集与语义消费 | enrichment/relationships/instructions；SPICE/DQ不能混Topic | owner/viewer、dataset RLS runtime join；粒度仍需验 | 许可/数据/查询/多dataset语义/支持/评测 |
 | 受控开源自建 | 确需跨平台且能承担完整工程 | 批准词典/语义/模板/查询gateway与模型组合 | 成熟parser+DB最小权限+scope/预算/取全；prompt非权限 | 模型/查询/语义/安全集成/评测/日志/网关/值班全计 |
 
@@ -129,7 +129,7 @@ synthetic USD/月；N百万同scope问题，固定语义/身份、模型/工具�
 
 合成native/自建实施预算交点: **200** million matched analytical questions/month. 200百万问题/月只对应预算线，不是原生限额、准确率、模型能力或真实成本临界点。
 
-未连接财务数据、创建Agent/ontology、执行SQL/DAX、导入配置或跑验收集；无真实准确率、拒绝率、延迟或厂商性价比排行。GCP仅官方检索内容核对。
+未连接财务数据、创建Agent/ontology、执行SQL/DAX、导入配置或跑验收集；无真实准确率、拒绝率、延迟或厂商性价比排行。GCP原文已在网络恢复后核对，不是API/身份实测。
 
 
 ## 🛠️ 售前与生产落地 Checklist
@@ -155,7 +155,7 @@ synthetic USD/月；N百万同scope问题，固定语义/身份、模型/工具�
 - **[P4] [Databricks Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts)** — Former Genie Spaces; agent-local knowledge store, trusted assets and evaluation benchmarks are distinct. Chat structured data differs from Agent mode files/MCP/subagents. Read-only generated SQL is not proof every attached external tool lacks side effects.; accessed 2026-12-23.
 - **[P5] [Snowflake Cortex Analyst REST API](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst/rest-api)** — The message method generates SQL from semantic models/views and returns typed text/suggestions/SQL content. Application execution and broader Cortex Agents orchestration must not be conflated.; accessed 2026-12-23.
 - **[P6] [Cortex Analyst VQR](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository)** — Relevant verified logical SQL examples guide generated SQL; this is not the same contract as direct authored-template execution. Verified fields do not certify every future response.; accessed 2026-12-23.
-- **[P7] [Conversational Analytics API concepts](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/key-concepts)** — Official indexed excerpts confirm business context/tools/data sources and stateful conversations; direct page fetch failed. Current source/runtime/identity/retention and Preview boundaries require full-doc/project verification.; accessed 2026-12-23.
+- **[P7] [Conversational Analytics API concepts](https://docs.cloud.google.com/gemini/data-agents/conversational-analytics-api/key-concepts)** — Full official concepts reviewed after connectivity recovered: source-specific Preview scope, creator/consumer IAM, User versus Viewer, stateful/stateless history and A2A delegation differ. Agent access does not by itself prove source execution/audience correctness; no API was run.; accessed 2026-12-23.
 - **[P8] [AWS Quick Topics](https://docs.aws.amazon.com/quick/latest/userguide/topics-how-it-works.html)** — Topics combine enriched datasets, relationships/instructions and author/viewer permissions. SPICE and Direct Query cannot mix in one Topic; dataset RLS applies to runtime joins. Native joins do not replace business-grain validation.; accessed 2026-12-23.
 
 > 企业财务Data Agent选型、语义与执行合同研究；不是提示词竞赛、模型benchmark、权限测试或财务报送意见。 AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

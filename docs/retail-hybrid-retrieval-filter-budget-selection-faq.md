@@ -32,7 +32,7 @@ Azure preFilter在候选搜索过程中限制范围；postFilter先形成分片�
 
 ### Q5: 五个平台与开源替代怎样做公平PoC？
 
-固定业务问题、获准语料/文档版本、chunk/语言、受众/地区/生效过滤、更新/删除水位、候选/上下文与可接受成本。能控制时固定embedding/重排器；若托管服务不能固定模型，应标为端到端pipeline比较，不声称只比较索引引擎。Azure测试filter mode/API；Databricks测试endpoint/index/Quality Mode；Snowflake测试source query/attributes/refresh；BQ测试base-query与stored列过滤实际执行计划，当前该页仅检索片段核对、直读失败；AWS区分Serverless远程模型/collection/pipeline与其他部署。[P1–P4][P7–P9] pgvector按真实安装版本而非照抄上游main；Milvus/Qdrant同样锁客户端/服务端版本。
+固定业务问题、获准语料/文档版本、chunk/语言、受众/地区/生效过滤、更新/删除水位、候选/上下文与可接受成本。能控制时固定embedding/重排器；若托管服务不能固定模型，应标为端到端pipeline比较，不声称只比较索引引擎。Azure测试filter mode/API；Databricks测试endpoint/index/Quality Mode；Snowflake测试source query/attributes/refresh；BQ全文现已核对：原生hybrid词法列、base-query/stored/partition过滤与RLS/policy-tag下stored优化限制需分别验，不为性能移除保护；AWS区分Serverless远程模型/collection/pipeline与其他部署。[P1–P4][P7–P9] pgvector按真实安装版本而非照抄上游main；Milvus/Qdrant同样锁客户端/服务端版本。
 
 ### Q6: 检索过滤能自动完成权限与政策有效性吗？
 
@@ -112,7 +112,7 @@ sequenceDiagram
 | Postgres pgvector [P3] | 既有PG应用与可承担DB/检索运维 | exact/ANN+FTS/应用融合，过滤/租户索引分布有影响 | 实际扩展版本、SQL/role策略、备份/容量与评测 | DB资源/索引/重排/更新/值班；开源不等于零工程 |
 | Databricks AI Search [P4] | 已有UC/Lakehouse文档与数据产品 | hybrid；全文/评测Beta，Quality Mode Preview分索引 | endpoint/index/sync/过滤/模型与日志版本 | endpoint/sync/embedding/rerank/平台；不把旧RRF套全量 |
 | Snowflake Cortex Search [P7] | 已有Snowflake与Cortex应用 | native关键词+向量，attribute与source-query刷新 | source范围、service受众、更新/删除与引用 | warehouse/index/serving/embedding/治理；无实测质量结论 |
-| GCP BigQuery [P8] | BQ SQL数据与已核验vector路径 | VECTOR_SEARCH/AI.SEARCH与base/stored/partition过滤 | 该页仅官方索引片段核对；实际版本/计划/权限待验 | SQL/index/embedding/后续重排；不假设等同独立Search |
+| GCP BigQuery [P8] | BQ SQL数据与匹配vector/hybrid路径 | VECTOR_SEARCH/AI.SEARCH、hybrid词法列与base/stored/partition过滤 | 全文已核；RLS/policy-tag下stored优化限制，实际计划/权限待测 | SQL/index/embedding/后续重排；不假设等同独立Search |
 | AWS OpenSearch Serverless [P9] | AWS检索与匹配远程模型/collection | hybrid query+normalization pipeline的指定路径 | remote模型、dimension/space、IAM与索引水位 | OCU/模型/索引/网络/治理；不推广所有部署等价 |
 | Milvus [P5] | 有独立向量服务工程/运维能力 | 内建BM25文本处理与dense/hybrid另配置 | analyzer/schema/版本/租户scope/HA与备份 | 集群/内存/索引/embedding/重排/值班；托管另报价 |
 | Qdrant [P6] | 需payload与多阶段候选接口的团队 | prefetch→主查询，fusion与分页候选须配套 | 服务/客户端版本、scope、索引与结果语义 | 服务/存储/副本/重排/候选/运维；非统一概率分 |
@@ -133,7 +133,7 @@ synthetic USD/月；N百万同scope检索，固定语料/chunk/更新、过滤�
 
 合成检索实施预算交点: **200** million matched retrieval requests/month. 200百万请求/月只是固定假设预算线交点；不是库容量、Recall/延迟拐点或厂商价格。
 
-无语料/标注集/索引/embedding/模型/权限执行；Recall、引用正确率、P95和真实价格均未测。BQ索引页仅官方检索片段核对，直读失败。
+无语料/标注集/索引/embedding/模型/权限执行；Recall、引用正确率、P95和真实价格均未测。BQ索引与过滤原文已在网络恢复后核对，不等于查询或权限实测。
 
 
 ## 🛠️ 售前与生产落地 Checklist
@@ -160,7 +160,7 @@ synthetic USD/月；N百万同scope检索，固定语料/chunk/更新、过滤�
 - **[P5] [Milvus full-text search](https://milvus.io/docs/full-text-search.md)** — Analyzer plus built-in BM25 can derive sparse representations from text; dense retrieval/hybrid and deployment/governance remain separately configured. No server, embeddings or benchmark was run.; accessed 2026-12-23.
 - **[P6] [Qdrant hybrid and multi-stage queries](https://qdrant.tech/documentation/search/hybrid-queries/)** — Prefetch results feed the main query, supporting fusion and multi-stage ranking. Main-query offset does not expand prefetch limits; application metadata and authorization contracts remain explicit.; accessed 2026-12-23.
 - **[P7] [Snowflake Cortex Search](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview)** — Native vector/keyword retrieval, attribute filters and source-query materialization/refresh form a managed service. Search source scope and final audience require qualification, not inferred permissions.; accessed 2026-12-23.
-- **[P8] [BigQuery vector index filters](https://docs.cloud.google.com/bigquery/docs/vector-index)** — Official indexed excerpts confirm VECTOR_SEARCH/AI.SEARCH and base-query stored/partition-column prefilters versus postfilters. Direct page retrieval failed/timed out this round; exact current version/edition/plan limits remain PoC gates, not independently tested.; accessed 2026-12-23.
+- **[P8] [BigQuery vector index filters](https://docs.cloud.google.com/bigquery/docs/vector-index)** — Full official page reviewed after transient retrieval failures. Native hybrid lexical columns, base-query stored/partition prefilters and postfilters have explicit contracts. Row policies/policy tags disable stored-column optimization; never remove protection for index performance. No queries were tested.; accessed 2026-12-23.
 - **[P9] [OpenSearch Serverless neural and hybrid search](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-configure-neural-search.html)** — Serverless uses remote models and a normalization search pipeline for its documented hybrid path; collection/model/dimension/space configuration matters. Do not generalize every open-source/managed deployment to this mode.; accessed 2026-12-23.
 
 > 零售混合检索选型与接口合同研究，不是模型benchmark、算法研究、召回率排行或真实客户语料评估。 AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
