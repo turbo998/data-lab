@@ -8,6 +8,7 @@
 | --- | --- |
 | [电商订单湖仓选型 FAQ：Cosmos DB 的同名 id、TTL 和镜像，为什么不能按关系表直觉处理？](../ecommerce-cosmos-mirror-identity-ttl-selection-faq.md) | id相同不等于同一源item；目标可读JSON不证明源capture；Mirror、feed模式、TTL与历史/处置合同不能混称。 |
 | [企业 Data Agent 应用选型 FAQ：HTTP 200、SQL 成功，为什么还不能展示“全量总额”？](../enterprise-data-agent-result-completeness-selection-faq.md) | HTTP200、SUCCEEDED、truncated=false或全部分页，都不能单独证明业务口径、权限、源完整性与全量总额正确。 |
+| [财务自然语言问数选型 FAQ：“本月净收入”为什么不能只靠换一个更强的 Data Agent？](../finance-data-agent-semantic-execution-selection-selection-faq.md) | metadata不是权限；示例不是全量准确率；返回SQL不是执行完成；模板/ontology定义修改不等于财务写权限。 |
 | [金融 Data+AI 灾备选型 FAQ：数据副本还在，为什么报表、权限与问数服务仍可能没恢复？](../finance-data-ai-regional-recovery-boundary-selection-faq.md) | AZ高可用不是区域DR；数据副本不是完整应用；原生恢复点不是金融业务水位；任何保护/地域不匹配都不能靠降级解决。 |
 | [金融经营问数选型 FAQ：把欧元金额显示成美元，为什么不等于完成换汇？](../finance-fx-rate-grain-reporting-policy-selection-faq.md) | 符号不是汇率；完整算术不是会计批准；显式key练习不推断日期/政策；未知金额或汇率不变成零。 |
 | [金融投研混合 RAG 选型 FAQ：撤销文档权限后，旧摘要、引用和指标还能继续展示吗？](../financial-research-retrieval-revocation-selection-faq.md) | 应用能访问索引、引用存在或源SQL已授权，都不证明文档片段、旧摘要、缓存和导出产物当前可向该用户展示。 |

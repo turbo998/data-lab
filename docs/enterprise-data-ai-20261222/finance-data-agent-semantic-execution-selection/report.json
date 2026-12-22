@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "finance-data-agent-semantic-execution-selection",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 11000,
+    "a_unit": 50,
+    "b_unit": 10,
+    "volumes": [
+      20,
+      200,
+      1000
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 4000,
+      "b": 11200
+    },
+    {
+      "volume": 200,
+      "a": 13000,
+      "b": 13000
+    },
+    {
+      "volume": 1000,
+      "a": 53000,
+      "b": 21000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 10500,
+      "b": 12500
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 13000,
+      "b": 13000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 15500,
+      "b": 13500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ]
+}
