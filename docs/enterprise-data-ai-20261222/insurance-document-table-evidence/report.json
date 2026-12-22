@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "insurance-document-table-evidence",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 6000,
+    "b_fixed": 2000,
+    "a_unit": 20,
+    "b_unit": 60,
+    "volumes": [
+      10,
+      100,
+      500
+    ]
+  },
+  "break_even": 100,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 6200,
+      "b": 2600
+    },
+    {
+      "volume": 100,
+      "a": 8000,
+      "b": 8000
+    },
+    {
+      "volume": 500,
+      "a": 16000,
+      "b": 32000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 100,
+      "a": 7500,
+      "b": 6500
+    },
+    {
+      "multiplier": 1,
+      "volume": 100,
+      "a": 8000,
+      "b": 8000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 100,
+      "a": 8500,
+      "b": 9500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ]
+}
