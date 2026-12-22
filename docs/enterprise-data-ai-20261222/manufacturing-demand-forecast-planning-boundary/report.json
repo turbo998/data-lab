@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-demand-forecast-planning-boundary",
+  "verified_on": "2026-12-23",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 12000,
+    "a_unit": 30,
+    "b_unit": 10,
+    "volumes": [
+      50,
+      450,
+      2000
+    ]
+  },
+  "break_even": 450,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 4500,
+      "b": 12500
+    },
+    {
+      "volume": 450,
+      "a": 16500,
+      "b": 16500
+    },
+    {
+      "volume": 2000,
+      "a": 63000,
+      "b": 32000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 450,
+      "a": 13125,
+      "b": 15375
+    },
+    {
+      "multiplier": 1,
+      "volume": 450,
+      "a": 16500,
+      "b": 16500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 450,
+      "a": 19875,
+      "b": 17625
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 450,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+  ]
+}
