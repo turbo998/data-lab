@@ -71,14 +71,8 @@ updateSourceBudget();
     fs.writeFileSync(file, html);
     seal.files[filename] = crypto.createHash('sha256').update(html).digest('hex');
   }
-  const evidence = fs.readFileSync(path.join(out, 'source-budget-evidence.json'));
-  const reportPath = path.join(out, 'report.json');
-  const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
-  report.source_budget_model = JSON.parse(evidence.toString('utf8'));
-  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
-  for (const filename of ['report.json', 'source-budget-evidence.json']) {
-    seal.files[filename] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, filename))).digest('hex');
-  }
+  seal.files['summary.json'] = crypto.createHash('sha256')
+    .update(fs.readFileSync(path.join(out, 'summary.json'))).digest('hex');
   fs.writeFileSync(sealPath, JSON.stringify(seal, null, 2) + '\n');
 }
 
@@ -134,7 +128,7 @@ for (const file of files) {
     const out = path.join(__dirname, topic.slug);
     fs.mkdirSync(out, {recursive: true});
     const noCache = {...topic.federation_example, cache_hit_fraction: 0};
-    fs.writeFileSync(path.join(out, 'source-budget-evidence.json'), JSON.stringify({
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
       provenance: 'synthetic', input: topic.federation_example, result: sourceBudget(topic.federation_example),
       no_cache: {input: noCache, result: sourceBudget(noCache)},
       scope: 'Assumed logical demand/source CPU arithmetic only; no queries, physical-call observations or ERP SLO prediction'
