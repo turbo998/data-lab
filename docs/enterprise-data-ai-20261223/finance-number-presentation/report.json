@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "finance-number-presentation",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 1800,
+    "b_fixed": 7800,
+    "a_unit": 6,
+    "b_unit": 2,
+    "volumes": [
+      50,
+      1500,
+      5000
+    ]
+  },
+  "break_even": 1500,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 2100,
+      "b": 7900
+    },
+    {
+      "volume": 1500,
+      "a": 10800,
+      "b": 10800
+    },
+    {
+      "volume": 5000,
+      "a": 31800,
+      "b": 17800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1500,
+      "a": 8550,
+      "b": 10050
+    },
+    {
+      "multiplier": 1,
+      "volume": 1500,
+      "a": 10800,
+      "b": 10800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1500,
+      "a": 13050,
+      "b": 11550
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ]
+}

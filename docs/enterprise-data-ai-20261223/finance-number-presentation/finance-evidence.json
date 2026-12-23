@@ -1,0 +1,164 @@
+{
+  "provenance": "synthetic",
+  "native_parser_executed": false,
+  "fixture_sha256": "00443882ae96896f9df4430641d103664f74795d23c1d968ab481f569926f6c9",
+  "scope": "Hand-authored presentation strings and metadata only; no actual financial report, native parser, model, currency conversion or accounting action.",
+  "cases": [
+    {
+      "id": "en-group-and-decimal",
+      "expected_amount": "1234.56",
+      "observed": {
+        "normalized_amount": "1234.56",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-1",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    },
+    {
+      "id": "de-group-and-decimal",
+      "expected_amount": "1234.56",
+      "observed": {
+        "normalized_amount": "1234.56",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-2",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    },
+    {
+      "id": "same-text-en",
+      "expected_amount": "1234",
+      "observed": {
+        "normalized_amount": "1234",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-3",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    },
+    {
+      "id": "same-text-de",
+      "expected_amount": "1.234",
+      "observed": {
+        "normalized_amount": "1.234",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-3",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    },
+    {
+      "id": "unknown-convention",
+      "expected_amount": null,
+      "observed": {
+        "normalized_amount": null,
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-3",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "needs_review",
+        "reasons": [
+          "unknown_number_convention"
+        ]
+      }
+    },
+    {
+      "id": "declared-millions",
+      "expected_amount": "1250000",
+      "observed": {
+        "normalized_amount": "1250000",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-4",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    },
+    {
+      "id": "known-zero",
+      "expected_amount": "0",
+      "observed": {
+        "normalized_amount": "0",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-5",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    },
+    {
+      "id": "missing-marker",
+      "expected_amount": null,
+      "observed": {
+        "normalized_amount": null,
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-6",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "needs_review",
+        "reasons": [
+          "missing_or_marker_value"
+        ]
+      }
+    },
+    {
+      "id": "strict-grouping-hold",
+      "expected_amount": null,
+      "observed": {
+        "normalized_amount": null,
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-7",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "needs_review",
+        "reasons": [
+          "outside_declared_grammar"
+        ]
+      }
+    },
+    {
+      "id": "large-exact-decimal",
+      "expected_amount": "9007199254740993.01",
+      "observed": {
+        "normalized_amount": "9007199254740993.01",
+        "declared_currency": "USD",
+        "source_revision": "DEMO-REPORT-8",
+        "financial_context_verified": false,
+        "native_target_fit_verified": false,
+        "posting_authorized": false,
+        "scope": "Declared two-format presentation grammar and scale only; no source truth, period/GAAP validation, FX conversion, native type-fit or posting approval.",
+        "state": "presentation_normalized_for_review",
+        "reasons": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "provenance": "synthetic",
+  "scope": "Hand-authored presentation strings and metadata only; no actual financial report, native parser, model, currency conversion or accounting action.",
+  "cases": [
+    {"id": "en-group-and-decimal", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-1", "raw_value": "1,234.56", "convention": "en-US", "scale_unit": "units", "currency": "USD"}, "expected_amount": "1234.56"},
+    {"id": "de-group-and-decimal", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-2", "raw_value": "1.234,56", "convention": "de-DE", "scale_unit": "units", "currency": "USD"}, "expected_amount": "1234.56"},
+    {"id": "same-text-en", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-3", "raw_value": "1,234", "convention": "en-US", "scale_unit": "units", "currency": "USD"}, "expected_amount": "1234"},
+    {"id": "same-text-de", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-3", "raw_value": "1,234", "convention": "de-DE", "scale_unit": "units", "currency": "USD"}, "expected_amount": "1.234"},
+    {"id": "unknown-convention", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-3", "raw_value": "1,234", "convention": null, "scale_unit": "units", "currency": "USD"}, "expected_amount": null},
+    {"id": "declared-millions", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-4", "raw_value": "1.25", "convention": "en-US", "scale_unit": "millions", "currency": "USD"}, "expected_amount": "1250000"},
+    {"id": "known-zero", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-5", "raw_value": "0", "convention": "en-US", "scale_unit": "units", "currency": "USD"}, "expected_amount": "0"},
+    {"id": "missing-marker", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-6", "raw_value": "—", "convention": "en-US", "scale_unit": "units", "currency": "USD"}, "expected_amount": null},
+    {"id": "strict-grouping-hold", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-7", "raw_value": "1,2,,3,.45", "convention": "en-US", "scale_unit": "units", "currency": "USD"}, "expected_amount": null},
+    {"id": "large-exact-decimal", "input": {"schema_version": "financial-number/v1", "source_revision": "DEMO-REPORT-8", "raw_value": "9007199254740993.01", "convention": "en-US", "scale_unit": "units", "currency": "USD"}, "expected_amount": "9007199254740993.01"}
+  ]
+}

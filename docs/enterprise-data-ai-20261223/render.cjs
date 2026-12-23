@@ -115,6 +115,8 @@ for (const file of files) {
     execFileSync(process.execPath, [path.join(__dirname, 'render-funnel.cjs')], {stdio: 'inherit'});
   } else if (topic.slug === 'retail-clean-room-contract') {
     execFileSync(process.execPath, [path.join(__dirname, 'render-collaboration.cjs')], {stdio: 'inherit'});
+  } else if (topic.slug === 'finance-number-presentation') {
+    execFileSync(process.execPath, [path.join(__dirname, 'render-finance.cjs')], {stdio: 'inherit'});
   } else {
     renderTopic(resolved, __dirname);
   }
