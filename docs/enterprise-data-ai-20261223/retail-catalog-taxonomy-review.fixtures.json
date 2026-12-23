@@ -1,0 +1,49 @@
+{
+  "provenance": "synthetic",
+  "model_executed": false,
+  "scope": "Hand-authored product descriptions and candidate records. These are local contract examples, not model outputs.",
+  "cases": [
+    {
+      "id": "zh-water-pack",
+      "source": {"source_id": "DEMO-SUPPLIER-A", "source_version": "rev-1", "sku": "DEMO-WATER-01", "language": "zh-CN", "text": "矿泉水，单瓶净含量 750 mL，2 瓶套装。"},
+      "candidate": {"schema_version": "catalog-candidate/1", "taxonomy_version": "retail-taxonomy/2026-12", "source_id": "DEMO-SUPPLIER-A", "source_version": "rev-1", "sku": "DEMO-WATER-01", "category_id": "beverages.water", "category_evidence": "矿泉水", "net_content": {"amount": "750", "unit": "mL", "evidence": "750 mL"}, "pack_count": "2", "pack_evidence": "2 瓶"},
+      "expected_state": "ready_for_human_review",
+      "expected_ml": "750"
+    },
+    {
+      "id": "en-water-decimal",
+      "source": {"source_id": "DEMO-SUPPLIER-B", "source_version": "rev-3", "sku": "DEMO-WATER-02", "language": "en", "text": "Mineral water. Net content per bottle: 0.75 L. Pack contains 2 bottles."},
+      "candidate": {"schema_version": "catalog-candidate/1", "taxonomy_version": "retail-taxonomy/2026-12", "source_id": "DEMO-SUPPLIER-B", "source_version": "rev-3", "sku": "DEMO-WATER-02", "category_id": "beverages.water", "category_evidence": "Mineral water", "net_content": {"amount": "0.75", "unit": "L", "evidence": "0.75 L"}, "pack_count": "2", "pack_evidence": "2 bottles"},
+      "expected_state": "ready_for_human_review",
+      "expected_ml": "750"
+    },
+    {
+      "id": "missing-volume",
+      "source": {"source_id": "DEMO-SUPPLIER-A", "source_version": "rev-2", "sku": "DEMO-JUICE-01", "language": "zh-CN", "text": "苹果汁，2 瓶套装。净含量未注明。"},
+      "candidate": {"schema_version": "catalog-candidate/1", "taxonomy_version": "retail-taxonomy/2026-12", "source_id": "DEMO-SUPPLIER-A", "source_version": "rev-2", "sku": "DEMO-JUICE-01", "category_id": "beverages.juice", "category_evidence": "苹果汁", "net_content": {"amount": null, "unit": null, "evidence": null}, "pack_count": "2", "pack_evidence": "2 瓶"},
+      "expected_state": "needs_correction",
+      "expected_reason": "net_content_missing"
+    },
+    {
+      "id": "invented-volume",
+      "source": {"source_id": "DEMO-SUPPLIER-A", "source_version": "rev-2", "sku": "DEMO-JUICE-01", "language": "zh-CN", "text": "苹果汁，2 瓶套装。净含量未注明。"},
+      "candidate": {"schema_version": "catalog-candidate/1", "taxonomy_version": "retail-taxonomy/2026-12", "source_id": "DEMO-SUPPLIER-A", "source_version": "rev-2", "sku": "DEMO-JUICE-01", "category_id": "beverages.juice", "category_evidence": "苹果汁", "net_content": {"amount": "500", "unit": "mL", "evidence": "500 mL"}, "pack_count": "2", "pack_evidence": "2 瓶"},
+      "expected_state": "needs_correction",
+      "expected_reason": "net_content_evidence_mismatch"
+    },
+    {
+      "id": "taxonomy-drift",
+      "source": {"source_id": "DEMO-SUPPLIER-A", "source_version": "rev-1", "sku": "DEMO-WATER-01", "language": "zh-CN", "text": "矿泉水，单瓶净含量 750 mL，2 瓶套装。"},
+      "candidate": {"schema_version": "catalog-candidate/1", "taxonomy_version": "retail-taxonomy/2026-10", "source_id": "DEMO-SUPPLIER-A", "source_version": "rev-1", "sku": "DEMO-WATER-01", "category_id": "beverages.water", "category_evidence": "矿泉水", "net_content": {"amount": "750", "unit": "mL", "evidence": "750 mL"}, "pack_count": "2", "pack_evidence": "2 瓶"},
+      "expected_state": "needs_correction",
+      "expected_reason": "taxonomy_version_mismatch"
+    },
+    {
+      "id": "pack-volume-confusion",
+      "source": {"source_id": "DEMO-SUPPLIER-A", "source_version": "rev-1", "sku": "DEMO-WATER-01", "language": "zh-CN", "text": "矿泉水，单瓶净含量 750 mL，2 瓶套装。"},
+      "candidate": {"schema_version": "catalog-candidate/1", "taxonomy_version": "retail-taxonomy/2026-12", "source_id": "DEMO-SUPPLIER-A", "source_version": "rev-1", "sku": "DEMO-WATER-01", "category_id": "beverages.water", "category_evidence": "矿泉水", "net_content": {"amount": "1500", "unit": "mL", "evidence": "750 mL"}, "pack_count": "2", "pack_evidence": "2 瓶"},
+      "expected_state": "needs_correction",
+      "expected_reason": "net_content_evidence_mismatch"
+    }
+  ]
+}

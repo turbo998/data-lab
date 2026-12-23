@@ -1,0 +1,88 @@
+{
+  "provenance": "synthetic",
+  "model_evaluation_executed": false,
+  "fixture_sha256": "8c77787413d3fd7ef40bb55f6753c3e7a196327a39872a77a3dffbd5bd59b2e9",
+  "candidate_checks": [
+    {
+      "id": "zh-water-pack",
+      "expected_state": "ready_for_human_review",
+      "observed": {
+        "state": "ready_for_human_review",
+        "reasons": [],
+        "normalized_net_content_ml": "750",
+        "pack_count": "2",
+        "publication_authorized": false,
+        "scope": "Literal and declared-version checks only; not extraction, source truth, category semantics or approval."
+      }
+    },
+    {
+      "id": "en-water-decimal",
+      "expected_state": "ready_for_human_review",
+      "observed": {
+        "state": "ready_for_human_review",
+        "reasons": [],
+        "normalized_net_content_ml": "750",
+        "pack_count": "2",
+        "publication_authorized": false,
+        "scope": "Literal and declared-version checks only; not extraction, source truth, category semantics or approval."
+      }
+    },
+    {
+      "id": "missing-volume",
+      "expected_state": "needs_correction",
+      "observed": {
+        "state": "needs_correction",
+        "reasons": [
+          "net_content_missing"
+        ],
+        "normalized_net_content_ml": null,
+        "pack_count": "2",
+        "publication_authorized": false,
+        "scope": "Literal and declared-version checks only; not extraction, source truth, category semantics or approval."
+      }
+    },
+    {
+      "id": "invented-volume",
+      "expected_state": "needs_correction",
+      "observed": {
+        "state": "needs_correction",
+        "reasons": [
+          "net_content_evidence_mismatch"
+        ],
+        "normalized_net_content_ml": null,
+        "pack_count": "2",
+        "publication_authorized": false,
+        "scope": "Literal and declared-version checks only; not extraction, source truth, category semantics or approval."
+      }
+    },
+    {
+      "id": "taxonomy-drift",
+      "expected_state": "needs_correction",
+      "observed": {
+        "state": "needs_correction",
+        "reasons": [
+          "taxonomy_version_mismatch"
+        ],
+        "normalized_net_content_ml": "750",
+        "pack_count": "2",
+        "publication_authorized": false,
+        "scope": "Literal and declared-version checks only; not extraction, source truth, category semantics or approval."
+      }
+    },
+    {
+      "id": "pack-volume-confusion",
+      "expected_state": "needs_correction",
+      "observed": {
+        "state": "needs_correction",
+        "reasons": [
+          "net_content_evidence_mismatch"
+        ],
+        "normalized_net_content_ml": null,
+        "pack_count": "2",
+        "publication_authorized": false,
+        "scope": "Literal and declared-version checks only; not extraction, source truth, category semantics or approval."
+      }
+    }
+  ],
+  "contract_scope": "Hand-authored product descriptions and candidate records. These are local contract examples, not model outputs."
+}

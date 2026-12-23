@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const {execFileSync} = require('node:child_process');
 const {renderTopic, buildIndex} = require('../enterprise-data-ai-20261220/render.cjs');
 const {assessDeclaredRoute} = require('./declared-route.cjs');
 const {projectDeclaredOrders} = require('./order-replay.cjs');
@@ -83,7 +84,11 @@ for (const file of files) {
   if (!['2026-12-23', '2026-12-24'].includes(topic.verified_on)) {
     throw new Error('Current-shift official-source verification date is required');
   }
-  renderTopic(resolved, __dirname);
+  if (topic.slug === 'retail-catalog-taxonomy-review') {
+    execFileSync(process.execPath, [path.join(__dirname, 'render-catalog.cjs')], {stdio: 'inherit'});
+  } else {
+    renderTopic(resolved, __dirname);
+  }
   finishAssets(topic);
 }
 buildIndex(__dirname);

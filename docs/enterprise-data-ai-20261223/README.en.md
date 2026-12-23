@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [Multinational retail agents FAQ: why do inference, history and consumers need separate residency contracts from the lakehouse?](../enterprise-data-ai-residency-inference-routing-selection-faq.en.md) | Local storage is not local inference; Geo is not region; transient inference is not zero consumer retention; location approval is not identity or purpose authorization. |
+| [Retail catalog extraction FAQ: 750 mL is not 1500 mL, and valid structure is not approval to publish](../retail-catalog-taxonomy-review-selection-faq.en.md) | Valid candidate JSON, matching quotes or high model confidence do not prove product truth. Local checks never authorize publication or PIM changes. |
 | [Retail order backfill FAQ: why can reruns duplicate rows, miss corrections or resurrect canceled orders?](../retail-order-correction-idempotent-ingestion-selection-faq.en.md) | Once-delivered is not unique business state; reset is not target clearing; file dedup is not order correction; tombstones/conflicts/unknowns remain explicit. |
 
 ## Reproduce / 本地复现

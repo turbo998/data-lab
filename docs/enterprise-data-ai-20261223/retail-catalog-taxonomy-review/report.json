@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-catalog-taxonomy-review",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 800,
+    "b_fixed": 4000,
+    "a_unit": 0.28,
+    "b_unit": 0.23,
+    "volumes": [
+      5000,
+      64000,
+      200000
+    ]
+  },
+  "break_even": 63999.99999999998,
+  "costs": [
+    {
+      "volume": 5000,
+      "a": 2200,
+      "b": 5150
+    },
+    {
+      "volume": 64000,
+      "a": 18720,
+      "b": 18720
+    },
+    {
+      "volume": 200000,
+      "a": 56800.00000000001,
+      "b": 50000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 64000,
+      "a": 14240,
+      "b": 15040
+    },
+    {
+      "multiplier": 1,
+      "volume": 64000,
+      "a": 18720,
+      "b": 18720
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 64000,
+      "a": 23200,
+      "b": 22400
+    }
+  ],
+  "latency": [
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 64000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ]
+}
