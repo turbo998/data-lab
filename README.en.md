@@ -4,7 +4,13 @@
 > [Repository catalog and maintenance boundaries](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.en.md) · Primary entry for data-platform experiments; cross-repository workshop copies are compatibility snapshots, not independent implementations.
 <!-- /repository-portfolio-navigation -->
 
-## Current enterprise Data+AI research (2026-12-22)
+## Current enterprise Data+AI research (2026-12-23)
+
+[Bilingual topics, interactive H5 and responsive seven-card architecture briefs](docs/enterprise-data-ai-20261223/README.en.md) · [中文](docs/enterprise-data-ai-20261223/README.md).
+
+[Storage, inference, history and consumer residency for business agents](docs/enterprise-data-ai-residency-inference-routing-selection-faq.en.md): five-platform controls and offline synthetic contract checks. Unknowns stay unknown; declarations are not cloud routing measurements or compliance approval.
+
+## Enterprise Data+AI archive (2026-12-22)
 
 [Bilingual topics, H5 workbenches and seven-card architecture briefs](docs/enterprise-data-ai-20261222/README.en.md) · [中文](docs/enterprise-data-ai-20261222/README.md).
 

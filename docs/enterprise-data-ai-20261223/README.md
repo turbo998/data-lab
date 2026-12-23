@@ -1,0 +1,17 @@
+# 企业 Data+AI 架构选型研究 · 2026-12-23
+
+> 公开官方来源 + 明确合成成本假设；未开展云端性能测试。每篇回答一个真实业务架构决策。
+
+[English](README.en.md) · [H5](index.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [跨国零售经营 Agent 选型 FAQ：湖仓在本地，为什么推理、会话和外部消费者仍要分别核驻留边界？](../enterprise-data-ai-residency-inference-routing-selection-faq.md) | 存储本地不等于推理本地；Geo不等于region；处理不落盘不等于下游不留存；地域允许不等于身份或业务用途获准。 |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261223\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).

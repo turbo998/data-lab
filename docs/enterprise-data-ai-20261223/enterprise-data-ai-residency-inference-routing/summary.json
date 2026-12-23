@@ -1,0 +1,229 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared opaque labels and explicit completeness only; not a provider SDK, observed routing, compliance approval or production authorization",
+  "cases": [
+    {
+      "label": "A: all declared stages inside contract / 声明范围内",
+      "input": {
+        "policy": {
+          "processing_regions": [
+            "synthetic-zone-a",
+            "synthetic-zone-b"
+          ],
+          "storage_regions": [
+            "synthetic-zone-a"
+          ],
+          "processors": [
+            "approved-platform"
+          ],
+          "max_storage_hours": 24
+        },
+        "inventory": {
+          "complete": true,
+          "stages": [
+            {
+              "id": "inference-candidates",
+              "kind": "processing",
+              "regions": [
+                "synthetic-zone-a",
+                "synthetic-zone-b"
+              ],
+              "processors": [
+                "approved-platform"
+              ]
+            },
+            {
+              "id": "conversation-history",
+              "kind": "storage",
+              "regions": [
+                "synthetic-zone-a"
+              ],
+              "processors": [
+                "approved-platform"
+              ],
+              "retention_hours": 24
+            }
+          ]
+        }
+      },
+      "result": {
+        "state": "within_declared_contract",
+        "declared_stage_count": 2,
+        "issues": []
+      }
+    },
+    {
+      "label": "B: inference fits but downstream storage does not / 下游留存越界",
+      "input": {
+        "policy": {
+          "processing_regions": [
+            "synthetic-zone-a",
+            "synthetic-zone-b"
+          ],
+          "storage_regions": [
+            "synthetic-zone-a"
+          ],
+          "processors": [
+            "approved-platform"
+          ],
+          "max_storage_hours": 24
+        },
+        "inventory": {
+          "complete": true,
+          "stages": [
+            {
+              "id": "inference-candidates",
+              "kind": "processing",
+              "regions": [
+                "synthetic-zone-a"
+              ],
+              "processors": [
+                "approved-platform"
+              ]
+            },
+            {
+              "id": "downstream-history",
+              "kind": "storage",
+              "regions": [
+                "synthetic-zone-b"
+              ],
+              "processors": [
+                "approved-platform"
+              ],
+              "retention_hours": 72
+            }
+          ]
+        }
+      },
+      "result": {
+        "state": "outside_declared_contract",
+        "declared_stage_count": 2,
+        "issues": [
+          {
+            "stage": "downstream-history",
+            "field": "regions",
+            "state": "outside",
+            "values": [
+              "synthetic-zone-b"
+            ]
+          },
+          {
+            "stage": "downstream-history",
+            "field": "retention_hours",
+            "state": "outside",
+            "hours": 72
+          }
+        ]
+      }
+    },
+    {
+      "label": "C: candidate destinations or copy inventory unknown / 证据待审",
+      "input": {
+        "policy": {
+          "processing_regions": [
+            "synthetic-zone-a"
+          ],
+          "storage_regions": [
+            "synthetic-zone-a"
+          ],
+          "processors": [
+            "approved-platform"
+          ],
+          "max_storage_hours": 24
+        },
+        "inventory": {
+          "complete": false,
+          "stages": [
+            {
+              "id": "inference-candidates",
+              "kind": "processing",
+              "regions": null,
+              "processors": [
+                "approved-platform"
+              ]
+            },
+            {
+              "id": "conversation-history",
+              "kind": "storage",
+              "regions": [
+                "synthetic-zone-a"
+              ],
+              "processors": [
+                "approved-platform"
+              ],
+              "retention_hours": null
+            }
+          ]
+        }
+      },
+      "result": {
+        "state": "needs_review",
+        "declared_stage_count": 2,
+        "issues": [
+          {
+            "stage": null,
+            "field": "inventory",
+            "state": "unknown"
+          },
+          {
+            "stage": "inference-candidates",
+            "field": "regions",
+            "state": "unknown"
+          },
+          {
+            "stage": "conversation-history",
+            "field": "retention_hours",
+            "state": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "label": "D: approved geography but unapproved processor / 地域内但processor不符",
+      "input": {
+        "policy": {
+          "processing_regions": [
+            "synthetic-zone-a"
+          ],
+          "storage_regions": [
+            "synthetic-zone-a"
+          ],
+          "processors": [
+            "approved-platform"
+          ],
+          "max_storage_hours": 24
+        },
+        "inventory": {
+          "complete": true,
+          "stages": [
+            {
+              "id": "external-inference",
+              "kind": "processing",
+              "regions": [
+                "synthetic-zone-a"
+              ],
+              "processors": [
+                "unapproved-processor"
+              ]
+            }
+          ]
+        }
+      },
+      "result": {
+        "state": "outside_declared_contract",
+        "declared_stage_count": 1,
+        "issues": [
+          {
+            "stage": "external-inference",
+            "field": "processors",
+            "state": "outside",
+            "values": [
+              "unapproved-processor"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

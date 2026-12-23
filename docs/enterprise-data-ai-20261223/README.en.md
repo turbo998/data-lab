@@ -1,0 +1,17 @@
+# Enterprise Data+AI architecture selection · 2026-12-23
+
+> Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.
+
+[中文](README.md) · [H5](index.en.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [Multinational retail agents FAQ: why do inference, history and consumers need separate residency contracts from the lakehouse?](../enterprise-data-ai-residency-inference-routing-selection-faq.en.md) | Local storage is not local inference; Geo is not region; transient inference is not zero consumer retention; location approval is not identity or purpose authorization. |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261223\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).
