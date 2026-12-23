@@ -1,0 +1,107 @@
+{
+  "provenance": "synthetic",
+  "native_query_executed": false,
+  "actual_equipment_accessed": false,
+  "fixture_sha256": "67126a6f42d5bc156032aafeef395c48ee81ffe4be07ab397992a0b18c97e665",
+  "scope": "Hand-authored cumulative piece-counter readings and declared epochs. No actual equipment, native SQL, physical production, reset inference or actuator/control action.",
+  "cases": [
+    {
+      "id": "same-epoch-increase",
+      "expected_state": "declared_same_epoch_delta",
+      "expected_delta": "5",
+      "observed": {
+        "declared_interval_delta": "5",
+        "interval_ms": 600000,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "declared_same_epoch_delta"
+      }
+    },
+    {
+      "id": "missing-baseline",
+      "expected_state": "baseline_missing",
+      "expected_delta": null,
+      "observed": {
+        "declared_interval_delta": null,
+        "interval_ms": null,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "baseline_missing"
+      }
+    },
+    {
+      "id": "declared-reset-epoch",
+      "expected_state": "epoch_changed",
+      "expected_delta": null,
+      "observed": {
+        "declared_interval_delta": null,
+        "interval_ms": null,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "epoch_changed"
+      }
+    },
+    {
+      "id": "decrease-not-auto-reset",
+      "expected_state": "counter_decreased",
+      "expected_delta": null,
+      "observed": {
+        "declared_interval_delta": null,
+        "interval_ms": null,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "counter_decreased"
+      }
+    },
+    {
+      "id": "known-zero-difference",
+      "expected_state": "declared_same_epoch_delta",
+      "expected_delta": "0",
+      "observed": {
+        "declared_interval_delta": "0",
+        "interval_ms": 600000,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "declared_same_epoch_delta"
+      }
+    },
+    {
+      "id": "large-exact-readings",
+      "expected_state": "declared_same_epoch_delta",
+      "expected_delta": "5",
+      "observed": {
+        "declared_interval_delta": "5",
+        "interval_ms": 600000,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "declared_same_epoch_delta"
+      }
+    },
+    {
+      "id": "interval-crosses-shift-boundary",
+      "expected_state": "declared_same_epoch_delta",
+      "expected_delta": "4",
+      "observed": {
+        "declared_interval_delta": "4",
+        "interval_ms": 240000,
+        "telemetry_truth_verified": false,
+        "shift_allocation_verified": false,
+        "control_action_authorized": false,
+        "scope": "Declared two-reading same-epoch arithmetic only; not physical production, reset recovery, shift allocation, device authenticity or control approval.",
+        "state": "declared_same_epoch_delta"
+      }
+    }
+  ]
+}

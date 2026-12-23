@@ -13,6 +13,7 @@
 | [企业Data+AI业务写回选型 FAQ：湖仓SQL有ACID，为什么仍不能把分析副本当业务命令入口？](../enterprise-transactional-writeback-authority-selection-faq.md) | ACID、低延迟SELECT、near-real-time、sync成功或sessionId，都不自动授予业务写权限；副本新鲜度与权威命令结果必须分开。 |
 | [财报Data+AI输入选型 FAQ：同一个“1,234”可以是1234，也可以是1.234](../finance-number-presentation-selection-faq.md) | 原文命中、native parse成功或候选数值已规范化，都不能单独认证币种、期间/GAAP、目标类型可容纳或财务事实正确，也不授权过账。 |
 | [金融投研历史答案选型 FAQ：同一季度的原始披露与重述版，为什么不能只靠Time Travel区分？](../financial-research-reporting-release-history-selection-faq.md) | 报告期≠公开日≠组织发布时刻≠表commit；Time Travel≠长期归档/业务批准；同墙钟时间不证明多分支完整，历史查询不复活旧权限。 |
+| [制造运营数据选型 FAQ：累计读数100到105，差5；105到2不应变成负产量或自动补2](../manufacturing-counter-quantity-selection-faq.md) | 前序行、同epoch声明、非负差或刷新成功，都不单独认证物理产量、停机、精确跨班分配或设备控制许可。 |
 | [制造业主数据入仓选型 FAQ：DDL写了PRIMARY KEY，为什么仍可能有重复供应商和悬空采购记录？](../manufacturing-master-data-key-enforcement-selection-faq.md) | 声明PK不等于执行唯一；FK不等于引用必填；RELY不校验数据；声明行集通过不保证完整源或未来并发写入。 |
 | [制造业多层BOM问数选型 FAQ：同一个零件出现在两条路径，为什么不能DISTINCT后再算需求？](../manufacturing-multilevel-bom-demand-contract-selection-faq.md) | 可达不等于数量；shared component不是全局去重对象；缺recipe不是叶子；部分展开不是完整毛需求；毛需求不授权采购或物理操作。 |
 | [零售跨区域营业日选型 FAQ：同一UTC事件可属于不同营业日，不能用入仓日期代替日结口径](../retail-business-calendar-close-selection-faq.md) | 时间戳转换、区间命中或刷新成功，不证明源完整性，也不授权重开/批准营业日快照；本地函数不执行时区转换或生产改动。 |
