@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-multitenant-ai-batch-admission-budget",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 1200,
+    "b_fixed": 7200,
+    "a_unit": 70,
+    "b_unit": 20,
+    "volumes": [
+      20,
+      120,
+      600
+    ]
+  },
+  "break_even": 120,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 2600,
+      "b": 7600
+    },
+    {
+      "volume": 120,
+      "a": 9600,
+      "b": 9600
+    },
+    {
+      "volume": 600,
+      "a": 43200,
+      "b": 19200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 120,
+      "a": 7500,
+      "b": 9000
+    },
+    {
+      "multiplier": 1,
+      "volume": 120,
+      "a": 9600,
+      "b": 9600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 120,
+      "a": 11700,
+      "b": 10200
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 120,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "input": {
+    "job_status": "COMPLETED",
+    "expected_ids": [
+      "tenant-a/request-1",
+      "tenant-a/request-2",
+      "tenant-b/request-1"
+    ],
+    "results": [
+      {
+        "id": "tenant-a/request-1",
+        "state": "success"
+      },
+      {
+        "id": "tenant-a/request-2",
+        "state": "error"
+      },
+      {
+        "id": "tenant-b/request-1",
+        "state": "success"
+      }
+    ]
+  },
+  "result": {
+    "job_status_label": "COMPLETED",
+    "state": "reconcile_or_retry_review",
+    "declared_manifest_covered": true,
+    "declared_successful_results_complete": false,
+    "missing": [],
+    "duplicates": [],
+    "unexpected": [],
+    "errors": [
+      "tenant-a/request-2"
+    ],
+    "pending": [],
+    "business_approved": false,
+    "scope": "Normalized declared IDs/states only; not a provider SDK, source completeness, model accuracy, retry authorization or business approval"
+  }
+}

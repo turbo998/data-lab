@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [跨国零售经营 Agent 选型 FAQ：湖仓在本地，为什么推理、会话和外部消费者仍要分别核驻留边界？](../enterprise-data-ai-residency-inference-routing-selection-faq.md) | 存储本地不等于推理本地；Geo不等于region；处理不落盘不等于下游不留存；地域允许不等于身份或业务用途获准。 |
+| [企业多租户AI批处理选型 FAQ：批次能提交，为什么仍需要准入、租户队列和逐行对账？](../enterprise-multitenant-ai-batch-admission-budget-selection-faq.md) | 异步提交不是容量承诺；并发不是租户授权/公平；COMPLETED不是全成功；schema不是事实正确；输出token上限不是完整账单cap。 |
 | [制造业主数据入仓选型 FAQ：DDL写了PRIMARY KEY，为什么仍可能有重复供应商和悬空采购记录？](../manufacturing-master-data-key-enforcement-selection-faq.md) | 声明PK不等于执行唯一；FK不等于引用必填；RELY不校验数据；声明行集通过不保证完整源或未来并发写入。 |
 | [制造业多层BOM问数选型 FAQ：同一个零件出现在两条路径，为什么不能DISTINCT后再算需求？](../manufacturing-multilevel-bom-demand-contract-selection-faq.md) | 可达不等于数量；shared component不是全局去重对象；缺recipe不是叶子；部分展开不是完整毛需求；毛需求不授权采购或物理操作。 |
 | [零售跨区域营业日选型 FAQ：同一UTC事件可属于不同营业日，不能用入仓日期代替日结口径](../retail-business-calendar-close-selection-faq.md) | 时间戳转换、区间命中或刷新成功，不证明源完整性，也不授权重开/批准营业日快照；本地函数不执行时区转换或生产改动。 |
