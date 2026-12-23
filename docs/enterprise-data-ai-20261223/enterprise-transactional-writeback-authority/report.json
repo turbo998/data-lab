@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-transactional-writeback-authority",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 6500,
+    "b_fixed": 13500,
+    "a_unit": 1100,
+    "b_unit": 600,
+    "volumes": [
+      1,
+      14,
+      30
+    ]
+  },
+  "break_even": 14,
+  "costs": [
+    {
+      "volume": 1,
+      "a": 7600,
+      "b": 14100
+    },
+    {
+      "volume": 14,
+      "a": 21900,
+      "b": 21900
+    },
+    {
+      "volume": 30,
+      "a": 39500,
+      "b": 31500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 14,
+      "a": 18050,
+      "b": 19800
+    },
+    {
+      "multiplier": 1,
+      "volume": 14,
+      "a": 21900,
+      "b": 21900
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 14,
+      "a": 25750,
+      "b": 24000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 14,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 30,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "W10"
+  ]
+}
