@@ -12,3 +12,5 @@ flipped, rotated, recolored or used to represent another product.
 未为第三方产品绘制替代图标；其他组件以带名称的架构方框表达。
 
 Terms / 使用条款: <https://learn.microsoft.com/en-us/fabric/fundamentals/icons>.
+
+Current-shift verification / 本班复核：[archive and entry hashes](fabric-icon-provenance.json). Retained first-party archive reused; icon bytes independently matched, not a fresh download or vendor attestation.

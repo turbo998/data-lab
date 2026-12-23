@@ -87,3 +87,11 @@ for (const file of files) {
   finishAssets(topic);
 }
 buildIndex(__dirname);
+const iconProvenance = JSON.parse(fs.readFileSync(
+  path.join(__dirname, 'assets', 'fabric-icon-provenance.json'), 'utf8'));
+const iconHash = crypto.createHash('sha256')
+  .update(fs.readFileSync(path.join(__dirname, 'assets', 'fabric.svg'))).digest('hex');
+if (iconHash !== iconProvenance.icon_sha256) throw new Error('Official icon bytes do not match provenance');
+fs.appendFileSync(path.join(__dirname, 'assets', 'NOTICE.md'),
+  '\nCurrent-shift verification / 本班复核：[archive and entry hashes](fabric-icon-provenance.json). ' +
+  'Retained first-party archive reused; icon bytes independently matched, not a fresh download or vendor attestation.\n');

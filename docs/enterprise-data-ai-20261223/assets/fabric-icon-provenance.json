@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-12-24",
+  "source": "https://github.com/microsoft/fabric-samples/blob/main/docs-samples/Icons.zip",
+  "archive_git_blob": "8c569184c58f912fbe1aaadbc4abe8806f1e7973",
+  "archive_sha256": "fc22e71b0545ed15e22c53f16bf4fb06ffe72daabd3c90a947a6e481c9675e6b",
+  "archive_bytes": 30368623,
+  "entry": "v6.1.0/package/dist/svg/fabric_48_color.svg",
+  "icon_sha256": "ef80d2edbfc1b045241d2e9550b7930b648d8018e0274116a3df6d6ccf3adbf9",
+  "icon_bytes": 4558,
+  "method": "Reused retained first-party archive and independently compared this shift; not a new successful download or vendor attestation.",
+  "terms": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons",
+  "unmodified": true,
+  "raw_archive_exported": false
+}

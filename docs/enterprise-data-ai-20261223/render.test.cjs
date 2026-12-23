@@ -12,8 +12,10 @@ test('the shift renderer seals replay evidence without leaking Node file operati
     const docs = path.join(temporary, 'docs');
     const root = path.join(docs, 'enterprise-data-ai-20261223');
     const shared = path.join(docs, 'enterprise-data-ai-20261220');
-    fs.mkdirSync(root, {recursive: true});
+    fs.mkdirSync(path.join(root, 'assets'), {recursive: true});
     fs.mkdirSync(path.join(shared, 'assets'), {recursive: true});
+    fs.copyFileSync(path.join(__dirname, 'assets', 'fabric-icon-provenance.json'),
+      path.join(root, 'assets', 'fabric-icon-provenance.json'));
     const slugs = ['enterprise-data-ai-residency-inference-routing',
       'retail-order-correction-idempotent-ingestion'];
     for (const file of ['render.cjs', 'declared-route.cjs', 'order-replay.cjs',
