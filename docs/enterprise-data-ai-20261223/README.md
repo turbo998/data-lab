@@ -14,6 +14,7 @@
 | [零售商品目录属性抽取选型 FAQ：750 mL 不是 1500 mL，结构合规也不等于允许上架](../retail-catalog-taxonomy-review-selection-faq.md) | 候选JSON合法、引用片段存在或模型confidence高，都不等于商品事实正确；本地检查永远不授权上架或改写PIM。 |
 | [零售订单补数选型 FAQ：重跑任务为什么会重复、漏更正，甚至让已取消订单重新出现？](../retail-order-correction-idempotent-ingestion-selection-faq.md) | 投递一次不是业务唯一；重置进度不是清目标；文件去重不是订单更正；tombstone/冲突/未知不能静默丢弃。 |
 | [SaaS活跃用户选型 FAQ：每天都是2个活跃用户，两天去重可能是3，也可能是4](../saas-active-users-merge-contract-selection-faq.md) | 事件exactly-once不代表用户只在一天出现；每日去重数相加不是MAU。状态合并也不证明身份、权限、源完整或计费批准。 |
+| [SaaS产品入门漏斗选型 FAQ：三个事件都出现，不等于按顺序完成了注册到首次查询](../saas-onboarding-funnel-order-selection-faq.md) | 事件存在不等于按序完成，匹配数不等于用户数，局部轨迹不等于完整转化率；分析结果不批准触达或证明因果提升。 |
 
 ## Reproduce / 本地复现
 

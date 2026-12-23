@@ -1,0 +1,123 @@
+{
+  "provenance": "synthetic",
+  "native_row_pattern_executed": false,
+  "fixture_sha256": "907474f36e90ae41e8bffd822e989b6fc050014813058b25d199e0803fc0e859",
+  "scope": "Hand-authored non-personal single-subject traces. Not a native row-pattern query, actual conversion rate, experiment or customer telemetry.",
+  "cases": [
+    {
+      "id": "ordered-completion",
+      "expected_state": "completed_in_supplied_trace",
+      "expected_prefix": 3,
+      "observed": {
+        "prefix_steps": 3,
+        "all_steps_present": true,
+        "matched_event_ids": [
+          "e1",
+          "e2",
+          "e3"
+        ],
+        "completed_duration_ms": 1200000,
+        "source_completeness_verified": false,
+        "marketing_action_authorized": false,
+        "scope": "One declared synthetic subject, first-entry anchor, intervening events allowed, inclusive total deadline. Not a native pattern engine, conversion rate or causal/action approval.",
+        "state": "completed_in_supplied_trace",
+        "reasons": []
+      }
+    },
+    {
+      "id": "all-present-wrong-order",
+      "expected_state": "prefix_only",
+      "expected_prefix": 1,
+      "observed": {
+        "prefix_steps": 1,
+        "all_steps_present": true,
+        "matched_event_ids": [
+          "e3"
+        ],
+        "completed_duration_ms": null,
+        "source_completeness_verified": false,
+        "marketing_action_authorized": false,
+        "scope": "One declared synthetic subject, first-entry anchor, intervening events allowed, inclusive total deadline. Not a native pattern engine, conversion rate or causal/action approval.",
+        "state": "prefix_only",
+        "reasons": []
+      }
+    },
+    {
+      "id": "outside-first-entry-window",
+      "expected_state": "prefix_only",
+      "expected_prefix": 2,
+      "observed": {
+        "prefix_steps": 2,
+        "all_steps_present": true,
+        "matched_event_ids": [
+          "e1",
+          "e2"
+        ],
+        "completed_duration_ms": null,
+        "source_completeness_verified": false,
+        "marketing_action_authorized": false,
+        "scope": "One declared synthetic subject, first-entry anchor, intervening events allowed, inclusive total deadline. Not a native pattern engine, conversion rate or causal/action approval.",
+        "state": "prefix_only",
+        "reasons": []
+      }
+    },
+    {
+      "id": "inclusive-deadline",
+      "expected_state": "completed_in_supplied_trace",
+      "expected_prefix": 3,
+      "observed": {
+        "prefix_steps": 3,
+        "all_steps_present": true,
+        "matched_event_ids": [
+          "e1",
+          "e2",
+          "e3"
+        ],
+        "completed_duration_ms": 7200000,
+        "source_completeness_verified": false,
+        "marketing_action_authorized": false,
+        "scope": "One declared synthetic subject, first-entry anchor, intervening events allowed, inclusive total deadline. Not a native pattern engine, conversion rate or causal/action approval.",
+        "state": "completed_in_supplied_trace",
+        "reasons": []
+      }
+    },
+    {
+      "id": "tied-time-unknown-order",
+      "expected_state": "ordering_unknown",
+      "expected_prefix": null,
+      "observed": {
+        "prefix_steps": null,
+        "all_steps_present": null,
+        "matched_event_ids": [],
+        "completed_duration_ms": null,
+        "source_completeness_verified": false,
+        "marketing_action_authorized": false,
+        "scope": "One declared synthetic subject, first-entry anchor, intervening events allowed, inclusive total deadline. Not a native pattern engine, conversion rate or causal/action approval.",
+        "state": "ordering_unknown",
+        "reasons": [
+          "tied_time_without_unique_source_order"
+        ]
+      }
+    },
+    {
+      "id": "tied-time-declared-order",
+      "expected_state": "completed_in_supplied_trace",
+      "expected_prefix": 3,
+      "observed": {
+        "prefix_steps": 3,
+        "all_steps_present": true,
+        "matched_event_ids": [
+          "e1",
+          "e2",
+          "e3"
+        ],
+        "completed_duration_ms": 0,
+        "source_completeness_verified": false,
+        "marketing_action_authorized": false,
+        "scope": "One declared synthetic subject, first-entry anchor, intervening events allowed, inclusive total deadline. Not a native pattern engine, conversion rate or causal/action approval.",
+        "state": "completed_in_supplied_trace",
+        "reasons": []
+      }
+    }
+  ]
+}

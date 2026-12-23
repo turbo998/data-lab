@@ -14,6 +14,7 @@
 | [Retail catalog extraction FAQ: 750 mL is not 1500 mL, and valid structure is not approval to publish](../retail-catalog-taxonomy-review-selection-faq.en.md) | Valid candidate JSON, matching quotes or high model confidence do not prove product truth. Local checks never authorize publication or PIM changes. |
 | [Retail order backfill FAQ: why can reruns duplicate rows, miss corrections or resurrect canceled orders?](../retail-order-correction-idempotent-ingestion-selection-faq.en.md) | Once-delivered is not unique business state; reset is not target clearing; file dedup is not order correction; tombstones/conflicts/unknowns remain explicit. |
 | [SaaS active-user FAQ: two daily users plus two daily users can mean three or four unique users](../saas-active-users-merge-contract-selection-faq.en.md) | Exactly-once events do not mean a user appears on only one day. Summed daily distinct counts are not MAU. Merging state proves neither identity, rights, completeness nor billing approval. |
+| [SaaS onboarding funnel FAQ: all three event types can exist without completing signup-to-first-query in order](../saas-onboarding-funnel-order-selection-faq.en.md) | Presence is not ordered completion, matches are not users and a partial trace is not a full conversion rate. Analytics neither authorizes outreach nor proves causal uplift. |
 
 ## Reproduce / 本地复现
 

@@ -1,0 +1,35 @@
+{
+  "provenance": "synthetic",
+  "scope": "Hand-authored non-personal single-subject traces. Not a native row-pattern query, actual conversion rate, experiment or customer telemetry.",
+  "cases": [
+    {"id": "ordered-completion", "expected_state": "completed_in_supplied_trace", "expected_prefix": 3, "input": {"tenant_id": "DEMO-T", "subject_id": "DEMO-S", "metric_version": "onboarding-first-entry/v1", "max_window_minutes": 120, "events": [
+      {"event_id": "e1", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "signup", "order_key": null},
+      {"event_id": "e2", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:10:00.000Z", "step": "workspace", "order_key": null},
+      {"event_id": "e3", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:20:00.000Z", "step": "first_query", "order_key": null}
+    ]}},
+    {"id": "all-present-wrong-order", "expected_state": "prefix_only", "expected_prefix": 1, "input": {"tenant_id": "DEMO-T", "subject_id": "DEMO-S", "metric_version": "onboarding-first-entry/v1", "max_window_minutes": 120, "events": [
+      {"event_id": "e1", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "first_query", "order_key": null},
+      {"event_id": "e2", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:10:00.000Z", "step": "workspace", "order_key": null},
+      {"event_id": "e3", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:20:00.000Z", "step": "signup", "order_key": null}
+    ]}},
+    {"id": "outside-first-entry-window", "expected_state": "prefix_only", "expected_prefix": 2, "input": {"tenant_id": "DEMO-T", "subject_id": "DEMO-S", "metric_version": "onboarding-first-entry/v1", "max_window_minutes": 120, "events": [
+      {"event_id": "e1", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "signup", "order_key": null},
+      {"event_id": "e2", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T01:00:00.000Z", "step": "workspace", "order_key": null},
+      {"event_id": "e3", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T02:00:00.001Z", "step": "first_query", "order_key": null}
+    ]}},
+    {"id": "inclusive-deadline", "expected_state": "completed_in_supplied_trace", "expected_prefix": 3, "input": {"tenant_id": "DEMO-T", "subject_id": "DEMO-S", "metric_version": "onboarding-first-entry/v1", "max_window_minutes": 120, "events": [
+      {"event_id": "e1", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "signup", "order_key": null},
+      {"event_id": "e2", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T01:00:00.000Z", "step": "workspace", "order_key": null},
+      {"event_id": "e3", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T02:00:00.000Z", "step": "first_query", "order_key": null}
+    ]}},
+    {"id": "tied-time-unknown-order", "expected_state": "ordering_unknown", "expected_prefix": null, "input": {"tenant_id": "DEMO-T", "subject_id": "DEMO-S", "metric_version": "onboarding-first-entry/v1", "max_window_minutes": 120, "events": [
+      {"event_id": "e1", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "signup", "order_key": null},
+      {"event_id": "e2", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "workspace", "order_key": null}
+    ]}},
+    {"id": "tied-time-declared-order", "expected_state": "completed_in_supplied_trace", "expected_prefix": 3, "input": {"tenant_id": "DEMO-T", "subject_id": "DEMO-S", "metric_version": "onboarding-first-entry/v1", "max_window_minutes": 120, "events": [
+      {"event_id": "e1", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "signup", "order_key": 1},
+      {"event_id": "e2", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "workspace", "order_key": 2},
+      {"event_id": "e3", "tenant_id": "DEMO-T", "subject_id": "DEMO-S", "event_utc": "2026-12-23T00:00:00.000Z", "step": "first_query", "order_key": 3}
+    ]}}
+  ]
+}
