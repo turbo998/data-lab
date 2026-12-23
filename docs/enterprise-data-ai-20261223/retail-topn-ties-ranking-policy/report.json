@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-topn-ties-ranking-policy",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 1500,
+    "b_fixed": 7500,
+    "a_unit": 12,
+    "b_unit": 4,
+    "volumes": [
+      10,
+      750,
+      2500
+    ]
+  },
+  "break_even": 750,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 1620,
+      "b": 7540
+    },
+    {
+      "volume": 750,
+      "a": 10500,
+      "b": 10500
+    },
+    {
+      "volume": 2500,
+      "a": 31500,
+      "b": 17500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 750,
+      "a": 8250,
+      "b": 9750
+    },
+    {
+      "multiplier": 1,
+      "volume": 750,
+      "a": 10500,
+      "b": 10500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 750,
+      "a": 12750,
+      "b": 11250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 750,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+  ]
+}

@@ -21,6 +21,7 @@
 | [零售品牌与渠道联合分析选型 FAQ：只读共享、受控联合计算与自然语言问数是三种合同](../retail-clean-room-contract-selection-faq.md) | 只读、零拷贝、Clean Room名称、prompt配额或一次成功查询，都不单独证明只能披露汇总、已匿名化或已获准营销激活。 |
 | [零售订单补数选型 FAQ：重跑任务为什么会重复、漏更正，甚至让已取消订单重新出现？](../retail-order-correction-idempotent-ingestion-selection-faq.md) | 投递一次不是业务唯一；重置进度不是清目标；文件去重不是订单更正；tombstone/冲突/未知不能静默丢弃。 |
 | [零售分钟促销看板选型 FAQ：Watermark过了窗口，为什么仍不能宣称所有门店数据已齐？](../retail-stream-window-finality-selection-faq.md) | bin、ingestion clock、watermark、target lag、refresh成功与业务final是不同证据；技术关窗不证明全源到齐或允许重复行动。 |
+| [零售TopN问数选型 FAQ：“前三商品”为什么可以合理返回3、4或5行？](../retail-topn-ties-ranking-policy-selection-faq.md) | 3行不证明回答正确；RANK与DENSE_RANK不是等价换名，唯一tie-breaker可能改变并列组；行号不是业务主键或商业批准。 |
 | [SaaS活跃用户选型 FAQ：每天都是2个活跃用户，两天去重可能是3，也可能是4](../saas-active-users-merge-contract-selection-faq.md) | 事件exactly-once不代表用户只在一天出现；每日去重数相加不是MAU。状态合并也不证明身份、权限、源完整或计费批准。 |
 | [SaaS嵌入式分析选型 FAQ：HTTP200、SQL成功和拿完全部结果，为什么是三道不同门禁？](../saas-embedded-query-result-delivery-selection-faq.md) | HTTP200、SUCCEEDED、一页rows、truncated=false或totalRows，都不单独证明已拿完全部结果或覆盖完整业务；token不替代当前权限。 |
 | [SaaS产品入门漏斗选型 FAQ：三个事件都出现，不等于按顺序完成了注册到首次查询](../saas-onboarding-funnel-order-selection-faq.md) | 事件存在不等于按序完成，匹配数不等于用户数，局部轨迹不等于完整转化率；分析结果不批准触达或证明因果提升。 |
