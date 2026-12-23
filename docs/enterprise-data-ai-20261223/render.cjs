@@ -5,6 +5,7 @@ const {execFileSync} = require('node:child_process');
 const {renderTopic, buildIndex} = require('../enterprise-data-ai-20261220/render.cjs');
 const {assessDeclaredRoute} = require('./declared-route.cjs');
 const {projectDeclaredOrders} = require('./order-replay.cjs');
+const {auditDeclaredMasterKeys} = require('./master-keys.cjs');
 
 const mobileCards = `@media screen and (max-width:600px){
 .deck{max-width:100%;padding:12px;overflow:visible}
@@ -64,6 +65,12 @@ updateRoute();
       provenance: 'synthetic', independently_reproduced: false,
       scope: 'Whole-state revisions with explicit per-key authoritative ordering and USD integer cents only; not CDC parsing, SQL transactions, cross-sink atomicity, source completeness or financial approval',
       input: topic.replay_example, result: projectDeclaredOrders(topic.replay_example)
+    }, null, 2) + '\n');
+  }
+  if (topic.master_key_example) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      input: topic.master_key_example, result: auditDeclaredMasterKeys(topic.master_key_example)
     }, null, 2) + '\n');
   }
   const hash = data => crypto.createHash('sha256').update(data).digest('hex');
