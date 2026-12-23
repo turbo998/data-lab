@@ -1,0 +1,106 @@
+{
+  "provenance": "synthetic",
+  "native_timezone_conversion_executed": false,
+  "fixture_sha256": "b6a3ff3d865ebba1019f440cf6223ee9cfbd50dbdeb19a47bed9cc23f0fa4c90",
+  "scope": "Explicit hand-authored UTC intervals and events; not a timezone-database conversion or native cloud SQL result.",
+  "cases": [
+    {
+      "id": "same-event-cutoff-v1",
+      "expected_state": "assigned_for_review",
+      "expected_date": "2026-12-22",
+      "observed": {
+        "business_date": "2026-12-22",
+        "interval_id": "v1-day22",
+        "interval_minutes": 1440,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "assigned_for_review",
+        "reason": null
+      }
+    },
+    {
+      "id": "same-event-cutoff-v2",
+      "expected_state": "assigned_for_review",
+      "expected_date": "2026-12-23",
+      "observed": {
+        "business_date": "2026-12-23",
+        "interval_id": "v2-day23",
+        "interval_minutes": 1440,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "assigned_for_review",
+        "reason": null
+      }
+    },
+    {
+      "id": "exclusive-end-next-start",
+      "expected_state": "assigned_for_review",
+      "expected_date": "2026-12-23",
+      "observed": {
+        "business_date": "2026-12-23",
+        "interval_id": "v1-day23",
+        "interval_minutes": 1440,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "assigned_for_review",
+        "reason": null
+      }
+    },
+    {
+      "id": "unknown-version",
+      "expected_state": "unmapped",
+      "expected_date": null,
+      "observed": {
+        "business_date": null,
+        "interval_id": null,
+        "interval_minutes": null,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "unmapped",
+        "reason": "store_version_not_supplied"
+      }
+    },
+    {
+      "id": "overlap-hold",
+      "expected_state": "calendar_conflict",
+      "expected_date": null,
+      "observed": {
+        "business_date": null,
+        "interval_id": null,
+        "interval_minutes": null,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "calendar_conflict",
+        "reason": "overlapping_intervals"
+      }
+    },
+    {
+      "id": "explicit-23-hour-window",
+      "expected_state": "assigned_for_review",
+      "expected_date": "2026-03-08",
+      "observed": {
+        "business_date": "2026-03-08",
+        "interval_id": "short-demo",
+        "interval_minutes": 1380,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "assigned_for_review",
+        "reason": null
+      }
+    },
+    {
+      "id": "explicit-25-hour-window",
+      "expected_state": "assigned_for_review",
+      "expected_date": "2026-11-01",
+      "observed": {
+        "business_date": "2026-11-01",
+        "interval_id": "long-demo",
+        "interval_minutes": 1500,
+        "daily_close_authorized": false,
+        "scope": "Declared UTC interval assignment only; no timezone database conversion, source completeness or daily-close approval.",
+        "state": "assigned_for_review",
+        "reason": null
+      }
+    }
+  ]
+}

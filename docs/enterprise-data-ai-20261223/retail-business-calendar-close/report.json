@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-business-calendar-close",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 200,
+    "b_fixed": 1800,
+    "a_unit": 5,
+    "b_unit": 1,
+    "volumes": [
+      20,
+      400,
+      2000
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 300,
+      "b": 1820
+    },
+    {
+      "volume": 400,
+      "a": 2200,
+      "b": 2200
+    },
+    {
+      "volume": 2000,
+      "a": 10200,
+      "b": 3800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 1700,
+      "b": 2100
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 2200,
+      "b": 2200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 2700,
+      "b": 2300
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+  ]
+}

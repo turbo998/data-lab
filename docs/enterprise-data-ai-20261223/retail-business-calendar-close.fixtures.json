@@ -1,0 +1,31 @@
+{
+  "provenance": "synthetic",
+  "scope": "Explicit hand-authored UTC intervals and events; not a timezone-database conversion or native cloud SQL result.",
+  "calendars": {
+    "cutoff_versions": [
+      {"interval_id": "v1-day22", "store_id": "DEMO-SH", "calendar_version": "cutoff-04-v1", "business_date": "2026-12-22", "start_utc": "2026-12-21T20:00:00.000Z", "end_utc": "2026-12-22T20:00:00.000Z"},
+      {"interval_id": "v1-day23", "store_id": "DEMO-SH", "calendar_version": "cutoff-04-v1", "business_date": "2026-12-23", "start_utc": "2026-12-22T20:00:00.000Z", "end_utc": "2026-12-23T20:00:00.000Z"},
+      {"interval_id": "v2-day22", "store_id": "DEMO-SH", "calendar_version": "cutoff-03-v2", "business_date": "2026-12-22", "start_utc": "2026-12-21T19:00:00.000Z", "end_utc": "2026-12-22T19:00:00.000Z"},
+      {"interval_id": "v2-day23", "store_id": "DEMO-SH", "calendar_version": "cutoff-03-v2", "business_date": "2026-12-23", "start_utc": "2026-12-22T19:00:00.000Z", "end_utc": "2026-12-23T19:00:00.000Z"}
+    ],
+    "short_day": [
+      {"interval_id": "short-demo", "store_id": "DEMO-DST", "calendar_version": "illustrative-short", "business_date": "2026-03-08", "start_utc": "2026-03-08T08:00:00.000Z", "end_utc": "2026-03-09T07:00:00.000Z"}
+    ],
+    "long_day": [
+      {"interval_id": "long-demo", "store_id": "DEMO-DST", "calendar_version": "illustrative-long", "business_date": "2026-11-01", "start_utc": "2026-11-01T07:00:00.000Z", "end_utc": "2026-11-02T08:00:00.000Z"}
+    ],
+    "overlap": [
+      {"interval_id": "conflict-a", "store_id": "DEMO-SH", "calendar_version": "bad-v1", "business_date": "2026-12-22", "start_utc": "2026-12-21T20:00:00.000Z", "end_utc": "2026-12-22T21:00:00.000Z"},
+      {"interval_id": "conflict-b", "store_id": "DEMO-SH", "calendar_version": "bad-v1", "business_date": "2026-12-23", "start_utc": "2026-12-22T20:00:00.000Z", "end_utc": "2026-12-23T20:00:00.000Z"}
+    ]
+  },
+  "cases": [
+    {"id": "same-event-cutoff-v1", "calendar": "cutoff_versions", "event": {"store_id": "DEMO-SH", "calendar_version": "cutoff-04-v1", "event_utc": "2026-12-22T19:30:00.000Z"}, "expected_state": "assigned_for_review", "expected_date": "2026-12-22", "expected_minutes": 1440},
+    {"id": "same-event-cutoff-v2", "calendar": "cutoff_versions", "event": {"store_id": "DEMO-SH", "calendar_version": "cutoff-03-v2", "event_utc": "2026-12-22T19:30:00.000Z"}, "expected_state": "assigned_for_review", "expected_date": "2026-12-23", "expected_minutes": 1440},
+    {"id": "exclusive-end-next-start", "calendar": "cutoff_versions", "event": {"store_id": "DEMO-SH", "calendar_version": "cutoff-04-v1", "event_utc": "2026-12-22T20:00:00.000Z"}, "expected_state": "assigned_for_review", "expected_date": "2026-12-23", "expected_minutes": 1440},
+    {"id": "unknown-version", "calendar": "cutoff_versions", "event": {"store_id": "DEMO-SH", "calendar_version": "not-supplied", "event_utc": "2026-12-22T19:30:00.000Z"}, "expected_state": "unmapped", "expected_date": null, "expected_minutes": null},
+    {"id": "overlap-hold", "calendar": "overlap", "event": {"store_id": "DEMO-SH", "calendar_version": "bad-v1", "event_utc": "2026-12-22T20:30:00.000Z"}, "expected_state": "calendar_conflict", "expected_date": null, "expected_minutes": null},
+    {"id": "explicit-23-hour-window", "calendar": "short_day", "event": {"store_id": "DEMO-DST", "calendar_version": "illustrative-short", "event_utc": "2026-03-08T12:00:00.000Z"}, "expected_state": "assigned_for_review", "expected_date": "2026-03-08", "expected_minutes": 1380},
+    {"id": "explicit-25-hour-window", "calendar": "long_day", "event": {"store_id": "DEMO-DST", "calendar_version": "illustrative-long", "event_utc": "2026-11-01T12:00:00.000Z"}, "expected_state": "assigned_for_review", "expected_date": "2026-11-01", "expected_minutes": 1500}
+  ]
+}

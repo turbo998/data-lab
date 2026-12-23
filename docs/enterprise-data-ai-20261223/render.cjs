@@ -100,6 +100,8 @@ for (const file of files) {
   }
   if (topic.slug === 'retail-catalog-taxonomy-review') {
     execFileSync(process.execPath, [path.join(__dirname, 'render-catalog.cjs')], {stdio: 'inherit'});
+  } else if (topic.slug === 'retail-business-calendar-close') {
+    execFileSync(process.execPath, [path.join(__dirname, 'render-calendar.cjs')], {stdio: 'inherit'});
   } else {
     renderTopic(resolved, __dirname);
   }
