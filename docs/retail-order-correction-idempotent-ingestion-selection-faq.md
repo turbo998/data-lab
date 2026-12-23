@@ -138,7 +138,7 @@ synthetic USD/月；N百万同合同完整状态变更，固定键/版本/删除
 
 ### 每日能力突破雷达（已核验与未核验分开）
 
-当前Fabric增量文档直接强调Reset不改目标及NULL watermark范围；Databricks Lakeflow ForEachBatch文档明确full refresh新batch周期、app ID与外部sink自主管理，不能继续按“重启自动全幂等”口径讲解。[P1][P2] Snowflake当前MERGE也有source重复和逐行error logging边界。[P5] 这些是本班现行复核，不声称均在今天新增。
+已独立核到真正12月23日新发布：Zerobus Ingest persistent streams为Beta，支持其限定stream/offset范围的exactly-once与失败resume；发布分阶段，客户workspace未验。[P9][P10] 应用须先持久化stream ID及offset→source映射，按resume watermark重放；相同内容用新offset仍可重复，durable还先于目标可见。它不替代订单业务版本、tombstone、多sink事务或财务对账，也不把所有REST/SDK都升级为同能力。Fabric Reset、ForEachBatch周期和Snowflake MERGE边界仍各自有效。[P1–P5] 未启用Beta或测试云效果。
 
 ### Sources / 来源
 
@@ -150,5 +150,7 @@ synthetic USD/月；N百万同合同完整状态变更，固定键/版本/删除
 - **[P6] [BigQuery Write API stream offsets](https://docs.cloud.google.com/bigquery/docs/write-api-best-practices)** — Official indexed docs state application-created stream offsets can provide exactly-once writes within that stream. Direct retrieval failed. This does not certify upstream event uniqueness, new-stream replay or latest business revision.; accessed 2026-12-24.
 - **[P7] [BigQuery insertId best-effort deduplication](https://docs.cloud.google.com/bigquery/docs/write-api-rest)** — Official indexed docs explicitly describe best-effort insertId deduplication, not a guarantee of no duplicates, and require identical content for identical IDs. Direct page retrieval failed; no write calls or product tests.; accessed 2026-12-24.
 - **[P8] [AWS Glue job bookmarks](https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html)** — Source state and supported source semantics matter. Rewind/reset does not clean targets; pause does not advance bookmarks. Changes to source path/transformation context can invalidate assumptions. No bookmarks reset or targets deleted.; accessed 2026-12-24.
+- **[P9] [Databricks December 23 persistent-stream release](https://docs.databricks.com/aws/en/release-notes/product/2026/december)** — The release page dates Zerobus Ingest persistent streams Beta to December 23, 2026 and warns releases are staged. This does not certify deployment in a customer's workspace or business-level deduplication.; accessed 2026-12-24.
+- **[P10] [Zerobus persistent-stream semantics](https://docs.databricks.com/aws/en/ingestion/zerobus-persistent-streams)** — Beta tracks stream ID/offset, not content. Durable stream ID and offset-to-source mapping are client responsibilities; replay after the resume watermark. New offsets can duplicate the same record; durability precedes table visibility. SDK/API/format limitations differ from REST or arbitrary sinks. No preview enabled or API invoked.; accessed 2026-12-24.
 
 > 补数架构/合成当前投影；非财务收入、CDC验证或云性能benchmark。 AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

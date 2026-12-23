@@ -24,7 +24,7 @@ PIM是获准商品事实的记录系统，不应成为模型试错区。供应�
 
 ### Q3: BigQuery和AWS Lakehouse如何接入，而不是硬拼一个五云评分榜？
 
-BigQuery AI.GENERATE_TABLE可按output_schema产生类型化列，需逐行检查status，缺失属性允许NULL；本轮仅核官方搜索片段，直连页面获取失败，不推断额外限制或GA范围。[S4][S7] AWS Lakehouse承担S3/表目录和分析组织，本身不是抽取模型；可由应用编排Bedrock结构化输出，把候选写回受治理表/队列。必须核对所选模型/API的schema子集、停止原因和完整响应；结构化输出没有授予PIM写权限。[S5] 比较的是集成职责与迁移成本，不是虚构等价算力或模型优胜。
+BigQuery AI.GENERATE_TABLE可按output_schema产生类型化列，需逐行检查status并保留缺失NULL；集成后已恢复直取并核全文的输出/地域/错误节，确认query job成功仍可能有逐行RESOURCE_EXHAUSTED。[S4] 这不是客户实际区域/模型/配额验收；S7教程仍仅索引核对。AWS Lakehouse承担S3/表目录和分析组织，本身不是抽取模型；可由应用编排Bedrock结构化输出，把候选写回受治理表/队列。核所选模型/API的schema、停止原因和完整响应；Anthropic structured output与citations还不兼容。[S5] 不授予PIM写权限，也不编造模型优胜。
 
 ### Q4: 多语言、单位和单品/套装怎样处理才不会把商品规格改错？
 
@@ -105,7 +105,7 @@ sequenceDiagram
 | Microsoft Fabric [S1] | 原件/商品表已入OneLake的BI与数据工程团队 | ExtractLabel类型与raw_col；仍需候选合同 | 复用湖仓编排；PIM审批独立 | 同区域模型/计算/人工；批次完成与复核队列P95 |
 | Databricks [S2][S6] | 已有Delta流水线与ML/数据工程协作 | v2.1 Field.value/引用/错误包络分别适配 | 固定函数版本；追踪配置与回放 | SQL/Serving/重试/运营；不是Genie问数基准 |
 | Snowflake [S3] | 商品/供应商数据已在Snowflake，SQL团队主导 | 当前schema标量为string；显式数值解析 | response/error与可选scoring/citations分开 | 抽取/warehouse/人工；列表score不是逐字段质量 |
-| Google BigQuery [S4][S7] | BigQuery表与Gemini集成的分析团队 | output_schema与逐行status；缺失保留NULL | 保留输入标识；候选到PIM应用自建 | 模型/查询/连接/人工；直连文档获取未核全 |
+| Google BigQuery [S4][S7] | BigQuery表与Gemini集成的分析团队 | output_schema与逐行status；缺失保留NULL | 保留输入标识；候选到PIM应用自建 | 模型/查询/连接/人工；函数全文已核，教程仅索引 |
 | AWS Lakehouse + Bedrock [S5] | 已有S3/表目录与应用编排团队 | 所选模型/API的schema子集和停止原因 | 队列、适配、审计和审批服务由架构组合 | 模型/编排/存储/网络/人工；不是一个总价SKU |
 
 这是工程职责与数据位置选型，不是五平台模型质量排名。原件/候选可保留开放格式；函数签名、引用坐标、模型ID、类目映射和PIM审批合同仍有迁移成本。
@@ -148,7 +148,7 @@ retail-catalog-taxonomy-review.fixtures.json是手写商品和候选，不是模
 - **[S1] [Fabric pandas ai.extract and ExtractLabel](https://learn.microsoft.com/en-us/fabric/data-science/ai-functions/pandas/extract)** — Official page fetched. ExtractLabel exposes type, properties, max_items and raw_col; missing matches return null. Check the exact pandas/PySpark path and selected runtime.; accessed 2026-12-24.
 - **[S2] [Databricks ai_extract](https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_extract)** — Official page fetched; updated Dec 2, 2026. Version 2.1 returns leaf Field objects, optional citation IDs/confidence, and a response/error_message envelope; null input has VARIANT-null caveats.; accessed 2026-12-24.
 - **[S3] [Snowflake AI_EXTRACT](https://docs.snowflake.com/en/sql-reference/functions/ai_extract)** — Official page independently rechecked at integration. Current schema scalar is string; response/error and optional citations/scoring differ. Citations require enabled, approved cross-region inference. Table/list scores are not field truth.; accessed 2026-12-24.
-- **[S4] [BigQuery AI.GENERATE_TABLE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table)** — Official search excerpts verified; direct fetch unavailable. output_schema determines typed columns; missing values can be NULL; status is row-level and empty on success. No end-to-end availability claim.; accessed 2026-12-24.
+- **[S4] [BigQuery AI.GENERATE_TABLE](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-table)** — Full official syntax/output/location/error sections independently fetched at canonical integration follow-up. output_schema provides typed columns; missing values can be NULL, and successful jobs can include row errors. No cloud execution, deployed-model or accuracy claim.; accessed 2026-12-24.
 - **[S5] [Amazon Bedrock structured outputs](https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html)** — Official page independently rechecked at integration. Supported schema/model/API must be checked; truncation can yield incomplete JSON. Anthropic citations are incompatible with this structured-output mode. Shape is not semantic truth or PIM approval.; accessed 2026-12-24.
 - **[S6] [Databricks structured outputs](https://docs.databricks.com/aws/en/machine-learning/model-serving/structured-outputs)** — Official page fetched. Supported schema/model/API combinations differ; generic response_format, extraction v2.1 Field envelopes, and product approval are distinct contracts.; accessed 2026-12-24.
 - **[S7] [BigQuery structured extraction tutorial](https://docs.cloud.google.com/bigquery/docs/generate-table)** — Official search excerpts verified; updated Dec 10, 2026. Uses AI.GENERATE_TABLE for typed attributes from text. Update date is not a same-day release announcement.; accessed 2026-12-24.
