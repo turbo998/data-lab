@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-research-reporting-release-history",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 3600,
+    "b_fixed": 7200,
+    "a_unit": 600,
+    "b_unit": 300,
+    "volumes": [
+      1,
+      12,
+      30
+    ]
+  },
+  "break_even": 12,
+  "costs": [
+    {
+      "volume": 1,
+      "a": 4200,
+      "b": 7500
+    },
+    {
+      "volume": 12,
+      "a": 10800,
+      "b": 10800
+    },
+    {
+      "volume": 30,
+      "a": 21600,
+      "b": 16200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 12,
+      "a": 9000,
+      "b": 9900
+    },
+    {
+      "multiplier": 1,
+      "volume": 12,
+      "a": 10800,
+      "b": 10800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 12,
+      "a": 12600,
+      "b": 11700
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 12,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 30,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8"
+  ]
+}
