@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [跨国零售经营 Agent 选型 FAQ：湖仓在本地，为什么推理、会话和外部消费者仍要分别核驻留边界？](../enterprise-data-ai-residency-inference-routing-selection-faq.md) | 存储本地不等于推理本地；Geo不等于region；处理不落盘不等于下游不留存；地域允许不等于身份或业务用途获准。 |
+| [零售订单补数选型 FAQ：重跑任务为什么会重复、漏更正，甚至让已取消订单重新出现？](../retail-order-correction-idempotent-ingestion-selection-faq.md) | 投递一次不是业务唯一；重置进度不是清目标；文件去重不是订单更正；tombstone/冲突/未知不能静默丢弃。 |
 
 ## Reproduce / 本地复现
 

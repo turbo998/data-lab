@@ -3,6 +3,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {renderTopic, buildIndex} = require('../enterprise-data-ai-20261220/render.cjs');
 const {assessDeclaredRoute} = require('./declared-route.cjs');
+const {projectDeclaredOrders} = require('./order-replay.cjs');
 
 const mobileCards = `@media screen and (max-width:600px){
 .deck{max-width:100%;padding:12px;overflow:visible}
@@ -45,6 +46,13 @@ function updateRoute(){
  const result=assessDeclaredRoute(selected.input);
  output.dataset.state=result.state;
  output.textContent=result.state+' · '+JSON.stringify(result.issues);
+}
+if (topic.replay_example) {
+  fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+    provenance: 'synthetic', independently_reproduced: false,
+    scope: 'Whole-state revisions with explicit per-key authoritative ordering and USD integer cents only; not CDC parsing, SQL transactions, cross-sink atomicity, source completeness or financial approval',
+    input: topic.replay_example, result: projectDeclaredOrders(topic.replay_example)
+  }, null, 2) + '\n');
 }
 control.value='0';
 control.addEventListener('change',updateRoute);
