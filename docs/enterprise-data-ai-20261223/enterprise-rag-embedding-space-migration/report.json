@@ -1,0 +1,99 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-rag-embedding-space-migration",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 4500,
+    "b_fixed": 8500,
+    "a_unit": 800,
+    "b_unit": 400,
+    "volumes": [
+      1,
+      10,
+      40
+    ]
+  },
+  "break_even": 10,
+  "costs": [
+    {
+      "volume": 1,
+      "a": 5300,
+      "b": 8900
+    },
+    {
+      "volume": 10,
+      "a": 12500,
+      "b": 12500
+    },
+    {
+      "volume": 40,
+      "a": 36500,
+      "b": 24500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 10,
+      "a": 10500,
+      "b": 11500
+    },
+    {
+      "multiplier": 1,
+      "volume": 10,
+      "a": 12500,
+      "b": 12500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 10,
+      "a": 14500,
+      "b": 13500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8"
+  ],
+  "migration": {
+    "one_time": 12000,
+    "old_monthly": 4000,
+    "new_monthly": 3000,
+    "overlap_months": 2,
+    "horizon_months": 12,
+    "transition": 20000,
+    "saving": 1000,
+    "payback_months": 20,
+    "old_horizon": 48000,
+    "new_horizon": 56000
+  }
+}
