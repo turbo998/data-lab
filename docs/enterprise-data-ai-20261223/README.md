@@ -13,6 +13,7 @@
 | [零售跨区域营业日选型 FAQ：同一UTC事件可属于不同营业日，不能用入仓日期代替日结口径](../retail-business-calendar-close-selection-faq.md) | 时间戳转换、区间命中或刷新成功，不证明源完整性，也不授权重开/批准营业日快照；本地函数不执行时区转换或生产改动。 |
 | [零售商品目录属性抽取选型 FAQ：750 mL 不是 1500 mL，结构合规也不等于允许上架](../retail-catalog-taxonomy-review-selection-faq.md) | 候选JSON合法、引用片段存在或模型confidence高，都不等于商品事实正确；本地检查永远不授权上架或改写PIM。 |
 | [零售订单补数选型 FAQ：重跑任务为什么会重复、漏更正，甚至让已取消订单重新出现？](../retail-order-correction-idempotent-ingestion-selection-faq.md) | 投递一次不是业务唯一；重置进度不是清目标；文件去重不是订单更正；tombstone/冲突/未知不能静默丢弃。 |
+| [SaaS活跃用户选型 FAQ：每天都是2个活跃用户，两天去重可能是3，也可能是4](../saas-active-users-merge-contract-selection-faq.md) | 事件exactly-once不代表用户只在一天出现；每日去重数相加不是MAU。状态合并也不证明身份、权限、源完整或计费批准。 |
 
 ## Reproduce / 本地复现
 

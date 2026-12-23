@@ -13,6 +13,7 @@
 | [Retail business-day FAQ: one UTC event can belong to different business dates; ingestion date is not a close policy](../retail-business-calendar-close-selection-faq.en.md) | Timezone conversion, interval matching or refresh success establishes neither source completeness nor close approval. The local function performs no timezone conversion or production change. |
 | [Retail catalog extraction FAQ: 750 mL is not 1500 mL, and valid structure is not approval to publish](../retail-catalog-taxonomy-review-selection-faq.en.md) | Valid candidate JSON, matching quotes or high model confidence do not prove product truth. Local checks never authorize publication or PIM changes. |
 | [Retail order backfill FAQ: why can reruns duplicate rows, miss corrections or resurrect canceled orders?](../retail-order-correction-idempotent-ingestion-selection-faq.en.md) | Once-delivered is not unique business state; reset is not target clearing; file dedup is not order correction; tombstones/conflicts/unknowns remain explicit. |
+| [SaaS active-user FAQ: two daily users plus two daily users can mean three or four unique users](../saas-active-users-merge-contract-selection-faq.en.md) | Exactly-once events do not mean a user appears on only one day. Summed daily distinct counts are not MAU. Merging state proves neither identity, rights, completeness nor billing approval. |
 
 ## Reproduce / 本地复现
 

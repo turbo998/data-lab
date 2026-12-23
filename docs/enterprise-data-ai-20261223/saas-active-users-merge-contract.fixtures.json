@@ -1,0 +1,28 @@
+{
+  "provenance": "synthetic",
+  "scope": "Hand-authored non-personal IDs and declared partition contracts. Exact JavaScript sets only; no sketches, cloud SQL, actual users or model execution.",
+  "cases": [
+    {"id": "overlap-same-counts", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": [
+      {"partition_id": "day-1", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u1", "u2"]},
+      {"partition_id": "day-2", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u2", "u3"]}
+    ]}, "expected_state": "synthetic_union_available", "expected_union": "3", "expected_sum": "4"},
+    {"id": "disjoint-same-counts", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": [
+      {"partition_id": "day-1", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u1", "u2"]},
+      {"partition_id": "day-2", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u3", "u4"]}
+    ]}, "expected_state": "synthetic_union_available", "expected_union": "4", "expected_sum": "4"},
+    {"id": "unknown-identity-not-zero", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": [
+      {"partition_id": "day-1", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u1", null]}
+    ]}, "expected_state": "known_members_only", "expected_union": "1", "expected_sum": "1"},
+    {"id": "cross-tenant-hold", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": [
+      {"partition_id": "day-1", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u1", "u2"]},
+      {"partition_id": "day-2", "tenant_id": "DEMO-OTHER", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": ["u1", "u3"]}
+    ]}, "expected_state": "contract_mismatch", "expected_union": null, "expected_sum": null},
+    {"id": "identity-version-hold", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": [
+      {"partition_id": "day-1", "tenant_id": "DEMO-T", "identity_version": "device-id/v0", "metric_version": "active-login/v1", "members": ["u1", "u2"]}
+    ]}, "expected_state": "contract_mismatch", "expected_union": null, "expected_sum": null},
+    {"id": "known-empty-partition", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": [
+      {"partition_id": "day-1", "tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "members": []}
+    ]}, "expected_state": "synthetic_union_available", "expected_union": "0", "expected_sum": "0"},
+    {"id": "missing-partitions", "input": {"tenant_id": "DEMO-T", "identity_version": "login-id/v1", "metric_version": "active-login/v1", "partitions": []}, "expected_state": "no_partitions", "expected_union": null, "expected_sum": null}
+  ]
+}

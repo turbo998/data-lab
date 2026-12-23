@@ -1,0 +1,196 @@
+{
+  "provenance": "synthetic",
+  "native_sketch_executed": false,
+  "fixture_sha256": "960e83a6017baf433248db4bb75e2a2597812978ddab6e19cbe6339ff73d76c8",
+  "scope": "Hand-authored non-personal IDs and declared partition contracts. Exact JavaScript sets only; no sketches, cloud SQL, actual users or model execution.",
+  "cases": [
+    {
+      "id": "overlap-same-counts",
+      "expected_state": "synthetic_union_available",
+      "expected_union": "3",
+      "observed": {
+        "known_union_count": "3",
+        "sum_partition_known_counts": "4",
+        "unknown_member_rows": "0",
+        "partition_counts": [
+          {
+            "partition_id": "day-1",
+            "known_count": "2"
+          },
+          {
+            "partition_id": "day-2",
+            "known_count": "2"
+          }
+        ],
+        "scalar_only_bounds": {
+          "state": "underdetermined",
+          "lower": "2",
+          "upper": "4",
+          "determined_union_count": null
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "synthetic_union_available",
+        "reasons": []
+      }
+    },
+    {
+      "id": "disjoint-same-counts",
+      "expected_state": "synthetic_union_available",
+      "expected_union": "4",
+      "observed": {
+        "known_union_count": "4",
+        "sum_partition_known_counts": "4",
+        "unknown_member_rows": "0",
+        "partition_counts": [
+          {
+            "partition_id": "day-1",
+            "known_count": "2"
+          },
+          {
+            "partition_id": "day-2",
+            "known_count": "2"
+          }
+        ],
+        "scalar_only_bounds": {
+          "state": "underdetermined",
+          "lower": "2",
+          "upper": "4",
+          "determined_union_count": null
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "synthetic_union_available",
+        "reasons": []
+      }
+    },
+    {
+      "id": "unknown-identity-not-zero",
+      "expected_state": "known_members_only",
+      "expected_union": "1",
+      "observed": {
+        "known_union_count": "1",
+        "sum_partition_known_counts": "1",
+        "unknown_member_rows": "1",
+        "partition_counts": [
+          {
+            "partition_id": "day-1",
+            "known_count": "1"
+          }
+        ],
+        "scalar_only_bounds": {
+          "state": "determined_by_declared_counts",
+          "lower": "1",
+          "upper": "1",
+          "determined_union_count": "1"
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "known_members_only",
+        "reasons": []
+      }
+    },
+    {
+      "id": "cross-tenant-hold",
+      "expected_state": "contract_mismatch",
+      "expected_union": null,
+      "observed": {
+        "known_union_count": null,
+        "sum_partition_known_counts": null,
+        "unknown_member_rows": null,
+        "partition_counts": [],
+        "scalar_only_bounds": {
+          "state": "no_counts",
+          "lower": null,
+          "upper": null,
+          "determined_union_count": null
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "contract_mismatch",
+        "reasons": [
+          "tenant_id_mismatch"
+        ]
+      }
+    },
+    {
+      "id": "identity-version-hold",
+      "expected_state": "contract_mismatch",
+      "expected_union": null,
+      "observed": {
+        "known_union_count": null,
+        "sum_partition_known_counts": null,
+        "unknown_member_rows": null,
+        "partition_counts": [],
+        "scalar_only_bounds": {
+          "state": "no_counts",
+          "lower": null,
+          "upper": null,
+          "determined_union_count": null
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "contract_mismatch",
+        "reasons": [
+          "identity_version_mismatch"
+        ]
+      }
+    },
+    {
+      "id": "known-empty-partition",
+      "expected_state": "synthetic_union_available",
+      "expected_union": "0",
+      "observed": {
+        "known_union_count": "0",
+        "sum_partition_known_counts": "0",
+        "unknown_member_rows": "0",
+        "partition_counts": [
+          {
+            "partition_id": "day-1",
+            "known_count": "0"
+          }
+        ],
+        "scalar_only_bounds": {
+          "state": "determined_by_declared_counts",
+          "lower": "0",
+          "upper": "0",
+          "determined_union_count": "0"
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "synthetic_union_available",
+        "reasons": []
+      }
+    },
+    {
+      "id": "missing-partitions",
+      "expected_state": "no_partitions",
+      "expected_union": null,
+      "observed": {
+        "known_union_count": null,
+        "sum_partition_known_counts": null,
+        "unknown_member_rows": null,
+        "partition_counts": [],
+        "scalar_only_bounds": {
+          "state": "no_counts",
+          "lower": null,
+          "upper": null,
+          "determined_union_count": null
+        },
+        "source_completeness_verified": false,
+        "billing_authorized": false,
+        "sketch_executed": false,
+        "state": "no_partitions",
+        "reasons": [
+          "no_source_partition_evidence"
+        ]
+      }
+    }
+  ]
+}
