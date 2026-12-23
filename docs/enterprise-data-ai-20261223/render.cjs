@@ -47,13 +47,6 @@ function updateRoute(){
  output.dataset.state=result.state;
  output.textContent=result.state+' · '+JSON.stringify(result.issues);
 }
-if (topic.replay_example) {
-  fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
-    provenance: 'synthetic', independently_reproduced: false,
-    scope: 'Whole-state revisions with explicit per-key authoritative ordering and USD integer cents only; not CDC parsing, SQL transactions, cross-sink atomicity, source completeness or financial approval',
-    input: topic.replay_example, result: projectDeclaredOrders(topic.replay_example)
-  }, null, 2) + '\n');
-}
 control.value='0';
 control.addEventListener('change',updateRoute);
 updateRoute();
@@ -64,6 +57,13 @@ updateRoute();
         .replace(/script-src 'sha256-[^']+'/, `script-src 'sha256-${digest}'`);
       fs.writeFileSync(file, html);
     }
+  }
+  if (topic.replay_example) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Whole-state revisions with explicit per-key authoritative ordering and USD integer cents only; not CDC parsing, SQL transactions, cross-sink atomicity, source completeness or financial approval',
+      input: topic.replay_example, result: projectDeclaredOrders(topic.replay_example)
+    }, null, 2) + '\n');
   }
   const hash = data => crypto.createHash('sha256').update(data).digest('hex');
   const files = fs.readdirSync(out).filter(name => name !== 'seal.json').sort();

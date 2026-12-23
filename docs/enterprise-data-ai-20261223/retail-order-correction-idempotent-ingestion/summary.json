@@ -1,0 +1,115 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Whole-state revisions with explicit per-key authoritative ordering and USD integer cents only; not CDC parsing, SQL transactions, cross-sink atomicity, source completeness or financial approval",
+  "input": [
+    {
+      "event_id": "e1",
+      "order_key": [
+        "store-a",
+        "one"
+      ],
+      "version": 1,
+      "operation": "upsert",
+      "amount_cents": 10000
+    },
+    {
+      "event_id": "e1",
+      "order_key": [
+        "store-a",
+        "one"
+      ],
+      "version": 1,
+      "operation": "upsert",
+      "amount_cents": 10000
+    },
+    {
+      "event_id": "e2",
+      "order_key": [
+        "store-a",
+        "one"
+      ],
+      "version": 2,
+      "operation": "upsert",
+      "amount_cents": 12000
+    },
+    {
+      "event_id": "e3",
+      "order_key": [
+        "store-a",
+        "two"
+      ],
+      "version": 1,
+      "operation": "upsert",
+      "amount_cents": 8000
+    },
+    {
+      "event_id": "e4",
+      "order_key": [
+        "store-a",
+        "three"
+      ],
+      "version": 1,
+      "operation": "upsert",
+      "amount_cents": 5000
+    },
+    {
+      "event_id": "e5",
+      "order_key": [
+        "store-a",
+        "three"
+      ],
+      "version": 2,
+      "operation": "delete",
+      "amount_cents": null
+    },
+    {
+      "event_id": "e6",
+      "order_key": [
+        "store-a",
+        "one"
+      ],
+      "version": 1,
+      "operation": "upsert",
+      "amount_cents": 10000
+    }
+  ],
+  "result": {
+    "state": "complete_declared_projection",
+    "delivery_count": 7,
+    "duplicate_deliveries": 1,
+    "known_current_amount_cents": 20000,
+    "complete_current_amount_cents": 20000,
+    "unknown_orders": 0,
+    "conflicts": [],
+    "orders": [
+      {
+        "order_key": [
+          "store-a",
+          "one"
+        ],
+        "version": 2,
+        "operation": "upsert",
+        "amount_cents": 12000
+      },
+      {
+        "order_key": [
+          "store-a",
+          "three"
+        ],
+        "version": 2,
+        "operation": "delete",
+        "amount_cents": null
+      },
+      {
+        "order_key": [
+          "store-a",
+          "two"
+        ],
+        "version": 1,
+        "operation": "upsert",
+        "amount_cents": 8000
+      }
+    ]
+  }
+}
