@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-clean-room-contract",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 4000,
+    "b_fixed": 12000,
+    "a_unit": 10,
+    "b_unit": 2,
+    "volumes": [
+      100,
+      1000,
+      5000
+    ]
+  },
+  "break_even": 1000,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 5000,
+      "b": 12200
+    },
+    {
+      "volume": 1000,
+      "a": 14000,
+      "b": 14000
+    },
+    {
+      "volume": 5000,
+      "a": 54000,
+      "b": 22000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 1000,
+      "a": 11500,
+      "b": 13500
+    },
+    {
+      "multiplier": 1,
+      "volume": 1000,
+      "a": 14000,
+      "b": 14000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 1000,
+      "a": 16500,
+      "b": 14500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 5000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ]
+}

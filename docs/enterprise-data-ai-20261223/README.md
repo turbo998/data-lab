@@ -13,6 +13,7 @@
 | [制造业多层BOM问数选型 FAQ：同一个零件出现在两条路径，为什么不能DISTINCT后再算需求？](../manufacturing-multilevel-bom-demand-contract-selection-faq.md) | 可达不等于数量；shared component不是全局去重对象；缺recipe不是叶子；部分展开不是完整毛需求；毛需求不授权采购或物理操作。 |
 | [零售跨区域营业日选型 FAQ：同一UTC事件可属于不同营业日，不能用入仓日期代替日结口径](../retail-business-calendar-close-selection-faq.md) | 时间戳转换、区间命中或刷新成功，不证明源完整性，也不授权重开/批准营业日快照；本地函数不执行时区转换或生产改动。 |
 | [零售商品目录属性抽取选型 FAQ：750 mL 不是 1500 mL，结构合规也不等于允许上架](../retail-catalog-taxonomy-review-selection-faq.md) | 候选JSON合法、引用片段存在或模型confidence高，都不等于商品事实正确；本地检查永远不授权上架或改写PIM。 |
+| [零售品牌与渠道联合分析选型 FAQ：只读共享、受控联合计算与自然语言问数是三种合同](../retail-clean-room-contract-selection-faq.md) | 只读、零拷贝、Clean Room名称、prompt配额或一次成功查询，都不单独证明只能披露汇总、已匿名化或已获准营销激活。 |
 | [零售订单补数选型 FAQ：重跑任务为什么会重复、漏更正，甚至让已取消订单重新出现？](../retail-order-correction-idempotent-ingestion-selection-faq.md) | 投递一次不是业务唯一；重置进度不是清目标；文件去重不是订单更正；tombstone/冲突/未知不能静默丢弃。 |
 | [SaaS活跃用户选型 FAQ：每天都是2个活跃用户，两天去重可能是3，也可能是4](../saas-active-users-merge-contract-selection-faq.md) | 事件exactly-once不代表用户只在一天出现；每日去重数相加不是MAU。状态合并也不证明身份、权限、源完整或计费批准。 |
 | [SaaS产品入门漏斗选型 FAQ：三个事件都出现，不等于按顺序完成了注册到首次查询](../saas-onboarding-funnel-order-selection-faq.md) | 事件存在不等于按序完成，匹配数不等于用户数，局部轨迹不等于完整转化率；分析结果不批准触达或证明因果提升。 |

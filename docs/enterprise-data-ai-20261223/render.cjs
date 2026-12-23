@@ -113,6 +113,8 @@ for (const file of files) {
     execFileSync(process.execPath, [path.join(__dirname, 'render-active.cjs')], {stdio: 'inherit'});
   } else if (topic.slug === 'saas-onboarding-funnel-order') {
     execFileSync(process.execPath, [path.join(__dirname, 'render-funnel.cjs')], {stdio: 'inherit'});
+  } else if (topic.slug === 'retail-clean-room-contract') {
+    execFileSync(process.execPath, [path.join(__dirname, 'render-collaboration.cjs')], {stdio: 'inherit'});
   } else {
     renderTopic(resolved, __dirname);
   }
