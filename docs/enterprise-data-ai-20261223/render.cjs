@@ -6,6 +6,7 @@ const {renderTopic, buildIndex} = require('../enterprise-data-ai-20261220/render
 const {assessDeclaredRoute} = require('./declared-route.cjs');
 const {projectDeclaredOrders} = require('./order-replay.cjs');
 const {auditDeclaredMasterKeys} = require('./master-keys.cjs');
+const {declaredBomDemand} = require('./bom-demand.cjs');
 
 const mobileCards = `@media screen and (max-width:600px){
 .deck{max-width:100%;padding:12px;overflow:visible}
@@ -71,6 +72,12 @@ updateRoute();
     fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
       provenance: 'synthetic', independently_reproduced: false,
       input: topic.master_key_example, result: auditDeclaredMasterKeys(topic.master_key_example)
+    }, null, 2) + '\n');
+  }
+  if (topic.bom_example) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      input: topic.bom_example, result: declaredBomDemand(topic.bom_example)
     }, null, 2) + '\n');
   }
   const hash = data => crypto.createHash('sha256').update(data).digest('hex');

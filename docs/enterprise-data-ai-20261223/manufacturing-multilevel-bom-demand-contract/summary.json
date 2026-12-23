@@ -1,0 +1,73 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "input": {
+    "revision": "synthetic-bom-v1",
+    "root": "KIT",
+    "unit": "each",
+    "quantity": 10,
+    "max_depth": 8,
+    "max_expansions": 100,
+    "nodes": [
+      {
+        "id": "KIT",
+        "kind": "assembly"
+      },
+      {
+        "id": "SUB",
+        "kind": "assembly"
+      },
+      {
+        "id": "PART",
+        "kind": "component"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "parent": "KIT",
+        "child": "SUB",
+        "units_per": 2
+      },
+      {
+        "id": "l2",
+        "parent": "SUB",
+        "child": "PART",
+        "units_per": 3
+      },
+      {
+        "id": "l3",
+        "parent": "KIT",
+        "child": "PART",
+        "units_per": 1
+      }
+    ]
+  },
+  "result": {
+    "state": "complete_declared_gross_demand",
+    "revision": "synthetic-bom-v1",
+    "unit": "each",
+    "component_totals": {
+      "PART": 70
+    },
+    "contributions": [
+      {
+        "component": "PART",
+        "quantity": 60,
+        "path": [
+          "l1",
+          "l2"
+        ]
+      },
+      {
+        "component": "PART",
+        "quantity": 10,
+        "path": [
+          "l3"
+        ]
+      }
+    ],
+    "expansions": 4,
+    "scope": "Selected declared each-unit revision only; no engineering validity, effectivity selection, substitutions, scrap/yield, stock netting, procurement or physical instructions"
+  }
+}

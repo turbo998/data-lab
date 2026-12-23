@@ -8,6 +8,7 @@
 | --- | --- |
 | [跨国零售经营 Agent 选型 FAQ：湖仓在本地，为什么推理、会话和外部消费者仍要分别核驻留边界？](../enterprise-data-ai-residency-inference-routing-selection-faq.md) | 存储本地不等于推理本地；Geo不等于region；处理不落盘不等于下游不留存；地域允许不等于身份或业务用途获准。 |
 | [制造业主数据入仓选型 FAQ：DDL写了PRIMARY KEY，为什么仍可能有重复供应商和悬空采购记录？](../manufacturing-master-data-key-enforcement-selection-faq.md) | 声明PK不等于执行唯一；FK不等于引用必填；RELY不校验数据；声明行集通过不保证完整源或未来并发写入。 |
+| [制造业多层BOM问数选型 FAQ：同一个零件出现在两条路径，为什么不能DISTINCT后再算需求？](../manufacturing-multilevel-bom-demand-contract-selection-faq.md) | 可达不等于数量；shared component不是全局去重对象；缺recipe不是叶子；部分展开不是完整毛需求；毛需求不授权采购或物理操作。 |
 | [零售商品目录属性抽取选型 FAQ：750 mL 不是 1500 mL，结构合规也不等于允许上架](../retail-catalog-taxonomy-review-selection-faq.md) | 候选JSON合法、引用片段存在或模型confidence高，都不等于商品事实正确；本地检查永远不授权上架或改写PIM。 |
 | [零售订单补数选型 FAQ：重跑任务为什么会重复、漏更正，甚至让已取消订单重新出现？](../retail-order-correction-idempotent-ingestion-selection-faq.md) | 投递一次不是业务唯一；重置进度不是清目标；文件去重不是订单更正；tombstone/冲突/未知不能静默丢弃。 |
 
