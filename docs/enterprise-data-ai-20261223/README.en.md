@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Enterprise data-agent follow-up FAQ: conversation continuity is not access to earlier SQL results or a locked business scope](../enterprise-data-agent-followup-selection-faq.en.md) | Conversation ID, saved agent, framework state, historical text or an old result alone certifies neither current rights, scope, freshness nor result references. |
 | [Multinational retail agents FAQ: why do inference, history and consumers need separate residency contracts from the lakehouse?](../enterprise-data-ai-residency-inference-routing-selection-faq.en.md) | Local storage is not local inference; Geo is not region; transient inference is not zero consumer retention; location approval is not identity or purpose authorization. |
 | [Enterprise multitenant AI batch FAQ: why do accepted large batches still need admission, tenant queues and per-request reconciliation?](../enterprise-multitenant-ai-batch-admission-budget-selection-faq.en.md) | Async submission is not capacity; concurrency is not rights/fairness; COMPLETED is not all success; schema is not truth; output caps are not full invoice limits. |
 | [Enterprise RAG migration FAQ: why are equal vector dimensions insufficient to switch only the query embedding endpoint?](../enterprise-rag-embedding-space-migration-selection-faq.en.md) | Equal dimensions are not compatibility; endpoint changes do not re-embed history; ready is not complete/fresh/authorized; online old paths are not perpetual rollback; lower monthly cost is not payback. |

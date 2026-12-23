@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [企业Data Agent多轮问数选型 FAQ：能继续聊天，不等于能读取上一条SQL结果或锁定业务口径](../enterprise-data-agent-followup-selection-faq.md) | conversation_id、保存的agent、框架session、历史文本或一个旧结果，都不能单独认证当前权限、业务口径、新鲜度或结果指代。 |
 | [跨国零售经营 Agent 选型 FAQ：湖仓在本地，为什么推理、会话和外部消费者仍要分别核驻留边界？](../enterprise-data-ai-residency-inference-routing-selection-faq.md) | 存储本地不等于推理本地；Geo不等于region；处理不落盘不等于下游不留存；地域允许不等于身份或业务用途获准。 |
 | [企业多租户AI批处理选型 FAQ：批次能提交，为什么仍需要准入、租户队列和逐行对账？](../enterprise-multitenant-ai-batch-admission-budget-selection-faq.md) | 异步提交不是容量承诺；并发不是租户授权/公平；COMPLETED不是全成功；schema不是事实正确；输出token上限不是完整账单cap。 |
 | [企业知识库RAG迁移选型 FAQ：新旧向量维度相同，为什么仍不能只换查询embedding endpoint？](../enterprise-rag-embedding-space-migration-selection-faq.md) | 同维度不等于兼容空间；endpoint切换不重算历史；ready不等于完整/新鲜/授权；旧路径在线不保证可回滚；月费下降不等于迁移已回本。 |

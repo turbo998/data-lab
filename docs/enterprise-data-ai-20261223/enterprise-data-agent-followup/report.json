@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-data-agent-followup",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 2000,
+    "b_fixed": 8600,
+    "a_unit": 300,
+    "b_unit": 80,
+    "volumes": [
+      3,
+      30,
+      100
+    ]
+  },
+  "break_even": 30,
+  "costs": [
+    {
+      "volume": 3,
+      "a": 2900,
+      "b": 8840
+    },
+    {
+      "volume": 30,
+      "a": 11000,
+      "b": 11000
+    },
+    {
+      "volume": 100,
+      "a": 32000,
+      "b": 16600
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 30,
+      "a": 8750,
+      "b": 10400
+    },
+    {
+      "multiplier": 1,
+      "volume": 30,
+      "a": 11000,
+      "b": 11000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 30,
+      "a": 13250,
+      "b": 11600
+    }
+  ],
+  "latency": [
+    {
+      "volume": 3,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 30,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7"
+  ]
+}
