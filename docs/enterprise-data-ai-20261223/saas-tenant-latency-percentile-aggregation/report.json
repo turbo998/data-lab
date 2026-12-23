@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-tenant-latency-percentile-aggregation",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 2500,
+    "b_fixed": 9700,
+    "a_unit": 400,
+    "b_unit": 100,
+    "volumes": [
+      1,
+      24,
+      60
+    ]
+  },
+  "break_even": 24,
+  "costs": [
+    {
+      "volume": 1,
+      "a": 2900,
+      "b": 9800
+    },
+    {
+      "volume": 24,
+      "a": 12100,
+      "b": 12100
+    },
+    {
+      "volume": 60,
+      "a": 26500,
+      "b": 15700
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 24,
+      "a": 9700,
+      "b": 11500
+    },
+    {
+      "multiplier": 1,
+      "volume": 24,
+      "a": 12100,
+      "b": 12100
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 24,
+      "a": 14500,
+      "b": 12700
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 24,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 60,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ]
+}

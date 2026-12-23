@@ -21,6 +21,7 @@
 | [Retail order backfill FAQ: why can reruns duplicate rows, miss corrections or resurrect canceled orders?](../retail-order-correction-idempotent-ingestion-selection-faq.en.md) | Once-delivered is not unique business state; reset is not target clearing; file dedup is not order correction; tombstones/conflicts/unknowns remain explicit. |
 | [SaaS active-user FAQ: two daily users plus two daily users can mean three or four unique users](../saas-active-users-merge-contract-selection-faq.en.md) | Exactly-once events do not mean a user appears on only one day. Summed daily distinct counts are not MAU. Merging state proves neither identity, rights, completeness nor billing approval. |
 | [SaaS onboarding funnel FAQ: all three event types can exist without completing signup-to-first-query in order](../saas-onboarding-funnel-order-selection-faq.en.md) | Presence is not ordered completion, matches are not users and a partial trace is not a full conversion rate. Analytics neither authorizes outreach nor proves causal uplift. |
+| [SaaS tenant-experience FAQ: why is mean tenant P95 not the P95 of all requests?](../saas-tenant-latency-percentile-aggregation-selection-faq.en.md) | Scalar P95 is not additive; counts do not restore distributions. Pooled P95 certifies neither every tenant nor an SLA; estimator/version changes are not measured service changes. |
 
 ## Reproduce / 本地复现
 
