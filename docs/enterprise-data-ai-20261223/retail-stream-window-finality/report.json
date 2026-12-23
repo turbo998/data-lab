@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-stream-window-finality",
+  "verified_on": "2026-12-24",
+  "model": {
+    "a_fixed": 3200,
+    "b_fixed": 10400,
+    "a_unit": 500,
+    "b_unit": 200,
+    "volumes": [
+      1,
+      24,
+      60
+    ]
+  },
+  "break_even": 24,
+  "costs": [
+    {
+      "volume": 1,
+      "a": 3700,
+      "b": 10600
+    },
+    {
+      "volume": 24,
+      "a": 15200,
+      "b": 15200
+    },
+    {
+      "volume": 60,
+      "a": 33200,
+      "b": 22400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 24,
+      "a": 12200,
+      "b": 14000
+    },
+    {
+      "multiplier": 1,
+      "volume": 24,
+      "a": 15200,
+      "b": 15200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 24,
+      "a": 18200,
+      "b": 16400
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 24,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 60,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7"
+  ]
+}

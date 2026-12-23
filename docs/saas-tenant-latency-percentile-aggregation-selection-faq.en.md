@@ -6,7 +6,7 @@
 ## 📌 Executive selection boundaries
 
 - **Define the population**: request P95, mean tenant P95 and tenants meeting a target are different business measures.
-- **Synthetic counterexample**: tenant A has one 10000 ms request; B has 99 requests at 100ms. Pooled P95 is 100ms, mean tenant P95 is 5050ms and count-weighted scalar P95 is 199ms—not pooled P95.
+- **Synthetic counterexample**: tenant A has one 10000 ms request; B has 99 requests at 100 ms. Pooled P95 is 100 ms, mean tenant P95 is 5050 ms and count-weighted scalar P95 is 199 ms—not pooled P95.
 - **Choose A for qualified raw recomputation**, or B for an approved native distribution-aggregation path with method/error/version/scope contracts. Scalar P95 cannot be directly merged.
 - **Native functions differ**: Fabric KQL estimates nearest rank; continuous interpolation and approximate boundaries have different contracts; Athena engine 3 approximation outputs can change across versions. [P1–P6]
 - **A pooled target does not certify every tenant**: inspect tenant scope/sample sizes and missing/timeout records instead of zero-filling.
@@ -19,7 +19,7 @@ For a random request, compute P95 over eligible requests. For tenant experience,
 
 ### Q2: Where do100/5050/199 ms come from?
 
-One synthetic tenant has one 10000 ms request; another has 99 at 100ms. Their P95s are 10000/100. Their arithmetic mean is 5050; request-count weighting gives 199. Pooled nearest-rank P95 is 100, as is continuous interpolation for this specific set. Local standard sorting/statistics verified these values, not any cloud/model. The example shows scalar percentiles omit distribution information, not real tenant/vendor performance.
+One synthetic tenant has one 10000 ms request; another has 99 at 100 ms. Their P95s are 10000/100. Their arithmetic mean is 5050; request-count weighting gives 199. Pooled nearest-rank P95 is 100, as is continuous interpolation for this specific set. Local standard sorting/statistics verified these values, not any cloud/model. The example shows scalar percentiles omit distribution information, not real tenant/vendor performance.
 
 ### Q3: Can hourly P95 plus counts reconstruct an exact daily P95?
 
