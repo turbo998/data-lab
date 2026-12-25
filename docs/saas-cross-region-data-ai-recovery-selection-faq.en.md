@@ -1,41 +1,41 @@
-# SaaS cross-region recovery FAQ: replicas are not tenant isolation,questions or application recovery
+# SaaS cross-region recovery FAQ: replicas are not tenant isolation, questions or application recovery
 
 > [中文](saas-cross-region-data-ai-recovery-selection-faq.md) · [H5](enterprise-data-ai-20261225/saas-cross-region-data-ai-recovery/workbench.en.html) · [7-Card](enterprise-data-ai-20261225/saas-cross-region-data-ai-recovery/cards.en.html)
-> SaaS Data+AI reference/synthetic declarations/budgets.Fifteen minutes is a teaching target,not vendor RPO.No cloud recovery,measured RTO or failover;no demo authorizes switching. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> SaaS Data+AI reference/synthetic declarations/budgets.Fifteen minutes is a teaching target, not vendor RPO.No cloud recovery, measured RTO or failover;no demo authorizes switching. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Separate HA,backups,regional DR and business recovery**: enumerate transactions,data,metadata,identity,BI/Agent,models/indexes,routing/fencing.Lag is not application RTO.
-- **OneLake copies differ from full Fabric services**: fixed pairs/async files can be inconsistent;PowerBI read-only,item APIs/rebuild/home/external data differ. [D1–D3]
-- **Databricks managed DR has gated/tier/resource/policy qualification**: stable URLs omit models/endpoints/indexes/secrets;RLS/masks/ABAC PrivatePreview must not be removed for green RPO. [D4][D5]
-- **Snowflake groups,BigQuery EnterprisePlus and AWS backup copies differ**: object/privilege,paired backfill/slots and snapshot restore are different scopes. [D6–D9]
-- **Verify secondary current-tenant access/application recovery before approval**: cover missing writes,replay,old writers,BI/Agent/model IDs and failback.Unknown HOLDs;region/standby/drill costs remain.
+- **Separate HA, backups, regional DR and business recovery**: enumerate transactions, data, metadata, identity, BI/Agent, models/indexes, routing/fencing.Lag is not application RTO.
+- **OneLake copies differ from full Fabric services**: fixed pairs/async files can be inconsistent;Power BI read-only, item APIs/rebuild/home/external data differ. [D1–D3]
+- **Databricks managed DR has gated/tier/resource/policy qualification**: stable URLs omit models/endpoints/indexes/secrets;RLS/masks/ABAC Private Preview must not be removed for green RPO. [D4][D5]
+- **Snowflake groups, BigQuery Enterprise Plus and AWS backup copies differ**: object/privilege, paired backfill/slots and snapshot restore are different scopes. [D6–D9]
+- **Verify secondary current-tenant access/application recovery before approval**: cover missing writes, replay, old writers, BI/Agent/model IDs and failback.Unknown HOLDs;region/standby/drill costs remain.
 
 ## 🎯 Customer and architect Q&A
 
-### Q1: What is missing from 'data is copied,so SaaS questions never stop'?
+### Q1: What is missing from 'data is copied, so SaaS questions never stop'?
 
-HA addresses some regional-zone failures,backup restores past states,regionalDR switches regions,and business recovery includes current tenant identities/policies,metadata/compute,BI/Agent/models/indexes,connectors/routing.Declare component RPO/RTO and replicated/rebuilt scope,old-writer fencing and correct secondary authorization.Small lag proves neither consistency,recovered applications nor zero loss.RTO comes from actual drills,not replication intervals.
+HA addresses some regional-zone failures, backup restores past states, regional DR switches regions, and business recovery includes current tenant identities/policies, metadata/compute, BI/Agent/models/indexes, connectors/routing.Declare component RPO/RTO and replicated/rebuilt scope, old-writer fencing and correct secondary authorization.Small lag proves neither consistency, recovered applications nor zero loss.RTO comes from actual drills, not replication intervals.
 
-### Q2: Does Fabric DR make every table,notebook and Data Agent immediately available?
+### Q2: Does Fabric DR make every table, notebook and Data Agent immediately available?
 
-OneLake capacityDR uses a fixed supported Azure paired region;async file copies can contain newer files while older files are absent,not guaranteed PIT. [D1] ZRS isn't regionalDR.PowerBI BCDR differs from the OneLake toggle;failover metadata/BI are read-only and Lakehouse/Warehouse items differ from file APIs.KQL/external data have separate scope. [D2] Notebookcode,MLVschedules/history,IDs/reconnections and home-region dependencies need recovery;do not assume models/agents/indexes restored. [D3] Data access and runnable business queries are separate acceptance.
+OneLake capacityDR uses a fixed supported Azure paired region;async file copies can contain newer files while older files are absent, not guaranteed PIT. [D1] ZRS isn't regional DR.Power BI BCDR differs from the OneLake toggle;failover metadata/BI are read-only and Lakehouse/Warehouse items differ from file APIs.KQL/external data have separate scope. [D2] Notebookcode, MLVschedules/history, IDs/reconnections and home-region dependencies need recovery;do not assume models/agents/indexes restored. [D3] Data access and runnable business queries are separate acceptance.
 
 ### Q3: Does Databricks managed DR remove tenant-policy and AI recovery concerns?
 
-It is gated.AWS requires Enterprise/MissionCritical/serverless in both workspaces plus storage/network/identities/quotas;stableURL is optional and quota is not capacity. [D4][D5] Managed data differs from external metadata;secrets,models/serving,indexes,publishedBI/pipelines are excluded,with some assets stopped/paused.RLS/masks/ABAC are PrivatePreview and failures block RPO.Do not remove tenant filters for green;qualify support/approved alternatives or HOLD.External-engine writes may be missed.Test tenant policies and scope.Initial replication can delete existing in-scope secondary assets;no operations here.
+It is gated.AWS requires Enterprise/Mission Critical/serverless in both workspaces plus storage/network/identities/quotas;stableURL is optional and quota is not capacity. [D4][D5] Managed data differs from external metadata;secrets, models/serving, indexes, publishedBI/pipelines are excluded, with some assets stopped/paused.RLS/masks/ABAC are Private Preview and failures block RPO.Do not remove tenant filters for green;qualify support/approved alternatives or HOLD.External-engine writes may be missed.Test tenant policies and scope.Initial replication can delete existing in-scope secondary assets;no operations here.
 
 ### Q4: Does Snowflake cross-cloud replication grant complete failover rights/objects?
 
-Replicationgroups are read-only;failovergroups can promote read/write with PIT consistency for included objects,not every external application. [D6] Database/share differs from BusinessCritical+account/failover scope.REPLICATE/FAILOVER privileges aren't copied,inboundshares/temporary/other objects have exclusions.Review identities/policy functions,connectors,BI/models/indexes,regiongroups and failback writes.Cross-cloud support doesn't prove legal geography,current isolation or application RTO.
+Replicationgroups are read-only;failovergroups can promote read/write with PIT consistency for included objects, not every external application. [D6] Database/share differs from Business Critical+account/failover scope.REPLICATE/FAILOVER privileges aren't copied, inboundshares/temporary/other objects have exclusions.Review identities/policy functions, connectors, BI/models/indexes, regiongroups and failback writes.Cross-cloud support doesn't prove legal geography, current isolation or application RTO.
 
 ### Q5: How do BigQuery and AWS compare backups with compute/data switching?
 
-Official BigQuery search confirms EnterprisePlus failoverreservation,paired/backfilled datasets/standbycompute and hard/soft options.Soft needs both regions;1000attached datasets/reservation is not1000tenants. [D7] Full Google retrieval failed,no actual policy/region behavior verified.AWS provisioned/serverless copies are backups plus restore,not live-query failover.Each has one destination and separate retention.Provisioned copiedautomated default7days;serverless recovery1day/snapshot indefinite/custom.KMSgrants/IAM/restores differ. [D8][D9]
+Official BigQuery search confirms Enterprise Plus failoverreservation, paired/backfilled datasets/standby compute and hard/soft options.Soft needs both regions;1000attached datasets/reservation is not1000 tenants. [D7] Full Google retrieval failed, no actual policy/region behavior verified.AWS provisioned/serverless copies are backups plus restore, not live-query failover.Each has one destination and separate retention.Provisioned copiedautomated default7 days;serverless recovery1day/snapshot indefinite/custom.KMSgrants/IAM/restores differ. [D8][D9]
 
 ### Q6: How can drills/TCO avoid a cheap replica that cannot serve?
 
-Inventory data,metadata,tenant policies,models/indexes,BI/Agent,network/IAM/KMS,fencing/failback;qualify native exclusions/preview/region capacity.Synthetic H5 compares declared15-minute target/lag:lag3 with missing policy/metadata/routing/fencing HOLDs.Unknown lag isn't zero,RTO remains null,no failover authority.Real drills need approval,procedures,tenant positive/negative access and completeness evidence.Corruption replication does not replace backup.Include storage/replication/egress,compute/standby,BI/Agent/models rebuild,identity,drills/failback.The200-product crossover is synthetic support.
+Inventory data, metadata, tenant policies, models/indexes, BI/Agent, network/IAM/KMS, fencing/failback;qualify native exclusions/preview/region capacity.Synthetic H5 compares declared15-minute target/lag:lag3 with missing policy/metadata/routing/fencing HOLDs.Unknown lag isn't zero, RTO remains null, no failover authority.Real drills need approval, procedures, tenant positive/negative access and completeness evidence.Corruption replication does not replace backup.Include storage/replication/egress, compute/standby, BI/Agent/models rebuild, identity, drills/failback.The200-product crossover is synthetic support.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -88,7 +88,7 @@ sequenceDiagram
 
 ![SaaS recovery: replicas→identity/apps→reviewed switching](enterprise-data-ai-20261225/saas-cross-region-data-ai-recovery/architecture.en.svg)
 
-**HA,backup,replication and business recovery differ.Data/metadata/identity/AI/routing/old writers need evidence/current access.**
+**HA, backup, replication and business recovery differ.Data/metadata/identity/AI/routing/old writers need evidence/current access.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -100,7 +100,7 @@ sequenceDiagram
 | BigQuery [D7] | EnterprisePluspaireddata/slots | Backfilleddata/hardsoft differ | Policy/BI/AI full review pending | 1000datasets not tenantcap | Reservations/replication/standby/apps |
 | AWS [D8][D9] | Backupcopy+restore | One destination/mode retention | KMS/IAM/app/tenant rebuild | Provisioned/serverless/routing | Copy/egress/storage/restore/drills |
 
-Not RPO/RTO,legal residency or tenant qualification rankings.Replica and runnable application scopes differ;verify actual recovery.
+Not RPO/RTO, legal residency or tenant qualification rankings.Replica and runnable application scopes differ;verify actual recovery.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
@@ -114,9 +114,9 @@ Synthetic USD/month:N critical SaaS data products.DIY recovery support A=5000+15
 | 200 | 35,000 | 35,000 |
 | 400 | 65,000 | 47,000 |
 
-Synthetic recovery-support crossover: **200** critical SaaS data products. 200 is maintenance arithmetic,not RPO/RTO,legal geography or managedDR qualification.
+Synthetic recovery-support crossover: **200** critical SaaS data products. 200 is maintenance arithmetic, not RPO/RTO, legal geography or managed DR qualification.
 
-No cloud failover/restore,tenant policy or measured RTO.Fifteen minutes is synthetic,unknown isn't zero and every H5 case failover_authorized=false.
+No cloud failover/restore, tenant policy or measured RTO.Fifteen minutes is synthetic, unknown isn't zero and every H5 case failover_authorized=false.
 
 
 ## 🛠️ Presales and production checklist
@@ -129,7 +129,7 @@ No cloud failover/restore,tenant policy or measured RTO.Fifteen minutes is synth
 - [ ] Secondaryquota isn't capacity
 - [ ] Test tenant positives/negatives/secret lifecycle
 - [ ] Approve fencing/switching independently
-- [ ] Review failback/newwrites/logicalbackup
+- [ ] Review failback/new writes/logicalbackup
 - [ ] Quote replicas/standby/licenses/rebuild/drills
 
 ### Synthetic recovery declarations / 合成灾备声明
@@ -147,7 +147,7 @@ Fifteen minutes is a teaching target;declarations do not validate telemetry,nati
 
 ### Daily capability radar (verified vs unverified)
 
-Databricks December23 docs reveal gated/privatepreview/AI exclusions;older failovergroups need newGenie asset scope,not universal Agent recovery. [D4] FabricNovember24 distinguishes OneLake/home/items;BigQueryEnterprisePlus has search-only evidence. [D2][D7] No December25/26launch or measured RTO breakthrough.
+Databricks December 23 docs reveal gated/privatepreview/AI exclusions;older failovergroups need newGenie asset scope, not universal Agent recovery. [D4] FabricNovember 24 distinguishes OneLake/home/items;BigQueryEnterprise Plus has search-only evidence. [D2][D7] No December 25/26launch or measured RTO breakthrough.
 
 ### Sources / 来源
 
@@ -161,4 +161,4 @@ Databricks December23 docs reveal gated/privatepreview/AI exclusions;older failo
 - **[D8] [Redshift provisioned cross-region snapshot copy](https://docs.aws.amazon.com/redshift/latest/mgmt/cross-region-snapshot-copy.html)** — Fetched:one destination,restore creates cluster,automated copied snapshot default7days separate from source;transfer starts on enable;destination KMS grant needed for customer-key copies.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[D9] [Redshift Serverless backup copy](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-backup-copy.md)** — Fetched:namespace snapshots/recoverypoints copied to one destination;recoverypoint retention1day,snapshot defaultindefinite/custom1–3653days;KMS/IAM andrestore separate. Not active query failover.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 
-> For SaaS,Data/AI,identity,SRE/compliance owners.Public/synthetic reference,not tenant/geography or switching approval. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For SaaS, Data/AI, identity, SRE/compliance owners.Public/synthetic reference, not tenant/geography or switching approval. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

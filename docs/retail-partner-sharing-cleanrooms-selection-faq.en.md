@@ -15,27 +15,27 @@
 
 ### Q1: Should a brand/retailer choose sharing or a clean room?
 
-Decide whether partners may directly read a specific approved data product. SKU/period sales or inventory sharing can be appropriate;allowed joint statistics but forbidden raw member lists need controlled-compute/output contracts. Language questions change UX,not disclosure authority. Define keys/grain/columns/queries/recipients/purpose/retention/exit/activation first.
+Decide whether partners may directly read a specific approved data product. SKU/period sales or inventory sharing can be appropriate;allowed joint statistics but forbidden raw member lists need controlled-compute/output contracts. Language questions change UX, not disclosure authority. Define keys/grain/columns/queries/recipients/purpose/retention/exit/activation first.
 
 ### Q2: Does Fabric cross-tenant sharing transfer source RLS/labels/DLP?
 
-In-place read-only shortcuts do not turn provider governance into consumer-local policies;consumers control their readers/guests and access may cross regions. [C1] Source access-blocking policies can still apply without establishing identical labels/export encryption. OneLake identity paths differ:Direct Lake overSQL/T-SQL delegated modes use calling-owner rights,unlike User identity/Direct Lake overOneLake. [C2] Zero-copy plus source access is not a complete partner-audience design.
+In-place read-only shortcuts do not turn provider governance into consumer-local policies;consumers control their readers/guests and access may cross regions. [C1] Source access-blocking policies can still apply without establishing identical labels/export encryption. OneLake identity paths differ:Direct Lake overSQL/T-SQL delegated modes use calling-owner rights, unlike User identity/Direct Lake overOneLake. [C2] Zero-copy plus source access is not a complete partner-audience design.
 
 ### Q3: How do OpenSharing, standard Clean Rooms and Genie differ?
 
-Native Databricks-to-Databricks/open protocols differ in assets and identities. [C3] Standard central serverless/code approval controls execution,but outputs need content review and packaged/Genie models differ from equal collaborator privileges. [C4] Genie Beta requires provider sync;prompt limits are frequency,not answer-volume constraints. Answers can contain rows/instructions and disabling downloads does not prevent reading/copying. [C5] Chat/clean-room branding does not establish aggregation-only.
+Native Databricks-to-Databricks/open protocols differ in assets and identities. [C3] Standard central serverless/code approval controls execution, but outputs need content review and packaged/Genie models differ from equal collaborator privileges. [C4] Genie Beta requires provider sync;prompt limits are frequency, not answer-volume constraints. Answers can contain rows/instructions and disabling downloads does not prevent reading/copying. [C5] Chat/clean-room branding does not establish aggregation-only.
 
-### Q4: How do Snowflake,BigQuery and AWS compare?
+### Q4: How do Snowflake, BigQuery and AWS compare?
 
-Snowflake same-region direct shares avoid consumer copies and charge consumer query compute;cross-region replicas/auto-fulfillment add storage/refresh/region costs. [C6][C7] Clean Rooms separates owner/provider/runner and edition/template/output requirements;owner is not automatically a runner. [C8] BigQuerylinked datasets were verified through official search only;complete egress/region rules were not fetched,so no universal export prevention claimed. [C9] AWSaggregation/list/custom differ:lists can expose rows,custom templates need approval and restrictive controls combine;no rule means no queries. [C10]
+Snowflake same-region direct shares avoid consumer copies and charge consumer query compute;cross-region replicas/auto-fulfillment add storage/refresh/region costs. [C6][C7] Clean Rooms separates owner/provider/runner and edition/template/output requirements;owner is not automatically a runner. [C8] BigQuerylinked datasets were verified through official search only;complete egress/region rules were not fetched, so no universal export prevention claimed. [C9] AWSaggregation/list/custom differ:lists can expose rows, custom templates need approval and restrictive controls combine;no rule means no queries. [C10]
 
 ### Q5: How can approved analysis avoid becoming unapproved disclosure/marketing lists?
 
-Separate execution,disclosure and activation. Constrain columns/joins/templates and review output grain,inference risk,source/period/version,recipients/purpose. Contract export/retention/downstream computation/revocation. Pseudonyms,hash matching and minimum cohorts do not alone prove anonymity;descriptive results do not prove causal lift. Questions consume approved results,not automatic CRM/ad lists. This study implements no privacy mechanism or certification.
+Separate execution, disclosure and activation. Constrain columns/joins/templates and review output grain, inference risk, source/period/version, recipients/purpose. Contract export/retention/downstream computation/revocation. Pseudonyms, hash matching and minimum cohorts do not alone prove anonymity;descriptive results do not prove causal lift. Questions consume approved results, not automatic CRM/ad lists. This study implements no privacy mechanism or certification.
 
-### Q6: What belongs in PoC/TCO,and when is sharing simpler?
+### Q6: What belongs in PoC/TCO, and when is sharing simpler?
 
-Native sharing can reduce pipelines when readable grain is already approved,but regions/replicas/query compute/consumer governance/contracts remain costs. Do not choose cheap sharing by weakening disclosure. Test partner roles,unapproved templates,output grain,source updates/agent sync/revocation/exported results/regions. Budget preparation/compute/query/AI/results/network/approvals/audit/support. SyntheticA=3200+160N/B=11200+60N model native-sharing versus controlled-compute support;80partners is arithmetic,not privacy or performance.
+Native sharing can reduce pipelines when readable grain is already approved, but regions/replicas/query compute/consumer governance/contracts remain costs. Do not choose cheap sharing by weakening disclosure. Test partner roles, unapproved templates, output grain, source updates/agent sync/revocation/exported results/regions. Budget preparation/compute/query/AI/results/network/approvals/audit/support. SyntheticA=3200+160N/B=11200+60N model native-sharing versus controlled-compute support;80partners is arithmetic, not privacy or performance.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -90,7 +90,7 @@ sequenceDiagram
 
 ![Retail partners: sharing,analysis and questions](enterprise-data-ai-20261225/retail-partner-sharing-cleanrooms/architecture.en.svg)
 
-**Raw reads,controlled computation,disclosure and activation differ. Provider/consumer policies,code/agent versions,replicas and result lifecycle need separate acceptance.**
+**Raw reads, controlled computation, disclosure and activation differ. Provider/consumer policies, code/agent versions, replicas and result lifecycle need separate acceptance.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -106,7 +106,7 @@ Not an anonymity/privacy-strength leaderboard. Products authorize different read
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Npartners;native-sharing supportA=3200+160N,controlled-compute supportB=11200+60N. Not privacy strength,compute prices or partner benefit.
+Synthetic USD/month:Npartners;native-sharing supportA=3200+160N, controlled-compute supportB=11200+60N. Not privacy strength, compute prices or partner benefit.
 
 `A = 3200 + volume × 160; B = 11200 + volume × 60`
 
@@ -116,9 +116,9 @@ Synthetic USD/month:Npartners;native-sharing supportA=3200+160N,controlled-compu
 | 80 | 16,000 | 16,000 |
 | 200 | 35,200 | 23,200 |
 
-Synthetic support-budget crossover: **80** collaboration partners. 80 is teaching arithmetic,not anonymity/security/region/performance thresholds.
+Synthetic support-budget crossover: **80** collaboration partners. 80 is teaching arithmetic, not anonymity/security/region/performance thresholds.
 
-No real sharing,clean rooms,questions or matching executed. No anonymity/region/output confidentiality/marketing outcomes validated.
+No real sharing, clean rooms, questions or matching executed. No anonymity/region/output confidentiality/marketing outcomes validated.
 
 
 ## 🛠️ Presales and production checklist
@@ -136,7 +136,7 @@ No real sharing,clean rooms,questions or matching executed. No anonymity/region/
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current Databricks uses OpenSharing;Genie Clean Room Beta can return rows and prompt limits don't cap information. [C3][C5] Fabric consumer-governance and Snowflake region-replica contracts verified. [C1][C7] These are current boundaries,not same-day anonymity breakthroughs.
+No verified December 25/26 launch. Current Databricks uses OpenSharing;Genie Clean Room Beta can return rows and prompt limits don't cap information. [C3][C5] Fabric consumer-governance and Snowflake region-replica contracts verified. [C1][C7] These are current boundaries, not same-day anonymity breakthroughs.
 
 ### Sources / 来源
 

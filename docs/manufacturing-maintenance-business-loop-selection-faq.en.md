@@ -6,7 +6,7 @@
 ## 📌 Executive selection boundaries
 
 - **Start with assets/work orders/outcomes, not anomaly curves**: fix asset/mode/event time/status/confirmed outcomes and rule/model versions. Limited labels may favor explainable operations rules.
-- **Do not create retiring Fabric Anomaly Detector items**: new creation stoppedDecember1;events stop afterJanuary1,2027 and items are removed;Eventhouse data remains. KQL functions are a different path. [P1][P2]
+- **Do not create retiring Fabric Anomaly Detector items**: new creation stoppedDecember 1;events stop afterJanuary 1,2027 and items are removed;Eventhouse data remains. KQL functions are a different path. [P1][P2]
 - **Separate Databricks PIT training and online feature/model serving**: label-time as-of/future leakage, online latest/historical lookups and Delta time travel differ. [P4][P5]
 - **Snowflake/BigQuery anomalies are candidates, not remaining-life/failure forecasts**: qualify training/target split, versions/status/null and approved business labels. [P6][P7]
 - **Preserve AWS SiteWise/native data paths but exclude retired/restricted components**: Lookout support ended, Model Monitor excludes new customers; old integration descriptions are not current availability. [P8–P10]
@@ -23,7 +23,7 @@ Archive equipment/business events and work orders;silver normalizes asset/time/s
 
 ### Q3: How does the Fabric retirement change new designs?
 
-Detector items cannot be created now;events stop afterJanuary1 and items are then removed without deleting monitored Eventhouse tables. [P1] Evaluate Eventhouse/KQL rules or independently tested models, not new retiring items. series_decompose_anomalies returns flags/scores/baselines and is not the item or a failure probability. [P2] Agent recommendations/actions retain creator delegation and business review, not field control. [P3]
+Detector items cannot be created now;events stop afterJanuary 1 and items are then removed without deleting monitored Eventhouse tables. [P1] Evaluate Eventhouse/KQL rules or independently tested models, not new retiring items. series_decompose_anomalies returns flags/scores/baselines and is not the item or a failure probability. [P2] Agent recommendations/actions retain creator delegation and business review, not field control. [P3]
 
 ### Q4: Why isn't support for time travel enough for training/serving?
 
@@ -111,7 +111,7 @@ Not a failure-accuracy leaderboard. Analytics, online features, work orders and 
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nsites;native-rule supportA=3500+240N,reusable ML supportB=13100+80N. Not full bills/labels/inference or evidence of downtime reduction.
+Synthetic USD/month:Nsites;native-rule supportA=3500+240N, reusable ML supportB=13100+80N. Not full bills/labels/inference or evidence of downtime reduction.
 
 `A = 3500 + volume × 240; B = 13100 + volume × 80`
 
@@ -121,14 +121,14 @@ Synthetic USD/month:Nsites;native-rule supportA=3500+240N,reusable ML supportB=1
 | 60 | 17,900 | 17,900 |
 | 200 | 51,500 | 29,100 |
 
-Synthetic support-budget crossover: **60** maintenance sites. 60 is arithmetic,not model reliability,work-order or safety thresholds.
+Synthetic support-budget crossover: **60** maintenance sites. 60 is arithmetic, not model reliability, work-order or safety thresholds.
 
-No equipment/work-order data,training,cloud or field controls executed. Accuracy/lead-time/downtime/fullP95 remain unknown.
+No equipment/work-order data, training, cloud or field controls executed. Accuracy/lead-time/downtime/fullP95 remain unknown.
 
 
 ## 🛠️ Presales and production checklist
 
-- [ ] Limit work orders/plans,no equipment control
+- [ ] Limit work orders/plans, no equipment control
 - [ ] Fix asset/event/work-order/time/status versions
 - [ ] Qualify failure/repair labels and delays
 - [ ] Use temporal/PIT training to avoid future leakage
@@ -141,7 +141,7 @@ No equipment/work-order data,training,cloud or field controls executed. Accuracy
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current lifecycle gates:Fabric Detector creation stoppedDecember1/events stop afterJanuary1;Lookout endedOctober7;Model Monitor excludes new customers. [P1][P9][P10] These are risk/migration findings,not same-day capability gains. Old integration descriptions cannot override explicit lifecycle notices.
+No verified December 25/26 launch. Current lifecycle gates:Fabric Detector creation stoppedDecember 1/events stop afterJanuary 1;Lookout endedOctober 7;Model Monitor excludes new customers. [P1][P9][P10] These are risk/migration findings, not same-day capability gains. Old integration descriptions cannot override explicit lifecycle notices.
 
 ### Sources / 来源
 

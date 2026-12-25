@@ -137,7 +137,7 @@ No Mirroring, Kafka, Fivetran, ADF, DMS or cloud query executed. The local funct
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25 launch. Recent dated evidence: Oracle integrated CDC GA December22 and Zerobus persistent streams Beta December23, with staged rollout. [M15] Current Fivetran docs warn that provider-specific PostgreSQL create-connection service IDs cease acceptance February1,2027; this is not a same-day launch. [M7] The Cosmos limitations page was updated December21; review TTL/delete/access without treating an update timestamp as feature GA. [M4]
+No verified December 25 launch. Recent dated evidence: Oracle integrated CDC GA December 22 and Zerobus persistent streams Beta December 23, with staged rollout. [M15] Current Fivetran docs warn that provider-specific PostgreSQL create-connection service IDs cease acceptance February 1,2027; this is not a same-day launch. [M7] The Cosmos limitations page was updated December 21; review TTL/delete/access without treating an update timestamp as feature GA. [M4]
 
 ### Sources / 来源
 

@@ -1,41 +1,41 @@
-# Manufacturing ERP/CRM ingestion FAQ: mirroring,CDC,SaaS connectors and business reconciliation differ
+# Manufacturing ERP/CRM ingestion FAQ: mirroring, CDC, SaaS connectors and business reconciliation differ
 
 > [中文](manufacturing-erp-crm-ingestion-selection-faq.md) · [H5](enterprise-data-ai-20261225/manufacturing-erp-crm-ingestion/workbench.en.html) · [7-Card](enterprise-data-ai-20261225/manufacturing-erp-crm-ingestion/cards.en.html)
-> Manufacturing order/delivery/payment Data+AI reference and synthetic support.No real ERP/CRM,CDC,source permissions/delete completeness or operational writes tested. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Manufacturing order/delivery/payment Data+AI reference and synthetic support.No real ERP/CRM, CDC, source permissions/delete completeness or operational writes tested. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Freeze order/line/delivery/invoice/payment grain and source cutoff**: opportunities aren't orders,cancellations/refunds shouldn't disappear or become zero;medallion reconciliation differs from ingestion.
-- **Native Mirroring reduces work for eligible sources,not everyAPI/zero-copy**:database,metadata andopen differ;existingAzureSQLCDC/targetpermissions need review. [I1][I14]
-- **Datasphere mirrors,ADFODP,SaaSAPIs andDebezium differ**:qualify changes/deletes/checkpoints/staging/permissions/replay before realtime labels. [I4–I7][I11]
-- **MAR is monthly distinct keys within scope,not table size/update counts**:multiple destinations/connections/tables differ;Salesforce deletes have exceptions and prices unverified. [I12][I13]
-- **Five native entry points and fees differ**:Lakeflow types/states,Snowflakefiles/rows,Datastreamsource modes,AWSselectedapps+DB need review.ZeroETL doesn't replace semantics/access/questions. [I7–I10]
+- **Freeze order/line/delivery/invoice/payment grain and source cutoff**: opportunities aren't orders, cancellations/refunds shouldn't disappear or become zero;medallion reconciliation differs from ingestion.
+- **Native Mirroring reduces work for eligible sources, not everyAPI/zero-copy**:database, metadata andopen differ;existingAzureSQLCDC/targetpermissions need review. [I1][I14]
+- **Datasphere mirrors, ADFODP, SaaSAPIs andDebezium differ**:qualify changes/deletes/checkpoints/staging/permissions/replay before realtime labels. [I4–I7][I11]
+- **MAR is monthly distinct keys within scope, not table size/update counts**:multiple destinations/connections/tables differ;Salesforce deletes have exceptions and prices unverified. [I12][I13]
+- **Five native entry points and fees differ**:Lakeflow types/states, Snowflakefiles/rows, Datastreamsource modes, AWSselectedapps+DB need review.ZeroETL doesn't replace semantics/access/questions. [I7–I10]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: What comes first for ERP/CRM/invoice/payment questions?
 
-Define business keys/grain,currency/period andsource cutoffs for orders/lines/deliveries/invoices/payments.Opportunities aren't orders;cancellation/refund status/amounts must not disappear or become unknown-zero.Copper retains authorized changes/provenance,silver handles keys/order/deletes/schema/completeness,gold defines approved metrics/current read/RLS.Questions/RAG use approved models/documents/as-of.Ingestion success doesn't prove relationships or authorize ERP/payment writes.
+Define business keys/grain, currency/period andsource cutoffs for orders/lines/deliveries/invoices/payments.Opportunities aren't orders;cancellation/refund status/amounts must not disappear or become unknown-zero.Copper retains authorized changes/provenance, silver handles keys/order/deletes/schema/completeness, gold defines approved metrics/current read/RLS.Questions/RAG use approved models/documents/as-of.Ingestion success doesn't prove relationships or authorize ERP/payment writes.
 
-### Q2: When does Fabric Mirroring fit,and when can't it replace CDC/APIs?
+### Q2: When does Fabric Mirroring fit, and when can't it replace CDC/APIs?
 
-Eligible sources needing low-maintenance analytical replicas can fit.Databasecopies,metadata shortcuts andopenwrites differ. [I1] AzureSQL writableprimary/existingCDC conflicts andnonpropagatedRLS/object/DDM/labels require review;do not disable existingCDC for green. [I14] BigQueryGA/read-only SQL still has key/reseed/backoff/history/tempdataset/GCS/Googlecost scope. [I2][I3] SAPviaDatasphere uses replicationflow/ADLS andPremiumOutbound fees,not genericSAPAPIs or free total costs. [I4]
+Eligible sources needing low-maintenance analytical replicas can fit.Databasecopies, metadata shortcuts andopenwrites differ. [I1] AzureSQL writableprimary/existingCDC conflicts andnonpropagatedRLS/object/DDM/labels require review;do not disable existingCDC for green. [I14] BigQueryGA/read-only SQL still has key/reseed/backoff/history/tempdataset/GCS/Googlecost scope. [I2][I3] SAPviaDatasphere uses replicationflow/ADLS andPremiumOutbound fees, not genericSAPAPIs or free total costs. [I4]
 
 ### Q3: How should ADF/FabricDF andDebezium+Kafka be chosen?
 
-For existingADF,SAPODP/orchestration/transforms,choose factoryCDC,mappingnative,incrcolumn orcustomwatermark;batchpipelines differ from continuousCDCresource.Renames/debug can reset checkpoints;source-specific keys matter. [I5] SAPODPstaging is internal,not a business source;change order,ODQ/hierarchy/licensing differ. [I6] Debezium/Kafka fits event/replay requirements with connector/topic/schema/retention/DLQ ownership.Initialsnapshot/resume differs from arbitraryhistory,andPGlogicaldecoding doesn't emitDDL. [I11] Watermarks aren't full harddelete capture;broker semantics aren't businesswrite authority.
+For existingADF, SAPODP/orchestration/transforms, choose factoryCDC, mappingnative, incrcolumn orcustomwatermark;batchpipelines differ from continuousCDCresource.Renames/debug can reset checkpoints;source-specific keys matter. [I5] SAPODPstaging is internal, not a business source;change order, ODQ/hierarchy/licensing differ. [I6] Debezium/Kafka fits event/replay requirements with connector/topic/schema/retention/DLQ ownership.Initialsnapshot/resume differs from arbitraryhistory, andPGlogicaldecoding doesn't emitDDL. [I11] Watermarks aren't full harddelete capture;broker semantics aren't businesswrite authority.
 
-### Q4: Are big tables necessarily costly withFivetran,and deletes complete?
+### Q4: Are big tables necessarily costly withFivetran, and deletes complete?
 
-DataIntegrationMAR tracks distinctprimarykeys per scope/calendar month,repeatedupdates once within scope.Account/destination/connection/table/otherproduct scopes don't globally deduplicate. [I12] Table size,events,tokens andMAR differ.Initial/resync/history/delete/APIpermissions/currentcontracts need connector review.Only officialsearch was available after406;no freewindows/discounts/customerprices claimed.Salesforce replicable/fieldhistory/OpportunityLineItem delete gaps andfinite deleted-record availability prevent universal historical delete guarantees. [I13]
+DataIntegrationMAR tracks distinctprimarykeys per scope/calendar month, repeatedupdates once within scope.Account/destination/connection/table/otherproduct scopes don't globally deduplicate. [I12] Table size, events, tokens andMAR differ.Initial/resync/history/delete/APIpermissions/currentcontracts need connector review.Only officialsearch was available after406;no freewindows/discounts/customerprices claimed.Salesforce replicable/fieldhistory/OpportunityLineItem delete gaps andfinite deleted-record availability prevent universal historical delete guarantees. [I13]
 
-### Q5: What are native landing points,and why isn't AWSzeroETL only databases?
+### Q5: What are native landing points, and why isn't AWS zero-ETL only databases?
 
-Fabric uses eligiblemirrors/ADF/FabricDF plusgold/semantics.LakeflowDB/SaaS/file/query/stream have different components/states;APIcursors aren't DB CDC. [I1][I5][I7] SnowflakeCOPY/Snowpipe consume files,Streaming rows/Kafka;source integration still needs connectors. [I8] Datastream has source/write-mode/LOB scope with incomplete full retrieval. [I9] CurrentAWSzeroETL explicitly supports selectedSalesforce/SAP/ServiceNow apps,DB/self-managed sources,not the obsolete databases-only claim.Source/region/Glue/target requirements remain,not arbitraryAPIs or automaticbusiness metrics. [I10]
+Fabric uses eligiblemirrors/ADF/FabricDF plusgold/semantics.LakeflowDB/SaaS/file/query/stream have different components/states;APIcursors aren't DB CDC. [I1][I5][I7] SnowflakeCOPY/Snowpipe consume files, Streaming rows/Kafka;source integration still needs connectors. [I8] Datastream has source/write-mode/LOB scope with incomplete full retrieval. [I9] CurrentAWS zero-ETL explicitly supports selectedSalesforce/SAP/ServiceNow apps, DB/self-managed sources, not the obsolete databases-only claim.Source/region/Glue/target requirements remain, not arbitraryAPIs or automaticbusiness metrics. [I10]
 
 ### Q6: What must PoC/TCO cover beyond tool management?
 
-Test initial/steadychanges,duplicates/order/deletes,schema/key changes,outage beyondhistory,checkpointrenames/debug,reducedpermissions,recovery/gold reconciliation.Reseeds affect cost/freshness;don't reset production blindly.Review source readers,targetRLS,PII topic/staging/DLQ retention andAgent scope,not inherited permissions.Include sourcecompute/license/API,ingestion/gateway,storage/retention,network,query/BI/AI,SRE/reconciliation,migration/overlap.The150-connection crossover is synthetic support;no cloudlatency/prices measured,blankquotes HOLD.
+Test initial/steadychanges, duplicates/order/deletes, schema/key changes, outage beyondhistory, checkpointrenames/debug, reducedpermissions, recovery/gold reconciliation.Reseeds affect cost/freshness;don't reset production blindly.Review source readers, targetRLS, PII topic/staging/DLQ retention andAgent scope, not inherited permissions.Include sourcecompute/license/API, ingestion/gateway, storage/retention, network, query/BI/AI, SRE/reconciliation, migration/overlap.The150-connection crossover is synthetic support;no cloud latency/prices measured, blankquotes HOLD.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -92,7 +92,7 @@ sequenceDiagram
 
 ![Manufacturing orders: ingestion→medallion→approved questions](enterprise-data-ai-20261225/manufacturing-erp-crm-ingestion/architecture.en.svg)
 
-**Source eligibility,change/delete completeness,checkpoints,gold metrics/current reads differ.Green connections do not establish reconciliation.**
+**Source eligibility, change/delete completeness, checkpoints, gold metrics/current reads differ.Green connections do not establish reconciliation.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -104,7 +104,7 @@ sequenceDiagram
 | BigQuery [I9][I12] | Datastream/managed/API routes | Source/mode/LOB/history | Source/targetpolicy;full review pending | Deletes/orderhistory/asofPoC | Ingest/query/storage/network/SRE |
 | AWS [I10–I12] | ZeroETLselectedapps/DB orCDC | Currentapps with source/region limits | Source/Glue/Redshift/IAM | Initial/change/target/semantics | Source/Glue/Redshift/storage/SRE |
 
-Platforms do not imply all connectors support all destinations.Qualify actualsource-sink versions,licenses andpermissions.Fee units differ.
+Platforms do not imply all connectors support all destinations.Qualify actualsource-sink versions, licenses andpermissions.Fee units differ.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
@@ -118,9 +118,9 @@ Synthetic USD/month:N integrations.Lightnative support A=3600+90N;multi-source s
 | 150 | 17,100 | 17,100 |
 | 400 | 39,600 | 24,600 |
 
-Synthetic support crossover: **150** integration connections. 150 reflects support arithmetic,not connector coverage,freshness orrealprice thresholds.
+Synthetic support crossover: **150** integration connections. 150 reflects support arithmetic, not connector coverage, freshness orrealprice thresholds.
 
-No real sources/CDC/deletes/checkpoints/access/cloudP95 tested.Fivetransearch facts only;contracts/prices explicitly unknown.
+No real sources/CDC/deletes/checkpoints/access/cloud P95 tested.Fivetransearch facts only;contracts/prices explicitly unknown.
 
 
 ## 🛠️ Presales and production checklist
@@ -132,13 +132,13 @@ No real sources/CDC/deletes/checkpoints/access/cloudP95 tested.Fivetransearch fa
 - [ ] PoCinitial/duplicates/order/deletes/schema
 - [ ] Test checkpoint/history/rename/debug recovery
 - [ ] ProtectPII staging/DLQ/targetRLS
-- [ ] EstimateMAR per scope,not events/size
-- [ ] Fixgold/currentreads/documentRAG versions
+- [ ] EstimateMAR per scope, not events/size
+- [ ] Fixgold/current reads/documentRAG versions
 - [ ] Quote source/ingest/storage/network/BI/AI/SRE
 
 ### Daily capability radar (verified vs unverified)
 
-Fabriccurrentdocs confirm BigQueryMirroringGA with key/history/backoff/Googlecost scope. [I1–I3] LakeflowDecember23 distinguishes connectors;AWScurrentzeroETL includes selectedapps/self-managed,not DB-only. [I7][I10] No December25/26launch ormeasured CDCbreakthrough.
+Fabriccurrentdocs confirm BigQueryMirroringGA with key/history/backoff/Googlecost scope. [I1–I3] LakeflowDecember 23 distinguishes connectors;AWS currentzeroETL includes selectedapps/self-managed, not DB-only. [I7][I10] No December 25/26launch ormeasured CDCbreakthrough.
 
 ### Sources / 来源
 
@@ -157,4 +157,4 @@ Fabriccurrentdocs confirm BigQueryMirroringGA with key/history/backoff/Googlecos
 - **[I13] [Fivetran Salesforce connector](https://fivetran.com/docs/connectors/applications/salesforce)** — Official searchverified:replicableobjectdeleteexceptions,fieldhistory/OpportunityLineItem gaps andfinite deletedrecordavailability;sourcepermissions matter. Direct fetch406;no liveconnector tested.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[I14] [AzureSQL mirroring limitations](https://learn.microsoft.com/en-us/fabric/mirroring/azure-sql-database-limitations)** — Fetched:writableprimary/sourceCDC conflict,table/type/DDLreseed restrictions;sourceRLS/objectpermissions/DDM/labels notpropagated,crosstenant unsupported,network/SAMI/UAMI qualification.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 
-> For manufacturing,ERP/CRM,Data/AI,identity/SRE owners.Public/synthetic reference,not sourceaccess,realtimeSLA or operationalauthority. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For manufacturing, ERP/CRM, Data/AI, identity/SRE owners.Public/synthetic reference, not sourceaccess, realtimeSLA or operational authority. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

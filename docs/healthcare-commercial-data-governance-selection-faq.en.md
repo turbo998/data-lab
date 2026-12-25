@@ -134,7 +134,7 @@ No PHI/patients/contacts accessed, no real access/compliance deployment or legal
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. AWS eligibility page is updatedDecember24 and Google covered listingDecember10; these are scope-review dates, not same-day GA or certification. [H6][H8] Databricks AWS docs retain preview/region exceptions and per-workspace profile duties. [H4] Verified scope is not automatic PHI support for new AI.
+No verified December 25/26 launch. AWS eligibility page is updatedDecember 24 and Google covered listingDecember 10; these are scope-review dates, not same-day GA or certification. [H6][H8] Databricks AWS docs retain preview/region exceptions and per-workspace profile duties. [H4] Verified scope is not automatic PHI support for new AI.
 
 ### Sources / 来源
 

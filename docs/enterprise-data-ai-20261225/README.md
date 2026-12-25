@@ -18,6 +18,7 @@
 | [制造ERP/CRM订单协同选型 FAQ：Mirroring、CDC、SaaS连接器和业务对账不同](../manufacturing-erp-crm-ingestion-selection-faq.md) | Source资格、变化/删除完整性、checkpoint、gold指标与当前read权限分开；完整对账不从连接状态green推导。 |
 | [制造库存协同 CDC 选型 FAQ：镜像更新不是可承诺库存，先核源类型、权限和双水位](../manufacturing-inventory-cdc-medallion-selection-faq.md) | 复制新鲜度、来源完整性、跨表一致版本、目标权限与业务命令权是五个独立门禁；分析副本不是权威库存事务。 |
 | [制造预测性维护选型 FAQ：先闭合工单证据，不把异常分数当故障概率或设备控制](../manufacturing-maintenance-business-loop-selection-faq.md) | 故障事实/标签、异常候选、维护工单与物理控制分别有权威；数据/模型时间版本和产品生命周期必须按具体路径核。 |
+| [零售多云经营分析选型 FAQ：就地查询、缓存与统一湖仓副本是不同成本/权限合同](../retail-cross-cloud-federation-selection-faq.md) | Source-resident、query临时结果、filecache与gold副本不同；source/consumer身份、访问撤销与write授权独立。 |
 | [零售会员分析与问数选型 FAQ：先统一净销售额和门店权限，再选 Fabric、Genie 或 Cortex](../retail-member-analytics-governed-questions-selection-faq.md) | 身份与业务用途、指标粒度与版本、数据新鲜度、问数语言和在线服务SLA必须分别验收；语义、权限与写回权不是同一件事。 |
 | [零售品牌/渠道协同选型 FAQ：共享数据、受控联合分析和自然语言问数是三种合同](../retail-partner-sharing-cleanrooms-selection-faq.md) | 原始读取、受控计算、结果披露和营销激活不同；provider/consumer权限、代码/agent版本、地域副本与结果生命周期分别验收。 |
 | [零售大促分析成本选型 FAQ：预算告警不是硬上限，降级分析不能停结账](../retail-peak-analytics-cost-controls-selection-faq.md) | 预算观察、请求阻断、账单结算和业务停机批准不同；身份/RLS、时效、warm/cold与恢复分别验收。 |

@@ -5,37 +5,37 @@
 
 ## 📌 Executive selection boundaries
 
-- **Isolate transactions and analytical priorities**: checkout/reservations remain on authorized OLTP services;dashboards,questions and batches can queue/cache/degrade separately.
-- **Separate budgets,request blocks and invoices**: Azure budgets alert;Snowflake monitors exclude serverless/AI;Databricks All has no Block usage while scoped Unity Gateway does. [P1][P3][P4]
+- **Isolate transactions and analytical priorities**: checkout/reservations remain on authorized OLTP services;dashboards, questions and batches can queue/cache/degrade separately.
+- **Separate budgets, request blocks and invoices**: Azure budgets alert;Snowflake monitors exclude serverless/AI;Databricks All has no Block usage while scoped Unity Gateway does. [P1][P3][P4]
 - **Review minima and caches for intermittent starts**: thirty independently minimum-billed twenty-second resumes yield0.5 Standard XS or18 Interactive XS Platform credits. Not thirty queries or equivalent performance. [P5][P6]
-- **BigQuery/AWS controls have specific scopes**: bytes billed,on-demand daily volume and RPU-hour query disable are not whole-cloud dollar caps. [P7–P10]
+- **BigQuery/AWS controls have specific scopes**: bytes billed, on-demand daily volume and RPU-hour query disable are not whole-cloud dollar caps. [P7–P10]
 - **Complete quotes and current eligibility before choosing SKUs**: Fabric pause bills remaining smoothing;Interactive fallback can start another warehouse;Azure Databricks Standard is retired. [P2][P6][P11]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: Can a promotion budget automatically stop all services?
 
-Separate checkout/reservations from analytical consumers. Critical transactions must not depend on dashboard/question budget, and priority operational dashboards differ from exploration. Budgets observe accrued/predicted spend;native blocks have particular scopes,while invoices include storage/ingestion/network/AI/licenses/operations. Use explicit low-priority rejection/queueing,controlled caches,as-of labels and approved degradation. This study implements or authorizes no production shutdown.
+Separate checkout/reservations from analytical consumers. Critical transactions must not depend on dashboard/question budget, and priority operational dashboards differ from exploration. Budgets observe accrued/predicted spend;native blocks have particular scopes, while invoices include storage/ingestion/network/AI/licenses/operations. Use explicit low-priority rejection/queueing, controlled caches, as-of labels and approved degradation. This study implements or authorizes no production shutdown.
 
-### Q2: Are Fabric budgets,pause and throttling one hard-cost gate?
+### Q2: Are Fabric budgets, pause and throttling one hard-cost gate?
 
-No. Azure Cost Management alerts do not affect resources or stop consumption;data is typically8–24 hours behind and budgets evaluate daily. [P1] Pausing F capacity bills remaining cumulative overages/smoothed operations and can make content unavailable;resume restarts billing. [P2] Resetting throttling does not erase consumed cost. Review business windows,least-privilege RBAC,affected content,recovery and remaining consumption independently of OLTP.
+No. Azure Cost Management alerts do not affect resources or stop consumption;data is typically8–24 hours behind and budgets evaluate daily. [P1] Pausing F capacity bills remaining cumulative overages/smoothed operations and can make content unavailable;resume restarts billing. [P2] Resetting throttling does not erase consumed cost. Review business windows, least-privilege RBAC, affected content, recovery and remaining consumption independently of OLTP.
 
 ### Q3: How do Databricks budgets and Snowflake monitors differ?
 
-All-product Databricks budgets have no Block usage. Scoped Unity Gateway budgets can block requests but exclude provisioned throughput;Genie controls have a separate contract. List-price USD including add-ons is not customer net invoice. Webhooks are Beta and tags/payloads can disclose identities externally. [P3] Snowflake monitors cover warehouses,not serverless/AI;Notify does not suspend,Suspend/Immediate affect running queries differently,and cloud-services costs can continue. [P4] Neither all-budgets-only-alert nor monitors-cover-everything is accurate.
+All-product Databricks budgets have no Block usage. Scoped Unity Gateway budgets can block requests but exclude provisioned throughput;Genie controls have a separate contract. List-price USD including add-ons is not customer net invoice. Webhooks are Beta and tags/payloads can disclose identities externally. [P3] Snowflake monitors cover warehouses, not serverless/AI;Notify does not suspend, Suspend/Immediate affect running queries differently, and cloud-services costs can continue. [P4] Neither all-budgets-only-alert nor monitors-cover-everything is accurate.
 
 ### Q4: Why not select a winner from0.5 versus18 credits for thirty twenty-second queries?
 
-The exercise declares thirty independent start/resume events each subject to a minimum,not thirty queries. Standard XS is1 credit/hour with one-minute minimum:1800 billable seconds=0.5 credit. Interactive XS is0.6/hour with one-hour minimum:thirty billable hours=18. [P5] Interactive production is often continuous low-latency serving;auto-suspend minimum is one hour,manual earlier suspend retains the minimum,and resumption rebuilds/warms cache. [P6] Warm sessions,clusters,fallback and latency differ. This synthetic edge case certifies neither equivalent performance nor36-fold savings. Unknown/incomplete starts HOLD and dollars are not auto-converted.
+The exercise declares thirty independent start/resume events each subject to a minimum, not thirty queries. Standard XS is1 credit/hour with one-minute minimum:1800 billable seconds=0.5 credit. Interactive XS is0.6/hour with one-hour minimum:thirty billable hours=18. [P5] Interactive production is often continuous low-latency serving;auto-suspend minimum is one hour, manual earlier suspend retains the minimum, and resumption rebuilds/warms cache. [P6] Warm sessions, clusters, fallback and latency differ. This synthetic edge case certifies neither equivalent performance nor36-fold savings. Unknown/incomplete starts HOLD and dollars are not auto-converted.
 
 ### Q5: What do BigQuery LIMIT/bytes and AWS RPU controls actually limit?
 
-Official BigQuery search verifies over-estimate rejection using maximum bytes billed,clustered estimates above actual,and non-clustered LIMIT not reducing read bytes. Daily on-demand quotas govern query volume,resetting at midnight Pacific Time,not BJT monthly USD. [P7][P8] Full Google page/browser retrieval failed;no complete enforcement or overshoot guarantee was measured. Redshift log/alert is informational;Turn off user queries disables queries. Storage/transfer/ML remain separate,cancellation/open transactions/pool SELECT1 can cost RPUs. [P9][P10] These are not cross-service zero-overspend switches.
+Official BigQuery search verifies over-estimate rejection using maximum bytes billed, clustered estimates above actual, and non-clustered LIMIT not reducing read bytes. Daily on-demand quotas govern query volume, resetting at midnight Pacific Time, not BJT monthly USD. [P7][P8] Full Google page/browser retrieval failed;no complete enforcement or overshoot guarantee was measured. Redshift log/alert is informational;Turn off user queries disables queries. Storage/transfer/ML remain separate, cancellation/open transactions/pool SELECT1 can cost RPUs. [P9][P10] These are not cross-service zero-overspend switches.
 
 ### Q6: How should presales compare peak SLAs and costs?
 
-Freeze query shapes,freshness,peak concurrency,priority,warm/cold state,rejection/queue ratios and duration,then measure the full data+BI/Agent path. Interactive five-second fallback is not end-to-end P95;fallback requires both warehouse privileges and incurs separate consumption. [P6] Azure Databricks Standard retired October1,2026;public add-on/promotion scopes must not be double-counted or assumed permanent. [P11] Complete compute/storage/ingestion/network/BI/AI/operations,migration and overlap quotes. A/B support budgets and160-group crossover are synthetic,not SKU or procurement rankings.
+Freeze query shapes, freshness, peak concurrency, priority, warm/cold state, rejection/queue ratios and duration, then measure the full data+BI/Agent path. Interactive five-second fallback is not end-to-end P95;fallback requires both warehouse privileges and incurs separate consumption. [P6] Azure Databricks Standard retired October 1,2026;public add-on/promotion scopes must not be double-counted or assumed permanent. [P11] Complete compute/storage/ingestion/network/BI/AI/operations, migration and overlap quotes. A/B support budgets and160-group crossover are synthetic, not SKU or procurement rankings.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -88,7 +88,7 @@ sequenceDiagram
 
 ![Retail peaks: protect OLTP,prioritize analytics,qualify cost gates](enterprise-data-ai-20261225/retail-peak-analytics-cost-controls/architecture.en.svg)
 
-**Budget observations,request blocks,invoices and shutdown approval differ. Identity/RLS,freshness,warm/cold and recovery need separate acceptance.**
+**Budget observations, request blocks, invoices and shutdown approval differ. Identity/RLS, freshness, warm/cold and recovery need separate acceptance.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -114,9 +114,9 @@ Synthetic USD/month:N analytical workload groups. Shared support A=2800+80N;prio
 | 160 | 15,600 | 15,600 |
 | 320 | 28,400 | 20,400 |
 
-Synthetic support-budget crossover: **160** analytical workload groups. 160 reflects only supplied maintenance assumptions,not concurrency/CU/SLA/platform production thresholds.
+Synthetic support-budget crossover: **160** analytical workload groups. 160 reflects only supplied maintenance assumptions, not concurrency/CU/SLA/platform production thresholds.
 
-No real budgets/blocks/pause,cloud load tests or invoices. Synthetic Standard/Interactive minima are not equivalent performance;unknown costs remain null.
+No real budgets/blocks/pause, cloud load tests or invoices. Synthetic Standard/Interactive minima are not equivalent performance;unknown costs remain null.
 
 ### Independent-resume exercise / 独立唤醒练习
 
@@ -157,12 +157,12 @@ Prices are public list/example observations, not customer quotes or equivalent c
 - [ ] Accept minimum/warm/cold/fallback behavior
 - [ ] Declare reset time zone/currency/list versus net price
 - [ ] Least RBAC and tag/payload privacy review
-- [ ] Approve degradation,pause and recovery separately
+- [ ] Approve degradation, pause and recovery separately
 - [ ] Complete seven-category and migration/overlap quotes
 
 ### Daily capability radar (verified vs unverified)
 
-Databricks budget page updated December23:scoped Unity Gateway blocking differs from All budgets and webhooks are Beta. [P3] Snowflake public consumption table effective December18 separates Platform/AI credits and warehouse minima. [P5] No December25/26 launch verified;not a same-day performance breakthrough.
+Databricks budget page updated December 23:scoped Unity Gateway blocking differs from All budgets and webhooks are Beta. [P3] Snowflake public consumption table effective December 18 separates Platform/AI credits and warehouse minima. [P5] No December 25/26 launch verified;not a same-day performance breakthrough.
 
 ### Sources / 来源
 
@@ -178,4 +178,4 @@ Databricks budget page updated December23:scoped Unity Gateway blocking differs 
 - **[P10] [Redshift Serverless billing](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-billing.html)** — Fetched: minimum 60 seconds, open transactions/cancelled queries/system and connection-pool health queries can cost RPUs; storage/transfer/ML separate; usage recorded after transactions finish.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[P11] [Azure Databricks public pricing](https://azure.microsoft.com/en-us/pricing/details/databricks/)** — Fetched: Standard retirement October 1, 2026; enhanced security 10% selected workspace product spend, Mission Critical 30% with stated 50% promotion through June 30, 2027 includes security. Dollar SKU fields unpriced in static response; no customer quote inferred.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 
-> For retail,Data/AI,SRE and procurement owners. Public contracts/synthetic exercises,not capacity quotes,shutdown or SLA approval. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For retail, Data/AI, SRE and procurement owners. Public contracts/synthetic exercises, not capacity quotes, shutdown or SLA approval. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

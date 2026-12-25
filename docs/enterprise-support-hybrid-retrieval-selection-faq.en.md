@@ -120,7 +120,7 @@ Synthetic USD/month: N100k-chunk units; managed integration A=2600+220N, self-ho
 | 44 | 12,280 | 12,280 |
 | 100 | 24,600 | 16,200 |
 
-Synthetic support-budget crossover: **44** 100k-chunk units. 44 units/4.4million chunks is assumed arithmetic, not measured capacity or a migration threshold.
+Synthetic support-budget crossover: **44** 100k-chunk units. 44 units/4.4 million chunks is assumed arithmetic, not measured capacity or a migration threshold.
 
 No embeddings, vector/keyword queries, RAG or access PoC executed. No recall/accuracy/P95/revocation metrics. Seven cards show design contracts and sealed synthetic budgets only.
 
@@ -140,7 +140,7 @@ No embeddings, vector/keyword queries, RAG or access PoC executed. No recall/acc
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current Databricks docs use AI Search; keyword and retrieval-quality evaluation are Beta and quality mode preview. [V5] Qdrant current docs separate tiered tenant layouts from keys/trusted filtering. [V7][V8] Azure OneLake permission preview excludes shortcuts. [V11] Current contracts are not fabricated same-day performance breakthroughs.
+No verified December 25/26 launch. Current Databricks docs use AI Search; keyword and retrieval-quality evaluation are Beta and quality mode preview. [V5] Qdrant current docs separate tiered tenant layouts from keys/trusted filtering. [V7][V8] Azure OneLake permission preview excludes shortcuts. [V11] Current contracts are not fabricated same-day performance breakthroughs.
 
 ### Sources / 来源
 

@@ -5,7 +5,7 @@
 
 ## 📌 Executive selection boundaries
 
-- **Name retention before real-time/platform decisions**: active onD7, on/afterD7 through a cutoff and active within7days differ. Show cohort calendar, activity, identity versions and observation cutoff.
+- **Name retention before real-time/platform decisions**: active onD7, on/afterD7 through a cutoff and active within7 days differ. Show cohort calendar, activity, identity versions and observation cutoff.
 - **One synthetic cohort:**p1 onD7 gives1/4=25%;p1/p2/p3 onD7–D10 gives3/4=75%. Definitions, not performance, explain the difference. Duplicate deliveries/outside players do not enlarge the numerator.
 - **Immature, empty or incompletely declared cohorts HOLD**: empty denominator is not0%/100%, and watermarks do not certify all channels arrived. [G8]
 - **Align identity/event/calendar contracts on all five platforms**: exact/approximate counts differ and daily scalar counts are not cohort membership. Label methods/versions, not invented precision rankings. [G1–G7]
@@ -23,7 +23,7 @@ Bronze retains event_id/business time/player keys/versions; silver deduplicates 
 
 ### Q3: How do the synthetic25% and75% arise?
 
-Cohortp1–p4 hasp1 activeD7,p2 D8,p3 D9,p4 never. Duplicatee1 does not add a player;p5 is outside the cohort. ExactD7 retains1;on/afterD7 through observedD10 retains3. The function consumes supplied relative days/active/completeness; it resolves no real timezone/identity or ad effects. Rolling throughD10 is not an unlimited future-lifetime claim.
+Cohortp1–p4 hasp1 activeD7, p2 D8, p3 D9, p4 never. Duplicatee1 does not add a player;p5 is outside the cohort. ExactD7 retains1;on/afterD7 through observedD10 retains3. The function consumes supplied relative days/active/completeness; it resolves no real timezone/identity or ad effects. Rolling throughD10 is not an unlimited future-lifetime claim.
 
 ### Q4: How do exact, approximate and daily active counts differ?
 
@@ -134,7 +134,7 @@ Only synthetic cohort declarations run; no cloudSQL/Agent, real identity/complet
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current KQLcount_distinct retains preview labeling, dcount estimates; BigQuery approximate aggregates do not return stored sketches, and other native functions differ. [G1–G7] These are method boundaries, not same-day retention/performance breakthroughs.
+No verified December 25/26 launch. Current KQLcount_distinct retains preview labeling, dcount estimates; BigQuery approximate aggregates do not return stored sketches, and other native functions differ. [G1–G7] These are method boundaries, not same-day retention/performance breakthroughs.
 
 ### Sources / 来源
 

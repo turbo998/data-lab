@@ -1,4 +1,4 @@
-# Five-platform TCO FAQ: saving4000 monthly can still cost30000 more over18months
+# Five-platform TCO FAQ: saving4000 monthly can still cost30000 more over18 months
 
 > [中文](five-platform-tco-migration-selection-faq.md) · [H5](enterprise-data-ai-20261225/five-platform-tco-migration/workbench.en.html) · [7-Card](enterprise-data-ai-20261225/five-platform-tco-migration/cards.en.html)
 > Enterprise Data+AI cost reference. One observed public query rate is separate from synthetic usage/migration assumptions; not customer quotations, vendor rankings or savings guarantees. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
@@ -7,7 +7,7 @@
 
 - **Quote one business-service contract, not equivalent CU/DBU/credit/slot/RPU numbers**: align data, quality, freshness, identities, concurrency and recovery first. Meters are not equivalent compute. [T1–T7]
 - **Value existing customer assets before migration**: native integration may reduce adapters, but redoing semantics, access, apps and dual-run validation costs money.
-- **Synthetic migration: old20000/month, new16000,42000 migration,3months old overlap**: transition102000, monthly difference4000, simple payback25.5months;18-month old360000 versus migrated390000,30000 higher.
+- **Synthetic migration: old20000/month, new16000,42000 migration,3 months old overlap**: transition102000, monthly difference4000, simple payback25.5 months;18-month old360000 versus migrated390000,30000 higher.
 - **Fabric F0/on-demand preview is not free**: categories bill separately, storage persists, rolling spend limits are not invoice caps and F0 lacks provisioned mirror-storage allowances. [T2][T9]
 - **Keep unknown quotes null**: only BigQuery Iowa query bytes were priced here; null Databricks effective cost, Snowflake examples and Redshift starting headlines are not contract rates. [T3–T7]
 
@@ -23,19 +23,19 @@ Fabric capacity/on-demand/storage/BI/AI; Databricks SKU/cloud/serverless/AI/add-
 
 ### Q3: Do Fabric smoothing, F0 and spend limits guarantee a hard budget?
 
-Provisioned smoothing spreads consumed compute over future time; carryforward and pause have billing consequences, not free bursts. [T8] On-demand categories run outside shared CUs and bill separately. F0 has no upfront provisioned CUs but preview usage/storage charges remain. [T2] Rolling24-hour limits checked every5minutes can be exceeded by in-flight operations. Retail meter prices already contain multipliers. [T2][T9] F0 mirrors cannot reuse provisionedF2+ allowances.
+Provisioned smoothing spreads consumed compute over future time; carryforward and pause have billing consequences, not free bursts. [T8] On-demand categories run outside shared CUs and bill separately. F0 has no upfront provisioned CUs but preview usage/storage charges remain. [T2] Rolling24-hour limits checked every5 minutes can be exceeded by in-flight operations. Retail meter prices already contain multipliers. [T2][T9] F0 mirrors cannot reuse provisionedF2+ allowances.
 
 ### Q4: Can Databricks costs, Snowflake credits and BigQuery slots be converted directly?
 
 Not into equivalent performance. Databricks Beta cost rows include usage/add-ons/corrections; effective_cost can be null for Azure/reseller cases and usage is not immediate. Preserve retractions/restatements. [T3][T10] Snowflake rates depend on contract/region, not overview examples. [T4] BigQuery reservations depend on hierarchy/job/region and baseline/autoscaling; compute pools do not grant data access. [T6] Reconcile actual meters, contract scope and complete usage first.
 
-### Q5: Why is a4000 lower monthly bill still more expensive at18months?
+### Q5: Why is a4000 lower monthly bill still more expensive at18 months?
 
 Synthetic new cost16000×18 plus42000 migration and20000×3 old overlap totals390000. Staying costs20000×18=360000. Transition102000 divided by monthly difference4000 gives25.5-month simple payback from new-platform start. No discounting/growth/tax/FX/risk included. Do not advertise annual48000 savings while omitting transition costs or attribute this example to a vendor.
 
 ### Q6: How should public query rates and customer PoCs be combined?
 
-Observed BigQuery Iowa on-demand isUSD6.25/TiB after the account's first1TiB/month. [T5] Synthetic500TiB costs499×6.25=3118.75 for that query meter;0.5TiB costs0 under this assumption, not a free platform. Storage, AI, BI, other meters and query minima differ. Other platform quotes stay unknown. Fill complete worksheets from actual workload/identity/recovery PoCs and contracts, then review migration and lock-in.
+Observed BigQuery Iowa on-demand isUSD6.25/TiB after the account's first1 TiB/month. [T5] Synthetic500 TiB costs499×6.25=3118.75 for that query meter;0.5 TiB costs0 under this assumption, not a free platform. Storage, AI, BI, other meters and query minima differ. Other platform quotes stay unknown. Fill complete worksheets from actual workload/identity/recovery PoCs and contracts, then review migration and lock-in.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -155,7 +155,7 @@ Transition cost USD **102,000**; steady monthly saving USD **4,000**; simple pay
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current Fabric OD/F0 remains preview; retail meter rates include multipliers, spend controls are not hard caps and F0mirroring differs from provisioned allowances. [T2][T9] Databricks cost table is Beta and missing Azure/reseller effective costs remain null. [T3] These are billing contracts, not same-day price reductions or measured savings.
+No verified December 25/26 launch. Current Fabric OD/F0 remains preview; retail meter rates include multipliers, spend controls are not hard caps and F0mirroring differs from provisioned allowances. [T2][T9] Databricks cost table is Beta and missing Azure/reseller effective costs remain null. [T3] These are billing contracts, not same-day price reductions or measured savings.
 
 ### Sources / 来源
 

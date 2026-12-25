@@ -9,7 +9,7 @@
 - **For Fabric, use Eventstreams/Eventhouse as the investigation data plane**: Activator handles explicit notifications and Operations Agent uses documented5-minute monitoring, not synchronous payments. Do not create retiring Anomaly Detector items. [I1–I4][I13]
 - **For existing Databricks ML assets, use Lakeflow with separate feature/model serving**: warn/drop/fail are quality actions, not fraud labels; retain traceable quarantine evidence. [I5][I6]
 - **Select incremental or streaming paths for Snowflake/Google/AWS by business timing**: offsets, target lag, watermarks and checkpoints do not certify case completeness or external idempotency. [I7–I12]
-- **Measure three latency layers and include ongoing operations**: event→lead, lead→review and approval→business receipt. A component's speed is not the full claim SLA.
+- **Measure three latency layers and include ongoing operations**: event → lead, lead → review and approval → business receipt. A component's speed is not the full claim SLA.
 
 ## 🎯 Customer and architect Q&A
 
@@ -23,7 +23,7 @@ Preserve raw claims/payment/service events; normalize claim_id/event_id, busines
 
 ### Q3: Which Fabric component provides real-time actions?
 
-Activator evaluates object/event rules and triggers asynchronous actions without waiting for completion; stateless, aggregate and late-arrival paths differ. [I2] Operations Agent runs rules every5minutes and distinguishes persistent state from transitions. Its Agent ID is separate, but actual data/actions use creator-delegated rights. [I3] Recipient approval does not change that identity; Investigator insights is preview. [I4] Use explicit leads/recommendations rather than inferring synchronous millisecond payment approval.
+Activator evaluates object/event rules and triggers asynchronous actions without waiting for completion; stateless, aggregate and late-arrival paths differ. [I2] Operations Agent runs rules every5 minutes and distinguishes persistent state from transitions. Its Agent ID is separate, but actual data/actions use creator-delegated rights. [I3] Recipient approval does not change that identity; Investigator insights is preview. [I4] Use explicit leads/recommendations rather than inferring synchronous millisecond payment approval.
 
 ### Q4: What do reliable processing claims mean on the other platforms?
 
@@ -141,7 +141,7 @@ No real claims, stream services, agents or fraud models executed. No accuracy/fa
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current Operations Agent docs specify5-minute queries, creator-delegated actions and separate Agent ID; Investigator insights is preview. [I3][I4] Current Dataflow docs exclude automatic exactly-once external side effects. [I10] These affect design, not same-day measured detection breakthroughs.
+No verified December 25/26 launch. Current Operations Agent docs specify5-minute queries, creator-delegated actions and separate Agent ID; Investigator insights is preview. [I3][I4] Current Dataflow docs exclude automatic exactly-once external side effects. [I10] These affect design, not same-day measured detection breakthroughs.
 
 ### Sources / 来源
 

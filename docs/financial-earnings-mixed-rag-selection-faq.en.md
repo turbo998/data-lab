@@ -144,7 +144,7 @@ No real financial filing, model, SQL, Search or Agent executed. Architecture/syn
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch found. Current contracts provide agentic planning/synthesis GA in2026-10-01 REST, while OneLake permission preservation remains2026-11-01-preview and excludes shortcuts. [F2][F4] Recent dated evidence: Databricks AI Functions Async API GA December22; pipeline AI tasks remain Beta. [F12] Batch execution does not establish financial correctness. These are verified contracts/dates, not fabricated same-day measurements.
+No verified December 25/26 launch found. Current contracts provide agentic planning/synthesis GA in2026-10-01 REST, while OneLake permission preservation remains2026-11-01-preview and excludes shortcuts. [F2][F4] Recent dated evidence: Databricks AI Functions Async API GA December 22; pipeline AI tasks remain Beta. [F12] Batch execution does not establish financial correctness. These are verified contracts/dates, not fabricated same-day measurements.
 
 ### Sources / 来源
 

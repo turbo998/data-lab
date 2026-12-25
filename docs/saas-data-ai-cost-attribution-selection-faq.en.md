@@ -1,13 +1,13 @@
-# SaaS Data+AI cost FAQ: resource usage,tenant attribution and customer invoices are different records
+# SaaS Data+AI cost FAQ: resource usage, tenant attribution and customer invoices are different records
 
 > [中文](saas-data-ai-cost-attribution-selection-faq.md) · [H5](enterprise-data-ai-20261225/saas-data-ai-cost-attribution/workbench.en.html) · [7-Card](enterprise-data-ai-20261225/saas-data-ai-cost-attribution/cards.en.html)
-> SaaS FinOps reference/local synthetic integer-cent ledger.No real usage/invoices or billing.USD100 is a teaching input,not native high-precision conversion or cloud invoice. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> SaaS FinOps reference/local synthetic integer-cent ledger.No real usage/invoices or billing.USD 100 is a teaching input, not native high-precision conversion or cloud invoice. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Use trusted application tenant/request/query/job context,not client tags alone**: resources/users/workspaces aren't SaaS tenants and attribution metadata isn't RLS/billing authority.
-- **Reconcile usage,list/effective cost and invoices separately**: units/price time,add-ons,corrections,taxes/network/storage/shared scope do not automatically merge;null isn't zero. [B1–B8]
-- **SyntheticUSD100 has45assigned,55residual,15known-unmapped andoneunpriced**:retainrefund-5,tenant-a25,tenant-bknown20.Residual isn't automatically idle/customer fees.
+- **Use trusted application tenant/request/query/job context, not client tags alone**: resources/users/workspaces aren't SaaS tenants and attribution metadata isn't RLS/billing authority.
+- **Reconcile usage, list/effective cost and invoices separately**: units/price time, add-ons, corrections, taxes/network/storage/shared scope do not automatically merge;null isn't zero. [B1–B8]
+- **Synthetic USD 100 has45assigned,55residual,15known-unmapped andoneunpriced**:retainrefund-5, tenant-a25, tenant-bknown20.Residual isn't automatically idle/customer fees.
 - **Native grain/delay differs**: CU/DBU/credits/bytes/slots/RPUs aren't equivalent currency and query attribution excludes whole-invoice scope. [B1–B8]
 - **Start with reviewed showback/disputes before contractual chargeback**: retain scope/rules/shared/unknown pools;Agents do not guess unclassified bills or invoice customers.
 
@@ -15,27 +15,27 @@
 
 ### Q1: Can query tags alone identify each SaaS customer's cost?
 
-Generate tenant/request/job/query mappings server-side from verified identity/business context,and retain traces/rules across retries,async jobs and pools.Client tags are not identity or customer ownership.User/serviceprincipal/workspace/warehouse aren't tenants.Govern opaque mappings without personal/sensitive global tags/logs.Separate attribution,current tenant access and contractual billing authority.
+Generate tenant/request/job/query mappings server-side from verified identity/business context, and retain traces/rules across retries, async jobs and pools.Client tags are not identity or customer ownership.User/serviceprincipal/workspace/warehouse aren't tenants.Govern opaque mappings without personal/sensitive global tags/logs.Separate attribution, current tenant access and contractual billing authority.
 
-### Q2: Why does a syntheticUSD100 invoice have45assigned and55residual,not55idle?
+### Q2: Why does a synthetic USD 100 invoice have45assigned and55residual, not55idle?
 
-Tenant-a30,tenant-b20 andtenant-a refund-5 total45assigned;100-45=55.There is15known-unmapped andone tenant-b amount=null;knownnettenant-a25/tenant-b20.Refunds remain signed,unknown prices aren't zero.Residual can contain unmapped/unpriced,scope,tax/discount/period/missing records,not certified idle.This is prepared integer-cent teaching data,not native decimal usage,prices,invoices or verified identities.
+Tenant-a30, tenant-b20 andtenant-a refund-5 total45assigned;100-45=55.There is15known-unmapped andone tenant-b amount=null;knownnettenant-a25/tenant-b20.Refunds remain signed, unknown prices aren't zero.Residual can contain unmapped/unpriced, scope, tax/discount/period/missing records, not certified idle.This is prepared integer-cent teaching data, not native decimal usage, prices, invoices or verified identities.
 
 ### Q3: How do Fabric/Databricks metadata help and where can they duplicate/miss?
 
-FabricMetrics show item/workspace/user/operations/CU-time over14days;averages exclude paused/unreported periods,carryforward/billed overage differ,not tenant invoices. [B1] Databricksusage has IDs/SKUs/units/metadata/tags/identities/correction types;ORIGINAL typically12hours. [B2] BetaCostTable joins related_usage_record_id to usage.record_id,with several usage/add-on/correction rows;list/effective differ and effective cannull. [B3] Avoid multiplying usage with one-to-many joins or zero-filling unpriced/unmatured periods.
+Fabric Metrics show item/workspace/user/operations/CU-time over14 days;averages exclude paused/unreported periods, carryforward/billed overage differ, not tenant invoices. [B1] Databricks usage has IDs/SKUs/units/metadata/tags/identities/correction types;ORIGINAL typically12 hours. [B2] BetaCost Table joins related_usage_record_id to usage.record_id, with several usage/add-on/correction rows;list/effective differ and effective cannull. [B3] Avoid multiplying usage with one-to-many joins or zero-filling unpriced/unmatured periods.
 
 ### Q4: Why not invoice customers from summed Snowflake/BigQuery/Redshift queries?
 
-Snowflake weights querycompute,including some intra-minute gaps butnot allidle,storage/transfer/cloudservices/serverless/AI.Short/Adaptive queries have separate scope andup8hdelay. [B4] Tags assist attribution,not tenant/invoice certification. [B5] BigQueryregionjobs can double-count SCRIPTparents/children andbytes don't determineSKU;search-only evidence,no costingrun. [B6] RedshiftRPU summaries can showzerocharged seconds before transactionend;querysuccess isn'tcommit.Regularusers seeownqueries,not fullaccount invoices. [B7][B8]
+Snowflake weights query compute, including some intra-minute gaps butnot allidle, storage/transfer/cloudservices/serverless/AI.Short/Adaptive queries have separate scope andup8hdelay. [B4] Tags assist attribution, not tenant/invoice certification. [B5] BigQuery regionjobs can double-count SCRIPTparents/children andbytes don't determineSKU;search-only evidence, no costingrun. [B6] RedshiftRPU summaries can showzerocharged seconds before transactionend;querysuccess isn'tcommit.Regularusers seeownqueries, not fullaccount invoices. [B7][B8]
 
-### Q5: How should shared capacity,idle,AI and operations be shown fairly?
+### Q5: How should shared capacity, idle, AI and operations be shown fairly?
 
-Separate exclusive/shared/unmapped/unpriced pools and choose explainable approved allocation rules,not business decisions disguised as platform facts.Querycompute,AI/tokens/answers,BI sessions,storage,network,refresh/SRE differ.Retain units/price periods,versions,replay evidence;test retries/refunds/cache,parent-child/corrections/async ownership.Unknown pools remain review.Agents explain approved showback/provenance,not guessed tenants or billing.
+Separate exclusive/shared/unmapped/unpriced pools and choose explainable approved allocation rules, not business decisions disguised as platform facts.Querycompute, AI/tokens/answers, BI sessions, storage, network, refresh/SRE differ.Retain units/price periods, versions, replay evidence;test retries/refunds/cache, parent-child/corrections/async ownership.Unknown pools remain review.Agents explain approved showback/provenance, not guessed tenants or billing.
 
 ### Q6: What belongs in production/TCO selection?
 
-Choose existing platforms/trusted mappings/native grain,delays/retention/access andpricing contracts,not bare CU/DBU/credit/RPU comparisons.Dedicated deployments simplify attribution with higherfixedcost;shared adds policy/audit/disputes without sacrificing isolation.PoC signed/unmapped/unpriced/corrections/period/timezones/visibility/shared pools/invoice residuals,null prices stayunknown.The200-tenant crossover is synthetic support;quote query/BI/AI/storage/network/operations/migration separately.
+Choose existing platforms/trusted mappings/native grain, delays/retention/access andpricing contracts, not bare CU/DBU/credit/RPU comparisons.Dedicated deployments simplify attribution with higherfixedcost;shared adds policy/audit/disputes without sacrificing isolation.PoC signed/unmapped/unpriced/corrections/period/timezones/visibility/shared pools/invoice residuals, null prices stayunknown.The200-tenant crossover is synthetic support;quote query/BI/AI/storage/network/operations/migration separately.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ![SaaS costs: trusted mapping→usage/price→allocation→review](enterprise-data-ai-20261225/saas-data-ai-cost-attribution/architecture.en.svg)
 
-**Units/prices/invoices,trusted tenants,shared policies and billing authority differ.Retain unknown,signed and residual values.**
+**Units/prices/invoices, trusted tenants, shared policies and billing authority differ.Retain unknown, signed and residual values.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -99,11 +99,11 @@ sequenceDiagram
 | BigQuery [B6] | Regionjobs/bytes/slots/labels | SCRIPTduplicates/SKUunknown | Trustedrequest/labels/currentreads | Region/parent/partial/cache/scope | Queries/slots/AI/storage/network |
 | AWS [B7][B8] | RPUusage/querylabels/txn | Charged/compute;nottenantinvoice | Admin/ownrows/IDfamilies | Transactionend/7days/aggregation | RPU/storage/ML/network/support |
 
-Not actual per-platform unitcost rankings.Views/tags help butdo not establish identity,wholeinvoice orfairpolicy.
+Not actual per-platform unitcost rankings.Views/tags help butdo not establish identity, whole invoice orfairpolicy.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:N supported SaaStenants.Custommapping support A=4400+100N;integratedshowback support B=16400+40N.SeparateUSD100ledger.Notrealcloudinvoices/customerbilling.
+Synthetic USD/month:N supported SaaS tenants.Custommapping support A=4400+100N;integratedshowback support B=16400+40N.SeparateUSD100ledger.Notreal cloud invoices/customer billing.
 
 `A = 4400 + volume × 100; B = 16400 + volume × 40`
 
@@ -113,9 +113,9 @@ Synthetic USD/month:N supported SaaStenants.Custommapping support A=4400+100N;in
 | 200 | 24,400 | 24,400 |
 | 400 | 44,400 | 32,400 |
 
-Synthetic showback support crossover: **200** supported SaaS tenants. 200 is maintenancearithmetic,not isolation,billingprecision orrealprices.
+Synthetic showback support crossover: **200** supported SaaS tenants. 200 is maintenance arithmetic, not isolation, billing precision orreal prices.
 
-Preparedsyntheticcents only.No realusage/invoices,identity/taxes/native decimalconversion verified.Unknownremainsreview.
+Preparedsyntheticcents only.No real usage/invoices, identity/taxes/native decimalconversion verified.Unknownremainsreview.
 
 ### Local synthetic reconciliation / 本地合成对账
 
@@ -138,19 +138,19 @@ Local synthetic integer-cent ledger, not a cloud invoice: invoice $100, assigned
 ## 🛠️ Presales and production checklist
 
 - [ ] Map verifiedtenant/request/job/query
-- [ ] Tags/logs noPII/notidentity
-- [ ] Declare unit/SKU/priceperiod/currency
+- [ ] Tags/logs no PII/notidentity
+- [ ] Declare unit/SKU/price period/currency
 - [ ] Separate corrections/add-ons
 - [ ] Reconcile parents/retries/cache/async
-- [ ] Keep refunds/unknownprices signed/null
+- [ ] Keep refunds/unknown prices signed/null
 - [ ] Define exclusive/shared/unknownpools
 - [ ] Do not infer idle/customerfees fromresidual
-- [ ] Version/audit/currentreads/disputes
+- [ ] Version/audit/current reads/disputes
 - [ ] Separatecontract/invoiceapproval/fullquote
 
 ### Daily capability radar (verified vs unverified)
 
-DatabricksDecember23 BetaCostTable separateslist/effective/add-ons/corrections,not usage×price aswholebill. [B2][B3] FabricDecember18 carryforward/billedoverage andSnowflakeattributionscope/delay verified. [B1][B4] NoDecember25/26launch/customer savings claimed.
+DatabricksDecember 23 BetaCost Table separateslist/effective/add-ons/corrections, not usage×price aswhole bill. [B2][B3] FabricDecember 18 carryforward/billedoverage andSnowflakeattributionscope/delay verified. [B1][B4] No December 25/26launch/customer savings claimed.
 
 ### Sources / 来源
 
@@ -163,4 +163,4 @@ DatabricksDecember23 BetaCostTable separateslist/effective/add-ons/corrections,n
 - **[B7] [Redshift Serverless usage](https://docs.aws.amazon.com/redshift/latest/dg/SYS_SERVERLESS_USAGE.html)** — Fetched:serverless-only,1-minute summary/7dayretention/superusers;chargedseconds aftertransactionend may0while running,compute/chargedseconds differ;aggregate beforecosting.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[B8] [Redshift query history](https://docs.aws.amazon.com/redshift/latest/dg/SYS_QUERY_HISTORY.html)** — Fetched:querylabels/IDs/transactions andregularuserownrows versusadminall;queryID notsameasSTL family andsuccess nottransactioncommit. No native application tenant cost guarantee.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 
-> For SaaS/gaming,DataAI,FinOps,identity/finance owners.Public/synthetic ledger,not tenantbilling/tax/savings certification. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For SaaS/gaming, Data+AI, FinOps, identity/finance owners.Public/synthetic ledger, not tenantbilling/tax/savings certification. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

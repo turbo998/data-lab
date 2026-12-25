@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-cross-cloud-federation",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 5000,
+    "b_fixed": 14000,
+    "a_unit": 90,
+    "b_unit": 30,
+    "volumes": [
+      20,
+      150,
+      400
+    ]
+  },
+  "break_even": 150,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 6800,
+      "b": 14600
+    },
+    {
+      "volume": 150,
+      "a": 18500,
+      "b": 18500
+    },
+    {
+      "volume": 400,
+      "a": 41000,
+      "b": 26000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 150,
+      "a": 15125,
+      "b": 17375
+    },
+    {
+      "multiplier": 1,
+      "volume": 150,
+      "a": 18500,
+      "b": 18500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 150,
+      "a": 21875,
+      "b": 19625
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 150,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+  ]
+}

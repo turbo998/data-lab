@@ -5,7 +5,7 @@
 
 ## 📌 Executive selection boundaries
 
-- **With existing Power BI reports, evaluate app-owns-data embedding**: trusted backend maps users→customers→workspaces/models/effective identity; design RLS, OLS and customer workspaces separately. [S1–S3]
+- **With existing Power BI reports, evaluate app-owns-data embedding**: trusted backend maps users → customers → workspaces/models/effective identity; design RLS, OLS and customer workspaces separately. [S1–S3]
 - **Mix pooled small tenants and dedicated large tenants when justified**: data authorization differs from resource isolation. A dedicated workspace does not imply dedicated capacity, and dedicated capacity does not filter rows.
 - **Databricks external embedding is not internal Ask Genie**: shared publisher rights, principal API privileges and external_value filtering differ; Ask Genie is unsupported in external embedding. [S5][S6]
 - **Snowflake/BigQuery are not identical embedded-BI products**: design SQL/backend result and identity contracts; Streamlit owner's rights differs from external SaaS; evaluate Looker signed embedding and edition/identity prerequisites. [S7–S10]
@@ -136,7 +136,7 @@ No embed tokens, native RLS, tenant deployment or cloud load tests. The workshee
 
 ### Daily capability radar (verified vs unverified)
 
-No verified December25/26 launch. Current Power BI docs recommend dedicated customer principals for new solutions; profiles remain optional/not deprecated and cannot act as Fabric REST identities. [S2][S3] Current Databricks external embedding excludes Ask Genie. [S5] Review AWS user/session/question promotions and dates instead of calling current docs a same-day release. [S13]
+No verified December 25/26 launch. Current Power BI docs recommend dedicated customer principals for new solutions; profiles remain optional/not deprecated and cannot act as Fabric REST identities. [S2][S3] Current Databricks external embedding excludes Ask Genie. [S5] Review AWS user/session/question promotions and dates instead of calling current docs a same-day release. [S13]
 
 ### Sources / 来源
 

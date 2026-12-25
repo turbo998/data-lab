@@ -1,41 +1,41 @@
-# Insurance Data Agent FAQ: semantic context,current permissions and complete answers are independent contracts
+# Insurance Data Agent FAQ: semantic context, current permissions and complete answers are independent contracts
 
 > [中文](insurance-governed-data-agents-selection-faq.md) · [H5](enterprise-data-ai-20261225/insurance-governed-data-agents/workbench.en.html) · [7-Card](enterprise-data-ai-20261225/insurance-governed-data-agents/cards.en.html)
-> Insurance analytics architecture and synthetic support budgets. No native LLM calls,real policies or accuracy/token/latency evaluation. Chinese H5 rules do not establish native language support. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Insurance analytics architecture and synthetic support budgets. No native LLM calls, real policies or accuracy/token/latency evaluation. Chinese H5 rules do not establish native language support. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Freeze expense/claims/premium periods,definitions,grain and audience**: semantic models,ontologies and glossaries provide context,not source authority or filing approval.
-- **Fabric GA does not make every companion GA or non-English supported**: read-only identity,Read permission,five sources/region/chat limits differ from Preview configurations/ontology. [A1–A3]
-- **Genie knowledge,trusted assets and benchmarks differ**: local knowledge does not edit UC;benchmarks are evaluation-only. Chat/Agent/files/Inspect/tools need separate review. [A4–A6]
-- **Analyst,Search and Agents have different contexts**: default accept can continue with available tools;discovery can silently omit inaccessible resources. Successful responses do not prove complete queries. [A7–A9]
+- **Freeze expense/claims/premium periods, definitions, grain and audience**: semantic models, ontologies and glossaries provide context, not source authority or filing approval.
+- **Fabric GA does not make every companion GA or non-English supported**: read-only identity, Read permission, five sources/region/chat limits differ from Preview configurations/ontology. [A1–A3]
+- **Genie knowledge, trusted assets and benchmarks differ**: local knowledge does not edit UC;benchmarks are evaluation-only. Chat/Agent/files/Inspect/tools need separate review. [A4–A6]
+- **Analyst, Search and Agents have different contexts**: default accept can continue with available tools;discovery can silently omit inaccessible resources. Successful responses do not prove complete queries. [A7–A9]
 - **Native or open-source choices need current-access and semantic/coverage tests**: valid SQL is not correct period/denominator;sharing does not grant sources or remove TCO/audits. [A10–A12]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: Why aren't schemas and one prompt enough for insurance ratios?
 
-Define earned/received premiums,incurred/paid claims,expense classes,accounting dates,currency,grain and versions. Put approved metrics/joins/periods in semantics;ontology/glossaries provide shared context while data systems enforce current access. A regional user's authorized subset must not be presented as the entire company. Return scope/as-of,definitions,queries/citations and missing/partial status. Natural-language authority or valid syntax does not certify metrics,access,filing or individual decisions.
+Define earned/received premiums, incurred/paid claims, expense classes, accounting dates, currency, grain and versions. Put approved metrics/joins/periods in semantics;ontology/glossaries provide shared context while data systems enforce current access. A regional user's authorized subset must not be presented as the entire company. Return scope/as-of, definitions, queries/citations and missing/partial status. Natural-language authority or valid syntax does not certify metrics, access, filing or individual decisions.
 
 ### Q2: Which Fabric Data Agent/IQ boundaries should not be mixed?
 
-GA Data Agent uses requesting-user read-only SQL/DAX/KQL. Semantic queries use Read without Build;initial configuration needs Write and configurations/examples/templates are Preview. [A1][A2] Matching templates execute authored DAX. PrepAI import switches active settings,excludes verified answers and doesn't automatically follow later model edits. Ontology is Preview with definitions/bindings/source-owned DAX,not a query engine or automatically materialized instance graph;old experience retires January31,2027. [A3] Non-English/direct PDF/DOCX/TXT are unsupported;five-source,same-region and25-row/column chat limits are not complete exports. Review document/region/language alternatives separately.
+GA Data Agent uses requesting-user read-only SQL/DAX/KQL. Semantic queries use Read without Build;initial configuration needs Write and configurations/examples/templates are Preview. [A1][A2] Matching templates execute authored DAX. PrepAI import switches active settings, excludes verified answers and doesn't automatically follow later model edits. Ontology is Preview with definitions/bindings/source-owned DAX, not a query engine or automatically materialized instance graph;old experience retires January 31,2027. [A3] Non-English/direct PDF/DOCX/TXT are unsupported;five-source, same-region and25-row/column chat limits are not complete exports. Review document/region/language alternatives separately.
 
-### Q3: How do Genie benchmarks,trusted assets and files differ?
+### Q3: How do Genie benchmarks, trusted assets and files differ?
 
-Former Spaces now use UC plus agent-local knowledge,which does not change UC metadata. [A4] Trusted assets are author-verified query/function logic;benchmark questions/SQL evaluate,not enrich context. Inspect PublicPreview does not replace semantic/access tests. Chat differs from Agent mode/files/MCP. Files need entire managed volumes,READVOLUME,workspace/SQL entitlements and regional/cross-Geo eligibility,not selected files or external volumes. [A5] Managers can see messages,not query results;no-training is not no processing or universal transcript privacy. [A6]
+Former Spaces now use UC plus agent-local knowledge, which does not change UC metadata. [A4] Trusted assets are author-verified query/function logic;benchmark questions/SQL evaluate, not enrich context. Inspect Public Preview does not replace semantic/access tests. Chat differs from Agent mode/files/MCP. Files need entire managed volumes, READ VOLUME, workspace/SQL entitlements and regional/cross-Geo eligibility, not selected files or external volumes. [A5] Managers can see messages, not query results;no-training is not no processing or universal transcript privacy. [A6]
 
 ### Q4: Why review tool availability/context after successful Cortex responses?
 
-Analyst uses Semantic Views/legacy YAML with Cortex roles,source SELECT and search USAGE. Search/custom/code/MCP contexts differ. [A7][A8] No-tool Agents can converse from general knowledge without account queries. Default top-level orchestration.tool_not_accessible=accept warns for inaccessible named checked tools and continues;discovered items can be silently omitted. Reject covers prechecked types,not late SQL/custom/code failures. [A9] Handle warnings,actual coverage and late errors,not partial answers as complete reporting. Mode changes must reach the committed default version/alias,not only LIVE.
+Analyst uses Semantic Views/legacy YAML with Cortex roles, source SELECT and search USAGE. Search/custom/code/MCP contexts differ. [A7][A8] No-tool Agents can converse from general knowledge without account queries. Default top-level orchestration.tool_not_accessible=accept warns for inaccessible named checked tools and continues;discovered items can be silently omitted. Reject covers prechecked types, not late SQL/custom/code failures. [A9] Handle warnings, actual coverage and late errors, not partial answers as complete reporting. Mode changes must reach the committed default version/alias, not only LIVE.
 
-### Q5: How do BigQuery,AWS and open-source choices compare?
+### Q5: How do BigQuery, AWS and open-source choices compare?
 
-BigQuery search confirms SQL/GQL,selected permitted sources,VPC-SC and noDML/remote functions;full deployment/privacy was not tested. [A10] Quick Sight Topics support up12 datasets,either SPICE or DirectQuery,relationship metadata and runtime dataset RLS;owners configure,viewers ask. [A11] Limits are not accuracy or equal source grain. Open-source gives model/SQL/RAG/UX control but requires narrow DB permissions,read-only curated views,current identity,parameters/timeouts/audits,semantic versions,coverage and human review. Query checkers are not authorization and external tracing must not receive sensitive data by default. [A12] This workbench is not a five-platform benchmark.
+BigQuery search confirms SQL/GQL, selected permitted sources, VPC-SC and noDML/remote functions;full deployment/privacy was not tested. [A10] Quick Sight Topics support up12 datasets, either SPICE or DirectQuery, relationship metadata and runtime dataset RLS;owners configure, viewers ask. [A11] Limits are not accuracy or equal source grain. Open-source gives model/SQL/RAG/UX control but requires narrow DB permissions, read-only curated views, current identity, parameters/timeouts/audits, semantic versions, coverage and human review. Query checkers are not authorization and external tracing must not receive sensitive data by default. [A12] This workbench is not a five-platform benchmark.
 
 ### Q6: How should acceptance/TCO prevent attractive but incorrect answers?
 
-Freeze approved questions,definitions/periods/denominators,role positive/negative tests,missing/late failures,truncation,template matches/parameters,regions and document versions. Record executed queries,coverage and warnings. Missing required sources need HOLD/explicit partial,not zero or general-knowledge guesses. Filing/individual decisions require separate review. Include query/BI,AI,index/docs,semantics/ontology,model/Agent migrations,audits/support/access regressions. The200-domain crossover is synthetic;accuracy/latency/token data do not exist.
+Freeze approved questions, definitions/periods/denominators, role positive/negative tests, missing/late failures, truncation, template matches/parameters, regions and document versions. Record executed queries, coverage and warnings. Missing required sources need HOLD/explicit partial, not zero or general-knowledge guesses. Filing/individual decisions require separate review. Include query/BI, AI, index/docs, semantics/ontology, model/Agent migrations, audits/support/access regressions. The200-domain crossover is synthetic;accuracy/latency/token data do not exist.
 
 ## 🧭 Architecture, decision tree and sequence
 
@@ -88,7 +88,7 @@ sequenceDiagram
 
 ![Insurance questions: semantics→access→coverage→review](enterprise-data-ai-20261225/insurance-governed-data-agents/architecture.en.svg)
 
-**Semantics,source access,tool contexts,coverage and filing/individual authority differ. No model evaluation results exist here.**
+**Semantics, source access, tool contexts, coverage and filing/individual authority differ. No model evaluation results exist here.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -114,9 +114,9 @@ Synthetic USD/month:N approved domains. Custom context support A=4800+100N;integ
 | 200 | 24,800 | 24,800 |
 | 400 | 44,800 | 32,800 |
 
-Synthetic context-support crossover: **200** approved business domains. 200 is maintenance arithmetic,not accuracy,source caps,model quality or real SKUs.
+Synthetic context-support crossover: **200** approved business domains. 200 is maintenance arithmetic, not accuracy, source caps, model quality or real SKUs.
 
-No native Agent/LLM or customer metrics/access evaluation. No accuracy,tokens,latency or confidence data;these are architecture cards.
+No native Agent/LLM or customer metrics/access evaluation. No accuracy, tokens, latency or confidence data;these are architecture cards.
 
 
 ## 🛠️ Presales and production checklist
@@ -134,7 +134,7 @@ No native Agent/LLM or customer metrics/access evaluation. No accuracy,tokens,la
 
 ### Daily capability radar (verified vs unverified)
 
-Fabric GA differs from Preview configs/ontology,English and regional limits;old ontology retires January31,2027. [A1–A3] Genie December23 clarifies modes/evaluation-only benchmarks;Cortex default accept/version scope needs review. [A4][A9] No December25/26 launch or measured accuracy breakthrough.
+Fabric GA differs from Preview configs/ontology, English and regional limits;old ontology retires January 31,2027. [A1–A3] Genie December 23 clarifies modes/evaluation-only benchmarks;Cortex default accept/version scope needs review. [A4][A9] No December 25/26 launch or measured accuracy breakthrough.
 
 ### Sources / 来源
 
@@ -151,4 +151,4 @@ Fabric GA differs from Preview configs/ontology,English and regional limits;old 
 - **[A11] [AWS Quick Sight Topics](https://docs.aws.amazon.com/quick/latest/userguide/topics-how-it-works.md)** — Fetched:up12 datasets,SPICE orDirectQuery notmixed in oneTopic,relationships/instructions anddatasetRLS at runtimejoins;Ownerconfig versusViewerquestions. Product current docs use AWSQuick/QuickSight names.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[A12] [Open-source SQL agent reference](https://docs.langchain.com/oss/python/langchain/sql-agent)** — Fetched:generated SQL execution has risks;scope DBpermissions narrowly andreview/human-in-loop. No framework tutorial proves production RLS,security,accuracy or every backend compatibility. No model or external tracing executed here.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 
-> For insurance,Data/AI,identity,application/compliance owners. Public reference/synthetic budgets,not native accuracy,language,filing or individual approval. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For insurance, Data/AI, identity, application/compliance owners. Public reference/synthetic budgets, not native accuracy, language, filing or individual approval. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
