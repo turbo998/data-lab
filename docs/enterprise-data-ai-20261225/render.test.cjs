@@ -8,6 +8,7 @@ const {quoteTco, fields, formatUsdCents} = require('./cost-model.cjs');
 const {cohortRetention} = require('./cohort-retention.cjs');
 const {resumeBilling} = require('./resume-billing.cjs');
 const {recoveryReview} = require('./recovery-review.cjs');
+const {deliveryMetrics} = require('./delivery-metrics.cjs');
 
 const complete = () => Object.fromEntries([
   ...fields.map(field => [field, '0.01']),
@@ -74,6 +75,13 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       assert.equal(summary.cases[0].result.state, 'review-ready');
       assert.ok(summary.cases.slice(1).every(item => item.result.state === 'hold'));
       assert.ok(summary.cases.every(item => item.result.failover_authorized === false && item.result.measured_rto_minutes === null));
+    }
+    if (topic.delivery_cases) {
+      const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json'), 'utf8'));
+      assert.deepEqual(summary.cases.map(item => item.result), topic.delivery_cases.map(item => deliveryMetrics(item.input)));
+      assert.equal(summary.cases[0].result.on_time_rate, 0.8);
+      assert.equal(summary.cases[0].result.otif_rate, 0.6);
+      assert.ok(summary.cases.slice(1).every(item => item.result.state === 'hold' && item.result.otif_rate === null));
     }
     for (const locale of ['zh-CN', 'en']) {
       const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
@@ -160,6 +168,15 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
         elements['recovery-case'].value = '3';
         elements['recovery-case'].change();
         assert.ok(elements['recovery-result'].textContent.includes('"declared_lag_within_target":null'));
+      }
+      if (topic.delivery_cases) {
+        assert.ok(elements['delivery-result'].textContent.includes('OTIF 60.0% (3/5)'));
+        for (let index = 1; index < topic.delivery_cases.length; index++) {
+          elements['delivery-case'].value = String(index);
+          elements['delivery-case'].change();
+          assert.equal(elements['delivery-result'].dataset.state, 'hold');
+          assert.ok(elements['delivery-result'].textContent.includes('"otif_rate":null'));
+        }
       }
     }
     const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json'), 'utf8'));

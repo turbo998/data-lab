@@ -14,6 +14,7 @@
 | [医疗与医药商业分析选型 FAQ：先限定数据用途和服务范围，BAA不是整套应用合规证书](../healthcare-commercial-data-governance-selection-faq.md) | 服务资格、客户配置、数据用途、输出受众和持续合规是不同证据；地区存储不证明每个模型/日志/派生路径同样合规。 |
 | [保险经营问数选型 FAQ：语义上下文、当前权限和完整答案是三个独立合同](../insurance-governed-data-agents-selection-faq.md) | 业务语义、source权限、toolcontext、输出coverage与报送/个体业务权分开；本研究没有模型评测结果。 |
 | [保险理赔流式调查选型 FAQ：异常提示、调查证据和赔付决定必须分开](../insurance-streaming-investigation-selection-faq.md) | 事件到线索、线索到审阅、批准到业务回执是不同SLA；exactly-once、checkpoint、Agent ID与人的批准不自动完成端到端授权和幂等。 |
+| [制造交付OTIF选型 FAQ：准时率、足量率和订单级OTIF不能混为一个指标](../manufacturing-delivery-otif-selection-faq.md) | 订单/行/运单grain、请求/承诺/到达日期、数量/取消、cohort成熟与source完整性分别定义；计算不授权处罚。 |
 | [制造ERP/CRM订单协同选型 FAQ：Mirroring、CDC、SaaS连接器和业务对账不同](../manufacturing-erp-crm-ingestion-selection-faq.md) | Source资格、变化/删除完整性、checkpoint、gold指标与当前read权限分开；完整对账不从连接状态green推导。 |
 | [制造库存协同 CDC 选型 FAQ：镜像更新不是可承诺库存，先核源类型、权限和双水位](../manufacturing-inventory-cdc-medallion-selection-faq.md) | 复制新鲜度、来源完整性、跨表一致版本、目标权限与业务命令权是五个独立门禁；分析副本不是权威库存事务。 |
 | [制造预测性维护选型 FAQ：先闭合工单证据，不把异常分数当故障概率或设备控制](../manufacturing-maintenance-business-loop-selection-faq.md) | 故障事实/标签、异常候选、维护工单与物理控制分别有权威；数据/模型时间版本和产品生命周期必须按具体路径核。 |

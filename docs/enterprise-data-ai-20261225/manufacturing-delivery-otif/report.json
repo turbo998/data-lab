@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-delivery-otif",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 5200,
+    "b_fixed": 17200,
+    "a_unit": 90,
+    "b_unit": 30,
+    "volumes": [
+      40,
+      200,
+      400
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 40,
+      "a": 8800,
+      "b": 18400
+    },
+    {
+      "volume": 200,
+      "a": 23200,
+      "b": 23200
+    },
+    {
+      "volume": 400,
+      "a": 41200,
+      "b": 29200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 18700,
+      "b": 21700
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 23200,
+      "b": 23200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 27700,
+      "b": 24700
+    }
+  ],
+  "latency": [
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8"
+  ]
+}

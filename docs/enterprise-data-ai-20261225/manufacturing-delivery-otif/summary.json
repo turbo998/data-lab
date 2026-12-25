@@ -1,0 +1,194 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Normalized order flags and declared cohort only; not real shipment quantities, dates, cancellations, source completeness or penalties.",
+  "cases": [
+    {
+      "label": "Five normalized complete orders:80% on-time,60%OTIF",
+      "input": {
+        "orders": [
+          {
+            "id": "o1",
+            "on_time": true,
+            "in_full": true
+          },
+          {
+            "id": "o2",
+            "on_time": true,
+            "in_full": true
+          },
+          {
+            "id": "o3",
+            "on_time": true,
+            "in_full": true
+          },
+          {
+            "id": "o4",
+            "on_time": true,
+            "in_full": false
+          },
+          {
+            "id": "o5",
+            "on_time": false,
+            "in_full": true
+          }
+        ],
+        "cohort_mature": true,
+        "source_complete": true
+      },
+      "result": {
+        "state": "illustrative",
+        "reasons": [],
+        "declared_order_count": 5,
+        "denominator": 5,
+        "on_time_count": 4,
+        "in_full_count": 4,
+        "otif_count": 3,
+        "on_time_rate": 0.8,
+        "in_full_rate": 0.8,
+        "otif_rate": 0.6,
+        "cloud_delivery_verified": false,
+        "business_action_authorized": false,
+        "scope": "Normalized order-level timing/fullness and cohort declarations only; not raw carrier events, quantities, calendars, exclusions or contractual penalties"
+      }
+    },
+    {
+      "label": "Unknown fullness must not drop an order",
+      "input": {
+        "orders": [
+          {
+            "id": "o1",
+            "on_time": true,
+            "in_full": true
+          },
+          {
+            "id": "o2",
+            "on_time": true,
+            "in_full": true
+          },
+          {
+            "id": "o3",
+            "on_time": true,
+            "in_full": true
+          },
+          {
+            "id": "o4",
+            "on_time": true,
+            "in_full": null
+          },
+          {
+            "id": "o5",
+            "on_time": false,
+            "in_full": true
+          }
+        ],
+        "cohort_mature": true,
+        "source_complete": true
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Unknown normalized delivery flags"
+        ],
+        "declared_order_count": 5,
+        "denominator": null,
+        "on_time_count": null,
+        "in_full_count": null,
+        "otif_count": null,
+        "on_time_rate": null,
+        "in_full_rate": null,
+        "otif_rate": null,
+        "cloud_delivery_verified": false,
+        "business_action_authorized": false,
+        "scope": "Normalized order-level timing/fullness and cohort declarations only; not raw carrier events, quantities, calendars, exclusions or contractual penalties"
+      }
+    },
+    {
+      "label": "Empty declared cohort:HOLD",
+      "input": {
+        "orders": [],
+        "cohort_mature": true,
+        "source_complete": true
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Empty declared order cohort"
+        ],
+        "declared_order_count": 0,
+        "denominator": null,
+        "on_time_count": null,
+        "in_full_count": null,
+        "otif_count": null,
+        "on_time_rate": null,
+        "in_full_rate": null,
+        "otif_rate": null,
+        "cloud_delivery_verified": false,
+        "business_action_authorized": false,
+        "scope": "Normalized order-level timing/fullness and cohort declarations only; not raw carrier events, quantities, calendars, exclusions or contractual penalties"
+      }
+    },
+    {
+      "label": "Unmatured cohort:HOLD",
+      "input": {
+        "orders": [
+          {
+            "id": "o1",
+            "on_time": true,
+            "in_full": true
+          }
+        ],
+        "cohort_mature": false,
+        "source_complete": true
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Declared cohort is not mature"
+        ],
+        "declared_order_count": 1,
+        "denominator": null,
+        "on_time_count": null,
+        "in_full_count": null,
+        "otif_count": null,
+        "on_time_rate": null,
+        "in_full_rate": null,
+        "otif_rate": null,
+        "cloud_delivery_verified": false,
+        "business_action_authorized": false,
+        "scope": "Normalized order-level timing/fullness and cohort declarations only; not raw carrier events, quantities, calendars, exclusions or contractual penalties"
+      }
+    },
+    {
+      "label": "Incomplete source:HOLD",
+      "input": {
+        "orders": [
+          {
+            "id": "o1",
+            "on_time": true,
+            "in_full": true
+          }
+        ],
+        "cohort_mature": true,
+        "source_complete": false
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Declared source is incomplete"
+        ],
+        "declared_order_count": 1,
+        "denominator": null,
+        "on_time_count": null,
+        "in_full_count": null,
+        "otif_count": null,
+        "on_time_rate": null,
+        "in_full_rate": null,
+        "otif_rate": null,
+        "cloud_delivery_verified": false,
+        "business_action_authorized": false,
+        "scope": "Normalized order-level timing/fullness and cohort declarations only; not raw carrier events, quantities, calendars, exclusions or contractual penalties"
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@ const {reviewInventory} = require('./inventory-review.cjs');
 const {cohortRetention} = require('./cohort-retention.cjs');
 const {resumeBilling} = require('./resume-billing.cjs');
 const {recoveryReview} = require('./recovery-review.cjs');
+const {deliveryMetrics} = require('./delivery-metrics.cjs');
 const root = __dirname;
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -110,6 +111,13 @@ function render(file) {
       cases: topic.recovery_cases.map(item => ({label: item.label, input: item.input, result: recoveryReview(item.input)}))
     }, null, 2) + '\n');
   }
+  if (topic.delivery_cases) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Normalized order flags and declared cohort only; not real shipment quantities, dates, cancellations, source completeness or penalties.',
+      cases: topic.delivery_cases.map(item => ({label: item.label, input: item.input, result: deliveryMetrics(item.input)}))
+    }, null, 2) + '\n');
+  }
   for (const lang of ['zh', 'en']) {
     const locale = lang === 'zh' ? 'zh-CN' : 'en';
     const svgFile = path.join(out, `architecture.${locale}.svg`);
@@ -166,6 +174,18 @@ function updateRecovery(){const index=Number(control.value);if(control.value==='
 const result=recoveryReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
 control.value='0';control.addEventListener('change',updateRecovery);updateRecovery();})();`;
     }
+    if (topic.delivery_cases) {
+      const heading = lang === 'zh' ? '合成订单OTIF：准时80%不是OTIF60%' : 'Synthetic order OTIF: eighty percent on-time is not sixty percent OTIF';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${lang === 'zh' ? '同一5订单声明有4个准时、4个足量、仅3个同时满足。未知/空/未成熟/不完整HOLD，不丢未知订单缩小分母；不验证真实运输或处罚权。' : 'The same five declared orders have four on-time,four in-full,but only three satisfying both. Unknown/empty/immature/incomplete HOLD;unknown rows cannot shrink the denominator. No carrier or penalty authority validated.'}</p><label>${lang === 'zh' ? '订单声明情形' : 'Declared cohort case'}<select id="delivery-case">${topic.delivery_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="delivery-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      const cases = JSON.stringify(topic.delivery_cases).replace(/</g, '\\u003c');
+      extra += `\n(() => {${deliveryMetrics.toString()}
+const cases=${cases},control=document.getElementById('delivery-case'),output=document.getElementById('delivery-result');
+function updateDelivery(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic delivery case');
+const result=deliveryMetrics(cases[index].input);output.dataset.state=result.state;
+output.textContent=result.state+(result.state==='illustrative'?' · On-time '+(result.on_time_rate*100).toFixed(1)+'% · In-full '+(result.in_full_rate*100).toFixed(1)+'% · OTIF '+(result.otif_rate*100).toFixed(1)+'% ('+result.otif_count+'/'+result.denominator+')':' · '+result.reasons.join('; '))+' · '+JSON.stringify(result);}
+control.value='0';control.addEventListener('change',updateDelivery);updateDelivery();})();`;
+    }
     const script = (scriptMatch[1] + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
       .replace(scriptMatch[0], () => `<script>${script}</script>`)
@@ -178,6 +198,9 @@ control.value='0';control.addEventListener('change',updateRecovery);updateRecove
     }
     if (topic.recovery_cases) {
       cards = cards.replace('<div class="evidence">', '<div class="evidence"><p class="note">Synthetic declared 15-minute target: lag alone cannot replace scope/policy/routing/fencing. No cloud recovery verified; RTO is null. <a href="summary.json">Sealed declarations/results</a>.</p>');
+    }
+    if (topic.delivery_cases) {
+      cards = cards.replace('<div class="evidence">', '<div class="evidence"><p class="note">Synthetic normalized orders: On-time4/5, In-full4/5, OTIF3/5. Unknown scopes HOLD, not zero. <a href="summary.json">Sealed input/results</a>. No cloud delivery or business actions verified.</p>');
     }
     fs.writeFileSync(cardsFile, cards);
     const guideFile = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
@@ -202,6 +225,15 @@ control.value='0';control.addEventListener('change',updateRecovery);updateRecove
         return `| ${item.label} | ${result.state} | ${result.declared_lag_within_target ?? 'unknown'} | false | null |`;
       }).join('\n');
       const exercise = `\n### Synthetic recovery declarations / 合成灾备声明\n\n${lang === 'zh' ? '15分钟仅教学目标；输入声明不验证telemetry、native一致性或实际恢复。RTO不补零，所有情形不授权failover。' : 'Fifteen minutes is a teaching target;declarations do not validate telemetry,native consistency or recovery. RTO is not zero-filled and no case authorizes failover.'}\n\n| Declared case | State | Declared lag within target | Failover authorized | Measured RTO |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261225/${topic.slug}/summary.json)\n`;
+      guide = guide.replace(anchor, exercise + anchor);
+    }
+    if (topic.delivery_cases) {
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      const rows = topic.delivery_cases.map(item => {
+        const result = deliveryMetrics(item.input);
+        return `| ${item.label} | ${result.state} | ${result.denominator ?? 'unknown'} | ${result.on_time_rate ?? 'unknown'} | ${result.otif_rate ?? 'unknown'} |`;
+      }).join('\n');
+      const exercise = `\n### Synthetic normalized OTIF / 合成归一化订单OTIF\n\n${lang === 'zh' ? '仅输入已归一化的订单级flags/cohort声明；不验证真实数量/时间/排除规则。未知不丢行缩分母，业务处罚/写回永不授权。' : 'Only normalized order flags/cohort declarations are checked,not real quantities/times/exclusions. Unknown rows cannot shrink denominator;no penalties or writes authorized.'}\n\n| Declared case | State | Denominator | On-time fraction | OTIF fraction |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed input/results](enterprise-data-ai-20261225/${topic.slug}/summary.json)\n`;
       guide = guide.replace(anchor, exercise + anchor);
     }
     fs.writeFileSync(guideFile, guide);
