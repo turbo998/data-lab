@@ -4,7 +4,13 @@
 > [Repository catalog and maintenance boundaries](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.en.md) · Primary entry for data-platform experiments; cross-repository workshop copies are compatibility snapshots, not independent implementations.
 <!-- /repository-portfolio-navigation -->
 
-## Current enterprise Data+AI research (2026-12-23)
+## Current enterprise Data+AI research (2026-12-25)
+
+[Enterprise scenarios, five-platform architectures and complete quotation worksheets](docs/enterprise-data-ai-20261225/README.en.md) · [中文](docs/enterprise-data-ai-20261225/README.md).
+
+[Retail member analytics and governed questions](docs/retail-member-analytics-governed-questions-selection-faq.en.md): govern net sales and store access before narrowing candidates; online serving stays separate. Public contracts, synthetic support budgets and unmeasured cloud performance remain distinct.
+
+## Enterprise Data+AI archive (2026-12-23)
 
 [Bilingual topics, interactive H5 and responsive seven-card architecture briefs](docs/enterprise-data-ai-20261223/README.en.md) · [中文](docs/enterprise-data-ai-20261223/README.md).
 

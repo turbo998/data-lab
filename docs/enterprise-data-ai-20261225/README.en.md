@@ -1,0 +1,19 @@
+# Enterprise Data+AI architecture selection · 2026-12-25
+
+> Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.
+
+[中文](README.md) · [H5](index.en.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [Retail member analytics selection FAQ: govern net sales and store access before choosing Fabric, Genie or Cortex](../retail-member-analytics-governed-questions-selection-faq.en.md) | Identity/purpose, metric grain/version, freshness, question language and online serving SLA need independent acceptance. Semantics, access and command authority are different contracts. |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261225\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).
+
+Current-shift quotation/CSP checks: `node --test docs\enterprise-data-ai-20261225\render.test.cjs`

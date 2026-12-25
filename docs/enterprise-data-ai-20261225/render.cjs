@@ -1,0 +1,118 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const shared = require('../enterprise-data-ai-20261220/render.cjs');
+const {fields} = require('./cost-model.cjs');
+const root = __dirname;
+const sha = data => crypto.createHash('sha256').update(data).digest('hex');
+const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mobile = `@media screen and (max-width:600px){.deck{max-width:100%;padding:12px;overflow:visible}.card{width:100%;height:auto;min-height:0;padding:20px;margin:12px 0;overflow:visible}.card h1{font-size:27px}.card .grid,.card .three{grid-template-columns:1fr}.card table{table-layout:fixed;width:100%;font-size:12px}.card th,.card td{padding:7px;overflow-wrap:anywhere}.card footer{margin-top:24px;overflow-wrap:anywhere}}`;
+
+function reseal(directory) {
+  const names = fs.readdirSync(directory).filter(name => name !== 'seal.json').sort();
+  fs.writeFileSync(path.join(directory, 'seal.json'), JSON.stringify({
+    files: Object.fromEntries(names.map(name => [name, sha(fs.readFileSync(path.join(directory, name)))]))
+  }, null, 2) + '\n');
+}
+
+function diagram(topic, lang) {
+  const text = topic[lang];
+  assert.equal(text.lanes.length, 5);
+  const icon = fs.readFileSync(path.join(root, '..', 'enterprise-data-ai-20261220', 'assets', 'fabric.svg')).toString('base64');
+  const nodes = text.lanes.map((lane, row) => {
+    assert.equal(lane.length, 5);
+    const y = 330 + row * 164;
+    return `<text x="40" y="${y + 17}" font-size="16" font-weight="700">${escape(text.matrix[row][0])}</text>` +
+      lane.map((label, col) => {
+        const x = 40 + col * 270;
+        return `<rect x="${x}" y="${y + 36}" width="244" height="94" rx="10" fill="#fff" stroke="#64748b"/>` +
+          label.split(' / ').map((line, index) => `<text x="${x + 12}" y="${y + 66 + index * 22}" font-size="15">${escape(line)}</text>`).join('') +
+          (col < 4 ? `<path d="M${x + 244} ${y + 80}h26" stroke="#475569" marker-end="url(#arrow)"/>` : '');
+      }).join('');
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1280" viewBox="0 0 1400 1280" role="img" aria-labelledby="title desc"><title id="title">${escape(text.diagram_title)}</title><desc id="desc">${escape(text.architecture_note)} Five candidate data paths share separately reviewed control-plane requirements.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#475569"/></marker></defs><rect width="1400" height="1280" fill="#f8fafc"/><g font-family="Segoe UI,Aptos,Arial,sans-serif" fill="#0f172a"><image href="data:image/svg+xml;base64,${icon}" x="40" y="28" width="48" height="48"/><text x="108" y="58" font-size="25" font-weight="700">${escape(text.diagram_title)}</text><text x="108" y="88" font-size="15">Microsoft Fabric icon only; other vendors use named architecture blocks, not substitute icons.</text><rect x="40" y="118" width="1324" height="124" rx="12" fill="#0f172a"/><text x="60" y="150" font-size="20" fill="#fff">CONTROL PLANE / ${lang === 'zh' ? '控制平面' : 'independent governance'}</text><text x="60" y="182" font-size="17" fill="#fff">${escape(text.control_plane)}</text><text x="60" y="213" font-size="16" fill="#cbd5e1">Identity and native policies must be tested per path; arrows do not prove inherited authorization.</text><text x="40" y="285" font-size="20" font-weight="700">DATA PLANE / ${lang === 'zh' ? '五条候选数据与应用路径' : 'five candidate data and application paths'}</text>${nodes}<rect x="40" y="1170" width="1324" height="74" rx="12" fill="#fff" stroke="#64748b"/><text x="60" y="1198" font-size="17">${escape(text.diagram_boundary)}</text><text x="60" y="1228" font-size="15">Reference architecture; no cloud latency, throughput, savings or production approval measured.</text></g></svg>`;
+}
+
+function quoteSection(lang) {
+  const zh = lang === 'zh';
+  const names = ['Microsoft Fabric', 'Databricks', 'Snowflake', 'Google BigQuery', 'AWS Lakehouse composition'];
+  const labels = zh ? ['计算', '存储', '采集', '网络', 'BI许可/会话', 'AI', '运维'] : ['Compute', 'Storage', 'Ingestion', 'Network', 'BI licenses/sessions', 'AI', 'Operations'];
+  const section = `<section class="panel"><h2>${zh ? '五平台完整报价工作表：空白是未知，不参与排名' : 'Five-platform quotation worksheet: blank means unknown, not a ranking'}</h2><p>${zh ? '填写同币种USD的月度报价小计。周期成本=新平台月费×周期+一次性迁移+旧平台月费×重叠月数。不是等价算力、厂商报价或折现现金流；税、汇率与增长另核。' : 'Enter quoted monthly subtotals in USD. Horizon cost = new monthly cost × horizon + migration + old monthly cost × overlap months. Not equivalent compute, vendor quotes or discounted cash flow; review tax, FX and growth separately.'}</p><div class="grid"><label>${zh ? '比较周期（月）' : 'Horizon (months)'}<input id="quote-horizon" type="number" min="1" max="120" step="1" value="12"></label><label>${zh ? '重叠运行（月）' : 'Overlap (months)'}<input id="quote-overlap" type="number" min="0" max="120" step="1" value="0"></label></div><div class="grid">${names.map((name, index) => `<div><h3>${name}</h3>${fields.map((field, column) => `<label>${labels[column]} · USD/month<input id="quote-${index}-${field}" type="number" min="0" step="0.01"></label>`).join('')}<label>${zh ? '一次性迁移/验收' : 'One-off migration/acceptance'} · USD<input id="quote-${index}-migration" type="number" min="0" step="0.01"></label><label>${zh ? '旧平台月费（无重叠时明确填0）' : 'Old monthly cost (explicitly enter 0 without overlap)'} · USD<input id="quote-${index}-old_monthly" type="number" min="0" step="0.01"></label><output id="quote-${index}-result" role="status" aria-live="polite"></output></div>`).join('')}</div></section>`;
+  const source = fs.readFileSync(path.join(root, 'cost-model.cjs'), 'utf8').replace(/if \(typeof module !== 'undefined'\)[^\n]+/, '');
+  const script = `\n(() => {${source}
+function updateQuotes(){
+ for(let i=0;i<5;i++){
+  const input={horizon:document.getElementById('quote-horizon').value,overlap:document.getElementById('quote-overlap').value};
+  for(const field of [...fields,'migration','old_monthly'])input[field]=document.getElementById('quote-'+i+'-'+field).value;
+  const output=document.getElementById('quote-'+i+'-result');
+  try{const result=quoteTco(input);output.dataset.state='calculated';output.textContent=${JSON.stringify(zh ? '周期成本：' : 'Horizon cost: ')}+new Intl.NumberFormat('${zh ? 'zh-CN' : 'en-US'}',{style:'currency',currency:'USD'}).format(result.total_cents/100);}
+  catch(error){output.dataset.state='unknown';output.textContent=${JSON.stringify(zh ? '输入未通过：' : 'Input blocked: ')}+error.message;}
+ }
+}
+document.querySelectorAll('input[id^="quote-"]').forEach(input=>input.addEventListener('input',updateQuotes));updateQuotes();
+})();`;
+  return {
+    section: section.replace('<section class="panel">', '<details class="panel"><summary>')
+      .replace('</h2>', '</h2></summary>').replace(/<\/section>$/, '</details>'),
+    script
+  };
+}
+
+function render(file) {
+  const resolved = path.resolve(file);
+  assert.equal(path.dirname(resolved), root, 'Use only current-shift topic files');
+  assert.ok(resolved.endsWith('.topic.json'));
+  const topic = JSON.parse(fs.readFileSync(resolved, 'utf8'));
+  assert.ok(['2026-12-25', '2026-12-26'].includes(topic.verified_on));
+  assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
+  shared.renderTopic(resolved, root);
+  const out = path.join(root, topic.slug);
+  for (const lang of ['zh', 'en']) {
+    const locale = lang === 'zh' ? 'zh-CN' : 'en';
+    const svgFile = path.join(out, `architecture.${locale}.svg`);
+    const original = fs.readFileSync(svgFile, 'utf8');
+    const svg = diagram(topic, lang);
+    fs.writeFileSync(svgFile, svg);
+    const htmlFile = path.join(out, `workbench.${locale}.html`);
+    let html = fs.readFileSync(htmlFile, 'utf8').replace(original.replace('<svg ', '<svg class="arch" '), svg.replace('<svg ', '<svg class="arch" '));
+    const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+    assert.ok(scriptMatch);
+    const quote = quoteSection(lang);
+    const script = (scriptMatch[1] + quote.script).replace(/\r\n?/g, '\n');
+    html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
+      .replace(scriptMatch[0], () => `<script>${script}</script>`)
+      .replace(/script-src 'sha256-[^']+'/, `script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`);
+    fs.writeFileSync(htmlFile, html);
+    const cardsFile = path.join(out, `cards.${locale}.html`);
+    fs.writeFileSync(cardsFile, fs.readFileSync(cardsFile, 'utf8').replace('</style>', mobile + '</style>'));
+  }
+  reseal(out);
+  shared.buildIndex(root);
+  for (const locale of ['', '.en']) {
+    const file = path.join(root, `README${locale}.md`);
+    fs.appendFileSync(file, '\nCurrent-shift quotation/CSP checks: ' +
+      '`node --test docs\\enterprise-data-ai-20261225\\render.test.cjs`\n');
+  }
+  const iconDigest = sha(fs.readFileSync(path.join(root, 'assets', 'fabric.svg')));
+  assert.equal(iconDigest, 'ef80d2edbfc1b045241d2e9550b7930b648d8018e0274116a3df6d6ccf3adbf9');
+  fs.writeFileSync(path.join(root, 'assets', 'fabric-icon-provenance.json'), JSON.stringify({
+    verified_on: '2026-12-25',
+    source: 'https://github.com/microsoft/fabric-samples/blob/main/docs-samples/Icons.zip',
+    archive_git_blob: '8c569184c58f912fbe1aaadbc4abe8806f1e7973',
+    icon_sha256: iconDigest,
+    unmodified: true,
+    method: 'Retained repository icon matches its recorded digest; live GitHub API confirmed the first-party archive Git blob. This shift did not re-download or re-extract the archive.',
+    terms: 'https://learn.microsoft.com/en-us/fabric/fundamentals/icons'
+  }, null, 2) + '\n');
+  fs.appendFileSync(path.join(root, 'assets', 'NOTICE.md'),
+    '\nCurrent-shift check (2026-12-25): retained icon digest and live first-party archive Git blob match the recorded provenance. ' +
+    'This is not a new archive download or vendor attestation. [Evidence](fabric-icon-provenance.json).\n');
+  console.log(`Current shift sealed: ${topic.slug}`);
+}
+
+if (require.main === module) {
+  if (process.argv.length < 3) throw new Error('Usage: node render.cjs <current-shift.topic.json> [...]');
+  for (const file of process.argv.slice(2)) render(file);
+}
+module.exports = {render, diagram, quoteSection, reseal};

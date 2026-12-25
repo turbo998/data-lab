@@ -1,0 +1,92 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const vm = require('node:vm');
+const {quoteTco, fields} = require('./cost-model.cjs');
+
+const complete = () => Object.fromEntries([
+  ...fields.map(field => [field, '0.01']),
+  ['horizon', '12'], ['overlap', '2'], ['migration', '0.03'], ['old_monthly', '0.02']
+]);
+
+test('quotation TCO includes exact cents, one-off migration and old-platform overlap only once', () => {
+  assert.deepEqual(quoteTco(complete()), {monthly_cents: 7, migration_cents: 3, overlap_cents: 4, total_cents: 91});
+  assert.equal(quoteTco({...complete(), overlap: '0'}).total_cents, 87);
+});
+
+test('unknown, negative, fractional-month and unsafe quotes cannot become zero or a ranking', () => {
+  for (const compute of ['', '-1', 'NaN', 'Infinity', '1.001', '90071992547409.92']) {
+    assert.throws(() => quoteTco({...complete(), compute}));
+  }
+  for (const horizon of ['0', '1.5', '121', '']) assert.throws(() => quoteTco({...complete(), horizon}));
+  assert.throws(() => quoteTco({...complete(), overlap: '13'}), /exceed/);
+  assert.throws(() => quoteTco({...complete(), compute: '90071992547409.91'}), /range/);
+});
+
+test('current-shift assets preserve six-section bilingual guides, script hashes, sealed evidence and actual quote behavior', () => {
+  const topics = fs.readdirSync(__dirname).filter(name => name.endsWith('.topic.json'));
+  assert.ok(topics.length > 0);
+  for (const name of topics) {
+    const topic = JSON.parse(fs.readFileSync(path.join(__dirname, name), 'utf8'));
+    const directory = path.join(__dirname, topic.slug);
+    const report = JSON.parse(fs.readFileSync(path.join(directory, 'report.json'), 'utf8'));
+    assert.equal(report.cloud_benchmark_executed, false);
+    assert.ok(report.latency.every(row => row.primary_ms === null && row.baseline_ms === null));
+    for (const locale of ['zh-CN', 'en']) {
+      const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
+      assert.equal((guide.match(/^## /gm) || []).length, 6);
+      assert.equal((guide.match(/```mermaid/g) || []).length, 3);
+      const cards = fs.readFileSync(path.join(directory, `cards.${locale}.html`), 'utf8');
+      assert.equal((cards.match(/<article class="card"/g) || []).length, 7);
+      assert.ok(cards.includes("default-src 'none'; style-src 'unsafe-inline'"));
+      assert.ok(!cards.includes('<script'));
+      const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
+      assert.ok(svg.includes('CONTROL PLANE'));
+      assert.ok(svg.includes('DATA PLANE'));
+      assert.equal((svg.match(/<image /g) || []).length, 1);
+      const html = fs.readFileSync(path.join(directory, `workbench.${locale}.html`), 'utf8');
+      const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+      assert.doesNotMatch(script, /\r/, 'CSP hashes must match browser-normalized script line endings');
+      assert.ok(html.includes(`script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`));
+      assert.doesNotMatch(script, /\bfetch\(|XMLHttpRequest|document\.cookie/);
+      const elements = Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], {
+        value: '', textContent: '', dataset: {}, addEventListener(name, callback) {this[name] = callback;}
+      }]));
+      for (const match of html.matchAll(/<input\b[^>]*>/g)) {
+        const id = match[0].match(/\bid="([^"]+)"/)?.[1];
+        if (id) elements[id].value = match[0].match(/\bvalue="([^"]*)"/)?.[1] || '';
+      }
+      elements.priority.value = '0';
+      const context = vm.createContext({
+        URLSearchParams, Intl,
+        window: {location: {search: '?scoutTheme=light'}, matchMedia: () => ({matches: true})},
+        document: {
+          documentElement: {setAttribute(name, value) {elements.theme = value;}},
+          getElementById: id => elements[id],
+          querySelectorAll: selector => Object.entries(elements)
+            .filter(([id]) => selector.includes('quote-') ? id.startsWith('quote-') : id !== 'theme')
+            .map(([, element]) => element)
+        }
+      });
+      vm.runInContext(script, context);
+      assert.equal(elements.theme, 'light', 'An explicit light theme overrides a dark OS preference');
+      for (let index = 0; index < 5; index++) assert.equal(elements[`quote-${index}-result`].dataset.state, 'unknown');
+      for (const [field, value] of Object.entries(complete())) {
+        const id = field === 'horizon' || field === 'overlap' ? `quote-${field}` : `quote-0-${field}`;
+        elements[id].value = value;
+      }
+      elements['quote-0-compute'].input();
+      assert.equal(elements['quote-0-result'].dataset.state, 'calculated');
+      assert.ok(elements['quote-0-result'].textContent.includes('0.91'));
+      elements['quote-0-compute'].value = '';
+      elements['quote-0-compute'].input();
+      assert.equal(elements['quote-0-result'].dataset.state, 'unknown');
+    }
+    const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json'), 'utf8'));
+    for (const [file, digest] of Object.entries(seal.files)) {
+      assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(directory, file))).digest('hex'), digest);
+    }
+  }
+});

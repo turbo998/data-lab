@@ -1,0 +1,19 @@
+# 企业 Data+AI 架构选型研究 · 2026-12-25
+
+> 公开官方来源 + 明确合成成本假设；未开展云端性能测试。每篇回答一个真实业务架构决策。
+
+[English](README.en.md) · [H5](index.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [零售会员分析与问数选型 FAQ：先统一净销售额和门店权限，再选 Fabric、Genie 或 Cortex](../retail-member-analytics-governed-questions-selection-faq.md) | 身份与业务用途、指标粒度与版本、数据新鲜度、问数语言和在线服务SLA必须分别验收；语义、权限与写回权不是同一件事。 |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261225\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).
+
+Current-shift quotation/CSP checks: `node --test docs\enterprise-data-ai-20261225\render.test.cjs`

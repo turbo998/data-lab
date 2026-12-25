@@ -4,7 +4,13 @@
 > [仓库分类与维护边界](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.md) · 数据平台实验主入口；跨仓工作坊副本视为兼容快照，不独立演进。
 <!-- /repository-portfolio-navigation -->
 
-## 企业 Data+AI 本班研究（2026-12-23）
+## 企业 Data+AI 本班研究（2026-12-25）
+
+[企业场景、五平台架构与完整报价工作台](docs/enterprise-data-ai-20261225/README.md) · [English](docs/enterprise-data-ai-20261225/README.en.md)。
+
+[零售会员分析与受治理问数](docs/retail-member-analytics-governed-questions-selection-faq.md)：先统一净销售额和门店权限，再收敛平台候选；推荐服务独立。公开合同、合成工程预算和未实测云性能分开。
+
+## 企业 Data+AI 研究归档（2026-12-23）
 
 [双语专题、交互 H5 与响应式七卡架构报告](docs/enterprise-data-ai-20261223/README.md) · [English](docs/enterprise-data-ai-20261223/README.en.md)。
 

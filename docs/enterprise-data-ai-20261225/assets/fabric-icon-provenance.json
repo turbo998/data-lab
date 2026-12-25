@@ -1,0 +1,9 @@
+{
+  "verified_on": "2026-12-25",
+  "source": "https://github.com/microsoft/fabric-samples/blob/main/docs-samples/Icons.zip",
+  "archive_git_blob": "8c569184c58f912fbe1aaadbc4abe8806f1e7973",
+  "icon_sha256": "ef80d2edbfc1b045241d2e9550b7930b648d8018e0274116a3df6d6ccf3adbf9",
+  "unmodified": true,
+  "method": "Retained repository icon matches its recorded digest; live GitHub API confirmed the first-party archive Git blob. This shift did not re-download or re-extract the archive.",
+  "terms": "https://learn.microsoft.com/en-us/fabric/fundamentals/icons"
+}
