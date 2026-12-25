@@ -9,6 +9,7 @@
 | [Financial research mixed-RAG selection FAQ: query metrics with SQL, retrieve explanations, align the disclosure version](../financial-earnings-mixed-rag-selection-faq.en.md) | Company, period, metric definition, currency/unit, release and effective permissions are independent requirements. Citations, SQL success and a continuous thread do not certify alignment or financial truth. |
 | [Manufacturing inventory CDC selection FAQ: a fresh mirror is not available-to-promise inventory](../manufacturing-inventory-cdc-medallion-selection-faq.en.md) | Freshness, completeness, coherent cross-table versions, target access and command authority are five independent gates. Analytical copies are not authoritative inventory transactions. |
 | [Retail member analytics selection FAQ: govern net sales and store access before choosing Fabric, Genie or Cortex](../retail-member-analytics-governed-questions-selection-faq.en.md) | Identity/purpose, metric grain/version, freshness, question language and online serving SLA need independent acceptance. Semantics, access and command authority are different contracts. |
+| [SaaS embedded analytics selection FAQ: tenant routing, data identity and capacity isolation are different boundaries](../saas-embedded-tenant-analytics-selection-faq.en.md) | Authentication, token generation, visible dashboards and spare capacity do not certify tenant data, exports or cache isolation. Test the actual effective customer identity. |
 
 ## Reproduce / 本地复现
 

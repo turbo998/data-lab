@@ -1,0 +1,92 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-embedded-tenant-analytics",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 1800,
+    "b_fixed": 12000,
+    "a_unit": 50,
+    "b_unit": 8,
+    "volumes": [
+      20,
+      200,
+      1000
+    ]
+  },
+  "break_even": 242.85714285714286,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 2800,
+      "b": 12160
+    },
+    {
+      "volume": 200,
+      "a": 11800,
+      "b": 13600
+    },
+    {
+      "volume": 1000,
+      "a": 51800,
+      "b": 20000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 9300,
+      "b": 13200
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 11800,
+      "b": 13600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 14300,
+      "b": 14000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+  ]
+}
