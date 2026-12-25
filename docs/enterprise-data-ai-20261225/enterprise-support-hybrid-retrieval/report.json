@@ -1,0 +1,93 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "enterprise-support-hybrid-retrieval",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 2600,
+    "b_fixed": 9200,
+    "a_unit": 220,
+    "b_unit": 70,
+    "volumes": [
+      5,
+      44,
+      100
+    ]
+  },
+  "break_even": 44,
+  "costs": [
+    {
+      "volume": 5,
+      "a": 3700,
+      "b": 9550
+    },
+    {
+      "volume": 44,
+      "a": 12280,
+      "b": 12280
+    },
+    {
+      "volume": 100,
+      "a": 24600,
+      "b": 16200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 44,
+      "a": 9860,
+      "b": 11510
+    },
+    {
+      "multiplier": 1,
+      "volume": 44,
+      "a": 12280,
+      "b": 12280
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 44,
+      "a": 14700,
+      "b": 13050
+    }
+  ],
+  "latency": [
+    {
+      "volume": 5,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 44,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14"
+  ]
+}

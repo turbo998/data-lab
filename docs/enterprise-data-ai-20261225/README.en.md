@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Enterprise support hybrid-retrieval FAQ: preserve product codes and document permissions before choosing a vector store](../enterprise-support-hybrid-retrieval-selection-faq.en.md) | Retrieval, authoritative ACLs, answer applicability and index/cache lifecycle are different contracts. Cross-cloud migration revalidates embeddings and permissions, not copied performance. |
 | [Financial research mixed-RAG selection FAQ: query metrics with SQL, retrieve explanations, align the disclosure version](../financial-earnings-mixed-rag-selection-faq.en.md) | Company, period, metric definition, currency/unit, release and effective permissions are independent requirements. Citations, SQL success and a continuous thread do not certify alignment or financial truth. |
 | [Insurance streaming investigation selection FAQ: separate anomaly leads, case evidence and claim decisions](../insurance-streaming-investigation-selection-faq.en.md) | Event-to-lead, lead-to-review and approval-to-receipt are different SLAs. Exactly-once, checkpoints, Agent ID and human approval do not alone implement end-to-end authority/idempotency. |
 | [Manufacturing inventory CDC selection FAQ: a fresh mirror is not available-to-promise inventory](../manufacturing-inventory-cdc-medallion-selection-faq.en.md) | Freshness, completeness, coherent cross-table versions, target access and command authority are five independent gates. Analytical copies are not authoritative inventory transactions. |

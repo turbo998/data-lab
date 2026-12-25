@@ -20,7 +20,16 @@ function reseal(directory) {
 function diagram(topic, lang) {
   const text = topic[lang];
   assert.equal(text.lanes.length, 5);
-  const icon = fs.readFileSync(path.join(root, '..', 'enterprise-data-ai-20261220', 'assets', 'fabric.svg')).toString('base64');
+  assert.ok(!topic.primary_icon || topic.primary_icon === 'azure-ai-search');
+  const iconName = topic.primary_icon === 'azure-ai-search' ? 'Azure AI Search' : 'Microsoft Fabric';
+  const iconFile = topic.primary_icon === 'azure-ai-search'
+    ? path.join(root, 'assets', 'azure-ai-search.svg')
+    : path.join(root, '..', 'enterprise-data-ai-20261220', 'assets', 'fabric.svg');
+  const iconBytes = fs.readFileSync(iconFile);
+  if (topic.primary_icon === 'azure-ai-search') {
+    assert.equal(sha(iconBytes), 'f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38');
+  }
+  const icon = iconBytes.toString('base64');
   const nodes = text.lanes.map((lane, row) => {
     assert.equal(lane.length, 5);
     const y = 330 + row * 164;
@@ -32,12 +41,13 @@ function diagram(topic, lang) {
           (col < 4 ? `<path d="M${x + 244} ${y + 80}h26" stroke="#475569" marker-end="url(#arrow)"/>` : '');
       }).join('');
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1280" viewBox="0 0 1400 1280" role="img" aria-labelledby="title desc"><title id="title">${escape(text.diagram_title)}</title><desc id="desc">${escape(text.architecture_note)} Five candidate data paths share separately reviewed control-plane requirements.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#475569"/></marker></defs><rect width="1400" height="1280" fill="#f8fafc"/><g font-family="Segoe UI,Aptos,Arial,sans-serif" fill="#0f172a"><image href="data:image/svg+xml;base64,${icon}" x="40" y="28" width="48" height="48"/><text x="108" y="58" font-size="25" font-weight="700">${escape(text.diagram_title)}</text><text x="108" y="88" font-size="15">Microsoft Fabric icon only; other vendors use named architecture blocks, not substitute icons.</text><rect x="40" y="118" width="1324" height="124" rx="12" fill="#0f172a"/><text x="60" y="150" font-size="20" fill="#fff">CONTROL PLANE / ${lang === 'zh' ? '控制平面' : 'independent governance'}</text><text x="60" y="182" font-size="17" fill="#fff">${escape(text.control_plane)}</text><text x="60" y="213" font-size="16" fill="#cbd5e1">Identity and native policies must be tested per path; arrows do not prove inherited authorization.</text><text x="40" y="285" font-size="20" font-weight="700">DATA PLANE / ${lang === 'zh' ? '五条候选数据与应用路径' : 'five candidate data and application paths'}</text>${nodes}<rect x="40" y="1170" width="1324" height="74" rx="12" fill="#fff" stroke="#64748b"/><text x="60" y="1198" font-size="17">${escape(text.diagram_boundary)}</text><text x="60" y="1228" font-size="15">Reference architecture; no cloud latency, throughput, savings or production approval measured.</text></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1280" viewBox="0 0 1400 1280" role="img" aria-labelledby="title desc"><title id="title">${escape(text.diagram_title)}</title><desc id="desc">${escape(text.architecture_note)} Five candidate data paths share separately reviewed control-plane requirements.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#475569"/></marker></defs><rect width="1400" height="1280" fill="#f8fafc"/><g font-family="Segoe UI,Aptos,Arial,sans-serif" fill="#0f172a"><image href="data:image/svg+xml;base64,${icon}" x="40" y="28" width="48" height="48"/><text x="108" y="58" font-size="25" font-weight="700">${escape(text.diagram_title)}</text><text x="108" y="88" font-size="15">${iconName} official icon; other vendors use named blocks, not substitute icons.</text><rect x="40" y="118" width="1324" height="124" rx="12" fill="#0f172a"/><text x="60" y="150" font-size="20" fill="#fff">CONTROL PLANE / ${lang === 'zh' ? '控制平面' : 'independent governance'}</text><text x="60" y="182" font-size="17" fill="#fff">${escape(text.control_plane)}</text><text x="60" y="213" font-size="16" fill="#cbd5e1">Identity and native policies must be tested per path; arrows do not prove inherited authorization.</text><text x="40" y="285" font-size="20" font-weight="700">DATA PLANE / ${lang === 'zh' ? '五条候选数据与应用路径' : 'five candidate data and application paths'}</text>${nodes}<rect x="40" y="1170" width="1324" height="74" rx="12" fill="#fff" stroke="#64748b"/><text x="60" y="1198" font-size="17">${escape(text.diagram_boundary)}</text><text x="60" y="1228" font-size="15">Reference architecture; no cloud latency, throughput, savings or production approval measured.</text></g></svg>`;
 }
 
-function quoteSection(lang) {
+function quoteSection(lang, quoteNames) {
   const zh = lang === 'zh';
-  const names = ['Microsoft Fabric', 'Databricks', 'Snowflake', 'Google BigQuery', 'AWS Lakehouse composition'];
+  const names = quoteNames || ['Microsoft Fabric', 'Databricks', 'Snowflake', 'Google BigQuery', 'AWS Lakehouse composition'];
+  assert.equal(names.length, 5);
   const labels = zh ? ['计算', '存储', '采集', '网络', 'BI许可/会话', 'AI', '运维'] : ['Compute', 'Storage', 'Ingestion', 'Network', 'BI licenses/sessions', 'AI', 'Operations'];
   const section = `<section class="panel"><h2>${zh ? '五平台完整报价工作表：空白是未知，不参与排名' : 'Five-platform quotation worksheet: blank means unknown, not a ranking'}</h2><p>${zh ? '填写同币种USD的月度报价小计。周期成本=新平台月费×周期+一次性迁移+旧平台月费×重叠月数。不是等价算力、厂商报价或折现现金流；税、汇率与增长另核。' : 'Enter quoted monthly subtotals in USD. Horizon cost = new monthly cost × horizon + migration + old monthly cost × overlap months. Not equivalent compute, vendor quotes or discounted cash flow; review tax, FX and growth separately.'}</p><div class="grid"><label>${zh ? '比较周期（月）' : 'Horizon (months)'}<input id="quote-horizon" type="number" min="1" max="120" step="1" value="12"></label><label>${zh ? '重叠运行（月）' : 'Overlap (months)'}<input id="quote-overlap" type="number" min="0" max="120" step="1" value="0"></label></div><div class="grid">${names.map((name, index) => `<div><h3>${name}</h3>${fields.map((field, column) => `<label>${labels[column]} · USD/month<input id="quote-${index}-${field}" type="number" min="0" step="0.01"></label>`).join('')}<label>${zh ? '一次性迁移/验收' : 'One-off migration/acceptance'} · USD<input id="quote-${index}-migration" type="number" min="0" step="0.01"></label><label>${zh ? '旧平台月费（无重叠时明确填0）' : 'Old monthly cost (explicitly enter 0 without overlap)'} · USD<input id="quote-${index}-old_monthly" type="number" min="0" step="0.01"></label><output id="quote-${index}-result" role="status" aria-live="polite"></output></div>`).join('')}</div></section>`;
   const source = fs.readFileSync(path.join(root, 'cost-model.cjs'), 'utf8').replace(/if \(typeof module !== 'undefined'\)[^\n]+/, '');
@@ -86,7 +96,7 @@ function render(file) {
     let html = fs.readFileSync(htmlFile, 'utf8').replace(original.replace('<svg ', '<svg class="arch" '), svg.replace('<svg ', '<svg class="arch" '));
     const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
     assert.ok(scriptMatch);
-    const quote = quoteSection(lang);
+    const quote = quoteSection(lang, topic.quote_names);
     let extra = '';
     if (topic.inventory_cases) {
       const heading = lang === 'zh' ? '库存发布的离线声明核对：不是完整 ATP 或预留命令' : 'Offline inventory declaration review: not full ATP or a reservation command';
@@ -107,8 +117,13 @@ control.value='0';control.addEventListener('change',updateInventory);updateInven
     const cardsFile = path.join(out, `cards.${locale}.html`);
     fs.writeFileSync(cardsFile, fs.readFileSync(cardsFile, 'utf8').replace('</style>', mobile + '</style>'));
     const guideFile = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
-    fs.writeFileSync(guideFile, fs.readFileSync(guideFile, 'utf8')
-      .replace(/; accessed \d{4}-\d{2}-\d{2}\./g, '; fetched and reviewed within the 2026-12-25/26 overnight research shift.'));
+    let guide = fs.readFileSync(guideFile, 'utf8')
+      .replace(/; accessed \d{4}-\d{2}-\d{2}\./g, '; fetched and reviewed within the 2026-12-25/26 overnight research shift.');
+    if (topic.primary_icon === 'azure-ai-search') {
+      guide = guide.replace('[Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons)',
+        '[Azure official icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)');
+    }
+    fs.writeFileSync(guideFile, guide);
   }
   reseal(out);
   shared.buildIndex(root);

@@ -46,8 +46,15 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       assert.ok(svg.includes('CONTROL PLANE'));
       assert.ok(svg.includes('DATA PLANE'));
       assert.equal((svg.match(/<image /g) || []).length, 1);
+      if (topic.primary_icon === 'azure-ai-search') {
+        assert.ok(svg.includes('Azure AI Search official icon'));
+        const icon = Buffer.from(svg.match(/data:image\/svg\+xml;base64,([^"]+)/)[1], 'base64');
+        assert.equal(crypto.createHash('sha256').update(icon).digest('hex'),
+          'f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38');
+      }
       const html = fs.readFileSync(path.join(directory, `workbench.${locale}.html`), 'utf8');
       const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+      for (const name of topic.quote_names || []) assert.ok(html.includes(`<h3>${name}</h3>`));
       assert.doesNotMatch(script, /\r/, 'CSP hashes must match browser-normalized script line endings');
       assert.ok(html.includes(`script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`));
       assert.doesNotMatch(script, /\bfetch\(|XMLHttpRequest|document\.cookie/);
