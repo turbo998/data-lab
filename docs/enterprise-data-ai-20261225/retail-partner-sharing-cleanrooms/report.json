@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-partner-sharing-cleanrooms",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 3200,
+    "b_fixed": 11200,
+    "a_unit": 160,
+    "b_unit": 60,
+    "volumes": [
+      10,
+      80,
+      200
+    ]
+  },
+  "break_even": 80,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 4800,
+      "b": 11800
+    },
+    {
+      "volume": 80,
+      "a": 16000,
+      "b": 16000
+    },
+    {
+      "volume": 200,
+      "a": 35200,
+      "b": 23200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 80,
+      "a": 12800,
+      "b": 14800
+    },
+    {
+      "multiplier": 1,
+      "volume": 80,
+      "a": 16000,
+      "b": 16000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 80,
+      "a": 19200,
+      "b": 17200
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 80,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10"
+  ]
+}
