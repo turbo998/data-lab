@@ -16,6 +16,7 @@
 | [制造预测性维护选型 FAQ：先闭合工单证据，不把异常分数当故障概率或设备控制](../manufacturing-maintenance-business-loop-selection-faq.md) | 故障事实/标签、异常候选、维护工单与物理控制分别有权威；数据/模型时间版本和产品生命周期必须按具体路径核。 |
 | [零售会员分析与问数选型 FAQ：先统一净销售额和门店权限，再选 Fabric、Genie 或 Cortex](../retail-member-analytics-governed-questions-selection-faq.md) | 身份与业务用途、指标粒度与版本、数据新鲜度、问数语言和在线服务SLA必须分别验收；语义、权限与写回权不是同一件事。 |
 | [零售品牌/渠道协同选型 FAQ：共享数据、受控联合分析和自然语言问数是三种合同](../retail-partner-sharing-cleanrooms-selection-faq.md) | 原始读取、受控计算、结果披露和营销激活不同；provider/consumer权限、代码/agent版本、地域副本与结果生命周期分别验收。 |
+| [零售大促分析成本选型 FAQ：预算告警不是硬上限，降级分析不能停结账](../retail-peak-analytics-cost-controls-selection-faq.md) | 预算观察、请求阻断、账单结算和业务停机批准不同；身份/RLS、时效、warm/cold与恢复分别验收。 |
 | [SaaS 多租户嵌入式分析选型 FAQ：租户路由、数据身份和容量隔离是三件不同的事](../saas-embedded-tenant-analytics-selection-faq.md) | 认证成功、token生成、报表显示和容量有余量都不证明数据授权/租户范围/导出与缓存隔离；必须按当前客户有效身份验收。 |
 
 ## Reproduce / 本地复现

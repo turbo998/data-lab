@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const vm = require('node:vm');
 const {quoteTco, fields, formatUsdCents} = require('./cost-model.cjs');
 const {cohortRetention} = require('./cohort-retention.cjs');
+const {resumeBilling} = require('./resume-billing.cjs');
 
 const complete = () => Object.fromEntries([
   ...fields.map(field => [field, '0.01']),
@@ -58,6 +59,13 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       assert.deepEqual(summary.cases.map(item => item.result), topic.cohort_cases.map(item => cohortRetention(item.input)));
       assert.equal(summary.cases[0].result.retention_fraction, 0.25);
       assert.equal(summary.cases[1].result.retention_fraction, 0.75);
+    }
+    if (topic.resume_cases) {
+      const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json'), 'utf8'));
+      assert.deepEqual(summary.cases.map(item => item.result), topic.resume_cases.map(item => resumeBilling(item.input)));
+      assert.equal(summary.cases[0].result.platform_credits, 0.5);
+      assert.equal(summary.cases[1].result.platform_credits, 18);
+      assert.equal(summary.cases[2].result.platform_credits, null);
     }
     for (const locale of ['zh-CN', 'en']) {
       const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
@@ -124,6 +132,16 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
         elements['cohort-case'].change();
         assert.equal(elements['cohort-result'].dataset.state, 'hold');
         assert.ok(elements['cohort-result'].textContent.includes('"retention_fraction":null'));
+      }
+      if (topic.resume_cases) {
+        assert.ok(elements['resume-result'].textContent.includes('"platform_credits":0.5'));
+        elements['resume-case'].value = '1';
+        elements['resume-case'].change();
+        assert.ok(elements['resume-result'].textContent.includes('"platform_credits":18'));
+        elements['resume-case'].value = '2';
+        elements['resume-case'].change();
+        assert.equal(elements['resume-result'].dataset.state, 'hold');
+        assert.ok(elements['resume-result'].textContent.includes('"platform_credits":null'));
       }
     }
     const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json'), 'utf8'));

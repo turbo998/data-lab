@@ -1,0 +1,92 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared independent starts/resumes and public unit rules only; not query counts, equivalent performance, an invoice, currency conversion or production cost control.",
+  "cases": [
+    {
+      "label": "Standard XS: 30 independent 20-second resumes",
+      "input": {
+        "resume_count": 30,
+        "seconds_per_resume": 20,
+        "minimum_seconds": 60,
+        "milli_credits_per_hour": 1000,
+        "complete": true
+      },
+      "result": {
+        "state": "illustrative",
+        "reasons": [
+          "Each declared event is an independent start/resume subject to the supplied minimum, not a query count"
+        ],
+        "billable_seconds": 1800,
+        "platform_credits": 0.5,
+        "usd": null,
+        "cloud_billing_verified": false,
+        "business_action_authorized": false
+      }
+    },
+    {
+      "label": "Interactive XS: same declared independent resumes",
+      "input": {
+        "resume_count": 30,
+        "seconds_per_resume": 20,
+        "minimum_seconds": 3600,
+        "milli_credits_per_hour": 600,
+        "complete": true
+      },
+      "result": {
+        "state": "illustrative",
+        "reasons": [
+          "Each declared event is an independent start/resume subject to the supplied minimum, not a query count"
+        ],
+        "billable_seconds": 108000,
+        "platform_credits": 18,
+        "usd": null,
+        "cloud_billing_verified": false,
+        "business_action_authorized": false
+      }
+    },
+    {
+      "label": "Unknown/incomplete starts: HOLD",
+      "input": {
+        "resume_count": null,
+        "seconds_per_resume": 20,
+        "minimum_seconds": 60,
+        "milli_credits_per_hour": 1000,
+        "complete": false
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Incomplete declared resume scope",
+          "Unknown resume_count"
+        ],
+        "billable_seconds": null,
+        "platform_credits": null,
+        "usd": null,
+        "cloud_billing_verified": false,
+        "business_action_authorized": false
+      }
+    },
+    {
+      "label": "Explicitly complete no-activity scope",
+      "input": {
+        "resume_count": 0,
+        "seconds_per_resume": 20,
+        "minimum_seconds": 60,
+        "milli_credits_per_hour": 1000,
+        "complete": true
+      },
+      "result": {
+        "state": "illustrative",
+        "reasons": [
+          "Each declared event is an independent start/resume subject to the supplied minimum, not a query count"
+        ],
+        "billable_seconds": 0,
+        "platform_credits": 0,
+        "usd": null,
+        "cloud_billing_verified": false,
+        "business_action_authorized": false
+      }
+    }
+  ]
+}

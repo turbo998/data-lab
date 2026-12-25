@@ -1,0 +1,138 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-peak-analytics-cost-controls",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 2800,
+    "b_fixed": 10800,
+    "a_unit": 80,
+    "b_unit": 30,
+    "volumes": [
+      40,
+      160,
+      320
+    ]
+  },
+  "break_even": 160,
+  "costs": [
+    {
+      "volume": 40,
+      "a": 6000,
+      "b": 12000
+    },
+    {
+      "volume": 160,
+      "a": 15600,
+      "b": 15600
+    },
+    {
+      "volume": 320,
+      "a": 28400,
+      "b": 20400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 160,
+      "a": 12400,
+      "b": 14400
+    },
+    {
+      "multiplier": 1,
+      "volume": 160,
+      "a": 15600,
+      "b": 15600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 160,
+      "a": 18800,
+      "b": 16800
+    }
+  ],
+  "latency": [
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 160,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 320,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11"
+  ],
+  "pricing_facts": [
+    {
+      "platform": "Fabric",
+      "meter": "Selected capacity and complete workload bill",
+      "price": null,
+      "unit": "USD",
+      "region": "Not selected",
+      "conditions": "No exact SKU/customer quotation; budget and pause semantics are not a price",
+      "source_id": "P1/P2"
+    },
+    {
+      "platform": "Databricks",
+      "meter": "Selected SKU and add-on bill",
+      "price": null,
+      "unit": "USD",
+      "region": "Not selected",
+      "conditions": "Static Azure page dollar fields unpriced; Standard retired October 1, 2026",
+      "source_id": "P3/P11"
+    },
+    {
+      "platform": "Snowflake",
+      "meter": "On-demand Platform credit, Standard edition",
+      "price": 2,
+      "unit": "USD/Platform credit",
+      "region": "AWS US East (Northern Virginia)",
+      "conditions": "Effective December 18, 2026 table 2(a); not a quote or Interactive edition qualification",
+      "source_id": "P5"
+    },
+    {
+      "platform": "BigQuery",
+      "meter": "Complete workload bill",
+      "price": null,
+      "unit": "USD",
+      "region": "Not selected",
+      "conditions": "Cost-control documentation/search is not a regional price quotation",
+      "source_id": "P7/P8"
+    },
+    {
+      "platform": "AWS",
+      "meter": "Selected RPU and complete Redshift bill",
+      "price": null,
+      "unit": "USD",
+      "region": "Not selected",
+      "conditions": "RPU-hour limits exclude separate storage/transfer/ML and do not supply a rate",
+      "source_id": "P9/P10"
+    }
+  ],
+  "priced_examples": []
+}

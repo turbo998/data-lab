@@ -6,6 +6,7 @@ const shared = require('../enterprise-data-ai-20261220/render.cjs');
 const {fields} = require('./cost-model.cjs');
 const {reviewInventory} = require('./inventory-review.cjs');
 const {cohortRetention} = require('./cohort-retention.cjs');
+const {resumeBilling} = require('./resume-billing.cjs');
 const root = __dirname;
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -94,6 +95,13 @@ function render(file) {
       cases: topic.cohort_cases.map(item => ({label: item.label, input: item.input, result: cohortRetention(item.input)}))
     }, null, 2) + '\n');
   }
+  if (topic.resume_cases) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Declared independent starts/resumes and public unit rules only; not query counts, equivalent performance, an invoice, currency conversion or production cost control.',
+      cases: topic.resume_cases.map(item => ({label: item.label, input: item.input, result: resumeBilling(item.input)}))
+    }, null, 2) + '\n');
+  }
   for (const lang of ['zh', 'en']) {
     const locale = lang === 'zh' ? 'zh-CN' : 'en';
     const svgFile = path.join(out, `architecture.${locale}.svg`);
@@ -128,19 +136,42 @@ function updateCohort(){const index=Number(control.value);if(control.value===''|
 const result=cohortRetention(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
 control.value='0';control.addEventListener('change',updateCohort);updateCohort();})();`;
     }
+    if (topic.resume_cases) {
+      const heading = lang === 'zh' ? '最低计费练习：30次独立唤醒不是30次查询' : 'Minimum-charge exercise: thirty independent resumes are not thirty queries';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${lang === 'zh' ? '假设每次运行20秒且确实独立触发最低计费。只算Platform credits，不换算客户美元或声称等价性能；不完整/未知保持HOLD。' : 'Assume twenty seconds per independently minimum-billed resume. Only Platform credits are calculated, not customer dollars or equivalent performance. Unknown/incomplete scope HOLDs.'}</p><label>${lang === 'zh' ? '声明情形' : 'Declared case'}<select id="resume-case">${topic.resume_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="resume-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      const cases = JSON.stringify(topic.resume_cases).replace(/</g, '\\u003c');
+      extra += `\n(() => {${resumeBilling.toString()}
+const cases=${cases},control=document.getElementById('resume-case'),output=document.getElementById('resume-result');
+function updateResume(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic resume case');
+const result=resumeBilling(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
+control.value='0';control.addEventListener('change',updateResume);updateResume();})();`;
+    }
     const script = (scriptMatch[1] + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
       .replace(scriptMatch[0], () => `<script>${script}</script>`)
       .replace(/script-src 'sha256-[^']+'/, `script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`);
     fs.writeFileSync(htmlFile, html);
     const cardsFile = path.join(out, `cards.${locale}.html`);
-    fs.writeFileSync(cardsFile, fs.readFileSync(cardsFile, 'utf8').replace('</style>', mobile + '</style>'));
+    let cards = fs.readFileSync(cardsFile, 'utf8').replace('</style>', mobile + '</style>');
+    if (topic.resume_cases) {
+      cards = cards.replace('<div class="evidence">', '<div class="evidence"><p class="note">Synthetic independent-resume arithmetic: 0.5 versus 18 Platform credits; unknown scope stays null. Not equivalent performance or a USD invoice. <a href="summary.json">Sealed input/result evidence</a>.</p>');
+    }
+    fs.writeFileSync(cardsFile, cards);
     const guideFile = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
     let guide = fs.readFileSync(guideFile, 'utf8')
       .replace(/; accessed \d{4}-\d{2}-\d{2}\./g, '; fetched and reviewed within the 2026-12-25/26 overnight research shift.');
     if (topic.primary_icon === 'azure-ai-search') {
       guide = guide.replace('[Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons)',
         '[Azure official icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)');
+    }
+    if (topic.resume_cases) {
+      const rows = topic.resume_cases.map(item => {
+        const result = resumeBilling(item.input);
+        return `| ${item.label} | ${result.state} | ${result.billable_seconds ?? 'unknown'} | ${result.platform_credits ?? 'unknown'} |`;
+      }).join('\n');
+      const exercise = `\n### Independent-resume exercise / 独立唤醒练习\n\n${lang === 'zh' ? '每次独立start/resume假设20秒并触发所给最低计费；不是查询次数、等价性能或客户账单。美元保持null，未知/不完整不能补零。' : 'Each independent start/resume assumes twenty seconds and the supplied minimum. Not query counts,equivalent performance or customer invoices. USD stays null;unknown/incomplete cannot become zero.'}\n\n| Declared case / 声明情形 | State / 状态 | Billable seconds / 计费秒 | Platform credits |\n| --- | --- | --- | --- |\n${rows}\n\n[Sealed input/results / 已封存声明与结果](enterprise-data-ai-20261225/${topic.slug}/summary.json)\n`;
+      guide = guide.replace('\n### Public rate observations / 公开计费基线', exercise + '\n### Public rate observations / 公开计费基线');
     }
     fs.writeFileSync(guideFile, guide);
   }
