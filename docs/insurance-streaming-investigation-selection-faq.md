@@ -6,7 +6,7 @@
 ## 📌 核心选型结论速览
 
 - **先交付可复核的调查线索，不自动拒赔**：流式异常、数据质量错误、业务违规和欺诈事实不同；案件证据、人工复核与权威赔付流程分别保存。
-- **Fabric主栈用Eventstreams/Eventhouse做调查数据面**：Activator用于明确事件/规则通知；Operations Agent用于周期性监控与解释，文档规则查询为每5分钟，不能当支付同步决策。[I1–I4]
+- **Fabric主栈用Eventstreams/Eventhouse做调查数据面**：Activator用于明确事件/规则通知；Operations Agent用于周期性监控与解释，文档规则查询为每5分钟，不能当支付同步决策；新方案不创建退役Anomaly Detector item。[I1–I4][I13]
 - **已有Databricks工程/ML资产，用Lakeflow+独立特征/模型服务**：expectation的warn/drop/fail是数据质量处置，不是理赔欺诈标签；被drop的坏记录需保留可追踪隔离证据。[I5][I6]
 - **Snowflake/Google/AWS按业务时效选择增量或流路径**：Streams/DT适合入仓调查；Dataflow/Flink适合事件状态处理，但watermark、checkpoint和exactly-once均不能替代案件完整或外部命令幂等。[I7–I12]
 - **P95分层测，TCO含持续运行与调查人力**：事件到线索、线索到审阅、审阅到批准赔付是三个指标；不把某组件低延迟宣称总流程同样快。
@@ -157,5 +157,6 @@ synthetic USD/月：N每月百万事件；托管原生集成维护A=4800+900N，
 - **[I10] [Dataflow exactly-once processing](https://cloud.google.com/dataflow/docs/concepts/exactly-once)** — Official page fetched: processing commitments, late-data completeness limits and external side effects not automatically exactly-once.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[I11] [AWS Managed Service for Apache Flink](https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html)** — Official page fetched: managed streaming application infrastructure and supported APIs. Application/source/sink semantics and business authority remain separate.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 - **[I12] [Managed Flink fault tolerance](https://docs.aws.amazon.com/managed-flink/latest/java/how-fault.html)** — Official page fetched: checkpoints, enhanced/legacy snapshots and restore requirements. Checkpoint success does not guarantee a single external investigation/notification/payment.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
+- **[I13] [Fabric Anomaly Detector retirement](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/anomaly-detection)** — Official page fetched later this shift: new Anomaly Detector items blockedDecember1,2026; events stop afterJanuary1,2027. Eventhouse data/KQL functions are separate; no new retiring item recommended.; fetched and reviewed within the 2026-12-25/26 overnight research shift.
 
 > 保险调查应用架构参考；须由业务/数据/模型风险/身份负责人审核，保留人的最终决定，不作自动拒赔或付款。 AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

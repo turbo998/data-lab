@@ -14,14 +14,15 @@
     {"id":"I9","title":"Google Dataflow streaming pipelines","url":"https://cloud.google.com/dataflow/docs/concepts/streaming-pipelines","note":"Official page fetched: event windows/watermarks/triggers and late arrivals; technical watermark does not prove all insurance sources arrived."},
     {"id":"I10","title":"Dataflow exactly-once processing","url":"https://cloud.google.com/dataflow/docs/concepts/exactly-once","note":"Official page fetched: processing commitments, late-data completeness limits and external side effects not automatically exactly-once."},
     {"id":"I11","title":"AWS Managed Service for Apache Flink","url":"https://docs.aws.amazon.com/managed-flink/latest/java/what-is.html","note":"Official page fetched: managed streaming application infrastructure and supported APIs. Application/source/sink semantics and business authority remain separate."},
-    {"id":"I12","title":"Managed Flink fault tolerance","url":"https://docs.aws.amazon.com/managed-flink/latest/java/how-fault.html","note":"Official page fetched: checkpoints, enhanced/legacy snapshots and restore requirements. Checkpoint success does not guarantee a single external investigation/notification/payment."}
+    {"id":"I12","title":"Managed Flink fault tolerance","url":"https://docs.aws.amazon.com/managed-flink/latest/java/how-fault.html","note":"Official page fetched: checkpoints, enhanced/legacy snapshots and restore requirements. Checkpoint success does not guarantee a single external investigation/notification/payment."},
+    {"id":"I13","title":"Fabric Anomaly Detector retirement","url":"https://learn.microsoft.com/en-us/fabric/real-time-intelligence/anomaly-detection","note":"Official page fetched later this shift: new Anomaly Detector items blockedDecember1,2026; events stop afterJanuary1,2027. Eventhouse data/KQL functions are separate; no new retiring item recommended."}
   ],
   "zh":{
     "title":"保险理赔流式调查选型 FAQ：异常提示、调查证据和赔付决定必须分开",
     "disclaimer":"保险业务参考架构与合成运维预算；不使用真实客户数据、不训练欺诈模型、不评定个人风险或自动拒赔，不声称检测准确率。",
     "summary":[
       "**先交付可复核的调查线索，不自动拒赔**：流式异常、数据质量错误、业务违规和欺诈事实不同；案件证据、人工复核与权威赔付流程分别保存。",
-      "**Fabric主栈用Eventstreams/Eventhouse做调查数据面**：Activator用于明确事件/规则通知；Operations Agent用于周期性监控与解释，文档规则查询为每5分钟，不能当支付同步决策。[I1–I4]",
+      "**Fabric主栈用Eventstreams/Eventhouse做调查数据面**：Activator用于明确事件/规则通知；Operations Agent用于周期性监控与解释，文档规则查询为每5分钟，不能当支付同步决策；新方案不创建退役Anomaly Detector item。[I1–I4][I13]",
       "**已有Databricks工程/ML资产，用Lakeflow+独立特征/模型服务**：expectation的warn/drop/fail是数据质量处置，不是理赔欺诈标签；被drop的坏记录需保留可追踪隔离证据。[I5][I6]",
       "**Snowflake/Google/AWS按业务时效选择增量或流路径**：Streams/DT适合入仓调查；Dataflow/Flink适合事件状态处理，但watermark、checkpoint和exactly-once均不能替代案件完整或外部命令幂等。[I7–I12]",
       "**P95分层测，TCO含持续运行与调查人力**：事件到线索、线索到审阅、审阅到批准赔付是三个指标；不把某组件低延迟宣称总流程同样快。"
@@ -82,7 +83,7 @@
     "disclaimer":"Insurance reference architecture and synthetic support budgets. No real customer data, fraud training, individual risk decisions or automated claim denial; no detection-accuracy claims.",
     "summary":[
       "**Deliver reviewable leads, not automatic denials**: anomalies, quality defects, policy violations and proven fraud differ. Preserve case evidence, human review and authoritative claims workflows.",
-      "**For Fabric, use Eventstreams/Eventhouse as the investigation data plane**: Activator handles explicit event notifications; Operations Agent offers periodic monitoring/explanations with documented5-minute queries, not synchronous payment decisions. [I1–I4]",
+      "**For Fabric, use Eventstreams/Eventhouse as the investigation data plane**: Activator handles explicit notifications and Operations Agent uses documented5-minute monitoring, not synchronous payments. Do not create retiring Anomaly Detector items. [I1–I4][I13]",
       "**For existing Databricks ML assets, use Lakeflow with separate feature/model serving**: warn/drop/fail are quality actions, not fraud labels; retain traceable quarantine evidence. [I5][I6]",
       "**Select incremental or streaming paths for Snowflake/Google/AWS by business timing**: offsets, target lag, watermarks and checkpoints do not certify case completeness or external idempotency. [I7–I12]",
       "**Measure three latency layers and include ongoing operations**: event→lead, lead→review and approval→business receipt. A component's speed is not the full claim SLA."

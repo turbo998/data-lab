@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-maintenance-business-loop",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 3500,
+    "b_fixed": 13100,
+    "a_unit": 240,
+    "b_unit": 80,
+    "volumes": [
+      5,
+      60,
+      200
+    ]
+  },
+  "break_even": 60,
+  "costs": [
+    {
+      "volume": 5,
+      "a": 4700,
+      "b": 13500
+    },
+    {
+      "volume": 60,
+      "a": 17900,
+      "b": 17900
+    },
+    {
+      "volume": 200,
+      "a": 51500,
+      "b": 29100
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 60,
+      "a": 14300,
+      "b": 16700
+    },
+    {
+      "multiplier": 1,
+      "volume": 60,
+      "a": 17900,
+      "b": 17900
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 60,
+      "a": 21500,
+      "b": 19100
+    }
+  ],
+  "latency": [
+    {
+      "volume": 5,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 60,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ]
+}
