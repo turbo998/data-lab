@@ -24,6 +24,7 @@
 | [零售品牌/渠道协同选型 FAQ：共享数据、受控联合分析和自然语言问数是三种合同](../retail-partner-sharing-cleanrooms-selection-faq.md) | 原始读取、受控计算、结果披露和营销激活不同；provider/consumer权限、代码/agent版本、地域副本与结果生命周期分别验收。 |
 | [零售大促分析成本选型 FAQ：预算告警不是硬上限，降级分析不能停结账](../retail-peak-analytics-cost-controls-selection-faq.md) | 预算观察、请求阻断、账单结算和业务停机批准不同；身份/RLS、时效、warm/cold与恢复分别验收。 |
 | [零售实时推荐选型 FAQ：离线特征、在线lookup与交易资格是三个独立合同](../retail-recommendation-online-features-selection-faq.md) | 训练PIT、online latest/historicalexact、模型版本、SKU/库存/用途与订单授权独立；保留当前tenant/read范围。 |
+| [多租户SaaS问数选型 FAQ：当前数据权限、对话记忆、缓存与导出是不同隐私边界](../saas-agent-memory-cache-privacy-selection-faq.md) | 当前source、thread/nativeuser、appcache、logs/exports与retention/deletion独立；保留内容不从query权限自动认证。 |
 | [多租户SaaS灾备选型 FAQ：跨区数据副本不等于租户隔离、问数与应用恢复](../saas-cross-region-data-ai-recovery-selection-faq.md) | HA、备份、regionreplication与业务恢复不同；数据/metadata/identity/AI/routing/旧writer各有证据与当前权限。 |
 | [多租户SaaS Data+AI成本分摊 FAQ：资源用量、租户归属和客户账单是三种记录](../saas-data-ai-cost-attribution-selection-faq.md) | 计量单位、价格/netinvoice、可信tenant归属、共享policy与客户收费不同；unknown/negative/residual明确保留。 |
 | [SaaS 多租户嵌入式分析选型 FAQ：租户路由、数据身份和容量隔离是三件不同的事](../saas-embedded-tenant-analytics-selection-faq.md) | 认证成功、token生成、报表显示和容量有余量都不证明数据授权/租户范围/导出与缓存隔离；必须按当前客户有效身份验收。 |
