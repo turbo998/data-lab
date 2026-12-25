@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [金融投研混合 RAG 选型 FAQ：财报指标用 SQL，管理层解释用检索，两个分支必须对齐披露版本](../financial-earnings-mixed-rag-selection-faq.md) | 公司、期间、指标定义、币种/单位、披露版本与有效权限缺一不可；RAG引用、SQL成功和thread连续不自动证明答案一致或金融正确。 |
+| [保险理赔流式调查选型 FAQ：异常提示、调查证据和赔付决定必须分开](../insurance-streaming-investigation-selection-faq.md) | 事件到线索、线索到审阅、批准到业务回执是不同SLA；exactly-once、checkpoint、Agent ID与人的批准不自动完成端到端授权和幂等。 |
 | [制造库存协同 CDC 选型 FAQ：镜像更新不是可承诺库存，先核源类型、权限和双水位](../manufacturing-inventory-cdc-medallion-selection-faq.md) | 复制新鲜度、来源完整性、跨表一致版本、目标权限与业务命令权是五个独立门禁；分析副本不是权威库存事务。 |
 | [零售会员分析与问数选型 FAQ：先统一净销售额和门店权限，再选 Fabric、Genie 或 Cortex](../retail-member-analytics-governed-questions-selection-faq.md) | 身份与业务用途、指标粒度与版本、数据新鲜度、问数语言和在线服务SLA必须分别验收；语义、权限与写回权不是同一件事。 |
 | [SaaS 多租户嵌入式分析选型 FAQ：租户路由、数据身份和容量隔离是三件不同的事](../saas-embedded-tenant-analytics-selection-faq.md) | 认证成功、token生成、报表显示和容量有余量都不证明数据授权/租户范围/导出与缓存隔离；必须按当前客户有效身份验收。 |

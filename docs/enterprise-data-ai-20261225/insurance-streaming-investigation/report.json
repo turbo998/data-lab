@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "insurance-streaming-investigation",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 4800,
+    "b_fixed": 12000,
+    "a_unit": 900,
+    "b_unit": 300,
+    "volumes": [
+      2,
+      12,
+      40
+    ]
+  },
+  "break_even": 12,
+  "costs": [
+    {
+      "volume": 2,
+      "a": 6600,
+      "b": 12600
+    },
+    {
+      "volume": 12,
+      "a": 15600,
+      "b": 15600
+    },
+    {
+      "volume": 40,
+      "a": 40800,
+      "b": 24000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 12,
+      "a": 12900,
+      "b": 14700
+    },
+    {
+      "multiplier": 1,
+      "volume": 12,
+      "a": 15600,
+      "b": 15600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 12,
+      "a": 18300,
+      "b": 16500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 2,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 12,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12"
+  ]
+}

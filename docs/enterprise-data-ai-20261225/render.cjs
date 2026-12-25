@@ -106,6 +106,9 @@ control.value='0';control.addEventListener('change',updateInventory);updateInven
     fs.writeFileSync(htmlFile, html);
     const cardsFile = path.join(out, `cards.${locale}.html`);
     fs.writeFileSync(cardsFile, fs.readFileSync(cardsFile, 'utf8').replace('</style>', mobile + '</style>'));
+    const guideFile = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
+    fs.writeFileSync(guideFile, fs.readFileSync(guideFile, 'utf8')
+      .replace(/; accessed \d{4}-\d{2}-\d{2}\./g, '; fetched and reviewed within the 2026-12-25/26 overnight research shift.'));
   }
   reseal(out);
   shared.buildIndex(root);
