@@ -18,6 +18,7 @@
 | [零售会员分析与问数选型 FAQ：先统一净销售额和门店权限，再选 Fabric、Genie 或 Cortex](../retail-member-analytics-governed-questions-selection-faq.md) | 身份与业务用途、指标粒度与版本、数据新鲜度、问数语言和在线服务SLA必须分别验收；语义、权限与写回权不是同一件事。 |
 | [零售品牌/渠道协同选型 FAQ：共享数据、受控联合分析和自然语言问数是三种合同](../retail-partner-sharing-cleanrooms-selection-faq.md) | 原始读取、受控计算、结果披露和营销激活不同；provider/consumer权限、代码/agent版本、地域副本与结果生命周期分别验收。 |
 | [零售大促分析成本选型 FAQ：预算告警不是硬上限，降级分析不能停结账](../retail-peak-analytics-cost-controls-selection-faq.md) | 预算观察、请求阻断、账单结算和业务停机批准不同；身份/RLS、时效、warm/cold与恢复分别验收。 |
+| [零售实时推荐选型 FAQ：离线特征、在线lookup与交易资格是三个独立合同](../retail-recommendation-online-features-selection-faq.md) | 训练PIT、online latest/historicalexact、模型版本、SKU/库存/用途与订单授权独立；保留当前tenant/read范围。 |
 | [SaaS 多租户嵌入式分析选型 FAQ：租户路由、数据身份和容量隔离是三件不同的事](../saas-embedded-tenant-analytics-selection-faq.md) | 认证成功、token生成、报表显示和容量有余量都不证明数据授权/租户范围/导出与缓存隔离；必须按当前客户有效身份验收。 |
 
 ## Reproduce / 本地复现

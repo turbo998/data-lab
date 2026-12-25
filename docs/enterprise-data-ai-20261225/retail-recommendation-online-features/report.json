@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-recommendation-online-features",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 4200,
+    "b_fixed": 16200,
+    "a_unit": 120,
+    "b_unit": 40,
+    "volumes": [
+      10,
+      150,
+      500
+    ]
+  },
+  "break_even": 150,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 5400,
+      "b": 16600
+    },
+    {
+      "volume": 150,
+      "a": 22200,
+      "b": 22200
+    },
+    {
+      "volume": 500,
+      "a": 64200,
+      "b": 36200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 150,
+      "a": 17700,
+      "b": 20700
+    },
+    {
+      "multiplier": 1,
+      "volume": 150,
+      "a": 22200,
+      "b": 22200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 150,
+      "a": 26700,
+      "b": 23700
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 150,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+  ]
+}
