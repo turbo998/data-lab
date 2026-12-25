@@ -76,7 +76,7 @@
     "bad":["Productheadline代付款SLA","Checkpoint认证全部外部一次","LLM概率/自动拒付或封号"]
   },
   "en":{
-    "title":"Financial stream review FAQ: candidates, state recovery andpayment authority differ",
+    "title":"Financial stream review FAQ: candidates, state recovery and payment authority differ",
     "disclaimer":"Public financial-eventreview design/synthetic maintenance.No realpayments/PII/models/accuracy/cloud P95, no freezes, declines, accountactions orlegaljudgments.",
     "summary":[
       "**Separate before-payment decisions andpost-event review**: qualifiedoperational authority/fullSLA, not dashboard/Agent declines.",
@@ -130,7 +130,7 @@
     "rules":["Qualifiedauthority/full PoC, notnativeheadline/AgentSLA.","Qualify native/state/currentpolicy, candidatesreviewed.","Fix gold/labels/metrics/purpose, no untestedfraudprobabilities.","IDs/version/receipts/restore, stateonce isn'tallbusinessonce."],
     "rule_note":"Offline, no payments/declines/freezes/accountactions.","invalid":"Inputblocked:finite nonnegativevalues required;blankisn't zero.","no_crossover":"No nonnegative crossover",
     "matrix_title":"Nativepaths aren'tpaymentSLA/caseauthority","acceptance_title":"No untestedP95/fraudprobabilities/lossbenefits","radar_title":"CurrentRT/DT/CQ/checkpointscope",
-    "card_titles":["Reviewcandidates, state recovery andpaymentauthority differ","DT60 seconds isbest-effortstaleness, notminuteclock","Selectnativeinputs/state/output, notheadlines","Events → state → reviewcase → authorityreceipts","210thousandmaintenanceunits issynthetic","Noend-to-endtests meansnopaymentP95","Freeze authority/freshness beforestreams/AI"],
+    "card_titles":["Review candidates, state recovery and payment authority differ","DT's 60 seconds is a best-effort staleness target, not a timer","Select native inputs, state and outputs, not speed headlines","Events → state → reviewed cases → authority receipts","210 thousand maintenance units is synthetic arithmetic","No end-to-end tests means no measured payment P95","Define authority and freshness before choosing streams and AI"],
     "card_headers":["SCENARIO","QUESTION/TASK","DESIGN ANSWER","ACTION"],
     "card_cases":[["Authority","Agent approvespayments?","✕ Readonlydiffers","Review"],["RT","Delta justusesRT?","✕ Directmatrix","Qualify"],["DT","Targetlag isclock?","✕ Stalenesstarget","Measure"],["CQ","No statefulstill?","✕ Some current","QualifySQL"],["Recovery","Checkpoints meanpayonce?","✕ Externalreceipts","Negative tests"]],
     "card_failure":"✕ meansmisconceptions, notmodel falsepositives/fraudcustomers/actual losses.",

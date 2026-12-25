@@ -1,4 +1,4 @@
-# Financial stream review FAQ: candidates, state recovery andpayment authority differ
+# Financial stream review FAQ: candidates, state recovery and payment authority differ
 
 > [中文](financial-stream-fraud-review-selection-faq.md) · [H5](enterprise-data-ai-20261225/financial-stream-fraud-review/workbench.en.html) · [7-Card](enterprise-data-ai-20261225/financial-stream-fraud-review/cards.en.html)
 > Public financial-eventreview design/synthetic maintenance.No realpayments/PII/models/accuracy/cloud P95, no freezes, declines, accountactions orlegaljudgments. Verified: 2026-12-26. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
