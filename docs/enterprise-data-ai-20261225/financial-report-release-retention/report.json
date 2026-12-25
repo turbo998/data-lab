@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-report-release-retention",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 15000,
+    "a_unit": 100,
+    "b_unit": 40,
+    "volumes": [
+      40,
+      200,
+      400
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 40,
+      "a": 7000,
+      "b": 16600
+    },
+    {
+      "volume": 200,
+      "a": 23000,
+      "b": 23000
+    },
+    {
+      "volume": 400,
+      "a": 43000,
+      "b": 31000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 18000,
+      "b": 21000
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 23000,
+      "b": 23000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 28000,
+      "b": 25000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+  ]
+}
