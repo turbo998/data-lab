@@ -83,6 +83,15 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       assert.equal(summary.cases[0].result.otif_rate, 0.6);
       assert.ok(summary.cases.slice(1).every(item => item.result.state === 'hold' && item.result.otif_rate === null));
     }
+    if (topic.chargeback) {
+      assert.equal(report.chargeback.invoice_usd, 100);
+      assert.equal(report.chargeback.assigned_usd, 45);
+      assert.equal(report.chargeback.residual_usd, 55);
+      assert.equal(report.chargeback.known_unmapped_usd, 15);
+      assert.equal(report.chargeback.unpriced_rows, 1);
+      assert.equal(report.chargeback.tenants['tenant-a'], 25);
+      assert.equal(report.chargeback.status, 'review');
+    }
     for (const locale of ['zh-CN', 'en']) {
       const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
       assert.equal((guide.match(/^## /gm) || []).length, 6);
