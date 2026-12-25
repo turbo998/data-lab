@@ -57,7 +57,7 @@ function updateQuotes(){
   const input={horizon:document.getElementById('quote-horizon').value,overlap:document.getElementById('quote-overlap').value};
   for(const field of [...fields,'migration','old_monthly'])input[field]=document.getElementById('quote-'+i+'-'+field).value;
   const output=document.getElementById('quote-'+i+'-result');
-  try{const result=quoteTco(input);output.dataset.state='calculated';output.textContent=${JSON.stringify(zh ? '周期成本：' : 'Horizon cost: ')}+new Intl.NumberFormat('${zh ? 'zh-CN' : 'en-US'}',{style:'currency',currency:'USD'}).format(result.total_cents/100);}
+  try{const result=quoteTco(input);output.dataset.state='calculated';output.textContent=${JSON.stringify(zh ? '周期成本：' : 'Horizon cost: ')}+formatUsdCents(result.total_cents,'${zh ? 'zh-CN' : 'en-US'}');}
   catch(error){output.dataset.state='unknown';output.textContent=${JSON.stringify(zh ? '输入未通过：' : 'Input blocked: ')}+error.message;}
  }
 }

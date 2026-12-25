@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
-const {quoteTco, fields} = require('./cost-model.cjs');
+const {quoteTco, fields, formatUsdCents} = require('./cost-model.cjs');
 
 const complete = () => Object.fromEntries([
   ...fields.map(field => [field, '0.01']),
@@ -23,6 +23,16 @@ test('unknown, negative, fractional-month and unsafe quotes cannot become zero o
   for (const horizon of ['0', '1.5', '121', '']) assert.throws(() => quoteTco({...complete(), horizon}));
   assert.throws(() => quoteTco({...complete(), overlap: '13'}), /exceed/);
   assert.throws(() => quoteTco({...complete(), compute: '90071992547409.91'}), /range/);
+});
+
+test('accepted large quotation totals retain their final cent in the displayed amount', () => {
+  const input = {...complete(), horizon: '1', overlap: '0', migration: '0', old_monthly: '0'};
+  for (const field of fields) input[field] = '0';
+  input.compute = '90071992547409.91';
+  const result = quoteTco(input);
+  assert.equal(formatUsdCents(result.total_cents, 'en-US'), 'USD 90,071,992,547,409.91');
+  assert.equal(formatUsdCents(result.total_cents, 'zh-CN'), 'USD 90,071,992,547,409.91');
+  assert.equal(formatUsdCents(1, 'en-US'), 'USD 0.01');
 });
 
 test('current-shift assets preserve six-section bilingual guides, script hashes, sealed evidence and actual quote behavior', () => {

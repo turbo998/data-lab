@@ -36,4 +36,11 @@ function quoteTco(input) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = {cents, months, fields, quoteTco};
+function formatUsdCents(value, locale) {
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error('Currency display requires exact nonnegative integer cents');
+  const amount = BigInt(value);
+  const whole = new Intl.NumberFormat(locale, {maximumFractionDigits: 0}).format(amount / 100n);
+  return `USD ${whole}.${(amount % 100n).toString().padStart(2, '0')}`;
+}
+
+if (typeof module !== 'undefined') module.exports = {cents, months, fields, quoteTco, formatUsdCents};
