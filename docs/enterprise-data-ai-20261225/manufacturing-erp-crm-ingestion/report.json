@@ -1,0 +1,93 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-erp-crm-ingestion",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 3600,
+    "b_fixed": 12600,
+    "a_unit": 90,
+    "b_unit": 30,
+    "volumes": [
+      20,
+      150,
+      400
+    ]
+  },
+  "break_even": 150,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 5400,
+      "b": 13200
+    },
+    {
+      "volume": 150,
+      "a": 17100,
+      "b": 17100
+    },
+    {
+      "volume": 400,
+      "a": 39600,
+      "b": 24600
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 150,
+      "a": 13725,
+      "b": 15975
+    },
+    {
+      "multiplier": 1,
+      "volume": 150,
+      "a": 17100,
+      "b": 17100
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 150,
+      "a": 20475,
+      "b": 18225
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 150,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14"
+  ]
+}
