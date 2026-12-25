@@ -7,6 +7,7 @@ const {fields} = require('./cost-model.cjs');
 const {reviewInventory} = require('./inventory-review.cjs');
 const {cohortRetention} = require('./cohort-retention.cjs');
 const {resumeBilling} = require('./resume-billing.cjs');
+const {recoveryReview} = require('./recovery-review.cjs');
 const root = __dirname;
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -102,6 +103,13 @@ function render(file) {
       cases: topic.resume_cases.map(item => ({label: item.label, input: item.input, result: resumeBilling(item.input)}))
     }, null, 2) + '\n');
   }
+  if (topic.recovery_cases) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Declared lag, target, scope and policy readiness only; no cloud telemetry, failover, measured RTO or authority.',
+      cases: topic.recovery_cases.map(item => ({label: item.label, input: item.input, result: recoveryReview(item.input)}))
+    }, null, 2) + '\n');
+  }
   for (const lang of ['zh', 'en']) {
     const locale = lang === 'zh' ? 'zh-CN' : 'en';
     const svgFile = path.join(out, `architecture.${locale}.svg`);
@@ -147,6 +155,17 @@ function updateResume(){const index=Number(control.value);if(control.value===''|
 const result=resumeBilling(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
 control.value='0';control.addEventListener('change',updateResume);updateResume();})();`;
     }
+    if (topic.recovery_cases) {
+      const heading = lang === 'zh' ? '合成灾备声明：lag达标不代表应用恢复' : 'Synthetic recovery declarations: fitting lag does not restore an application';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${lang === 'zh' ? '15分钟是教学目标，非平台承诺。这里只比较输入声明；缺metadata/tenant policy/routing/fencing仍HOLD，RTO保持null，所有情形均不授权failover。' : 'Fifteen minutes is a teaching target,not a vendor promise. Only declarations are compared. Missing metadata/policy/routing/fencing HOLDs;RTO stays null and no case authorizes failover.'}</p><label>${lang === 'zh' ? '声明情形' : 'Declared case'}<select id="recovery-case">${topic.recovery_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="recovery-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      const cases = JSON.stringify(topic.recovery_cases).replace(/</g, '\\u003c');
+      extra += `\n(() => {${recoveryReview.toString()}
+const cases=${cases},control=document.getElementById('recovery-case'),output=document.getElementById('recovery-result');
+function updateRecovery(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic recovery case');
+const result=recoveryReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
+control.value='0';control.addEventListener('change',updateRecovery);updateRecovery();})();`;
+    }
     const script = (scriptMatch[1] + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
       .replace(scriptMatch[0], () => `<script>${script}</script>`)
@@ -156,6 +175,9 @@ control.value='0';control.addEventListener('change',updateResume);updateResume()
     let cards = fs.readFileSync(cardsFile, 'utf8').replace('</style>', mobile + '</style>');
     if (topic.resume_cases) {
       cards = cards.replace('<div class="evidence">', '<div class="evidence"><p class="note">Synthetic independent-resume arithmetic: 0.5 versus 18 Platform credits; unknown scope stays null. Not equivalent performance or a USD invoice. <a href="summary.json">Sealed input/result evidence</a>.</p>');
+    }
+    if (topic.recovery_cases) {
+      cards = cards.replace('<div class="evidence">', '<div class="evidence"><p class="note">Synthetic declared 15-minute target: lag alone cannot replace scope/policy/routing/fencing. No cloud recovery verified; RTO is null. <a href="summary.json">Sealed declarations/results</a>.</p>');
     }
     fs.writeFileSync(cardsFile, cards);
     const guideFile = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
@@ -172,6 +194,15 @@ control.value='0';control.addEventListener('change',updateResume);updateResume()
       }).join('\n');
       const exercise = `\n### Independent-resume exercise / 独立唤醒练习\n\n${lang === 'zh' ? '每次独立start/resume假设20秒并触发所给最低计费；不是查询次数、等价性能或客户账单。美元保持null，未知/不完整不能补零。' : 'Each independent start/resume assumes twenty seconds and the supplied minimum. Not query counts,equivalent performance or customer invoices. USD stays null;unknown/incomplete cannot become zero.'}\n\n| Declared case / 声明情形 | State / 状态 | Billable seconds / 计费秒 | Platform credits |\n| --- | --- | --- | --- |\n${rows}\n\n[Sealed input/results / 已封存声明与结果](enterprise-data-ai-20261225/${topic.slug}/summary.json)\n`;
       guide = guide.replace('\n### Public rate observations / 公开计费基线', exercise + '\n### Public rate observations / 公开计费基线');
+    }
+    if (topic.recovery_cases) {
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      const rows = topic.recovery_cases.map(item => {
+        const result = recoveryReview(item.input);
+        return `| ${item.label} | ${result.state} | ${result.declared_lag_within_target ?? 'unknown'} | false | null |`;
+      }).join('\n');
+      const exercise = `\n### Synthetic recovery declarations / 合成灾备声明\n\n${lang === 'zh' ? '15分钟仅教学目标；输入声明不验证telemetry、native一致性或实际恢复。RTO不补零，所有情形不授权failover。' : 'Fifteen minutes is a teaching target;declarations do not validate telemetry,native consistency or recovery. RTO is not zero-filled and no case authorizes failover.'}\n\n| Declared case | State | Declared lag within target | Failover authorized | Measured RTO |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261225/${topic.slug}/summary.json)\n`;
+      guide = guide.replace(anchor, exercise + anchor);
     }
     fs.writeFileSync(guideFile, guide);
   }

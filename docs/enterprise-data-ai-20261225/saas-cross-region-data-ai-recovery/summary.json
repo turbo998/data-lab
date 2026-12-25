@@ -1,0 +1,113 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared lag, target, scope and policy readiness only; no cloud telemetry, failover, measured RTO or authority.",
+  "cases": [
+    {
+      "label": "Synthetic target15/lag15; all required declarations true",
+      "input": {
+        "rpo_target_minutes": 15,
+        "replica_lag_minutes": 15,
+        "checks": {
+          "data_scope_complete": true,
+          "point_in_time_consistent": true,
+          "metadata_ready": true,
+          "tenant_policies_tested": true,
+          "bi_agent_routing_tested": true,
+          "primary_writer_fenced": true
+        }
+      },
+      "result": {
+        "state": "review-ready",
+        "reasons": [],
+        "declared_lag_within_target": true,
+        "measured_rto_minutes": null,
+        "cloud_recovery_verified": false,
+        "failover_authorized": false,
+        "scope": "Supplied declarations only; not telemetry verification, native replication guarantees, recovery testing or approval"
+      }
+    },
+    {
+      "label": "Synthetic lag16 exceeds target15",
+      "input": {
+        "rpo_target_minutes": 15,
+        "replica_lag_minutes": 16,
+        "checks": {
+          "data_scope_complete": true,
+          "point_in_time_consistent": true,
+          "metadata_ready": true,
+          "tenant_policies_tested": true,
+          "bi_agent_routing_tested": true,
+          "primary_writer_fenced": true
+        }
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Declared lag exceeds declared target"
+        ],
+        "declared_lag_within_target": false,
+        "measured_rto_minutes": null,
+        "cloud_recovery_verified": false,
+        "failover_authorized": false,
+        "scope": "Supplied declarations only; not telemetry verification, native replication guarantees, recovery testing or approval"
+      }
+    },
+    {
+      "label": "Lag3 but missing consistency/metadata/policy/routing/fencing",
+      "input": {
+        "rpo_target_minutes": 15,
+        "replica_lag_minutes": 3,
+        "checks": {
+          "data_scope_complete": true,
+          "point_in_time_consistent": false,
+          "metadata_ready": false,
+          "tenant_policies_tested": null,
+          "bi_agent_routing_tested": false,
+          "primary_writer_fenced": false
+        }
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "point_in_time_consistent: not satisfied",
+          "metadata_ready: not satisfied",
+          "tenant_policies_tested: unknown",
+          "bi_agent_routing_tested: not satisfied",
+          "primary_writer_fenced: not satisfied"
+        ],
+        "declared_lag_within_target": true,
+        "measured_rto_minutes": null,
+        "cloud_recovery_verified": false,
+        "failover_authorized": false,
+        "scope": "Supplied declarations only; not telemetry verification, native replication guarantees, recovery testing or approval"
+      }
+    },
+    {
+      "label": "Unknown replica lag remains HOLD",
+      "input": {
+        "rpo_target_minutes": 15,
+        "replica_lag_minutes": null,
+        "checks": {
+          "data_scope_complete": true,
+          "point_in_time_consistent": true,
+          "metadata_ready": true,
+          "tenant_policies_tested": true,
+          "bi_agent_routing_tested": true,
+          "primary_writer_fenced": true
+        }
+      },
+      "result": {
+        "state": "hold",
+        "reasons": [
+          "Unknown RPO target or replica lag"
+        ],
+        "declared_lag_within_target": null,
+        "measured_rto_minutes": null,
+        "cloud_recovery_verified": false,
+        "failover_authorized": false,
+        "scope": "Supplied declarations only; not telemetry verification, native replication guarantees, recovery testing or approval"
+      }
+    }
+  ]
+}

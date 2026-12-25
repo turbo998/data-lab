@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-cross-region-data-ai-recovery",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 5000,
+    "b_fixed": 23000,
+    "a_unit": 150,
+    "b_unit": 60,
+    "volumes": [
+      40,
+      200,
+      400
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 40,
+      "a": 11000,
+      "b": 25400
+    },
+    {
+      "volume": 200,
+      "a": 35000,
+      "b": 35000
+    },
+    {
+      "volume": 400,
+      "a": 65000,
+      "b": 47000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 27500,
+      "b": 32000
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 35000,
+      "b": 35000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 42500,
+      "b": 38000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9"
+  ]
+}

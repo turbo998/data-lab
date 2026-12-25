@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const {quoteTco, fields, formatUsdCents} = require('./cost-model.cjs');
 const {cohortRetention} = require('./cohort-retention.cjs');
 const {resumeBilling} = require('./resume-billing.cjs');
+const {recoveryReview} = require('./recovery-review.cjs');
 
 const complete = () => Object.fromEntries([
   ...fields.map(field => [field, '0.01']),
@@ -66,6 +67,13 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       assert.equal(summary.cases[0].result.platform_credits, 0.5);
       assert.equal(summary.cases[1].result.platform_credits, 18);
       assert.equal(summary.cases[2].result.platform_credits, null);
+    }
+    if (topic.recovery_cases) {
+      const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json'), 'utf8'));
+      assert.deepEqual(summary.cases.map(item => item.result), topic.recovery_cases.map(item => recoveryReview(item.input)));
+      assert.equal(summary.cases[0].result.state, 'review-ready');
+      assert.ok(summary.cases.slice(1).every(item => item.result.state === 'hold'));
+      assert.ok(summary.cases.every(item => item.result.failover_authorized === false && item.result.measured_rto_minutes === null));
     }
     for (const locale of ['zh-CN', 'en']) {
       const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
@@ -142,6 +150,16 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
         elements['resume-case'].change();
         assert.equal(elements['resume-result'].dataset.state, 'hold');
         assert.ok(elements['resume-result'].textContent.includes('"platform_credits":null'));
+      }
+      if (topic.recovery_cases) {
+        assert.equal(elements['recovery-result'].dataset.state, 'review-ready');
+        elements['recovery-case'].value = '2';
+        elements['recovery-case'].change();
+        assert.equal(elements['recovery-result'].dataset.state, 'hold');
+        assert.ok(elements['recovery-result'].textContent.includes('"failover_authorized":false'));
+        elements['recovery-case'].value = '3';
+        elements['recovery-case'].change();
+        assert.ok(elements['recovery-result'].textContent.includes('"declared_lag_within_target":null'));
       }
     }
     const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json'), 'utf8'));
