@@ -1,0 +1,170 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "five-platform-tco-migration",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 9600,
+    "b_fixed": 2400,
+    "a_unit": 0.2,
+    "b_unit": 0.8,
+    "volumes": [
+      1000,
+      12000,
+      50000
+    ]
+  },
+  "break_even": 11999.999999999998,
+  "costs": [
+    {
+      "volume": 1000,
+      "a": 9800,
+      "b": 3200
+    },
+    {
+      "volume": 12000,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "volume": 50000,
+      "a": 19600,
+      "b": 42400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 12000,
+      "a": 11400,
+      "b": 9600
+    },
+    {
+      "multiplier": 1,
+      "volume": 12000,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 12000,
+      "a": 12600,
+      "b": 14400
+    }
+  ],
+  "latency": [
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 12000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 50000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10"
+  ],
+  "pricing_facts": [
+    {
+      "platform": "Google BigQuery",
+      "meter": "On-demand query bytes",
+      "price": 6.25,
+      "unit": "USD/TiB",
+      "region": "Iowa us-central1",
+      "conditions": "Observed public rate; first1TiB/month/account free; storage/BI/AI/streaming and other meters excluded",
+      "source_id": "T5"
+    },
+    {
+      "platform": "Microsoft Fabric",
+      "meter": "Capacity/on-demand CU-hour",
+      "price": null,
+      "unit": "USD/CU-hour",
+      "region": "Customer-selected region",
+      "conditions": "Dynamic dollar fields not returned; quote must be supplied; preview on-demand/meter multipliers separate",
+      "source_id": "T1"
+    },
+    {
+      "platform": "Databricks",
+      "meter": "SKU-specific DBU and add-ons",
+      "price": null,
+      "unit": "USD/DBU",
+      "region": "Customer-selected cloud/region",
+      "conditions": "No account-specific rate queried; list/effective prices and correction rows differ",
+      "source_id": "T3"
+    },
+    {
+      "platform": "Snowflake",
+      "meter": "Credits/storage/transfer/features",
+      "price": null,
+      "unit": "USD/credit",
+      "region": "Customer-selected cloud/region",
+      "conditions": "No contract rate; documentation example is not a quote; feature costs separate",
+      "source_id": "T4"
+    },
+    {
+      "platform": "AWS Redshift",
+      "meter": "Provisioned/serverless/storage",
+      "price": null,
+      "unit": "USD/RPU-hour",
+      "region": "Customer-selected region",
+      "conditions": "No selected regional RPU/SKU quote; starting-price headline not a complete bill",
+      "source_id": "T7"
+    }
+  ],
+  "priced_examples": [
+    {
+      "name": "Synthetic Iowa query usage below the observed free tier",
+      "usage": 0.5,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB/month",
+      "source_id": "T5",
+      "billed_units": 0,
+      "total_usd": 0
+    },
+    {
+      "name": "Synthetic Iowa query usage500TiB",
+      "usage": 500,
+      "free_units": 1,
+      "rate": 6.25,
+      "unit": "TiB/month",
+      "source_id": "T5",
+      "billed_units": 499,
+      "total_usd": 3118.75
+    }
+  ],
+  "migration": {
+    "one_time": 42000,
+    "old_monthly": 20000,
+    "new_monthly": 16000,
+    "overlap_months": 3,
+    "horizon_months": 18,
+    "transition": 102000,
+    "saving": 4000,
+    "payback_months": 25.5,
+    "old_horizon": 360000,
+    "new_horizon": 390000
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "slug":"five-platform-tco-migration",
+  "verified_on":"2026-12-26",
+  "cost":{"a_fixed":9600,"b_fixed":2400,"a_unit":0.2,"b_unit":0.8,"volumes":[1000,12000,50000]},
+  "migration":{"one_time":42000,"old_monthly":20000,"new_monthly":16000,"overlap_months":3,"horizon_months":18},
+  "pricing_facts":[
+    {"platform":"Google BigQuery","meter":"On-demand query bytes","price":6.25,"unit":"USD/TiB","region":"Iowa us-central1","conditions":"Observed public rate; first1TiB/month/account free; storage/BI/AI/streaming and other meters excluded","source_id":"T5"},
+    {"platform":"Microsoft Fabric","meter":"Capacity/on-demand CU-hour","price":null,"unit":"USD/CU-hour","region":"Customer-selected region","conditions":"Dynamic dollar fields not returned; quote must be supplied; preview on-demand/meter multipliers separate","source_id":"T1"},
+    {"platform":"Databricks","meter":"SKU-specific DBU and add-ons","price":null,"unit":"USD/DBU","region":"Customer-selected cloud/region","conditions":"No account-specific rate queried; list/effective prices and correction rows differ","source_id":"T3"},
+    {"platform":"Snowflake","meter":"Credits/storage/transfer/features","price":null,"unit":"USD/credit","region":"Customer-selected cloud/region","conditions":"No contract rate; documentation example is not a quote; feature costs separate","source_id":"T4"},
+    {"platform":"AWS Redshift","meter":"Provisioned/serverless/storage","price":null,"unit":"USD/RPU-hour","region":"Customer-selected region","conditions":"No selected regional RPU/SKU quote; starting-price headline not a complete bill","source_id":"T7"}
+  ],
+  "priced_examples":[
+    {"name":"Synthetic Iowa query usage below the observed free tier","usage":0.5,"free_units":1,"rate":6.25,"unit":"TiB/month","source_id":"T5"},
+    {"name":"Synthetic Iowa query usage500TiB","usage":500,"free_units":1,"rate":6.25,"unit":"TiB/month","source_id":"T5"}
+  ],
+  "sources":[
+    {"id":"T1","title":"Microsoft Fabric pricing","url":"https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/","note":"Official page fetched: provisioned/on-demand, OneLake/mirroring/BI categories and pause/storage behavior. Regional dollar fields were not returned; no fabricated rate."},
+    {"id":"T2","title":"Fabric on-demand billing","url":"https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing","note":"Official page fetched: preview category/F0/hybrid billing; separately billed categories; rolling spend checks and in-flight charges mean limits are not hard invoice caps."},
+    {"id":"T3","title":"Databricks cost system table","url":"https://docs.databricks.com/aws/en/admin/system-tables/cost","note":"Official page fetched: Beta cost rows, usage/add-ons/corrections and list/effective prices; effective cost can be null for Azure/reseller cases."},
+    {"id":"T4","title":"Snowflake overall cost","url":"https://docs.snowflake.com/en/user-guide/cost-understanding-overall","note":"Official page fetched: warehouse/serverless/cloud services, storage and transfer; feature-specific costs excluded from that overview. Historical example is not today's contract quote."},
+    {"id":"T5","title":"BigQuery pricing","url":"https://cloud.google.com/bigquery/pricing","note":"Official page fetched: Iowa on-demand USD6.25/TiB after first1TiB/month/account, scan and slot paths, other meters and per-query minima. Synthetic usage examples here are not cloud runs."},
+    {"id":"T6","title":"BigQuery reservations","url":"https://cloud.google.com/bigquery/docs/reservations-workload-management","note":"Official page fetched: baseline/autoscaling/idle sharing, job-type and hierarchy assignments; reserved slots are compute pools, not data-access grants."},
+    {"id":"T7","title":"Amazon Redshift pricing","url":"https://aws.amazon.com/redshift/pricing/","note":"Official page fetched: provisioned/serverless RPU-hours, managed storage and reservations; no regional SKU selected or quoted here."},
+    {"id":"T8","title":"Fabric throttling and smoothing","url":"https://learn.microsoft.com/en-us/fabric/enterprise/throttling","note":"Official page fetched: provisioned smoothing/carryforward/pause billing; on-demand categories run/bill separately. Smoothing does not mean consumed compute is free."},
+    {"id":"T9","title":"Fabric meter/multiplier mappings","url":"https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing-meters-multipliers","note":"Official page fetched: operation/category/meter mappings; retail meter rate already includes multiplier; F0 mirroring differs from provisioned-capacity allowances."},
+    {"id":"T10","title":"Databricks billable usage","url":"https://docs.databricks.com/aws/en/admin/system-tables/billing","note":"Official page fetched: ORIGINAL/RETRACTION/RESTATEMENT, usage metadata and typically12-hour original-record availability; usage table is not complete immediate net invoice."}
+  ],
+  "zh":{
+    "title":"五平台 TCO 与迁移选型 FAQ：月费省4000，18个月仍可能多花30000",
+    "disclaimer":"企业Data+AI成本参考设计；一个已核公开查询单价与合成用量/迁移预算分开，非客户报价、厂商性能排名或节省承诺。",
+    "summary":[
+      "**按同一业务服务合同报价，不按CU/DBU/credit/slot/RPU直接比**：统一数据、质量、新鲜度、身份、并发与可恢复性；计费单位不是等价算力。[T1–T7]",
+      "**先用客户现有资产判断迁移收益**：平台整合可减少工程责任，但新平台便宜不自动抵消重建语义、权限、应用和双跑验证。",
+      "**合成迁移例：旧月费20000、新16000，迁移42000、旧平台重叠3个月**：迁移+双跑102000，月差4000，简单回本25.5个月；18个月旧360000、新390000，多30000。不是厂商节省。",
+      "**Fabric F0/on-demand preview不等于免费**：category独立计费、storage另算、滚动spend limit非硬账单cap；F0 mirroring无provisioned存储allowance。[T2][T9]",
+      "**未知报价保持null，不用文档例价填齐五平台榜**：本轮只核BigQuery Iowa查询bytes单价；Databricks有效cost缺失、Snowflake示例和Redshiftstarting headline都不能冒充合同。[T3–T7]"
+    ],
+    "qa":[
+      ["客户要“最低TCO的数据平台”，先冻结什么比较条件？","冻结业务问题/指标、数据源与保留、每天/峰值查询、扫描/缓存、批/流更新时间、有效用户/行列权限、AI文档/问数范围、恢复与运维责任。然后分别找符合条件的原生架构，不强行让五家买同一个“算力数字”。同一业务结果与服务等级下比较完整周期报价，性能或治理不达标的方案不参与最低成本选择。"],
+      ["五平台常漏掉哪类费用，原生整合能算零工程吗？","Fabric要区分provisioned容量、on-demand类别、storage、BI和AI；Databricks除DBU还要底层/cloud或serverless/AI/add-ons等具体合同；Snowflakewarehouse/serverless/cloud services/storage/transfer与Cortex等feature费用分开；BigQueryscan或slots之外有storage/streaming/BI Engine/AI；AWSlakehouse还需采集/目录/Redshift/BI/AI等组件。[T1–T7] 原生整合减少适配，但数据质量、身份、词汇、评测、审计和支持仍要预算，不默认0。"],
+      ["Fabric的smoothing、F0和spend limit是不是成本硬保险？","Smoothing将provisioned consumed compute分摊未来时间，carryforward与pause会产生对应计费，不是免费的burst。[T8] On-demand category在共享CU之外运行并单独收费；F0无upfront provisioned CUs但仍为preview按量计费，storage不因pause免除。[T2] Spend limits按滚动24小时每5分钟检查且in-flight继续，可能超设定阈值；retail meter单价已经包含multiplier，不能再乘一次。[T2][T9] F0 mirroring也不能套用provisioned F2+复制compute/存储allowance。"],
+      ["Databricks成本表、Snowflakecredit和BigQueryslots能直接换算吗？","不能直接当等价性能。Databrickscost表Beta可显示usage/add-on/correction，effective_cost在部分Azure/reseller场景为null；original usage记录通常不是即时到达，要保留RETRACTION/RESTATEMENT。[T3][T10] Snowflake价格依合同/region，overview里的示例不代表当前报价。[T4] BigQueryreservation按hierarchy/job type/region决定算力池，baseline/autoscale不同，slot不授予数据权限。[T6] 先核实际账单/合同scope、有效价格和完整usage，再给同负载成本，不填未知为0。"],
+      ["月费省4000，为什么18个月迁移反而更贵？","合成例将新平台稳定月费16000运行18月，再加一次性42000与旧平台重叠3月×20000，合计390000；不迁移18月×20000=360000。迁移/双跑总102000除月差4000，简单回本25.5月。从新平台开始运行计时；未折现、无增长、税费/汇率/风险另核。不能只拿每月4000×12说“年省48000”而漏掉过渡成本，更不能把这组假设作为某厂商优势。"],
+      ["公开查询价格与客户PoC如何配合？","本轮核BigQuery Iowa on-demand每TiB6.25 USD，账户每月首1TiB免费。[T5] 合成500TiB示例查询费499×6.25=3118.75；0.5TiB在此假设下查询费0，但storage、AI、BI、其他query minima等不自动免费。所有其他平台报价未知。用客户实测query/刷新/模型/身份/恢复结果和完整合同填五平台工作表；只有服务合同通过，再评估迁移/退出锁定与敏感性。"]
+    ],
+    "architecture_note":"同一业务/权限/性能合同约束五平台原生设计；按各自meter收集完整报价和实测usage，加入迁移、旧平台重叠与恢复，最后作周期TCO决策。控制平面不因低价而省略。",
+    "diagram_title":"五平台 TCO：从服务合同到迁移期限",
+    "flow":["业务服务合同 / Data identity SLO","原生架构候选 / Platform-specific paths","meter与报价 / Scope and currency","PoC与usage / Actual workload evidence","周期/双跑成本 / Migration horizon","获准选择 / No cost-only approval"],
+    "control_plane":"统一业务/数据/权限/SLO；计费scope/币种/合同；成本版本与纠错；预算/并发/恢复；迁移与退出审核",
+    "diagram_boundary":"CU、DBU、credit、slot和RPU不是等价算力；月费下降也不等于周期TCO下降。",
+    "lanes":[
+      ["同一业务数据/SLO","Fabric / Native design","Capacity+OD / Storage","BI/AI/支持 / 报价","PoC+迁移 / 周期TCO"],
+      ["同一业务数据/SLO","Databricks / Native","DBU/usage / Add-ons","有效cost/支持 / 报价","PoC+迁移 / 周期TCO"],
+      ["同一业务数据/SLO","Snowflake / Native","Credits/storage/transfer","Cortex/支持 / 报价","PoC+迁移 / 周期TCO"],
+      ["同一业务数据/SLO","BigQuery / Native","Bytes或slots / Storage","AI/BI/支持 / 报价","PoC+迁移 / 周期TCO"],
+      ["同一业务数据/SLO","AWS lakehouse / Native","RPU/组件 / Storage","AI/BI/支持 / 报价","PoC+迁移 / 周期TCO"]
+    ],
+    "boundary":"服务合同与实际meter/usage必须一致；未知报价、未测性能、权限或恢复未过门禁，不能靠一个成本总数批准迁移。",
+    "decision":"flowchart TD\n A[企业Data+AI平台选型] --> B[冻结业务 数据 身份 SLO与恢复合同]\n B --> C[各平台原生候选与客户资产复用]\n C --> D{同负载PoC/治理通过?}\n D -->|否| H[不参与最低成本排名]\n D -->|是| Q[核完整meter报价/币种/合同]\n Q --> U{报价或usage缺失?}\n U -->|是| X[未知/HOLD; 不补0]\n U -->|否| M[加入迁移 旧平台重叠 与退出]\n M --> T{周期内回本且风险可接受?}\n T -->|否| K[共存或优化现有平台]\n T -->|是| R[评审迁移/恢复/退出计划]",
+    "architecture":"flowchart LR\n B[Business data identity SLO contract] --> P[Five native platform candidates]\n P --> E[Same-workload PoC evidence]\n P --> Q[Native meter quotes and usage]\n E --> V[Accepted service and cost scope]\n Q --> V\n M[Migration overlap exit and recovery] --> T[Horizon TCO]\n V --> T\n T --> D[Reviewed selection or coexistence]\n C[Currency contract versions corrections budgets] -.-> Q\n C -.-> T",
+    "sequence":"sequenceDiagram\n participant C as Customer architect\n participant P as Platform team\n participant F as FinOps\n C->>P: Identical data identity SLO and workload\n P-->>C: Native architecture and PoC evidence\n P->>F: Complete meters quotes and scope\n F->>F: Keep missing rates unknown and reconcile usage\n F-->>C: Horizon cost with migration and overlap\n C->>C: Review performance governance recovery and exit\n Note over C,F: A cheaper monthly estimate does not approve migration",
+    "headers":["平台","合适客户资产","计费与资源模型","治理/规模边界","性能验收","TCO/迁移"],
+    "matrix":[
+      ["Microsoft Fabric [T1][T2][T8][T9]","Power BI/OneLake整合","Provisioned/OD类别/F0preview+storage","类别limit非hardcap；provisioned/OD分开","峰值/refresh/smoothing/完整答案实测","BI/AI/storage/支持；F0 allowance不同"],
+      ["Databricks [T3][T10]","UC/工程/ML资产","SKU usage/DBU/cost/add-ons","Beta有效cost可null；纠错保留","Job/SQL/AI/流完整负载与恢复","源/compute/storage/AI/支持/迁移"],
+      ["Snowflake [T4]","SQL/已有warehouse资产","Warehouse/serverless/cloud services/credit","scope/region/feature costs另核","queue/query/refresh/AI与恢复","storage/transfer/Cortex/app/支持"],
+      ["BigQuery [T5][T6]","Google/serverless/LookML资产","Scan或slots+storage/其他meters","reservation/job/region不等于权限","扫描/slot/缓存/AI完整业务负载","BI/streaming/AI/支持/迁移"],
+      ["AWS lakehouse/Redshift [T7]","S3/AWS数据与应用资产","Provisioned或serverless RPU+组件","base/max/reservation与其他服务分开","source→gold→BI/AI峰值与恢复","采集/目录/storage/AI/BI/支持"]
+    ],
+    "matrix_note":"按客户资产和完整服务合同收敛候选，不以不同meter单位做固定平台榜；所有厂商性能与合同价仍需客户核验。",
+    "cost_note":"synthetic USD/月：N每月业务查询次数；A=9600+0.2N、B=2400+0.8N，仅示意高固定低变动与低固定高变动预算，不映射某平台、容量或实际query性能。",
+    "volume_label":"月业务查询次数N","volume_unit":"monthly business queries","crossover_label":"合成预算交点","crossover_note":"12000只是当前教学假设下的算术交点，不能外推任何CU/DBU/slot容量或迁移阈值。",
+    "acceptance":"未运行云query、读取客户账单或取得合同报价；公开查询单价只用于标注范围的合成用量。迁移与月费模型是教学算术，不是平台收益。",
+    "checklist":["冻结同业务/数据/身份/SLO与恢复条件","定义真实日/峰值查询、刷新、流与AI负载","分开平台meter和完整架构成本分类","保留合同/地区/币种/有效价格与纠错","未知报价/usage不补零","核spend limit/预算不等于hard invoice cap","计入迁移与旧平台重叠但不双计新平台","按完整周期核回本/敏感性和退出","性能/授权/恢复不合格不参与低价排名","售前报价与客户PoC证据分别批准"],
+    "radar":"本轮未核到12月25/26日新发布。现行Fabric on-demand/F0仍preview，retail meter包含multiplier且spend controls非硬cap；F0mirroring收费与provisioned不同。[T2][T9] Databrickscost system table为Beta，effective cost的Azure/reseller缺失必须保留null。[T3] 这些是当前计费合同，不冒称今日降价或实测节省。",
+    "review_note":"面向Cloud & AI Solution Architect、数据/应用/FinOps负责人；公开计费观察、合成算术与客户合同分别标注，未批准迁移。",
+    "workbench_title":"先满足同一服务合同，再核完整周期成本",
+    "priority_label":"首要情况","priorities":["已有平台资产可复用","峰值/批流需求波动","客户合同或usage尚缺","月费低但迁移/双跑高"],
+    "rules":["先优化/共存并验证原生候选，迁移语义/权限/应用有成本。","按真实峰值与meter比较provisioned/consumption；budget限制不保证账单cap。","保留未知，补齐region/currency/有效报价与实际usage，不用公开例价填排名。","加入一次性与旧平台overlap；按客户horizon评估回本，不只比月费。"],
+    "rule_note":"离线成本指导，不查询账单或下单，不使用客户合同。","invalid":"输入未通过：有限非负数必填，空白不是零。","no_crossover":"无非负交点",
+    "matrix_title":"五平台meter不同，服务合同必须相同","acceptance_title":"预算算术不是实测TCO或迁移批准","radar_title":"当前按需计费与有效价格边界",
+    "card_titles":["月省4000也可能在18个月多花30000","合成迁移102000需要25.5个月简单回本","五平台按同服务合同而非meter数字比较","真实usage与报价对齐后加入迁移/双跑","12000查询只是固定/变动教学交点","云端峰值、P95与客户收益未测","未满足治理/恢复就不选最低月费"],
+    "card_headers":["SCENARIO","QUESTION/TASK","DESIGN ANSWER","ACTION"],
+    "card_cases":[["Migration","月费省4000就回本？","✕ 18月仍多30000","核周期"],["F0","无预置=免费？","✕ 独立usage/storage","核meter"],["Limit","spend limit是hardcap？","✕ in-flight可超","核控制"],["Cost","effective_cost null=0？","✕ 未知保持null","HOLD"],["Compute","CU等于DBU/slot？","✕ 非等价算力","同负载PoC"]],
+    "card_failure":"✕为计费/架构误读，不是厂商账单错误率。数字均为封存合成输入/计算，唯一公开queryrate另标范围。",
+    "sensitivity_note":"仅缩放合成每query预算0.75/1/1.25；不是五平台性能、合同折扣或真实节省敏感性。",
+    "good":["统一服务合同的售前TCO","原生/共存/迁移成本审核","完整周期与退出风险讨论"],
+    "bad":["用不同meter单位比性能","将未知有效价补为0","只比月费就批准平台迁移"]
+  },
+  "en":{
+    "title":"Five-platform TCO FAQ: saving4000 monthly can still cost30000 more over18months",
+    "disclaimer":"Enterprise Data+AI cost reference. One observed public query rate is separate from synthetic usage/migration assumptions; not customer quotations, vendor rankings or savings guarantees.",
+    "summary":[
+      "**Quote one business-service contract, not equivalent CU/DBU/credit/slot/RPU numbers**: align data, quality, freshness, identities, concurrency and recovery first. Meters are not equivalent compute. [T1–T7]",
+      "**Value existing customer assets before migration**: native integration may reduce adapters, but redoing semantics, access, apps and dual-run validation costs money.",
+      "**Synthetic migration: old20000/month, new16000,42000 migration,3months old overlap**: transition102000, monthly difference4000, simple payback25.5months;18-month old360000 versus migrated390000,30000 higher.",
+      "**Fabric F0/on-demand preview is not free**: categories bill separately, storage persists, rolling spend limits are not invoice caps and F0 lacks provisioned mirror-storage allowances. [T2][T9]",
+      "**Keep unknown quotes null**: only BigQuery Iowa query bytes were priced here; null Databricks effective cost, Snowflake examples and Redshift starting headlines are not contract rates. [T3–T7]"
+    ],
+    "qa":[
+      ["What must be frozen before asking for the lowest-TCO platform?","Freeze metrics/questions, sources/retention, daily/peak queries, scans/cache, batch/stream freshness, row/column identities, AI document/question scope, recovery and ownership. Build native candidates meeting that contract instead of purchasing identical compute numbers. Compare horizon quotations only after workload, performance and governance gates pass."],
+      ["Which cost categories are often omitted?","Fabric capacity/on-demand/storage/BI/AI; Databricks SKU/cloud/serverless/AI/add-ons; Snowflake warehouse/serverless/cloud services/storage/transfer plus feature charges; BigQuery bytes/slots plus storage/streaming/BI Engine/AI; AWS ingestion/catalog/Redshift/BI/AI components. [T1–T7] Native integration can reduce adapters without making data quality, identity, semantics, evaluation, audit and support zero."],
+      ["Do Fabric smoothing, F0 and spend limits guarantee a hard budget?","Provisioned smoothing spreads consumed compute over future time; carryforward and pause have billing consequences, not free bursts. [T8] On-demand categories run outside shared CUs and bill separately. F0 has no upfront provisioned CUs but preview usage/storage charges remain. [T2] Rolling24-hour limits checked every5minutes can be exceeded by in-flight operations. Retail meter prices already contain multipliers. [T2][T9] F0 mirrors cannot reuse provisionedF2+ allowances."],
+      ["Can Databricks costs, Snowflake credits and BigQuery slots be converted directly?","Not into equivalent performance. Databricks Beta cost rows include usage/add-ons/corrections; effective_cost can be null for Azure/reseller cases and usage is not immediate. Preserve retractions/restatements. [T3][T10] Snowflake rates depend on contract/region, not overview examples. [T4] BigQuery reservations depend on hierarchy/job/region and baseline/autoscaling; compute pools do not grant data access. [T6] Reconcile actual meters, contract scope and complete usage first."],
+      ["Why is a4000 lower monthly bill still more expensive at18months?","Synthetic new cost16000×18 plus42000 migration and20000×3 old overlap totals390000. Staying costs20000×18=360000. Transition102000 divided by monthly difference4000 gives25.5-month simple payback from new-platform start. No discounting/growth/tax/FX/risk included. Do not advertise annual48000 savings while omitting transition costs or attribute this example to a vendor."],
+      ["How should public query rates and customer PoCs be combined?","Observed BigQuery Iowa on-demand isUSD6.25/TiB after the account's first1TiB/month. [T5] Synthetic500TiB costs499×6.25=3118.75 for that query meter;0.5TiB costs0 under this assumption, not a free platform. Storage, AI, BI, other meters and query minima differ. Other platform quotes stay unknown. Fill complete worksheets from actual workload/identity/recovery PoCs and contracts, then review migration and lock-in."]
+    ],
+    "architecture_note":"One business/access/performance contract constrains native designs. Collect platform-specific quotes/usage, add migration/old overlap/recovery, then review horizon TCO. Cost never waives the control plane.",
+    "diagram_title":"Five-platform TCO: service contract to horizon",
+    "flow":["Business service contract / Data identity SLO","Native platform candidates / Existing assets","Meters and quotations / Scope currency","PoC and usage / Actual evidence","Migration horizon / Old overlap and exit","Reviewed selection / Not cost-only"],
+    "control_plane":"Business/data/access/SLO; meter scope/currency/contracts; pricing versions/corrections; budgets/concurrency/recovery; migration/exit review",
+    "diagram_boundary":"CU, DBU, credits, slots and RPUs are not equivalent compute; a lower monthly cost is not lower horizon TCO.",
+    "lanes":[
+      ["Same business/SLO","Fabric / Native design","Capacity+OD / Storage","BI/AI/support / Quotes","PoC migration / Horizon"],
+      ["Same business/SLO","Databricks / Native","DBU usage / Add-ons","Effective cost / Support","PoC migration / Horizon"],
+      ["Same business/SLO","Snowflake / Native","Credits storage transfer","Cortex/support / Quotes","PoC migration / Horizon"],
+      ["Same business/SLO","BigQuery / Native","Bytes or slots / Storage","AI/BI/support / Quotes","PoC migration / Horizon"],
+      ["Same business/SLO","AWS lakehouse / Native","RPU components / Storage","AI/BI/support / Quotes","PoC migration / Horizon"]
+    ],
+    "boundary":"Service contracts and actual meters/usage must align. Missing quotes, unmeasured performance or failed access/recovery cannot approve migration through a single cheap total.",
+    "decision":"flowchart TD\n A[Data AI platform selection] --> B[Freeze business data identity SLO recovery]\n B --> C[Native candidates and existing assets]\n C --> D{Same-workload PoC/governance pass?}\n D -->|No| H[Exclude from cheapest-path ranking]\n D -->|Yes| Q[Complete meters currency contracts]\n Q --> U{Quote/usage missing?}\n U -->|Yes| X[Unknown HOLD; not zero]\n U -->|No| M[Add migration old overlap exit]\n M --> T{Payback within horizon and acceptable risk?}\n T -->|No| K[Coexist or optimize existing platform]\n T -->|Yes| R[Review migration recovery exit]",
+    "architecture":"flowchart LR\n B[Business data identity SLO] --> P[Five native candidates]\n P --> E[Same-workload PoC]\n P --> Q[Native quotes and usage]\n E --> V[Accepted service/cost scope]\n Q --> V\n M[Migration overlap exit recovery] --> T[Horizon TCO]\n V --> T\n T --> D[Reviewed selection or coexistence]\n C[Currency contracts corrections budgets] -.-> Q\n C -.-> T",
+    "sequence":"sequenceDiagram\n participant C as Customer architect\n participant P as Platform team\n participant F as FinOps\n C->>P: Same data identity SLO workload\n P-->>C: Native design and PoC evidence\n P->>F: Complete meters quotes scope\n F->>F: Preserve unknowns reconcile usage\n F-->>C: Horizon cost migration overlap\n C->>C: Review performance access recovery exit\n Note over C,F: Cheaper monthly estimates do not approve migration",
+    "headers":["Platform","Existing-asset fit","Billing/resource model","Governance/scale boundary","Acceptance","TCO/migration"],
+    "matrix":[
+      ["Fabric [T1][T2][T8][T9]","Power BI/OneLake integration","Provisioned/OD categories/F0preview/storage","Limits not hard caps; provisioned and OD differ","Peaks/refresh/smoothing/full answers measured in PoC","BI/AI/storage/support; F0 allowances differ"],
+      ["Databricks [T3][T10]","UC/engineering/ML","SKU/DBU/usage/cost/add-ons","Beta effective cost may be null; preserve corrections","Jobs/SQL/AI/streaming/recovery","Source/compute/storage/AI/support/migration"],
+      ["Snowflake [T4]","SQL/warehouse assets","Warehouse/serverless/cloud services/credits","Scope/region/feature costs separate","Queues/query/refresh/AI/recovery","Storage/transfer/Cortex/apps/support"],
+      ["BigQuery [T5][T6]","Google/serverless/LookML","Bytes or slots/storage/other meters","Reservation/job/region is not access","Scans/slots/cache/AI full workload","BI/streaming/AI/support/migration"],
+      ["AWS/Redshift [T7]","S3/AWS data/apps","Provisioned/serverless RPU/components","Base/max/reservations/other services differ","Source→gold→BI/AI peaks/recovery","Ingestion/catalog/storage/AI/BI/support"]
+    ],
+    "matrix_note":"Narrow by assets and identical service contracts, not incompatible meter units. Vendor performance and contract prices still need customer verification.",
+    "cost_note":"Synthetic USD/month: N monthly business queries; A=9600+0.2N and B=2400+0.8N illustrate high-fixed/low-variable versus low-fixed/high-variable budgets, not named platforms or measured compute.",
+    "volume_label":"Monthly business queries N","volume_unit":"monthly business queries","crossover_label":"Synthetic budget crossover","crossover_note":"12000 is assumed arithmetic, not a CU/DBU/slot capacity or migration threshold.",
+    "acceptance":"No cloud queries, customer invoices or contract quotes. The public query rate is used only for scoped synthetic usage; migration/monthly models are teaching arithmetic, not vendor outcomes.",
+    "checklist":["Freeze same business/data/identity/SLO/recovery","Measure daily/peak query refresh streaming AI loads","Separate native meters and complete architecture costs","Retain contracts regions currencies effective rates corrections","Keep missing quotes/usage unknown","Budget controls are not hard invoice caps","Add migration/old overlap without double-counting new cost","Review horizon/payback/sensitivity/exit","Exclude failed performance/access/recovery from low-cost ranking","Approve quotations and PoC evidence separately"],
+    "radar":"No verified December25/26 launch. Current Fabric OD/F0 remains preview; retail meter rates include multipliers, spend controls are not hard caps and F0mirroring differs from provisioned allowances. [T2][T9] Databricks cost table is Beta and missing Azure/reseller effective costs remain null. [T3] These are billing contracts, not same-day price reductions or measured savings.",
+    "review_note":"For architects/data/app/FinOps owners. Public rates, synthetic arithmetic and customer contracts remain separate; no migration approval.",
+    "workbench_title":"Meet identical service contracts before horizon cost",
+    "priority_label":"Primary condition","priorities":["Reusable existing platform assets","Variable peaks/batch/streams","Missing contract rates or usage","Cheap monthly but costly migration"],
+    "rules":["Optimize/coexist before migration; semantics/access/app changes cost money.","Compare actual peaks/meters across provisioned/consumption; budget limits are not invoice caps.","Preserve unknowns and obtain region/currency/effective rates/usage, not example-price rankings.","Add one-off and old overlap; compare customer horizons rather than monthly costs."],
+    "rule_note":"Offline cost guidance; no invoices, procurement or customer contracts accessed.","invalid":"Input blocked: complete finite nonnegative numbers; blank is not zero.","no_crossover":"No nonnegative crossover",
+    "matrix_title":"Meters differ; business-service contracts must align","acceptance_title":"Arithmetic is not measured TCO or migration approval","radar_title":"Current on-demand and effective-price boundaries",
+    "card_titles":["Monthly4000 saving can cost30000 more at18months","Synthetic102000 transition needs25.5-month payback","Compare service contracts, not incompatible meter numbers","Align actual usage/quotes before migration and overlap","12000queries is fixed/variable teaching arithmetic","Cloud peaks P95 and customer outcomes are unmeasured","Failed access/recovery overrides cheap monthly cost"],
+    "card_headers":["SCENARIO","QUESTION/TASK","DESIGN ANSWER","ACTION"],
+    "card_cases":[["Migration","4000 monthly saving pays back?","✕ Still30000 higher at18months","Horizon review"],["F0","No upfront means free?","✕ Usage/storage separate","Meter review"],["Limit","Hard invoice cap?","✕ In-flight can exceed","Control review"],["Cost","Null effective_cost is0?","✕ Preserve unknown","HOLD"],["Compute","CU equals DBU/slot?","✕ Not equivalent","Same-load PoC"]],
+    "card_failure":"✕ means billing/design misunderstanding, not invoice error rate. Numbers come from sealed synthetic inputs/calculations; one public query rate has separate scope.",
+    "sensitivity_note":"Only synthetic per-query budgets vary by0.75/1/1.25; no vendor performance, contract discounts or measured savings sensitivity.",
+    "good":["Identical-service presales TCO","Native/coexistence/migration review","Horizon and exit-risk discussions"],
+    "bad":["Meter-unit performance comparisons","Missing effective prices as zero","Monthly-cost-only migration approval"]
+  }
+}

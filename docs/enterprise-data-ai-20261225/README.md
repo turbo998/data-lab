@@ -8,6 +8,7 @@
 | --- | --- |
 | [企业客服知识库混合检索选型 FAQ：先保留产品编码和文档权限，再比较托管 Search 与自建向量库](../enterprise-support-hybrid-retrieval-selection-faq.md) | 检索组件、权威文档ACL、答案适用性和索引/缓存生命周期是不同合同；跨云迁移需重新验证embedding与权限，不直接复制成绩。 |
 | [金融投研混合 RAG 选型 FAQ：财报指标用 SQL，管理层解释用检索，两个分支必须对齐披露版本](../financial-earnings-mixed-rag-selection-faq.md) | 公司、期间、指标定义、币种/单位、披露版本与有效权限缺一不可；RAG引用、SQL成功和thread连续不自动证明答案一致或金融正确。 |
+| [五平台 TCO 与迁移选型 FAQ：月费省4000，18个月仍可能多花30000](../five-platform-tco-migration-selection-faq.md) | 服务合同与实际meter/usage必须一致；未知报价、未测性能、权限或恢复未过门禁，不能靠一个成本总数批准迁移。 |
 | [保险理赔流式调查选型 FAQ：异常提示、调查证据和赔付决定必须分开](../insurance-streaming-investigation-selection-faq.md) | 事件到线索、线索到审阅、批准到业务回执是不同SLA；exactly-once、checkpoint、Agent ID与人的批准不自动完成端到端授权和幂等。 |
 | [制造库存协同 CDC 选型 FAQ：镜像更新不是可承诺库存，先核源类型、权限和双水位](../manufacturing-inventory-cdc-medallion-selection-faq.md) | 复制新鲜度、来源完整性、跨表一致版本、目标权限与业务命令权是五个独立门禁；分析副本不是权威库存事务。 |
 | [零售会员分析与问数选型 FAQ：先统一净销售额和门店权限，再选 Fabric、Genie 或 Cortex](../retail-member-analytics-governed-questions-selection-faq.md) | 身份与业务用途、指标粒度与版本、数据新鲜度、问数语言和在线服务SLA必须分别验收；语义、权限与写回权不是同一件事。 |

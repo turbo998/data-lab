@@ -34,6 +34,14 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
     const report = JSON.parse(fs.readFileSync(path.join(directory, 'report.json'), 'utf8'));
     assert.equal(report.cloud_benchmark_executed, false);
     assert.ok(report.latency.every(row => row.primary_ms === null && row.baseline_ms === null));
+    if (topic.slug === 'five-platform-tco-migration') {
+      assert.equal(report.migration.transition, 102000);
+      assert.equal(report.migration.payback_months, 25.5);
+      assert.equal(report.migration.old_horizon, 360000);
+      assert.equal(report.migration.new_horizon, 390000);
+      assert.equal(report.priced_examples[1].total_usd, 3118.75);
+      assert.ok(report.pricing_facts.slice(1).every(fact => fact.price === null));
+    }
     for (const locale of ['zh-CN', 'en']) {
       const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
       assert.equal((guide.match(/^## /gm) || []).length, 6);
