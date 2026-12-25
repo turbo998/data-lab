@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "pharma-commercial-document-review",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 6000,
+    "b_fixed": 18000,
+    "a_unit": 90,
+    "b_unit": 30,
+    "volumes": [
+      40,
+      200,
+      400
+    ]
+  },
+  "break_even": 200,
+  "costs": [
+    {
+      "volume": 40,
+      "a": 9600,
+      "b": 19200
+    },
+    {
+      "volume": 200,
+      "a": 24000,
+      "b": 24000
+    },
+    {
+      "volume": 400,
+      "a": 42000,
+      "b": 30000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 200,
+      "a": 19500,
+      "b": 22500
+    },
+    {
+      "multiplier": 1,
+      "volume": 200,
+      "a": 24000,
+      "b": 24000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 200,
+      "a": 28500,
+      "b": 25500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ]
+}
