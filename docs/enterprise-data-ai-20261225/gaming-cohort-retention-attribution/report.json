@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "gaming-cohort-retention-attribution",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 15000,
+    "a_unit": 180,
+    "b_unit": 60,
+    "volumes": [
+      10,
+      100,
+      300
+    ]
+  },
+  "break_even": 100,
+  "costs": [
+    {
+      "volume": 10,
+      "a": 4800,
+      "b": 15600
+    },
+    {
+      "volume": 100,
+      "a": 21000,
+      "b": 21000
+    },
+    {
+      "volume": 300,
+      "a": 57000,
+      "b": 33000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 100,
+      "a": 16500,
+      "b": 19500
+    },
+    {
+      "multiplier": 1,
+      "volume": 100,
+      "a": 21000,
+      "b": 21000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 100,
+      "a": 25500,
+      "b": 22500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 10,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+  ]
+}

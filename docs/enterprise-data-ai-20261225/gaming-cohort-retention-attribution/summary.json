@@ -1,0 +1,215 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared cohort IDs, active events and whole relative days only; not identity resolution, cloud SQL, attribution, source completeness or marketing approval.",
+  "cases": [
+    {
+      "label": "Exact D7 / 精确D7",
+      "input": {
+        "cohort_ids": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "target_day": 7,
+        "observed_through_day": 10,
+        "mode": "exact-day",
+        "scope_complete": true,
+        "events": [
+          {
+            "id": "e1",
+            "player_id": "p1",
+            "relative_day": 7,
+            "active": true
+          },
+          {
+            "id": "e1",
+            "player_id": "p1",
+            "relative_day": 7,
+            "active": true
+          },
+          {
+            "id": "e2",
+            "player_id": "p2",
+            "relative_day": 8,
+            "active": true
+          },
+          {
+            "id": "e3",
+            "player_id": "p3",
+            "relative_day": 9,
+            "active": true
+          },
+          {
+            "id": "outside",
+            "player_id": "p5",
+            "relative_day": 7,
+            "active": true
+          }
+        ]
+      },
+      "result": {
+        "state": "declared-analysis-ready",
+        "mode": "exact-day",
+        "denominator": 4,
+        "retained_players": [
+          "p1"
+        ],
+        "retained_count": 1,
+        "retention_fraction": 0.25,
+        "issues": [],
+        "business_actions_authorized": false
+      }
+    },
+    {
+      "label": "On/after D7 through D10 / D7到D10滚动",
+      "input": {
+        "cohort_ids": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "target_day": 7,
+        "observed_through_day": 10,
+        "mode": "on-or-after",
+        "scope_complete": true,
+        "events": [
+          {
+            "id": "e1",
+            "player_id": "p1",
+            "relative_day": 7,
+            "active": true
+          },
+          {
+            "id": "e1",
+            "player_id": "p1",
+            "relative_day": 7,
+            "active": true
+          },
+          {
+            "id": "e2",
+            "player_id": "p2",
+            "relative_day": 8,
+            "active": true
+          },
+          {
+            "id": "e3",
+            "player_id": "p3",
+            "relative_day": 9,
+            "active": true
+          },
+          {
+            "id": "outside",
+            "player_id": "p5",
+            "relative_day": 7,
+            "active": true
+          }
+        ]
+      },
+      "result": {
+        "state": "declared-analysis-ready",
+        "mode": "on-or-after",
+        "denominator": 4,
+        "retained_players": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "retained_count": 3,
+        "retention_fraction": 0.75,
+        "issues": [],
+        "business_actions_authorized": false
+      }
+    },
+    {
+      "label": "Immature cohort / 未到D7",
+      "input": {
+        "cohort_ids": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "target_day": 7,
+        "observed_through_day": 6,
+        "mode": "exact-day",
+        "scope_complete": true,
+        "events": []
+      },
+      "result": {
+        "state": "hold",
+        "mode": "exact-day",
+        "denominator": 4,
+        "retained_players": [],
+        "retained_count": 0,
+        "retention_fraction": null,
+        "issues": [
+          "Target day is not yet observed"
+        ],
+        "business_actions_authorized": false
+      }
+    },
+    {
+      "label": "Empty denominator / 分母为空",
+      "input": {
+        "cohort_ids": [],
+        "target_day": 7,
+        "observed_through_day": 10,
+        "mode": "exact-day",
+        "scope_complete": true,
+        "events": []
+      },
+      "result": {
+        "state": "hold",
+        "mode": "exact-day",
+        "denominator": 0,
+        "retained_players": [],
+        "retained_count": 0,
+        "retention_fraction": null,
+        "issues": [
+          "No cohort denominator"
+        ],
+        "business_actions_authorized": false
+      }
+    },
+    {
+      "label": "Incomplete sources / 来源未完整",
+      "input": {
+        "cohort_ids": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "target_day": 7,
+        "observed_through_day": 10,
+        "mode": "exact-day",
+        "scope_complete": false,
+        "events": [
+          {
+            "id": "e1",
+            "player_id": "p1",
+            "relative_day": 7,
+            "active": true
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "mode": "exact-day",
+        "denominator": 4,
+        "retained_players": [
+          "p1"
+        ],
+        "retained_count": 1,
+        "retention_fraction": null,
+        "issues": [
+          "Source completeness is not declared"
+        ],
+        "business_actions_authorized": false
+      }
+    }
+  ]
+}

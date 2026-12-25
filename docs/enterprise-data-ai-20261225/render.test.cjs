@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
 const {quoteTco, fields, formatUsdCents} = require('./cost-model.cjs');
+const {cohortRetention} = require('./cohort-retention.cjs');
 
 const complete = () => Object.fromEntries([
   ...fields.map(field => [field, '0.01']),
@@ -51,6 +52,12 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       assert.equal(report.migration.new_horizon, 390000);
       assert.equal(report.priced_examples[1].total_usd, 3118.75);
       assert.ok(report.pricing_facts.slice(1).every(fact => fact.price === null));
+    }
+    if (topic.cohort_cases) {
+      const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json'), 'utf8'));
+      assert.deepEqual(summary.cases.map(item => item.result), topic.cohort_cases.map(item => cohortRetention(item.input)));
+      assert.equal(summary.cases[0].result.retention_fraction, 0.25);
+      assert.equal(summary.cases[1].result.retention_fraction, 0.75);
     }
     for (const locale of ['zh-CN', 'en']) {
       const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
@@ -108,6 +115,16 @@ test('current-shift assets preserve six-section bilingual guides, script hashes,
       elements['quote-0-compute'].value = '';
       elements['quote-0-compute'].input();
       assert.equal(elements['quote-0-result'].dataset.state, 'unknown');
+      if (topic.cohort_cases) {
+        assert.ok(elements['cohort-result'].textContent.includes('"retention_fraction":0.25'));
+        elements['cohort-case'].value = '1';
+        elements['cohort-case'].change();
+        assert.ok(elements['cohort-result'].textContent.includes('"retention_fraction":0.75'));
+        elements['cohort-case'].value = '2';
+        elements['cohort-case'].change();
+        assert.equal(elements['cohort-result'].dataset.state, 'hold');
+        assert.ok(elements['cohort-result'].textContent.includes('"retention_fraction":null'));
+      }
     }
     const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json'), 'utf8'));
     for (const [file, digest] of Object.entries(seal.files)) {

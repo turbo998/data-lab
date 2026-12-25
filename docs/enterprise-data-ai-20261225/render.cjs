@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const shared = require('../enterprise-data-ai-20261220/render.cjs');
 const {fields} = require('./cost-model.cjs');
 const {reviewInventory} = require('./inventory-review.cjs');
+const {cohortRetention} = require('./cohort-retention.cjs');
 const root = __dirname;
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -86,6 +87,13 @@ function render(file) {
       cases: topic.inventory_cases.map(item => ({label: item.label, input: item.input, result: reviewInventory(item.input)}))
     }, null, 2) + '\n');
   }
+  if (topic.cohort_cases) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Declared cohort IDs, active events and whole relative days only; not identity resolution, cloud SQL, attribution, source completeness or marketing approval.',
+      cases: topic.cohort_cases.map(item => ({label: item.label, input: item.input, result: cohortRetention(item.input)}))
+    }, null, 2) + '\n');
+  }
   for (const lang of ['zh', 'en']) {
     const locale = lang === 'zh' ? 'zh-CN' : 'en';
     const svgFile = path.join(out, `architecture.${locale}.svg`);
@@ -108,6 +116,17 @@ const cases=${cases},control=document.getElementById('inventory-case'),output=do
 function updateInventory(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic inventory case');
 const result=reviewInventory(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
 control.value='0';control.addEventListener('change',updateInventory);updateInventory();})();`;
+    }
+    if (topic.cohort_cases) {
+      const heading = lang === 'zh' ? '合成 D7 留存：精确日与滚动定义不同' : 'Synthetic D7 retention: exact-day and on-or-after differ';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${lang === 'zh' ? '同一4人cohort可得到1/4或3/4；来源完整性与relative day都是输入声明，不验证真实用户或广告因果效果。空cohort/未到目标日/不完整保持HOLD，营销行动永不授权。' : 'One four-player cohort can yield1/4 or3/4. Completeness/relative days are supplied declarations, not real identity or causal ad evidence. Empty/immature/incomplete cohorts HOLD; marketing actions are never authorized.'}</p><label>${lang === 'zh' ? '合成定义与范围' : 'Synthetic definition/scope'}<select id="cohort-case">${topic.cohort_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="cohort-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      const cases = JSON.stringify(topic.cohort_cases).replace(/</g, '\\u003c');
+      extra += `\n(() => {${cohortRetention.toString()}
+const cases=${cases},control=document.getElementById('cohort-case'),output=document.getElementById('cohort-result');
+function updateCohort(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic cohort case');
+const result=cohortRetention(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
+control.value='0';control.addEventListener('change',updateCohort);updateCohort();})();`;
     }
     const script = (scriptMatch[1] + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
