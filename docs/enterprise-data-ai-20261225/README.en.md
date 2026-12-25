@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Manufacturing inventory CDC selection FAQ: a fresh mirror is not available-to-promise inventory](../manufacturing-inventory-cdc-medallion-selection-faq.en.md) | Freshness, completeness, coherent cross-table versions, target access and command authority are five independent gates. Analytical copies are not authoritative inventory transactions. |
 | [Retail member analytics selection FAQ: govern net sales and store access before choosing Fabric, Genie or Cortex](../retail-member-analytics-governed-questions-selection-faq.en.md) | Identity/purpose, metric grain/version, freshness, question language and online serving SLA need independent acceptance. Semantics, access and command authority are different contracts. |
 
 ## Reproduce / 本地复现

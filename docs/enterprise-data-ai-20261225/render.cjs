@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const shared = require('../enterprise-data-ai-20261220/render.cjs');
 const {fields} = require('./cost-model.cjs');
+const {reviewInventory} = require('./inventory-review.cjs');
 const root = __dirname;
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -68,6 +69,13 @@ function render(file) {
   assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
   shared.renderTopic(resolved, root);
   const out = path.join(root, topic.slug);
+  if (topic.inventory_cases) {
+    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Local declared quantities, age policy and completeness only; not CDC, source validation, full ATP or business write authorization.',
+      cases: topic.inventory_cases.map(item => ({label: item.label, input: item.input, result: reviewInventory(item.input)}))
+    }, null, 2) + '\n');
+  }
   for (const lang of ['zh', 'en']) {
     const locale = lang === 'zh' ? 'zh-CN' : 'en';
     const svgFile = path.join(out, `architecture.${locale}.svg`);
@@ -79,7 +87,19 @@ function render(file) {
     const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
     assert.ok(scriptMatch);
     const quote = quoteSection(lang);
-    const script = (scriptMatch[1] + quote.script).replace(/\r\n?/g, '\n');
+    let extra = '';
+    if (topic.inventory_cases) {
+      const heading = lang === 'zh' ? '库存发布的离线声明核对：不是完整 ATP 或预留命令' : 'Offline inventory declaration review: not full ATP or a reservation command';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${lang === 'zh' ? '数量、30秒政策与完整性均为合成输入；分析就绪也不授权库存写回。未知不补零，负可用量不截断。' : 'Quantities, the 30-second policy and completeness are synthetic inputs. Analytical readiness never authorizes writes. Unknown stays unknown; negative availability is retained.'}</p><label>${lang === 'zh' ? '合成情形' : 'Synthetic case'}<select id="inventory-case">${topic.inventory_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="inventory-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      const cases = JSON.stringify(topic.inventory_cases).replace(/</g, '\\u003c');
+      extra = `\n(() => {${reviewInventory.toString()}
+const cases=${cases},control=document.getElementById('inventory-case'),output=document.getElementById('inventory-result');
+function updateInventory(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic inventory case');
+const result=reviewInventory(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}
+control.value='0';control.addEventListener('change',updateInventory);updateInventory();})();`;
+    }
+    const script = (scriptMatch[1] + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
       .replace(scriptMatch[0], () => `<script>${script}</script>`)
       .replace(/script-src 'sha256-[^']+'/, `script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`);

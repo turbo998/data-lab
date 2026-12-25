@@ -1,0 +1,94 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-inventory-cdc-medallion",
+  "verified_on": "2026-12-25",
+  "model": {
+    "a_fixed": 2400,
+    "b_fixed": 8700,
+    "a_unit": 45,
+    "b_unit": 15,
+    "volumes": [
+      20,
+      210,
+      600
+    ]
+  },
+  "break_even": 210,
+  "costs": [
+    {
+      "volume": 20,
+      "a": 3300,
+      "b": 9000
+    },
+    {
+      "volume": 210,
+      "a": 11850,
+      "b": 11850
+    },
+    {
+      "volume": 600,
+      "a": 29400,
+      "b": 17700
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 210,
+      "a": 9487.5,
+      "b": 11062.5
+    },
+    {
+      "multiplier": 1,
+      "volume": 210,
+      "a": 11850,
+      "b": 11850
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 210,
+      "a": 14212.5,
+      "b": 12637.5
+    }
+  ],
+  "latency": [
+    {
+      "volume": 20,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 210,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15"
+  ]
+}
