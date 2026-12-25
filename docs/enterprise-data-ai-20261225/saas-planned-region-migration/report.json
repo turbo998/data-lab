@@ -1,0 +1,102 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-planned-region-migration",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 8800,
+    "b_fixed": 22000,
+    "a_unit": 110,
+    "b_unit": 50,
+    "volumes": [
+      40,
+      220,
+      400
+    ]
+  },
+  "break_even": 220,
+  "costs": [
+    {
+      "volume": 40,
+      "a": 13200,
+      "b": 24000
+    },
+    {
+      "volume": 220,
+      "a": 33000,
+      "b": 33000
+    },
+    {
+      "volume": 400,
+      "a": 52800,
+      "b": 42000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 220,
+      "a": 26950,
+      "b": 30250
+    },
+    {
+      "multiplier": 1,
+      "volume": 220,
+      "a": 33000,
+      "b": 33000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 220,
+      "a": 39050,
+      "b": 35750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 40,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 220,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11"
+  ],
+  "migration": {
+    "one_time": 24000,
+    "old_monthly": 18000,
+    "new_monthly": 14000,
+    "overlap_months": 2,
+    "horizon_months": 12,
+    "transition": 60000,
+    "saving": 4000,
+    "payback_months": 15,
+    "old_horizon": 216000,
+    "new_horizon": 228000
+  }
+}

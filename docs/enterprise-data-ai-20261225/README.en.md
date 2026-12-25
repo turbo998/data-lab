@@ -29,6 +29,7 @@
 | [SaaS cross-region recovery FAQ: replicas are not tenant isolation, questions or application recovery](../saas-cross-region-data-ai-recovery-selection-faq.en.md) | HA, backup, replication and business recovery differ.Data/metadata/identity/AI/routing/old writers need evidence/current access. |
 | [SaaS Data+AI cost FAQ: resource usage, tenant attribution and customer invoices are different records](../saas-data-ai-cost-attribution-selection-faq.en.md) | Units/prices/invoices, trusted tenants, shared policies and billing authority differ.Retain unknown, signed and residual values. |
 | [SaaS embedded analytics selection FAQ: tenant routing, data identity and capacity isolation are different boundaries](../saas-embedded-tenant-analytics-selection-faq.en.md) | Authentication, token generation, visible dashboards and spare capacity do not certify tenant data, exports or cache isolation. Test the actual effective customer identity. |
+| [SaaS regional migration FAQ: data is not the whole tenant, and lower monthly cost can add12000 over12 months](../saas-planned-region-migration-selection-faq.en.md) | Plannedcutover, remotequery andDR differ.Data/controlplane/AI/copies need separateapproved evidence. |
 | [SaaS semantic releases FAQ: schema compatibility, business meaning and Agent defaults are separate deployments](../saas-semantic-schema-release-selection-faq.en.md) | Schemas, semantics, history, Agent defaults, current access and rollback differ. No production changes or zero downtime promised. |
 
 ## Reproduce / 本地复现

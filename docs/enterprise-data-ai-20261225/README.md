@@ -29,6 +29,7 @@
 | [多租户SaaS灾备选型 FAQ：跨区数据副本不等于租户隔离、问数与应用恢复](../saas-cross-region-data-ai-recovery-selection-faq.md) | HA、备份、regionreplication与业务恢复不同；数据/metadata/identity/AI/routing/旧writer各有证据与当前权限。 |
 | [多租户SaaS Data+AI成本分摊 FAQ：资源用量、租户归属和客户账单是三种记录](../saas-data-ai-cost-attribution-selection-faq.md) | 计量单位、价格/netinvoice、可信tenant归属、共享policy与客户收费不同；unknown/negative/residual明确保留。 |
 | [SaaS 多租户嵌入式分析选型 FAQ：租户路由、数据身份和容量隔离是三件不同的事](../saas-embedded-tenant-analytics-selection-faq.md) | 认证成功、token生成、报表显示和容量有余量都不证明数据授权/租户范围/导出与缓存隔离；必须按当前客户有效身份验收。 |
+| [SaaS计划性区域迁移选型 FAQ：搬数据不等搬整个租户，月费降4000也可能12个月多花12000](../saas-planned-region-migration-selection-faq.md) | Planfulregionalcutover、remotequery和DR不是同合同；data/controlplane/AI/copies分别批准与验收。 |
 | [SaaS订阅指标上线选型 FAQ：schema兼容、业务口径与Agent默认版本不是同一个发布](../saas-semantic-schema-release-selection-faq.md) | Schema、业务语义、source历史、Agent默认版本、current权限与回滚不同；本研究不修改生产数据或承诺零停机。 |
 
 ## Reproduce / 本地复现
