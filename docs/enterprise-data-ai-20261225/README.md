@@ -12,6 +12,7 @@
 | [五平台 TCO 与迁移选型 FAQ：月费省4000，18个月仍可能多花30000](../five-platform-tco-migration-selection-faq.md) | 服务合同与实际meter/usage必须一致；未知报价、未测性能、权限或恢复未过门禁，不能靠一个成本总数批准迁移。 |
 | [游戏/SaaS 留存归因选型 FAQ：同一4人cohort，精确D7为25%，截至D10滚动为75%](../gaming-cohort-retention-attribution-selection-faq.md) | 事件唯一不等于玩家唯一；精确日与滚动定义不同；distinct标量不可任意相加；成熟/完整/权限与归因因果性分别核。 |
 | [医疗与医药商业分析选型 FAQ：先限定数据用途和服务范围，BAA不是整套应用合规证书](../healthcare-commercial-data-governance-selection-faq.md) | 服务资格、客户配置、数据用途、输出受众和持续合规是不同证据；地区存储不证明每个模型/日志/派生路径同样合规。 |
+| [保险经营问数选型 FAQ：语义上下文、当前权限和完整答案是三个独立合同](../insurance-governed-data-agents-selection-faq.md) | 业务语义、source权限、toolcontext、输出coverage与报送/个体业务权分开；本研究没有模型评测结果。 |
 | [保险理赔流式调查选型 FAQ：异常提示、调查证据和赔付决定必须分开](../insurance-streaming-investigation-selection-faq.md) | 事件到线索、线索到审阅、批准到业务回执是不同SLA；exactly-once、checkpoint、Agent ID与人的批准不自动完成端到端授权和幂等。 |
 | [制造ERP/CRM订单协同选型 FAQ：Mirroring、CDC、SaaS连接器和业务对账不同](../manufacturing-erp-crm-ingestion-selection-faq.md) | Source资格、变化/删除完整性、checkpoint、gold指标与当前read权限分开；完整对账不从连接状态green推导。 |
 | [制造库存协同 CDC 选型 FAQ：镜像更新不是可承诺库存，先核源类型、权限和双水位](../manufacturing-inventory-cdc-medallion-selection-faq.md) | 复制新鲜度、来源完整性、跨表一致版本、目标权限与业务命令权是五个独立门禁；分析副本不是权威库存事务。 |
