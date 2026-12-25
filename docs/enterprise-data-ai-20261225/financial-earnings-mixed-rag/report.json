@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-earnings-mixed-rag",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 3000,
+    "b_fixed": 9000,
+    "a_unit": 12,
+    "b_unit": 4,
+    "volumes": [
+      100,
+      750,
+      2000
+    ]
+  },
+  "break_even": 750,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 4200,
+      "b": 9400
+    },
+    {
+      "volume": 750,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "volume": 2000,
+      "a": 27000,
+      "b": 17000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 750,
+      "a": 9750,
+      "b": 11250
+    },
+    {
+      "multiplier": 1,
+      "volume": 750,
+      "a": 12000,
+      "b": 12000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 750,
+      "a": 14250,
+      "b": 12750
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 750,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 2000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+  ]
+}
