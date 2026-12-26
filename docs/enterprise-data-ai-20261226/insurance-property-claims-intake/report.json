@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "insurance-property-claims-intake",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 7800,
+    "b_fixed": 16800,
+    "a_unit": 60,
+    "b_unit": 30,
+    "volumes": [
+      50,
+      300,
+      600
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 10800,
+      "b": 18300
+    },
+    {
+      "volume": 300,
+      "a": 25800,
+      "b": 25800
+    },
+    {
+      "volume": 600,
+      "a": 43800,
+      "b": 34800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 21300,
+      "b": 23550
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 25800,
+      "b": 25800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 30300,
+      "b": 28050
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ]
+}
