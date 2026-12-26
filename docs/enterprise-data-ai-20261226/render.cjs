@@ -6,6 +6,7 @@ const shared = require('../enterprise-data-ai-20261220/render.cjs');
 const previous = require('../enterprise-data-ai-20261225/render.cjs');
 const {refundReview} = require('./refund-review.cjs');
 const {inspectionReview} = require('./inspection-review.cjs');
+const {experimentReview} = require('./experiment-review.cjs');
 const root = __dirname;
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -14,6 +15,7 @@ function render(file) {
   assert.equal(path.dirname(resolved), root, 'Only current-shift topic inputs are accepted');
   assert.ok(resolved.endsWith('.topic.json'));
   const topic = JSON.parse(fs.readFileSync(resolved, 'utf8'));
+  assert.ok(['refund_cases', 'inspection_cases', 'experiment_cases'].filter(key => topic[key]).length <= 1, 'Only one bounded exercise per study');
   assert.ok(['2026-12-26', '2026-12-27'].includes(topic.verified_on));
   assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
   shared.renderTopic(resolved, root);
@@ -31,6 +33,13 @@ function render(file) {
       provenance: 'synthetic', independently_reproduced: false,
       scope: 'Normalized inspection outcomes and complete/mature cohort declarations only; not physical testing, native data-quality scans, supplier identity or procurement authority.',
       cases: topic.inspection_cases.map(item => ({label: item.label, input: item.input, result: inspectionReview(item.input)}))
+    }, null, 2) + '\n');
+  }
+  if (topic.experiment_cases) {
+    fs.writeFileSync(path.join(directory, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Declared experimental-unit counts and complete/mature flags only; not identity/randomization/statistical significance/causal effects or marketing authority.',
+      cases: topic.experiment_cases.map(item => ({label: item.label, input: item.input, result: experimentReview(item.input)}))
     }, null, 2) + '\n');
   }
   for (const lang of ['zh', 'en']) {
@@ -58,6 +67,12 @@ function render(file) {
       html = html.replace('<section class="panel">', () => section + '<section class="panel">');
       extra = `\n(()=>{${inspectionReview.toString()}\nconst cases=${JSON.stringify(topic.inspection_cases).replace(/</g, '\\u003c')},control=document.getElementById('inspection-case'),output=document.getElementById('inspection-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic inspection case');const result=inspectionReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
     }
+    if (topic.experiment_cases) {
+      const heading = lang === 'zh' ? '合成双臂转换：1个百分点不等已证因果效果' : 'Synthetic conversion arms:one percentage point is not verified causality';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${escape(topic[lang].experiment_note)}</p><label>${lang === 'zh' ? '双臂声明' : 'Arm declarations'}<select id="experiment-case">${topic.experiment_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="experiment-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      extra = `\n(()=>{${experimentReview.toString()}\nconst cases=${JSON.stringify(topic.experiment_cases).replace(/</g, '\\u003c')},control=document.getElementById('experiment-case'),output=document.getElementById('experiment-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic experiment case');const result=experimentReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
+    }
     const script = (originalScript + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
       .replace(originalScript, () => script)
@@ -80,6 +95,14 @@ function render(file) {
         return `| ${item.label} | ${result.state} | ${result.declared_count} | ${result.finalized_count} | ${result.finalized_pass_fraction ?? 'unknown'} | ${result.completion_fraction ?? 'unknown'} |`;
       }).join('\n');
       guide = guide.replace(anchor, `\n### Synthetic inspection cohort / 合成质检群体\n\n${topic[lang].inspection_note}\n\n| Case | State | Declared | Finalized | Finalized pass fraction | Completion fraction |\n| --- | --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
+    }
+    if (topic.experiment_cases) {
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      const rows = topic.experiment_cases.map(item => {
+        const result = experimentReview(item.input);
+        return `| ${item.label} | ${result.state} | ${result.control_fraction ?? 'unknown'} | ${result.treatment_fraction ?? 'unknown'} | false |`;
+      }).join('\n');
+      guide = guide.replace(anchor, `\n### Synthetic conversion arms / 合成双臂转换\n\n${topic[lang].experiment_note}\n\n| Case | State | Control fraction | Treatment fraction | Causal effect verified |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
     }
     fs.writeFileSync(guidePath, guide);
   }

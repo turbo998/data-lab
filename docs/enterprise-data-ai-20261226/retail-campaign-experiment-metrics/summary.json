@@ -1,0 +1,147 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared experimental-unit counts and complete/mature flags only; not identity/randomization/statistical significance/causal effects or marketing authority.",
+  "cases": [
+    {
+      "label": "Declared control50/1000 and treatment60/1000",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "control": {
+          "eligible": 1000,
+          "converted": 50
+        },
+        "treatment": {
+          "eligible": 1000,
+          "converted": 60
+        }
+      },
+      "result": {
+        "state": "descriptive-only",
+        "arms": {
+          "control": {
+            "eligible": 1000,
+            "converted": 50
+          },
+          "treatment": {
+            "eligible": 1000,
+            "converted": 60
+          }
+        },
+        "control_fraction": 0.05,
+        "treatment_fraction": 0.06,
+        "difference_percentage_points": 1,
+        "relative_difference": 0.2,
+        "causal_effect_verified": false,
+        "experiment_winner": null,
+        "marketing_action_authorized": false
+      }
+    },
+    {
+      "label": "Unknown treatment conversions HOLD",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "control": {
+          "eligible": 1000,
+          "converted": 50
+        },
+        "treatment": {
+          "eligible": 1000,
+          "converted": null
+        }
+      },
+      "result": {
+        "state": "hold",
+        "arms": {
+          "control": {
+            "eligible": 1000,
+            "converted": 50
+          },
+          "treatment": {
+            "eligible": 1000,
+            "converted": null
+          }
+        },
+        "control_fraction": null,
+        "treatment_fraction": null,
+        "difference_percentage_points": null,
+        "relative_difference": null,
+        "causal_effect_verified": false,
+        "experiment_winner": null,
+        "marketing_action_authorized": false
+      }
+    },
+    {
+      "label": "Incomplete cohort HOLDs",
+      "input": {
+        "complete": false,
+        "mature": true,
+        "control": {
+          "eligible": 1000,
+          "converted": 50
+        },
+        "treatment": {
+          "eligible": 1000,
+          "converted": 60
+        }
+      },
+      "result": {
+        "state": "hold",
+        "arms": {
+          "control": {
+            "eligible": 1000,
+            "converted": 50
+          },
+          "treatment": {
+            "eligible": 1000,
+            "converted": 60
+          }
+        },
+        "control_fraction": null,
+        "treatment_fraction": null,
+        "difference_percentage_points": null,
+        "relative_difference": null,
+        "causal_effect_verified": false,
+        "experiment_winner": null,
+        "marketing_action_authorized": false
+      }
+    },
+    {
+      "label": "Zero control baseline has no relative uplift",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "control": {
+          "eligible": 1000,
+          "converted": 0
+        },
+        "treatment": {
+          "eligible": 1000,
+          "converted": 10
+        }
+      },
+      "result": {
+        "state": "descriptive-only",
+        "arms": {
+          "control": {
+            "eligible": 1000,
+            "converted": 0
+          },
+          "treatment": {
+            "eligible": 1000,
+            "converted": 10
+          }
+        },
+        "control_fraction": 0,
+        "treatment_fraction": 0.01,
+        "difference_percentage_points": 1,
+        "relative_difference": null,
+        "causal_effect_verified": false,
+        "experiment_winner": null,
+        "marketing_action_authorized": false
+      }
+    }
+  ]
+}
