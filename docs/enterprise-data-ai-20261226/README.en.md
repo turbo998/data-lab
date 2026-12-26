@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [Research-document Data+AI FAQ: batch completion, per-document evidence and interactive S LAs differ](../financial-document-batch-and-questions-selection-faq.en.md) | Jobs/receipts/quality/source/rights/gold/questions/publication differ. No models executed. |
+| [Financial-report RAG lifecycle FAQ: manage documents, chunks, rights, caches and deletion receipts together](../financial-rag-document-lifecycle-selection-faq.en.md) | Sources/chunks/gold, content/ACLs, query rights, caches/stores/references and finance authority have distinct contracts. |
 | [Regulatory data products FAQ: source cutoffs, approved releases and regulator receipts are separate evidence](../financial-regulatory-data-products-selection-faq.en.md) | Business cutoffs, source versions, history, releases and receipts differ. Current identity/legal approval/retention are object-specific. |
 | [Property claims in take FAQ: extraction, complete evidence and claim approval are separate gates](../insurance-property-claims-intake-selection-faq.en.md) | Evidence, parsed fields, core facts, answers and liability/payment authority differ. Qualify pages/schema/errors/current rights. |
 | [Insurance analytics FAQ: business definitions, executable metrics, Agent context and current rights are four layers](../insurance-semantic-data-agents-selection-faq.en.md) | Definitions/queries/context/graph/current rights/releases/authority differ. Prompts aren't controls. |

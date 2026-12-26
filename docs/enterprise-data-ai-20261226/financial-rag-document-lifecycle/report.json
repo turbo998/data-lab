@@ -1,0 +1,90 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-rag-document-lifecycle",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 8800,
+    "b_fixed": 26800,
+    "a_unit": 40,
+    "b_unit": 10,
+    "volumes": [
+      100,
+      600,
+      1000
+    ]
+  },
+  "break_even": 600,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 12800,
+      "b": 27800
+    },
+    {
+      "volume": 600,
+      "a": 32800,
+      "b": 32800
+    },
+    {
+      "volume": 1000,
+      "a": 48800,
+      "b": 36800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 600,
+      "a": 26800,
+      "b": 31300
+    },
+    {
+      "multiplier": 1,
+      "volume": 600,
+      "a": 32800,
+      "b": 32800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 600,
+      "a": 38800,
+      "b": 34300
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11"
+  ]
+}
