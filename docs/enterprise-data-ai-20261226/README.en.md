@@ -10,6 +10,7 @@
 | [Property claims intake FAQ: extraction, complete evidence and claim approval are separate gates](../insurance-property-claims-intake-selection-faq.en.md) | Evidence, parsed fields, core facts, answers and liability/payment authority differ. Qualify pages/schema/errors/current rights. |
 | [Supplier scorecards FAQ: data-rule scores, finalized inspection pass rates and procurement actions differ](../manufacturing-supplier-quality-scorecards-selection-faq.en.md) | Business results, data validation, denominators, AI explanations andauthority differ. Keep missing/corrected evidence. |
 | [Retail refund FAQ: requests, returned goods, settlements and payment authority differ](../retail-returns-refund-reconciliation-selection-faq.en.md) | Payment authority, replication, reconciliation, read-only answers and case approvals differ. Events and snapshots need explicit contracts. |
+| [SaaS support FAQ: current plan entitlement, document access and ticket actions need separate evidence](../saas-support-entitlement-rag-selection-faq.en.md) | Identity/eligibility, source reads, tools, stored outputs andactions differ. Unknown/errors HOLD withoutchanging subjects. |
 
 ## Reproduce / 本地复现
 

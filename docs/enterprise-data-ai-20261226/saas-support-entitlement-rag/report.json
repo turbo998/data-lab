@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-support-entitlement-rag",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 3600,
+    "b_fixed": 15600,
+    "a_unit": 30,
+    "b_unit": 10,
+    "volumes": [
+      100,
+      600,
+      1200
+    ]
+  },
+  "break_even": 600,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 6600,
+      "b": 16600
+    },
+    {
+      "volume": 600,
+      "a": 21600,
+      "b": 21600
+    },
+    {
+      "volume": 1200,
+      "a": 39600,
+      "b": 27600
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 600,
+      "a": 17100,
+      "b": 20100
+    },
+    {
+      "multiplier": 1,
+      "volume": 600,
+      "a": 21600,
+      "b": 21600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 600,
+      "a": 26100,
+      "b": 23100
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1200,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+  ]
+}

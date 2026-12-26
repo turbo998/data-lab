@@ -1,0 +1,557 @@
+{
+  "slug": "saas-support-entitlement-rag",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 3600,
+    "b_fixed": 15600,
+    "a_unit": 30,
+    "b_unit": 10,
+    "volumes": [
+      100,
+      600,
+      1200
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Search document permissions",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview",
+      "note": "FreshDecember17:2026-10-01 GA for listedSharePoint/ADLS/Blob/pushACL flows;Purview/OneLake distinctpreview;trustedpermission publishers/source mappings andsupportedparsing/chunks matter. NotallSaaStenants automatically isolated."
+    },
+    {
+      "id": "S2",
+      "title": "Search query authorization",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+      "note": "FreshDecember11:SearchcallerAuthorization vsdelegateduser x-ms-query-source-authorization separate;anysuccesssupportedgrant andpermissionevaluation errors/refresh/caches differ;directquery/GetDocument/knowledge/MCP contracts distinct. No fallback that removesidentity."
+    },
+    {
+      "id": "S3",
+      "title": "Fabric Data Agent",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "note": "Freshread-only selectedstructuredsources/currentuser,notPDF/DOCX/TXT;language/region/history/outputlimitations. Separate subscriptionOLTP/currenteligibility anddocumentretrieval."
+    },
+    {
+      "id": "S4",
+      "title": "Genie concepts",
+      "url": "https://docs.databricks.com/aws/en/genie-agents/concepts",
+      "note": "FreshDecember23:Chatstructured vsAgentfiles/MCP,agentlocalknowledge notUCmetadata,trustedassets verifiedlogic vsbenchmarksevaluationonly;notcurrentdata truth orproductentitlement."
+    },
+    {
+      "id": "S5",
+      "title": "Genie volumes",
+      "url": "https://docs.databricks.com/aws/en/genie-agents/volumes",
+      "note": "FreshDecember23:wholemanagedvolumes notfolder-subset,READ VOLUME/currentuser,mode/region/entitlements/size/skiplimits;indexsync notcustomerrevocationSLA."
+    },
+    {
+      "id": "S6",
+      "title": "Cortex Agents",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents",
+      "note": "Fresh:structuredAnalyst/unstructuredSearch/custom/code/MCP cancombine,no tools stillgeneralLLM;tool-specificexecutioncontext,externaltools canleaveSnowflake. Thisreferenceintentionallyrestrictsactions,notnativeall-readonlyclaim."
+    },
+    {
+      "id": "S7",
+      "title": "Cortex inaccessible tools",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-inaccessible-tool-handling",
+      "note": "Fresh:top-levelacceptdefault,namedwarnings/discoveredomissions,rejectonlycheckedtypes;custom/SQL/code canfaillater. Acompleteanswercannotbeassumedwhenentitlementorpolicytoolismissing."
+    },
+    {
+      "id": "S8",
+      "title": "BigQuery data agents",
+      "url": "https://docs.cloud.google.com/bigquery/docs/create-data-agents",
+      "note": "Freshfullfetch:agentcreator/editor/user/viewer/logroles separate,requesterpermissions,logdatasetservicewriter/readers separate;tables/views/UDFknowledge notallcustomsupportdoc/actionauthority."
+    },
+    {
+      "id": "S9",
+      "title": "Bedrock knowledge bases",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+      "note": "Fresh:Managed vsCustomer-managedKB,listedconnectors/nativeACL exceptWebCrawler onlyManagedscope;Gateway/SmartParsing/agentic/observability differ. Do notextrapolatenativeACL toallcustomstores."
+    },
+    {
+      "id": "S10",
+      "title": "Bedrock query configuration",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+      "note": "Fresh:chunkmaxvsreturnedparentcounts,hybridstore/textfieldlimits,manualmetadatafilters/managedreservedfields/operatorlimits;filters aren'tautomatictrustedtenantidentity orcurrentplaneligibility."
+    }
+  ],
+  "zh": {
+    "title": "SaaS客服问数选型 FAQ：当前套餐权益、文档读权与工单动作必须分别验证",
+    "disclaimer": "多租户SaaS客服的SQL+文档RAG参考与合成维护预算；不读真实客户/账户，不调用工单/账单操作，不跑模型或云benchmark，不认证租户隔离。",
+    "summary": [
+      "**先用权威服务核当前tenant/user/plan/feature资格**：订单/订阅事实、客户可读文档、产品版本与ticket权限不能从一个tenant_id字符串或聊天历史推出。",
+      "**Fabric+Foundry IQ适合既有Microsoft治理团队**：结构化Data Agent与检索分开；Search操作caller和document delegateduser是两层identity。[S1–S3]",
+      "**Genie wholevolume、Cortex toolcontext与BigQuery agent角色各有边界**：Agent可答不证明所需权益/文档tool全部执行，也不表示结果可供该客户保存/分享。[S4–S8]",
+      "**AWS ManagedKB与customer-managed路径不能套同一ACL合同**：原生权限/connector、manualfilters和vectorstore hybrid有不同scope。[S9][S10]",
+      "**缺权益/证据或授权失败就明确HOLD**：不省用户token、不扩大filter或换高权principal求答案；问数/解释与实际改plan、退款、工单动作独立。"
+    ],
+    "qa": [
+      [
+        "SaaS客户问“我的套餐为什么不能用某功能”，架构先查什么？",
+        "可信应用后端验证登录身份/tenant映射，再由权威subscription/entitlement服务取当前plan、有效期、featureflag和允许操作；分析gold负责历史趋势和一致口径，不代实时业务资格。文档另按产品版本、当前读权、supportaudience与sourcepolicy筛选，避免拿内部升级指南或另一tenant的定制条款解释。最小必要事实与可读引用拼答案，缺源/陈旧/unknown明确待复核。Agent不从用户自报tenant_id、prompt文本、文档metadata或旧chat直接构造权限，也不自动更改套餐。"
+      ],
+      [
+        "Microsoft路径的两个token、GA/Preview与chunk权限怎么核？",
+        "FabricDataAgent按请求者只读selectedstructuredsources，不直接读PDF/DOCX/TXT，region/English/output也不同。[S3] Foundry IQ/Search2026-10-01已GA覆盖列明SharePoint/ADLS/Blob/pushACL；Purview/OneLake各自Preview或模型另核，不沿用全部Preview的旧说法。[S1][S2] Authorization授权Searchoperation，可是应用/MI；x-ms-query-source-authorization带delegateduser用于文档权限，不把两者、indexerprincipal或SaaSexternalidentity混为同角色。原始item与生成chunks需保留可信source/permission映射，任意文档字段不能充当grant。Directsearch/lookup/knowledgebase/MCP的合同不同，failedpermission不无token/高权回退。"
+      ],
+      [
+        "Databricks需要整个volume可读，是否可用folder过滤做tenant边界？",
+        "GenieChat结构化与Agentmode文件/MCP不同；fileanalysis要求managedvolume/currentuser READ VOLUME以及region/runtime/entitlements，挂载整个volume不能只挂subsetfolder。[S4][S5] 如果不同客户数据只有folder隔开但用户有全volume读权，应用filter不能直接认证native隔离；按获准volume/data产品分区或设计自己的受控retrieval合同，并做currenttenant/role负测。Index自动sync不是客户撤权SLA。Trustedassets只是作者核过逻辑，benchmark是evaluationonly，不让其伪装当前权益或质量分；问数不会直接维护subscriptionauthority。"
+      ],
+      [
+        "Snowflake或BigQuery代理能返回答案，为什么仍可能缺关键证据？",
+        "CortexAgents按各toolcontext执行，可无tool答generalLLM；top-level tool_not_accessible默认accept，named不可用有warning、discovered可能静默省略，reject也不预检所有custom/SQL/code。[S6][S7] 客服题必须显式要求currententitlement和获准policy证据，缺少时HOLD，不能因为最终自然语言流畅就说已核权益。BigQueryagent create/edit/chat/view与data/日志角色独立，servicewriter对logdataset权限不授客户读源data。[S8] 两条路径的实际tenant身份、semantic/query、保存回答和操作tool分别核。本参考只启用只读解释，不宣称所有nativeAgents intrinsically只读。"
+      ],
+      [
+        "Bedrock ManagedKB和自己搭pgvector/搜索，权限责任怎么选？",
+        "BedrockManagedKB提供列明connector与原生ACL过滤（WebCrawler例外）、SmartParsing/Gateway/observability；customer-managedKB让你控制store/ingest，但不自动拥有同样nativeACL。[S9] Manualmetadatafilters有operator/reservedfields与store条件，HYBRID也依赖支持store和filterabletextfield，chunk上限不等最终结果数。[S10] 自建Postgres/独立vectorstore路线可复用现有team，但可信tenant/currentidentity、源ACL、derivedchunk、citationlookup、cache与revocation都由应用合同保障，不能让LLM自由生成authfilter。先过隔离与证据门禁，再比较运维/成本，不按“开源免费”选。"
+      ],
+      [
+        "PoC/TCO怎样比较，工单动作如何安全落地？",
+        "用获准synthetic/脱敏support案例核tenant/role/plan变更、产品版本、缺tool/warning、sourceACL多grant/更新、lookup/citations、wholevolume、cache/chat/export与region/consumer；缺权益不得猜，授权失败无高权fallback。CanonicalSQL、允许文档和coreentitlement一致，实际ticket action要独立用户意图、最小toolscope、idempotentreceipt/审批，不能只靠chat回复。模型答案质量、召回及P95需同获准问题集真实运行，本研究未知。合成支持A3600+30N/B15600+10N，N600千维护单位各21600；真实价另含ingest/index/embedding/query/AI、identity/log/审计/人工、BI与迁移双跑。"
+      ]
+    ],
+    "architecture_note": "可信app身份→权威currententitlement与allowedqueryfacts；docs/chunks另按currentACL/产品版本检索；答案与citation/cache受审；ticket/subscription动作独立authority/receipt。",
+    "diagram_title": "SaaS支持：权益、读权、证据与动作分开",
+    "flow": [
+      "Trusteduser/tenant / App",
+      "Currentplan/features / Authority",
+      "AllowedSQL/docs / Two paths",
+      "Scopedanswer/citations",
+      "Cache/log/export / Currentrights",
+      "Separateaction / Receipt"
+    ],
+    "control_plane": "可信identity/tenant；currentplan/purpose/feature；sourceACL/可信chunk映射；mode/API/region；requiredtool/warnings；cache/log/retention；动作审批/幂等",
+    "diagram_boundary": "Appcaller不自动是documentuser；过滤/引用/答案流畅不证明隔离或权益；授权失败不回退高权，不自动ticket/plan写回。",
+    "lanes": [
+      [
+        "Trustedtenant/user",
+        "Fabric Agent + Search",
+        "Currentfacts/delegateddocs",
+        "Scopedanswer/citations",
+        "Independentticketauthority"
+      ],
+      [
+        "Trustedtenant/user",
+        "Genie Chat/Agent",
+        "UCtables/wholevolume",
+        "Scopedanswer/citations",
+        "Independentticketauthority"
+      ],
+      [
+        "Trustedtenant/user",
+        "Cortex Analyst/Search",
+        "Toolcontext/warnings",
+        "Scopedanswer/citations",
+        "Independentticketauthority"
+      ],
+      [
+        "Trustedtenant/user",
+        "BigQuery Agent + Retrieval",
+        "Data/logroles / Scope",
+        "Scopedanswer/citations",
+        "Independentticketauthority"
+      ],
+      [
+        "Trustedtenant/user",
+        "AWS Managed/customKB",
+        "ACL vsmanualfilters",
+        "Scopedanswer/citations",
+        "Independentticketauthority"
+      ]
+    ],
+    "boundary": "身份/权益authority、源读权、nativeAgent/tool、保存答案及业务动作不同；未知/HOLD不换subject求green。",
+    "decision": "flowchart TD\n A[SaaS客服问题] --> I[可信tenant/user和currententitlement]\n I --> P{资格/来源已核?}\n P -->|否| H[HOLD;不猜plan]\n P -->|是| S[允许structuredquery与documentretrieval]\n S --> R[Requiredtools/ACL/version/citations]\n R --> C{证据完整且当前可读?}\n C -->|否| E[明确unknown/error;无高权回退]\n C -->|是| Q[Scopedreadonlyanswer]\n Q --> T{需要业务动作?}\n T -->|是| W[独立获准ticket/plan流程]\n T -->|否| L[Currentcache/log/retention]",
+    "architecture": "flowchart LR\n U[Trustedappuser/tenant] --> E[Currententitlementauthority]\n U --> I[Query/documentidentity]\n E --> F[Allowedfacts]\n I --> F\n I --> D[ACL/versioned docs/chunks]\n F --> A[ReadonlyAgentcomposition]\n D --> A\n A --> C[Scopedcitations/cache/log]\n A --> R[Separateactionapproval]\n R --> P[Ticket/planauthority receipts]\n X[Unknown/toolerror/revocation] --> H[HOLD]",
+    "sequence": "sequenceDiagram\n participant U as Trustedapp\n participant E as Entitlementauthority\n participant Q as Querytool\n participant D as Retrievaltool\n participant A as Answerreview\n U->>E: Verifiedtenant/user/currentrequest\n E-->>U: Currenteligibility orunknown\n U->>Q: Approvedcurrentdatascope\n U->>D: Delegatedidentity/allowedversion\n Q-->>A: Facts/errors\n D-->>A: Readablecitations/errors\n A-->>U: Scopedanswer orHOLD\n Note over U,A: No identityfallback orautomaticbusinesswrites",
+    "headers": [
+      "组合",
+      "结构化/文档",
+      "身份合同",
+      "运维边界",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric+Search [S1–S3]",
+        "StructuredAgent+retrieval",
+        "Caller vsdelegateduser",
+        "API/ACL/chunk/sync/Preview",
+        "Currentplan/source/token/lookup",
+        "Capacity/index/AI/identity"
+      ],
+      [
+        "Databricks [S4][S5]",
+        "Chat vsAgentfiles/MCP",
+        "UC/currentuser/volume",
+        "Wholemanagedvolume/region/skip",
+        "Tenantpartition/READ VOLUME",
+        "Compute/parse/index/AI"
+      ],
+      [
+        "Snowflake [S6][S7]",
+        "Analyst+Search/tools",
+        "Tool-specificcontext",
+        "Accept/warnings/omissions",
+        "Requiredevidence/noLLMguess",
+        "Warehouse/search/AI/log"
+      ],
+      [
+        "Google [S8]",
+        "Agenttables+customRAG",
+        "Agent/data/logroles",
+        "Customdocs/consumer独立",
+        "Currenttenant/logvisibility",
+        "Query/AI/retrieval/治理"
+      ],
+      [
+        "AWS [S9][S10]",
+        "Managed/customKB+SQL",
+        "NativeACL vsmanualscope",
+        "Connector/hybrid/filter限制",
+        "Tenant/plan/ACL/parentchunks",
+        "Ingest/store/model/identity"
+      ]
+    ],
+    "matrix_note": "不是同Agent、同identity或租户隔离认证榜；当前套餐authority与SQL/RAG/保存答案/业务action必须分别验证。",
+    "cost_note": "Synthetic USD/月：N千support维护单位；A3600+30N/B15600+10N，600时各21600。不代表token/API价格、召回、客服省时或业务SLA。",
+    "volume_label": "千support维护单位N",
+    "volume_unit": "thousand support-maintenance units",
+    "crossover_label": "合成support维护交点",
+    "crossover_note": "600仅维护预算，不是tenant上限、模型精度或nativeprice。",
+    "acceptance": "未跑真实Agents/检索/identity/tenant测试或工单动作；当前权益/ACL完整性/召回/答案质量/P95未知，须获准客户PoC。",
+    "checklist": [
+      "可信tenant/user映射不来自prompt/docs",
+      "Currentplan/featuresauthority独立",
+      "SQL/RLS与documentACL当前读核",
+      "Searchcaller/delegatedsubject分开",
+      "Trustedchunk/source/permission映射",
+      "Geniewholevolume/region/entitlements核",
+      "Cortextoolwarnings/requiredscopeHOLD",
+      "Managed/customKB合同与filters核",
+      "Cache/chat/log/export/citation负测",
+      "业务动作获准scope/receipt/完整TCO"
+    ],
+    "radar": "FreshSearch12月17/11页面明确2026-10-01列明ACLGA与Purview/OneLake不同；Genie12月23wholevolume/currentuser、Cortex缺tool和AWSManagedKB nativeACL合同已核。[S1–S10] 未确认12月26/27launch或租户/模型benchmark。",
+    "review_note": "面向SaaS support/product、DataAI与identity/governance团队；公开合同/合成预算，无客户账户或业务写回。",
+    "workbench_title": "先核currenttenant/plan与读权，再拼SQL/RAG答案",
+    "priority_label": "客服问题",
+    "priorities": [
+      "当前套餐功能资格",
+      "文档/SQL混合解释",
+      "角色/tenant撤权",
+      "工单/套餐动作"
+    ],
+    "rules": [
+      "可信app到权威entitlement核currentplan；unknown不猜资格。",
+      "Requiredfacts/docs分别按currentrights/version检索，缺toolHOLD。",
+      "核alternategrants/sync/cache/lookup，错误不换高权identity。",
+      "独立获准action/最小toolscope/idempotentreceipt，参考Agent只读。"
+    ],
+    "rule_note": "离线规则，不读取客户plan或执行ticket操作。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五组合identity与requiredtool不同",
+    "acceptance_title": "不认证租户隔离/权益/模型/P95",
+    "radar_title": "当前ACLGA/wholevolume/toolcontext/ManagedKB",
+    "card_titles": [
+      "当前套餐、文档读权与工单动作是三份合同",
+      "Searchcaller和delegateddocumentuser是两层identity",
+      "五平台SQL/RAG/保存答案scope不同",
+      "Trustedtenant→currentfacts+alloweddocs→scopedanswer",
+      "600千维护单位合成交点，各21600美元",
+      "没有受控tenant/检索实验，不填答案P95",
+      "先闭合权益与读权，再选AI和动作工具"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "权益",
+        "Chat说tenant即获准？",
+        "✕ Trustedmapping",
+        "核authority"
+      ],
+      [
+        "Search",
+        "Approle=文档user？",
+        "✕ Twoidentities",
+        "核token"
+      ],
+      [
+        "Genie",
+        "Folderfilter认证隔离？",
+        "✕ Wholevolume",
+        "负测"
+      ],
+      [
+        "Cortex",
+        "有答案=全部tool可用？",
+        "✕ Warning/omission",
+        "HOLD"
+      ],
+      [
+        "action",
+        "解释即改plan/工单？",
+        "✕ Authority独立",
+        "审批"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际越权事件或模型error率。",
+    "sensitivity_note": "仅缩放合成support维护费0.75/1/1.25，不是召回、tenant隔离、P95或模型benchmark。",
+    "good": [
+      "SaaS currententitlement+RAG",
+      "Trustedidentity/toolscope/citations",
+      "Readonlyanswers与独立actions"
+    ],
+    "bad": [
+      "Prompt/docs指定authscope",
+      "缺tool或错误高权回退",
+      "AI自动改plan/工单"
+    ]
+  },
+  "en": {
+    "title": "SaaS support FAQ: current plan entitlement, document access and ticket actions need separate evidence",
+    "disclaimer": "Multitenant support SQL/RAG design and synthetic maintenance. No real accounts/plans/tickets/Agents, tenant-isolation certification or model/cloud benchmarks.",
+    "summary": [
+      "**Verify current tenant/user/plan in authoritative services**: prompts, metadata and chat history are not eligibility.",
+      "**Separate Fabric facts and Search documents**: operation callers and delegated document users differ. [S1–S3]",
+      "**Modes/tool contexts/Agent roles matter**: successful answers do not prove required evidence or shareable outputs. [S4–S8]",
+      "**Managed and custom KB permissions differ**: native connectors/ACLs, filters and hybrid-store scope are separate. [S9][S10]",
+      "**Unknown/authorization errors HOLD**: no missing-token/unfiltered/elevated fallback; business actions remain separate."
+    ],
+    "qa": [
+      [
+        "What must a support answer verify first?",
+        "Trusted backend identity/tenant mapping and authoritative current plan, validity, feature flags and operations. Gold explains historical metrics, not live eligibility. Retrieve documents by current access/product version/audience. Compose minimum facts/citations; unknown/stale/missing evidence stays explicit. User-supplied tenant IDs, prompts, document metadata and chat history cannot grant scope or change subscriptions."
+      ],
+      [
+        "What are Microsoft's token/API/chunk boundaries?",
+        "Fabric Agent uses current-user read-only structured sources, not direct files, andhas region/language/output limits. [S3] Listed SharePoint/ADLS/Blob/pushACL flows areGA in2026-10-01; Purview/OneLake remain separate. [S1][S2] Authorization allows Search operations; the delegated header evaluates document users, not ingestion/app authority. Preserve trusted source/permission mappings on chunks; content fields cannot grant access. Direct search/lookups/KB/MCP differ, anderrors cannotremove identity or use elevated fallback."
+      ],
+      [
+        "Can Genie folder filters prove tenant isolation?",
+        "No. Chat structured/Agent files differ. File analysis uses whole managed volumes, current-user READ VOLUME andqualified regions/entitlements; folder subsets cannot be attached. [S4][S5] Partition approved products/volumes or define controlled retrieval, then test tenants/roles. Automatic index sync isn't a revocation SLA. Trusted assets are verified logic, not current entitlement; benchmarks are evaluation-only."
+      ],
+      [
+        "Why can Cortex/BigQuery answers lack required evidence?",
+        "Cortex has tool-specific contexts andgeneral-LLM answers withouttools. Defaultaccept warns on named failures, mayomit discovered resources, andreject doesnotprecheckall custom/SQL/code. [S6][S7] Required entitlement/policy evidence mustgate support answers. BigQuery Agent/data/log roles differ; log writer access doesn'tgrant customer source access. [S8] Test tenancy, query/retrieval, stored outputs andactions separately. This reference restricts actions, not aclaimthat allnativeAgents are read-only."
+      ],
+      [
+        "How choose ManagedKB versus custom retrieval?",
+        "Bedrock ManagedKB provides listed native connectors/ACLs exceptWebCrawler, withothermanagedfeatures. CustomKB doesnotinheritthatdocument-permission contract. [S9] Filters/operators/reservedfields andHYBRID stores/textfields differ; chunk limits aren'tfinalcounts. [S10] Self-built Postgres/vector paths need trusted tenant/source ACL/chunks/citations/cache/revocation contracts, notLLM-authored authfilters. Pass isolation/evidence gates before costs."
+      ],
+      [
+        "How validate costs and business actions?",
+        "Approved tests covertenant/role/plan/version changes, missing tools/warnings, ACL grants/sync/lookups/citations/volumes/caches/exports/regions. Unknown eligibility is notguessed anderrors never escalate. CanonicalSQL/documents/corefacts agree. Ticket actions require separate intent, leasttoolscope, idempotent receipts andapproval. Actualquality/recall/P95 need runs. Synthetic A3600+30N/B15600+10N crosses600thousand supportunits/21600 each, not tokenprices orservicebenefits."
+      ]
+    ],
+    "architecture_note": "Trusted app identity → current entitlement/facts plusindependently authorized documents → scoped answer/citations/cache; ticket/subscription actions have separateauthority.",
+    "diagram_title": "SaaS support: entitlements, reads, evidence and actions",
+    "flow": [
+      "Trusted user/tenant",
+      "Current plan authority",
+      "Allowed SQL/docs",
+      "Scoped answers/citations",
+      "Caches/logs/current rights",
+      "Separate action receipts"
+    ],
+    "control_plane": "Identity/tenant/currentplan; trusted source ACL/chunk mappings; mode/API/region; required tools/warnings; caches/logs/retention; actions/idempotency",
+    "diagram_boundary": "App callers are not automatically document users. Filters/citations are not isolation. Errors never escalate, no automaticwrites.",
+    "lanes": [
+      [
+        "Trusted user/tenant",
+        "Fabric Agent/Search",
+        "Facts/delegated docs",
+        "Scoped answers/citations",
+        "Separate ticket authority"
+      ],
+      [
+        "Trusted user/tenant",
+        "Genie Chat/Agent",
+        "UC/whole volumes",
+        "Scoped answers/citations",
+        "Separate ticket authority"
+      ],
+      [
+        "Trusted user/tenant",
+        "Cortex tools",
+        "Contexts/warnings",
+        "Scoped answers/citations",
+        "Separate ticket authority"
+      ],
+      [
+        "Trusted user/tenant",
+        "BQ Agent/retrieval",
+        "Data/log roles",
+        "Scoped answers/citations",
+        "Separate ticket authority"
+      ],
+      [
+        "Trusted user/tenant",
+        "Managed/custom KB",
+        "ACL/filter contracts",
+        "Scoped answers/citations",
+        "Separate ticket authority"
+      ]
+    ],
+    "boundary": "Identity/eligibility, source reads, tools, stored outputs andactions differ. Unknown/errors HOLD withoutchanging subjects.",
+    "decision": "flowchart TD\n A[Support question] --> I[Trustedtenant/user/currententitlement]\n I --> P{Eligibility/evidence verified?}\n P -->|No| H[HOLD noguesses]\n P -->|Yes| S[AllowedSQL/docs]\n S --> R[Requiredtools/ACL/version/citations]\n R --> C{Complete currentreadable evidence?}\n C -->|No| E[Unknown/error,noescalation]\n C -->|Yes| Q[Scopedreadonlyanswer]\n Q --> T{Businessaction needed?}\n T -->|Yes| W[Separateapprovedauthority]\n T -->|No| L[Currentcache/log/retention]",
+    "architecture": "flowchart LR\n U[Trustedappuser] --> E[Currententitlement]\n U --> I[Query/documentidentity]\n E --> F[Allowedfacts]\n I --> F\n I --> D[ACL/versioned docs]\n F --> A[Readonlycomposition]\n D --> A\n A --> C[Citations/cache/log]\n A --> R[Separateactionapproval]\n R --> P[Authorityreceipts]\n X[Unknown/errors/revocation] --> H[HOLD]",
+    "sequence": "sequenceDiagram\n participant U as Trustedapp\n participant E as Entitlementauthority\n participant Q as Querytool\n participant D as Retrievaltool\n participant A as Answerreview\n U->>E: Verifiedidentity/currentrequest\n E-->>U: Eligibility orunknown\n U->>Q: Approveddatascope\n U->>D: Delegatedidentity/version\n Q-->>A: Facts/errors\n D-->>A: Citations/errors\n A-->>U: Scopedanswer orHOLD\n Note over U,A: Noidentityfallback/businesswrites",
+    "headers": [
+      "Composition",
+      "Facts/documents",
+      "Identity",
+      "Operations",
+      "PoC gates",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/Search [S1–S3]",
+        "Agent/retrieval separate",
+        "Caller/delegateduser",
+        "API/chunks/sync/preview",
+        "Plan/tokens/lookups",
+        "Capacity/index/AI"
+      ],
+      [
+        "Databricks [S4][S5]",
+        "Chat/Agentfiles",
+        "UC/users/volumes",
+        "Wholevolumes/regions/skip",
+        "Tenantpartition/rights",
+        "Compute/parse/index"
+      ],
+      [
+        "Snowflake [S6][S7]",
+        "Analyst/Search/tools",
+        "Executioncontexts",
+        "Accept/warnings/omissions",
+        "Requiredevidence",
+        "Query/search/AI/log"
+      ],
+      [
+        "Google [S8]",
+        "Tables/customRAG",
+        "Agent/data/logroles",
+        "Customdocs/consumers",
+        "Tenants/logvisibility",
+        "Query/AI/retrieval"
+      ],
+      [
+        "AWS [S9][S10]",
+        "Managed/customKB+SQL",
+        "NativeACL/manualscope",
+        "Connector/store/filter",
+        "Plan/ACL/chunks",
+        "Ingest/store/model"
+      ]
+    ],
+    "matrix_note": "Not identicalAgent/identity or tenantcertification rankings. Eligibility, reads, stored answers andactions need separateproof.",
+    "cost_note": "Synthetic USD/month:Nthousand supportunits.A3600+30N/B15600+10N. Cross600/21600 each. NotAPI/tokenprices/recall/SLA.",
+    "volume_label": "Thousand support-maintenance units N",
+    "volume_unit": "thousand support-maintenance units",
+    "crossover_label": "Synthetic support crossover",
+    "crossover_note": "600 issupport arithmetic, nottenantlimits/model accuracy/native price.",
+    "acceptance": "No realAgents/retrieval/identity/tenant tests/tickets. Eligibility/ACL/recall/quality/P95 needapprovedcustomerPoCs.",
+    "checklist": [
+      "Trusted identitynotprompt/docs",
+      "Currentplan authority separate",
+      "SQL/RLS/documentACL checks",
+      "Caller/delegatedsubject separate",
+      "Trustedchunk/source mappings",
+      "Wholevolume/region/entitlements",
+      "Requiredtoolwarnings/HOLD",
+      "Managed/customfilters scope",
+      "Cache/log/export/citations tests",
+      "Approvedactions/receipts/full TCO"
+    ],
+    "radar": "FreshDecember 17/11 SearchGA flows andseparatepreview, December 23 Genievolumes/Cortexcontexts/AWSManagedACLverified. [S1–S10] No December 26/27launch/tenant/modelbenchmark.",
+    "review_note": "For SaaS support/product/Data+AI/identity/governance. Public/synthetic, noaccounts/businesswrites.",
+    "workbench_title": "Verify current entitlements and reads before SQL/RAG",
+    "priority_label": "Support need",
+    "priorities": [
+      "Currentplan features",
+      "SQL/document explanations",
+      "Tenant/role revocation",
+      "Ticket/plan actions"
+    ],
+    "rules": [
+      "Trustedapp/authority verifieseligibility; unknownnotguessed.",
+      "Facts/docs needcurrent rights/versions/requiredtools.",
+      "Qualifygrants/sync/cache/lookups, noelevatedfallback.",
+      "Separateapprovedactions/leastscope/receipts; read-onlyreference."
+    ],
+    "rule_note": "Offline, no realplans/tickets.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Identity and requiredtool scopes differ",
+    "acceptance_title": "No tenant/eligibility/model/P95 certification",
+    "radar_title": "CurrentACL/volumes/toolcontext/ManagedKB",
+    "card_titles": [
+      "Current plans, document reads and actions are separate contracts",
+      "Search caller and delegated document user are two identities",
+      "Five SQL/RAG/stored-output scopes differ",
+      "Trustedtenant → currentfacts+alloweddocs → scopedanswer",
+      "600thousand support units cross at synthetic21600 dollars",
+      "No controlled tenant/retrieval runs means no answerP95",
+      "Close eligibility andread gates before AI andactions"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Plan",
+        "Prompttenant grantsaccess?",
+        "✕ Trusted mapping",
+        "Authority"
+      ],
+      [
+        "Search",
+        "Approle isdocumentuser?",
+        "✕ Twoidentities",
+        "Tokens"
+      ],
+      [
+        "Genie",
+        "Folderfilter certifiesisolation?",
+        "✕ Wholevolume",
+        "Negative tests"
+      ],
+      [
+        "Cortex",
+        "Answer meansalltools?",
+        "✕ Warnings/omissions",
+        "HOLD"
+      ],
+      [
+        "Action",
+        "Explanationchangesplan?",
+        "✕ Authorityseparate",
+        "Approve"
+      ]
+    ],
+    "card_failure": "✕ means misconceptions, notactualaccessincidents/modelerrorrates.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notrecall/tenant/P95/modelbenchmarks.",
+    "good": [
+      "SaaSentitlement+RAG",
+      "Identity/tools/citations",
+      "Readonlyanswers/separateactions"
+    ],
+    "bad": [
+      "Prompt/docsgrantauthscope",
+      "Missingtools/elevatedfallback",
+      "AI automaticplan/ticketwrites"
+    ]
+  }
+}
