@@ -1,0 +1,151 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Static union of declared keys only; not native RLS/CLS/ABAC, actual user identity, effective platform permissions or production authorization.",
+  "cases": [
+    {
+      "label": "A/B plus B/C: outside C",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "role_id": "overlap",
+            "allowed_ids": [
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "complete": true,
+        "mature": true
+      },
+      "result": {
+        "state": "review-required",
+        "expected_count": 2,
+        "declared_role_count": 2,
+        "declared_union_count": 3,
+        "declared_union_ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "out_of_scope_ids": [
+          "c"
+        ],
+        "native_policy_executed": false,
+        "identity_verified": false,
+        "production_access_authorized": false
+      }
+    },
+    {
+      "label": "Unknown second role: HOLD",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "role_id": "unknown",
+            "allowed_ids": null
+          }
+        ],
+        "complete": true,
+        "mature": true
+      },
+      "result": {
+        "state": "hold",
+        "expected_count": 2,
+        "declared_role_count": 2,
+        "declared_union_count": null,
+        "declared_union_ids": null,
+        "out_of_scope_ids": null,
+        "native_policy_executed": false,
+        "identity_verified": false,
+        "production_access_authorized": false
+      }
+    },
+    {
+      "label": "Known regional scope only",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "complete": true,
+        "mature": true
+      },
+      "result": {
+        "state": "review-ready",
+        "expected_count": 2,
+        "declared_role_count": 1,
+        "declared_union_count": 2,
+        "declared_union_ids": [
+          "a",
+          "b"
+        ],
+        "out_of_scope_ids": [],
+        "native_policy_executed": false,
+        "identity_verified": false,
+        "production_access_authorized": false
+      }
+    },
+    {
+      "label": "Incomplete membership declaration",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "complete": false,
+        "mature": true
+      },
+      "result": {
+        "state": "hold",
+        "expected_count": 2,
+        "declared_role_count": 1,
+        "declared_union_count": null,
+        "declared_union_ids": null,
+        "out_of_scope_ids": null,
+        "native_policy_executed": false,
+        "identity_verified": false,
+        "production_access_authorized": false
+      }
+    }
+  ]
+}

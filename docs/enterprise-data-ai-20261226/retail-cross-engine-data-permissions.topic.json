@@ -1,0 +1,658 @@
+{
+  "slug": "retail-cross-engine-data-permissions",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 6400,
+    "b_fixed": 19000,
+    "a_unit": 36,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      450,
+      1000
+    ]
+  },
+  "grant_cases": [
+    {
+      "label": "A/B plus B/C: outside C",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "role_id": "overlap",
+            "allowed_ids": [
+              "b",
+              "c"
+            ]
+          }
+        ],
+        "complete": true,
+        "mature": true
+      }
+    },
+    {
+      "label": "Unknown second role: HOLD",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "role_id": "unknown",
+            "allowed_ids": null
+          }
+        ],
+        "complete": true,
+        "mature": true
+      }
+    },
+    {
+      "label": "Known regional scope only",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "complete": true,
+        "mature": true
+      }
+    },
+    {
+      "label": "Incomplete membership declaration",
+      "input": {
+        "expected_ids": [
+          "a",
+          "b"
+        ],
+        "roles": [
+          {
+            "role_id": "regional",
+            "allowed_ids": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "complete": false,
+        "mature": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "A1",
+      "title": "OneLake table/column/row security",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/security/table-column-row-security",
+      "note": "Freshgrantmodel/otherrolesnotdeny/workspaceAdminMemberContributor/notallengines/filtervsblock/CLSselectstar/unsupportedcombinedroles/dynamicmultitablelimits."
+    },
+    {
+      "id": "A2",
+      "title": "OneLake authorized engine",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/security/onelake-security-integrations-overview",
+      "note": "Freshcentraldefinitions/distributedenforcement/engineMemberphysicalfiles+metadata/Entra/workspacescoped;trustedengineappliesuserpolicy,notallusersMember."
+    },
+    {
+      "id": "A3",
+      "title": "SQL Mirroring permission boundary",
+      "url": "https://learn.microsoft.com/en-us/fabric/mirroring/azure-sql-database-limitations",
+      "note": "FreshsourceRLS/objectpermission/masking/sensitivitynotpropagatedtoOneLake;captureprincipalversusqueryidentity separate."
+    },
+    {
+      "id": "A4",
+      "title": "Unity Catalog ABAC",
+      "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/",
+      "note": "FreshDecember23governedtags/rowfilters/masks/grant/servicepolicies,identity/context/metastore/DENYBeta different scopes;notallGA."
+    },
+    {
+      "id": "A5",
+      "title": "UC ABAC requirements",
+      "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements",
+      "note": "Fresh16.4+/views19/metricviewsunsupported/5layers/CREATEORREPLACEpreview/refreshidentity/EXCEPT/AIindexnotapply/recipientpolicyseparate/conflicts error."
+    },
+    {
+      "id": "A6",
+      "title": "Snowflake row policies",
+      "url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+      "note": "Freshquerypolicyowner/evenobjectownerfiltered/nestedorder/context/agentactivity/readselectedDMLnotinsert/writeauthorization;notalladmins bypass."
+    },
+    {
+      "id": "A7",
+      "title": "Snowflake dynamic masking",
+      "url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
+      "note": "Freshquerycontext/roles/plainpartialfullmask/APPLY-OWNERSHIP/audit/privilegeduserscanrestricted;notphysicalencryption/deletion/automaticindexpolicy."
+    },
+    {
+      "id": "A8",
+      "title": "BigQuery row security",
+      "url": "https://docs.cloud.google.com/bigquery/docs/row-level-security-intro",
+      "note": "FreshofficialindexedsummaryRLS+CLS/subquerylookup/JSONunsupported/maskingoverlay/finegrainedrole;fullTLSunavailable,notallfeatures validated."
+    },
+    {
+      "id": "A9",
+      "title": "BigQuery masking",
+      "url": "https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro",
+      "note": "OfficialindexedsummaryMasked/FineGrainedReader/differenthierarchies/SELECTstar;data-policy-levelguidancevsResourceManager-onlyscope text needsAPI/versionconfirmation."
+    },
+    {
+      "id": "A10",
+      "title": "Lake Formation filtering",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html",
+      "note": "Freshintegratedengines/SELECTonly/filtering/nestedclaims;notallS3/IAM consumers."
+    },
+    {
+      "id": "A11",
+      "title": "Lake Formation filtering limitations",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering-notes.html",
+      "note": "FreshonlySELECT/broadgrants/unionprincipalgroups/allrows/externalaccountintersection/engine-regions/partition/nestedcelllimitationsconflictwithgeneralpage;notuniversalgrantcalculator."
+    }
+  ],
+  "zh": {
+    "title": "集团零售数据权限 FAQ：复制、BI、Agent 与索引必须分别验收当前读权",
+    "disclaimer": "多法人/地区经营与采购毛利权限参考；只用合成key授权声明和预算，无员工/客户/经营明细、真实IAM/RLS/ABAC操作或权限认证。",
+    "summary": [
+      "**不要把共享湖仓当自动权限透传**：源库/复制、文件/SQL、语义模型、Agent、检索索引和缓存是不同执行入口；每个入口核真实身份和政策。[A1–A11]",
+      "**OneLake 是 grant 模型与授权引擎边界**：地区角色不能否定其他 broad grants，workspace高权限不同；engine获准读物理文件不代表enduser应获Member。[A1–A3]",
+      "**UC ABAC 不自动保护所有派生物**：runtime/views、refresh身份/EXCEPT、sharing、clone与AI Search index有明确边界，不能只看source tag。[A4][A5]",
+      "**Snowflake / BigQuery / Lake Formation 不能套同一个role公式**：policy owner/currentcontext、mask/lookuproles、SELECT/broad grants、外部账户交集都不同。[A6–A11]",
+      "**PoC先做跨地区、敏感列、撤权和错误负测**：未知membership/endpoint能力HOLD，不回退无filter/超级角色；预算和合成union不认证native权限。"
+    ],
+    "qa": [
+      [
+        "集团零售多法人经营报表与毛利问数，权限架构怎样画？",
+        "先冻结法人/地区/店铺/渠道的scope，采购成本/毛利等敏感列与用途、legalowner和保留。控制平面负责可信身份/组、资产分类/政策、版本、授权审批与审计；数据平面在实际SQL/文件/BI/Agent/检索入口按当前身份执行。capture/ETL/indexpublisher可能有更宽读权，但不能直接作为普通reader；复制/导出/向量chunk/缓存要独立合同和受审授权，不靠prompt或UI隐藏。RLS限制行、CLS限制列、mask改变显示值，均不自动等写权、删除/加密或业务approval；错误/身份缺失明确HOLD。"
+      ],
+      [
+        "OneLake 如何做到“集中定义，分布执行”，哪些role会改变边界？",
+        "OneLakegrant模型不能否定其他role/permission已经授予的访问，Admin/Member/Contributor不受普通role限制。[A1] RLS/CLS对支持engine过滤，对不支持engine block；SELECT*在Spark可只显示allowedcolumns，SQL/semantic可能error，RLS/CLS分在两个不支持组合role会error，dynamic/multitable规则有限，不能泛化所有SQL能力。授权engine要在限定workspace用Entra身份获Member，能读policy与physicalfiles，自身必须按user effectiveaccess执行。[A2] 这是trustedengine boundary，不是让所有用户Member或声称任意第三方直接安全。AzureSQL镜像源RLS/列权限/mask不自动透传，目标重新设计/验收。[A3]"
+      ],
+      [
+        "UC ABAC 的哪些派生数据/索引最容易只看source政策？",
+        "Governedtags、rowfilters/masks与GRANT/servicepolicy不同，identity/context/metastore/DENY有Beta边界。[A4] Runtime16.4+、views19、metricviews不支持、5层限制、replaceview保tag/policy的Preview开关要核。[A5] MV/streamrefresh用pipelineowner/run-as，可能永久存已mask/filter数据；受审ETL EXCEPT又会见全数据，不能把管理便利当自动safe。Sharingrecipient policy、clones、AI Search index单独核：该页明确sourceABAC不应用index，sync/serve不enforce原row/mask。不能复制含毛利/敏感行到索引后只靠源UCtag；先减少获准字段/分区范围，再设计获准检索控制与当前policy/撤权测试。冲突policies会error，不悄悄选择更宽路径。"
+      ],
+      [
+        "Snowflake 与 BigQuery 为什么不能照搬OneLake grant规则？",
+        "Snowflake rowpolicy用policyowner访问mapping等对象、用querycontext决定可见；即使tableowner也可受policy限制，nestedtable/view按顺序执行。[A6] Rowpolicy不阻止insert或可见row的更新删除，mask依执行context/roles返回plain/partial/full，APPLY/OWNERSHIP是管理权不等business写权或当前明文资格。[A7] BigQueryRLS/CLS与lookup/masking/JSON/角色不同，source政策不等所有派生consumer。[A8] 当前GooglefullTLS未取、仅官方indexed字段核；mask页面的data-policy-level建议与ResourceManager-onlyscope文本要按API/version澄清，不通过宽grant猜答案。[A9] 这不是权限模型性能榜；每个endpoint/currentrole/consumer实际负测。"
+      ],
+      [
+        "Lake Formation 的 SELECT、broad grants 与账户边界怎样验？",
+        "Datafilters用于受集成engine的SELECT，不是所有S3/IAM或写操作。[A10] 其他INSERT/DELETE/ALL等broadpermissions可使rowfilter无效；principal/group部分行grants可能union、allrows可prevail，但externalaccount scope与直接principal filter可能intersection。[A11] column/partition/nested/engine版本/region不同，generalpage nestedcell描述与limitations“不支持nestedcell”冲突要按目标engine验；不声称全部可用。服务角色、bucket/read/目录/LF/SQL角色共同核，不以LFconsolefilter存在当每个直读或Agent入口都隔离。"
+      ],
+      [
+        "合成练习、PoC与TCO分别证明什么？",
+        "Offline只算声明集合：地区role{a,b}加迁移role{b,c}的union是{a,b,c}，不是交集{b}或4个；expected{a,b}时outside c→reviewrequired。未知第二role/不完整或未成熟声明HOLD，不把unknown当空；这不是五平台nativepolicy engine、身份verified或productiongrant，所有authorityflagsfalse。获准PoC需逐入口/普通-管理-ETL/index身份、跨地区/敏感列/SELECT*/directfile/BI/Agent/cache/撤权/tag/DDL/分享/错误测并封存，未测latency/P95/拒绝率。合成A6400+36N/B19000+8N在N450百资产支持单元各22600，非nativeprice或权限合规；全价含governance/identity/query/BI/AI/索引/审计/迁移。"
+      ]
+    ],
+    "grant_note": "Static synthetic union：expected a/b，regional a/b + overlap b/c →3unique keys/outside c/review-required。Unknown role→HOLD；native_policy_executed/identity_verified/production_access_authorized都false，不是nativeRLS/ABAC。",
+    "architecture_note": "Retailgold→源/复制/BI/Agent/索引分别用currentreaderpolicy；trustedidentity/policyversion/审批审计在控制平面，ETL/indexpublisher与业务reader不同。",
+    "diagram_title": "集团零售：每个数据/AI入口分别验读权",
+    "flow": [
+      "Legalowner / Scope purposes",
+      "Gold / Row column classes",
+      "Policy / Identity versions",
+      "Engine / Currentreaders",
+      "BI Agent index / Separate",
+      "Review / Noauthority"
+    ],
+    "control_plane": "法人地区/敏感列/purpose；user/ETL/index身份；policy/版本/审批审计；engine/roles/tag/revoke；无无filter回退",
+    "diagram_boundary": "Copy/index/cache不自动继承sourcepolicy；错误/未知身份HOLD；管理/ETL/reader边界不同，synthetic不认证权限。",
+    "lanes": [
+      [
+        "Retailgold/OneLake",
+        "Roles/RLS/CLS",
+        "Authorizedengine/user",
+        "FabricBI/Agent/index",
+        "Currentrights/review"
+      ],
+      [
+        "Retailgold/UC",
+        "ABAC/tags/runtime",
+        "Readervsrefreshidentity",
+        "Databricks/index",
+        "Currentrights/review"
+      ],
+      [
+        "Retailgold/Snowflake",
+        "Row/mask/context",
+        "Policyowner/queryroles",
+        "BI/Cortex/index",
+        "Currentrights/review"
+      ],
+      [
+        "Retailgold/BQ",
+        "RLS/CLS/mask",
+        "Metadata/data/queryroles",
+        "Looker/Agent/index",
+        "Currentrights/review"
+      ],
+      [
+        "Retailgold/lake",
+        "LF/SELECT/IAM",
+        "Integratedengine/roles",
+        "Quick/AI/index",
+        "Currentrights/review"
+      ]
+    ],
+    "boundary": "Source/query/files、RLS/CLS/mask、authorizedengine、ETL/index/caches、control管理与businessauthority不同。",
+    "decision": "flowchart TD\n A[多法人零售BI/AI] --> S[冻结scope/敏感列/purpose]\n S --> I[普通reader/ETL/index/管理身份]\n I --> E{实际engine支持policy?}\n E -->|否| H[Block/HOLD;不回退]\n E -->|是| P[Native角色/规则/版本]\n P --> D[Copy/index/cache单独合同]\n D --> T{跨scope/撤权/错误负测通过?}\n T -->|否| H\n T -->|是| R[受审readonly入口]",
+    "architecture": "flowchart LR\n S[Retailgold] --> E[Nativequeryengine]\n I[Trustedcurrentidentity] -.-> E\n P[Policies/versions/approvals] -.-> E\n E --> B[BI/Agentallowedfacts]\n S --> X[ApprovedETL/indexpublisher]\n X --> D[Derived/index/cachecontract]\n P -.-> D\n D --> Q[Authorizedretrieval]\n B --> R[Review/audit]\n Q --> R",
+    "sequence": "sequenceDiagram\n participant U as User\n participant E as Engine\n participant P as Policyowner\n participant D as Data\n U->>E: Query/currentidentity\n P-->>E: Policy/version/permissions\n E->>D: Supportedcontrolledaccess\n D-->>E: Allowedrows/columns/error\n E-->>U: Scopedfacts/HOLD\n Note over U,D: ETL/indexidentitynotordinaryreader",
+    "headers": [
+      "平台",
+      "政策/执行",
+      "派生/AI边界",
+      "身份/版本",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [A1–A3]",
+        "Grant/filter/block",
+        "Engine/复制独立",
+        "Membervsreader",
+        "Roles/CLS*/RLS组合",
+        "CU/engine/治理审计"
+      ],
+      [
+        "Databricks [A4][A5]",
+        "ABAC/tags/runtime",
+        "Refresh/index不自动",
+        "EXCEPT/Beta/views",
+        "Roles/tag/derived/撤权",
+        "Compute/AI/index/治理"
+      ],
+      [
+        "Snowflake [A6][A7]",
+        "Row/mask/context",
+        "Policyquery≠allconsumer",
+        "Policyowner/queryrole",
+        "Owner/nested/columns",
+        "Query/AI/审计"
+      ],
+      [
+        "Google [A8][A9]",
+        "RLS/CLS/mask",
+        "Lookup/consumer不同",
+        "Data/query/roleversion",
+        "Source/columns/scope",
+        "Query/AI/治理"
+      ],
+      [
+        "AWS [A10][A11]",
+        "LF/SELECT/integrated",
+        "S3/IAM/AI独立",
+        "Broad/account/engine",
+        "Union/intersection/limits",
+        "Engine/AI/治理"
+      ]
+    ],
+    "matrix_note": "不是权限强弱/延迟榜，五平台nativegrant、过滤、派生和currentrole规则各异；声明union只用于教学。",
+    "cost_note": "Synthetic USD/月：N百资产支持单元；A6400+36N/B19000+8N，450时各22600。不是nativeprice/合规成本保证。",
+    "volume_label": "百资产支持单元N",
+    "volume_unit": "hundred-asset support units",
+    "crossover_label": "合成治理支持交点",
+    "crossover_note": "450不证明权限正确、拒绝率、合规或平台价格。",
+    "acceptance": "未跑IAM/RLS/CLS/ABAC/index、真实身份/客户/PII或权限性能PoC；当前安全/撤权/region/报价须另验。",
+    "checklist": [
+      "法人地区/purpose/敏感列owner",
+      "Source/query/file/BI/Agent/index入口",
+      "Trusteduser/ETL/index/管理身份",
+      "Policy/version/tag/runtime/engine",
+      "Broadgrants/combination/context边界",
+      "Copy/index/cache/分享独立审",
+      "Crossscope/column/撤权/error负测",
+      "未知或unsupported明确HOLD",
+      "无超级角色/无filter回退",
+      "全价审计/迁移/业务approval"
+    ],
+    "radar": "FreshUC12月23 ABACviews/runtime/refresh/index边界、OneLakeauthorizedengine/grant、Snowflakepolicyowner/currentcontext、LFbroad grants。[A1–A11] Googleindexed字段与LFnestedcell差异保留待核，不冒充当天launch/native验收。",
+    "review_note": "集团零售DataGov/identity/BI/AI/ETL/index共同评审；公开合同/合成声明，非漏洞扫描或权限认证。",
+    "workbench_title": "Reader、ETL、indexpublisher和engine分别验",
+    "priority_label": "权限评审重点",
+    "priorities": [
+      "普通地区reader",
+      "ETL/复制/授权engine",
+      "BI/Agent/index/cache",
+      "未知身份/冲突/撤权"
+    ],
+    "rules": [
+      "核全部currentgrants/角色/列行，不以局部role当全局deny。",
+      "Trusted管理/ETL宽权与ordinaryreader分离，derived数据受审。",
+      "Sourcepolicy不等所有consumer/index，逐入口负测。",
+      "Unsupported/unknown/error明确HOLD，不回退宽角色或无filter。"
+    ],
+    "rule_note": "离线规则/声明集合，不执行IAM或nativepolicy。",
+    "invalid": "输入未通过：有限非负预算必填，空白未知。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五平台身份、policy与派生数据边界不同",
+    "acceptance_title": "不认证native权限/撤权/合规/P95",
+    "radar_title": "当前grant/engine/ABAC/index/角色边界",
+    "card_titles": [
+      "复制、BI、Agent 与索引必须分别验当前读权",
+      "合成两组声明并成3keys，expected2时outside c",
+      "五平台policy、queryidentity和派生物不同",
+      "Policies+identity→实际engine→受审BI/AI",
+      "450百资产支持单位合成交点，各22600美元",
+      "没有native权限实测，拒绝率与P95未知",
+      "先闭合currentrights和derived边界，再比较治理全价"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Grants",
+        "地区role否定其他宽grant？",
+        "✕ Native不同",
+        "核全部"
+      ],
+      [
+        "Engine",
+        "让enduserMember即安全？",
+        "✕ Trustboundary",
+        "分身份"
+      ],
+      [
+        "Index",
+        "SourceABAC自动继承？",
+        "✕ Derived独立",
+        "负测"
+      ],
+      [
+        "Owner",
+        "所有admin都bypass？",
+        "✕ 平台不同",
+        "核context"
+      ],
+      [
+        "Unknown",
+        "缺role当empty？",
+        "✕ HOLD",
+        "补证"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际权限泄漏/攻击/拒绝率；合成keys不属于客户。",
+    "sensitivity_note": "只缩放治理支持0.75/1/1.25，不是nativepolicy性能、安全概率或modelbenchmark。",
+    "good": [
+      "多法人零售BI/AI",
+      "当前身份/派生物合同",
+      "逐入口负测/审计"
+    ],
+    "bad": [
+      "Prompt/UI代数据控制",
+      "Sourcepolicy自动继承全consumer",
+      "未知role默认为安全"
+    ]
+  },
+  "en": {
+    "title": "Group retail data-access FAQ: qualify current rights separately for copies, BI, Agents and indexes",
+    "disclaimer": "Regional/legalentityanalytics andmargincolumns. Synthetickeys/budgets only, nocustomer/employee/financialdetails, nativeIAM/RLS/ABACruns orcertification.",
+    "summary": [
+      "**Sharedlakesdon'tautomaticallycarrypolicies**:source/copy/files/SQL/semantic/Agent/index/cache differ, current identityperentry. [A1–A11]",
+      "**OneLakegrant/authorizedengine boundaries**:othergrants/highworkspaceroles differ, trustedMemberengineisn'tallreaders. [A1–A3]",
+      "**UCABACdoesn'tprotectallderivatives**:runtime/views/refresh/EXCEPT/shares/clones/indexes differ. [A4][A5]",
+      "**Snowflake/BQ/LFaren'toneformula**:policyowner/context/masking/SELECT/broadgrants/externalintersections differ. [A6–A11]",
+      "**Negative/revocationtestsfirst**:unknownHOLD, noelevated/unfilteredfallback; syntheticunionisn'tnativeproof."
+    ],
+    "qa": [
+      [
+        "How draw retail data-access architecture?",
+        "Freezeentity/region/store/channel/sensitivecolumns/purpose/owners/retention. Controlplanegovernsidentity/groups/classification/policies/versions/approval/audit. DataplanefiltersatactualSQL/files/BI/Agent/searchentries. Capture/ETL/indexpublishercanbewiderbutaren'tordinaryreaders. Copy/export/chunks/cachesneedseparateapprovedcontracts. Prompts/UIhidingnotcontrols.RLS/CLS/masknotwrites/encryption/deletion/businessapproval. Unknownidentity/errorsHOLD."
+      ],
+      [
+        "What OneLake boundaries matter?",
+        "Grantmodelcan'tdenyothergrants/workspaceAdminMemberContributor. [A1] Supportedenginesfilter, unsupportedblock; SELECTstar/CLS/RLSrolecombinations/dynamicmultitablelimits differ. AuthorizedworkspacescopedEntraMemberenginecanreadphysicalfilesandpolicymetadataandmustenforceuseraccess. [A2] Trustedengineboundary, notallusersMember.SQLMirrorsourcepolicies/masksnotpropagated, qualifytargets. [A3]"
+      ],
+      [
+        "Which UC derivatives need separate checks?",
+        "Governedtags/rowfilters/masks/grants/servicepolicy/Beta scopes differ. [A4] Runtime16.4+/views19/no metricviews/fivelayers/replaceviewPreview/refreshowner-EXCEPT/sharing/clones/indexes differ. [A5] Refreshcanpersistfiltereddata, exemptETLseesrawdata.ABACsourcepoliciesdon'tapplyAIindexes; sync/querydoesn'tenforcerow/masks. Approvedcolumns/scopes/retrieval/revocationtests required. Conflictingpolicieserror, nosilentwidefallback."
+      ],
+      [
+        "Why not reuse one grantformula in Snowflake/BQ?",
+        "Snowflakepolicyownerreadslookups, querycontextselectsrows, objectowner canbefiltered, nestedorderapplies. [A6] Rowpolicynotinsert/writeauthorization; mask/context/rolesandAPPLY/OWNERSHIP differ. [A7] BQRLS/CLS/lookups/masking/JSON/rolesdiffer, indexedonly/fullTLSfailed. [A8] Policy-levelguidanceversusResourceManager-onlytextneedsAPI/versionconfirmation, nobroadgrantguess. [A9] Testactualentries/roles, notsecurityrankings."
+      ],
+      [
+        "How do Lake Formation filters/grants combine?",
+        "FiltersapplyintegratedengineSELECT, notallS3/IAMorwrites. [A10] BroadINSERT/DELETE/ALL cannegatefilters, principal/groupgrantscanunion/allrowsprevail; externalaccount/directscopecanintersect. [A11] Engine/version/region/partition/nestedlimits differ; generalnestedcellclaimsconflictlimitations, qualifytargetnotuniversalavailability. Credentials/bucket/catalog/LF/queryroles together, consolefilterexistenceisn'tisolation."
+      ],
+      [
+        "What do exercises, PoC andTCO prove?",
+        "Staticdeclaredregional{a, b}+overlap{b, c}union{a, b, c}, not{b}or4. Expected{a, b}/outsidec reviewrequired. Unknown/incomplete/immatureHOLD, nativepolicy/identity/productionflagsfalse. Realapprovedtestscoverreader/admin/ETL/indexroles, crossscope/columns/files/BI/Agents/cache/revocation/tags/DDL/shares/errors; performanceunknown. SyntheticA6400+36N/B19000+8Ncross450hundredassetsupportunits/22600each, notprices/compliance. Fullgovernance/identity/query/BI/AI/index/audit/overlapcosts."
+      ]
+    ],
+    "grant_note": "Static synthetic union only:a/bexpected, regionala/b+overlapb/c=3/outsidec/review-required. UnknownHOLD, native_policy_executed/identity_verified/production_access_authorized=false. NotnativeRLS/ABAC.",
+    "architecture_note": "Retailgold/source/copies/BI/Agent/index usecurrent readerpolicy. Trustedidentity/policyversions/approval/audit controlplane, ETL/indexpublisherseparate.",
+    "diagram_title": "Group retail: qualify rights ateach Data/AIentry",
+    "flow": [
+      "Legalowner/scope",
+      "Gold/rowcolumns",
+      "Policy/identityversions",
+      "Engine/current readers",
+      "BI/Agent/indexseparate",
+      "Review/noauthority"
+    ],
+    "control_plane": "Entities/regions/columns/purpose; reader/ETL/indexidentity; policies/versions/approvals/audit; engine/roles/tags/revocation",
+    "diagram_boundary": "Copy/index/cachesdon'tautomaticallyinheritsourcepolicies. Unknown/errorsHOLD, admin/ETL/reader differ.",
+    "lanes": [
+      [
+        "Retailgold/OneLake",
+        "Roles/RLS/CLS",
+        "Authorizedengine/user",
+        "FabricBI/Agent/index",
+        "Rights/review"
+      ],
+      [
+        "Retailgold/UC",
+        "ABAC/tags/runtime",
+        "Reader/refreshidentity",
+        "Databricks/index",
+        "Rights/review"
+      ],
+      [
+        "Retailgold/Snowflake",
+        "Row/mask/context",
+        "Policy/queryroles",
+        "BI/Cortex/index",
+        "Rights/review"
+      ],
+      [
+        "Retailgold/BQ",
+        "RLS/CLS/mask",
+        "Data/queryroles",
+        "Looker/Agent/index",
+        "Rights/review"
+      ],
+      [
+        "Retailgold/lake",
+        "LF/SELECT/IAM",
+        "Integratedengine",
+        "Quick/AI/index",
+        "Rights/review"
+      ]
+    ],
+    "boundary": "Source/query/files, RLS/CLS/masks, engines, ETL/index/caches, management/authority differ.",
+    "decision": "flowchart TD\n A[RetailBI/AI] --> S[Scope/columns/purpose]\n S --> I[Reader/ETL/index/adminidentity]\n I --> E{Supportedenginepolicy?}\n E -->|No| H[Block/HOLD nofallback]\n E -->|Yes| P[Nativepolicies/versions]\n P --> D[Derived/index/cachecontracts]\n D --> T{Scope/revoke/errortestspass?}\n T -->|No| H\n T -->|Yes| R[Approvedreadonlyentries]",
+    "architecture": "flowchart LR\n S[Retailgold] --> E[Nativeengine]\n I[Currentidentity] -.-> E\n P[Policies/versions/approvals] -.-> E\n E --> B[BI/Agentallowedfacts]\n S --> X[Approvedpublisher]\n X --> D[Derived/index/cache]\n P -.-> D\n D --> Q[Authorizedretrieval]\n B --> R[Review/audit]\n Q --> R",
+    "sequence": "sequenceDiagram\n participant U as User\n participant E as Engine\n participant P as Policyowner\n participant D as Data\n U->>E: Query/currentidentity\n P-->>E: Policy/version\n E->>D: Supportedcontrolledreads\n D-->>E: Allowedfacts/error\n E-->>U: Scopedfacts/HOLD\n Note over U,D: Publisherisn'tordinaryreader",
+    "headers": [
+      "Platform",
+      "Policy/execution",
+      "Derived/AI",
+      "Identity/version",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [A1–A3]",
+        "Grant/filter/block",
+        "Engine/copyscope",
+        "Membervsreader",
+        "Roles/CLS/RLS",
+        "CU/engine/governance"
+      ],
+      [
+        "Databricks [A4][A5]",
+        "ABAC/tags/runtime",
+        "Refresh/indexseparate",
+        "EXCEPT/Beta/views",
+        "Tags/derived/revokes",
+        "Compute/AI/index"
+      ],
+      [
+        "Snowflake [A6][A7]",
+        "Row/mask/context",
+        "Notallconsumers",
+        "Policy/queryowner",
+        "Nested/columns/roles",
+        "Query/AI/audit"
+      ],
+      [
+        "Google [A8][A9]",
+        "RLS/CLS/mask",
+        "Lookup/consumers",
+        "Data/query/version",
+        "Columns/roles/scope",
+        "Query/AI/governance"
+      ],
+      [
+        "AWS [A10][A11]",
+        "LF/SELECT/integrated",
+        "S3/IAM/AIseparate",
+        "Broad/account/engine",
+        "Union/intersection",
+        "Engine/AI/governance"
+      ]
+    ],
+    "matrix_note": "Nosecurity/latencyrankings. Nativegrants/filters/derivatives/identities differ. Declaredunionisteachingonly.",
+    "cost_note": "Synthetic USD/month:N hundred-assetsupportunits.A6400+36N/B19000+8Ncross450/22600each. Notnative prices/complianceguarantee.",
+    "volume_label": "Hundred-asset support units N",
+    "volume_unit": "hundred-asset support units",
+    "crossover_label": "Synthetic governance crossover",
+    "crossover_note": "450isn'tpermission/refusal/compliance/native priceproof.",
+    "acceptance": "No nativeIAM/RLS/CLS/ABAC/index/identity/customerdata/performancePoC. Revocation/regions/quotesrequirevalidation.",
+    "checklist": [
+      "Entity/region/purpose/columnowners",
+      "Allsource/query/file/BI/AIentries",
+      "Trustedreader/ETL/index/admin",
+      "Policy/tag/runtime/engineversions",
+      "Broadgrants/context/combinations",
+      "Derived/cache/sharesapproval",
+      "Scope/column/revoke/errortests",
+      "Unknown/unsupportedHOLD",
+      "Noelevated/unfilteredfallback",
+      "Fullquotes/audit/overlap/authority"
+    ],
+    "radar": "FreshDecember 23UCviews/runtime/refresh/index, OneLakegrant/engine, Snowflakecontext/LFbroadgrants. [A1–A11] Googleindexed/LFnestedcellconflictsremainunverified, no daylaunch/nativecertification.",
+    "review_note": "Retailgovernance/identity/BI/AI/ETL/index. Public/synthetic, notvulnerabilityscan/accesscertification.",
+    "workbench_title": "Qualify reader, ETL, publisher andengine separately",
+    "priority_label": "Access review",
+    "priorities": [
+      "Regionalreader",
+      "ETL/copy/engine",
+      "BI/Agent/index/cache",
+      "Unknown/conflict/revocation"
+    ],
+    "rules": [
+      "Checkallcurrentgrants, localrolenotglobaldeny.",
+      "Separatetrustedadmin/publisherandordinaryreader, approve derivatives.",
+      "Sourcepolicynotallconsumer/index, negative testsperentry.",
+      "Unsupported/unknown/errorsHOLD, noelevated/unfilteredfallback."
+    ],
+    "rule_note": "Offline declarations, noIAM/nativepolicyexecution.",
+    "invalid": "Input blocked:finite nonnegativebudgets required, blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Identity, policies andderivatives differ",
+    "acceptance_title": "No nativeaccess/revocation/compliance/P95certification",
+    "radar_title": "Currentgrant/engine/ABAC/indexboundaries",
+    "card_titles": [
+      "Copies, BI, Agents and indexes need separate current-rights checks",
+      "Synthetic grant union has3keys; expected2leavescoutside",
+      "Five policy, query-identity andderivative contracts differ",
+      "Policies+identity → actualengine → reviewedBI/AI",
+      "450hundred-asset support units cross at synthetic22600 dollars",
+      "No native policy runs means refusal rates/P95unknown",
+      "Close current rights andderivatives beforegovernancecosts"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Grants",
+        "Regionalroleoverridesallgrants?",
+        "✕ Native-specific",
+        "Reviewall"
+      ],
+      [
+        "Engine",
+        "AllusersMemberssafe?",
+        "✕ Trustboundary",
+        "Separate"
+      ],
+      [
+        "Index",
+        "ABACautomaticallyinherited?",
+        "✕ Derivatives",
+        "Test"
+      ],
+      [
+        "Owner",
+        "Alladminsbypass?",
+        "✕ Platformspecific",
+        "Context"
+      ],
+      [
+        "Unknown",
+        "Missingrolemeansnone?",
+        "✕ HOLD",
+        "Evidence"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualdataexposure/attacks/refusalrates. Synthetickeysnotcustomers.",
+    "sensitivity_note": "Onlygovernancesupport0.75/1/1.25, notpolicyperformance/securityprobability/modelbenchmark.",
+    "good": [
+      "RegionalretailBI/AI",
+      "Currentidentity/derivedcontracts",
+      "Entry-specificnegativetests/audit"
+    ],
+    "bad": [
+      "Prompts/UIasdatacontrol",
+      "Automaticpolicyinheritanceallconsumers",
+      "Unknownrolesassafe"
+    ]
+  }
+}

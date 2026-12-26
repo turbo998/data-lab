@@ -1,0 +1,90 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-cross-engine-data-permissions",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 6400,
+    "b_fixed": 19000,
+    "a_unit": 36,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      450,
+      1000
+    ]
+  },
+  "break_even": 450,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 10000,
+      "b": 19800
+    },
+    {
+      "volume": 450,
+      "a": 22600,
+      "b": 22600
+    },
+    {
+      "volume": 1000,
+      "a": 42400,
+      "b": 27000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 450,
+      "a": 18550,
+      "b": 21700
+    },
+    {
+      "multiplier": 1,
+      "volume": 450,
+      "a": 22600,
+      "b": 22600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 450,
+      "a": 26650,
+      "b": 23500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 450,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11"
+  ]
+}
