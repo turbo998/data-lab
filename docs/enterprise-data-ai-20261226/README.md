@@ -17,6 +17,7 @@
 | [集团零售数据权限 FAQ：复制、BI、Agent 与索引必须分别验收当前读权](../retail-cross-engine-data-permissions-selection-faq.md) | Source/query/files、RLS/CLS/mask、authorizedengine、ETL/index/caches、control管理与businessauthority不同。 |
 | [零售加盟商门户选型 FAQ：嵌入URL、数据身份、许可与AI问数是四份合同](../retail-franchise-embedded-analytics-selection-faq.md) | Portal身份、nativequery/data权限、嵌入session、license、AI/exports与实际业务动作不同；不能用URL串值证明readscope。 |
 | [零售 OLTP 同步选型 FAQ：Mirroring、Debezium/Kafka、Fivetran 与 ADF 先比语义再比成本](../retail-oltp-cdc-platforms-selection-faq.md) | Source log/snapshot、capture checkpoint、sink/query可见、业务goldfreshness、currentrights与交易authority不同。 |
+| [零售实时推荐 Feature Store 选型 FAQ：离线时点特征与线上最新特征不是同一查询](../retail-online-feature-store-selection-faq.md) | OfflinePIT、online latest/exactlookup、featurefreshness、modelquality、currentstock/consent和业务authority不同。 |
 | [零售商品混合检索选型 FAQ：语义相似、精确SKU、当前可售与用户读权是四道门](../retail-product-hybrid-retrieval-selection-faq.md) | 数据/index/embedding、SKU/业务filter、currentrights/commerce、候选解释与交易authority不同；unknown不默认可售。 |
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
 | [SaaS数据产品退出选型 FAQ：共享引用、获准迁出、应用迁移与副本退出不是同一件事](../saas-data-product-exit-sharing-selection-faq.md) | 数据read、许可copy、开放format、全应用迁移、currentrights与copyexit不同；每段批准与receipt。 |

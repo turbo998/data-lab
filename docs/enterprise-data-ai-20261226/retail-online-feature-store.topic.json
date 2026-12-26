@@ -1,0 +1,563 @@
+{
+  "slug": "retail-online-feature-store",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 6200,
+    "b_fixed": 23200,
+    "a_unit": 50,
+    "b_unit": 16,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "sources": [
+    {
+      "id": "A1",
+      "title": "Azure ML managed feature store",
+      "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-what-is-managed-feature-store?view=azureml-api-2",
+      "note": "FreshOctober19versionedimmutablefeature sets/specs/RBAC/Spark/offlineADLSonlineRedis/PIT/backfill;Fabricgold+AzureMLcompositionnotnativeFabriconlineFS."
+    },
+    {
+      "id": "A2",
+      "title": "Azure feature materialization",
+      "url": "https://learn.microsoft.com/en-us/azure/machine-learning/feature-set-materialization-concepts?view=azureml-api-2",
+      "note": "FreshDecember11intervalstatuses/2000intervals/Spark3.4+/disable resetsdata/re-enable rematerialize/offlineCompletebootstrap/source delay;jobgreennotwholewindowcomplete."
+    },
+    {
+      "id": "A3",
+      "title": "Databricks online feature stores",
+      "url": "https://docs.databricks.com/aws/en/machine-learning/feature-store/online-feature-store",
+      "note": "FreshDecember23LakebaseAutoscaling/Runtime16.4ML/serverless/SDK/capacityCMKconditional/HAchanges/online latest vsSTRINGexacthistory/CDFpublish;notallCUs/regionssame."
+    },
+    {
+      "id": "A4",
+      "title": "Databricks PIT joins",
+      "url": "https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series",
+      "note": "FreshDecember23TIMESERIESkeys/labeltimestamp/ASOF/notDeltaTimeTravel/noNULLskip/exactmatch vsPIT/APIrequirements;notallonlinequeriesASOF."
+    },
+    {
+      "id": "A5",
+      "title": "Databricks automatic lookup",
+      "url": "https://docs.databricks.com/aws/en/machine-learning/feature-store/automatic-feature-lookup",
+      "note": "FreshDecember23loggedmodelmetadata/types/online-storecredentials/APIpayloadoverrides/inferencelogs;notautomaticcorrectness orclienttrust."
+    },
+    {
+      "id": "A6",
+      "title": "Snowflake Feature Store",
+      "url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/feature-store/overview",
+      "note": "Freshmanaged/externalfeatureviews/ASOF/MLlineage/nativeonlineGAPostgres;vendorlatencytypicalnotreproduced."
+    },
+    {
+      "id": "A7",
+      "title": "Snowflake online serving",
+      "url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/feature-store/online-feature-store",
+      "note": "FreshPostgres/latest/batch-stream-realtime/refreshfreq vs targetlag/APIroles/PAT-keypair/continuousbilling/AWSAzure-notGCPChinaGov/XSnonHA/resize/autoscalebounds;noP50bench run."
+    },
+    {
+      "id": "A8",
+      "title": "Google current Feature Store overview",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview",
+      "note": "OfficialindexedEnglishcurrentheadingAgentPlatform/BQoffline/metadata/onlineFeatureViewrefresh/latest;oldVertexpathnotfullretrieved/newbodyTLSfailed,noAPIretirementorSLAinferred."
+    },
+    {
+      "id": "A9",
+      "title": "SageMaker Feature Store",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
+      "note": "Freshlatestonline/appendonlyoffline/S3/Athena/featuregroup/eventtime/streambatch/metadataPIIrestrictions;notallfeatureslatestrepresenttraininghistory."
+    },
+    {
+      "id": "A10",
+      "title": "SageMaker storage configurations",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-storage-configurations.html",
+      "note": "Freshonline/offline/both/throughput/tableformatchoices;notoneuniversalquery/latencyprice."
+    },
+    {
+      "id": "A11",
+      "title": "Feature Store TTL",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-time-to-live.html",
+      "note": "FreshEventTime+TTL/nulldefault/recordoverride/newrecordsfromgrouppolicy/backgrounddays/deleteofflinehistory/onlineonly;notimmediatedeletionorprivacyerasure."
+    }
+  ],
+  "zh": {
+    "title": "零售实时推荐 Feature Store 选型 FAQ：离线时点特征与线上最新特征不是同一查询",
+    "disclaimer": "零售推荐候选的 Data+ML 参考架构与合成支持预算；没有真实会员画像、模型训练/推理、转化提升或云 Feature Store 实测，不授权营销、价格或下单动作。",
+    "summary": [
+      "**离线先解决“当时能知道什么”**：训练标签时点、特征事件/可用时间、版本、迟到和NULL不同；不要用今天的latest回填历史标签。",
+      "**线上先解决“现在能取到什么”**：按entity key取latest、publish/materialize时效、缺值/过期/错误与caller当前权限，不把数仓聚合直接当所有请求的低延迟底座。[A1–A11]",
+      "**Fabric+Azure ML 与 Databricks 是不同组合**：gold/特征规范/ADLS-Redis/Spark，与UC/Lakebase/CDF/loggedmodel/lookup各自核。[A1–A5]",
+      "**Snowflake、Google、AWS 仍需区分online/offline合同**：Postgres服务与refresh/sync、BQmetadata/FeatureView、latestonline/appendonlyoffline/TTL不同。[A6–A11]",
+      "**特征值不是推荐正确或商品可售保证**：模型版本/训练数据/实际评测与当前库存/价格/consent由业务闭环分别验；预算、vendor typical latency不是本研究benchmark。"
+    ],
+    "qa": [
+      [
+        "全渠道会员推荐，为什么不是“湖仓里查一个用户画像就行”？",
+        "先区分训练/批量评估和online候选排序。铜层留获准交易/浏览事件，银层统一entity/时间/状态与质量，gold固定特征定义/窗口/版本；离线生成标签当时可见的特征，线上按key读已发布最新特征并调用受审模型。事件发生时间、数据到达/可用时间、materialization、online更新和请求耗时不同。身份/consent、商品当前价格/库存/活动、模型质量另验；未知feature不能默认0，也不能让候选排序替代下单/营销authority。未需要每请求特征读取的客户，先用batch或普通gold查询，不先买在线服务。"
+      ],
+      [
+        "PIT、历史快照、latest和exact timestamp lookup有哪些误读？",
+        "PIT按标签时点匹配此前可用特征，避免未来数据进入训练；仍要明确定义迟到/更正和available-time cutoffs，不能仅保一个event timestamp就认证完整历史。DatabricksTIMESERIES与timestamp_lookup key是ASOF合同，不等DeltaTimeTravel；缺匹配/NULL不跳回更早非NULL。[A4] Online有timeseriesdesignation通常只发布entity最新值，无designation的历史STRINGkey是exact-match，不是任意as-of/range在线查询。[A3][A4] SnowflakeASOF、GoogleBQhistory、AWSofflinehistory也需同样标签/版本/时点定义，不把“支持history”说成训练集必然正确。[A6][A8][A9]"
+      ],
+      [
+        "Fabric+Azure ML 与 Databricks 的 online/offline链路怎样选？",
+        "Fabric提供受审gold，AzureML managedFS另管理immutablefeatureset/spec/RBAC/Spark/materialization/ADLS与Redis，不是Fabric自带通用onlineFS。[A1] Materialization按interval的Complete/Incomplete/Pending/None和source_delay看窗口，2000interval边界、runtime、禁用后已materialized不可用/重新开启要重做、onlinebootstrap依赖offlineComplete，不能只看一个greenjob。[A2] DatabricksUC特征/keys/CDF/publish与LakebaseAutoscaling、Runtime/SDK/CMK条件、HA/replicas各核；关HA可断serving。[A3] Automaticlookup依loggedmodel与readcredentials，APIfeatureoverride也需可信caller/allowlist；不因自动lookup就说输入可信/模型正确。[A5] Existing平台/技能优先，但lake、online和模型服务成本/身份是独立层。"
+      ],
+      [
+        "Snowflake 的 native online Feature Store 与旧 hybrid/batch 怎样区分？",
+        "FeatureStore是受管或externalviews及source/ASOF/模型lineage，onlineGA采用Postgres服务。[A6] batchoffline refresh_freq与offline→online target_lag独立，stream/request计算是另一合同，不把target当端到端SLA。[A7] online可用cloud/region依Postgres：当前AWS/Azure、不支持GCP/China/Gov；producer/consumer accountroles、token/keypair/network/SDK与RUNNING/table-ready都核。服务创建开始持续计费，XS非生产HA；resize/HA/autoscale/冷启动/working set/峰值和backfill竞争要测。文档typicalP50与roughQPS不是我们benchmark或P99保证；旧hybrid/batch路径不等所有stream/REST能力。"
+      ],
+      [
+        "Google 与 AWS 的同步、latest和TTL有哪些边界？",
+        "Google当前官方索引页标题是AgentPlatform FeatureStore，BQtables/views是offline，metadata关联onlineFeatureView并定期refresh；无独立offline复制不等online零复制或每次请求实时执行BQ。[A8] fullpageTLS未取，不从旧Vertex路径/新名称推断API退役、所有在线模式/embedding/region都可用。AWSfeaturegroup可online/offline/both：online只保latest，offlineS3/Athena是appendonlyhistory；eventtime、schema、throughput和权限按入口核。[A9][A10] TTL是eventtime+duration、未填null、recordoverride、group默认不回改旧records；背景删除可几天，offline保删除记录，不是当前过期拒绝/隐私全删SLA。[A11] 应用自己核age/consent/currentauthority，不能依TTL自动全部闭环。"
+      ],
+      [
+        "PoC/TCO怎样把feature retrieval、模型效果和业务动作分开？",
+        "同获准问题/featurecases核entity/keys、标签/事件/可用时间、NULL/缺值/迟到/更正/回填、feature/model版本、offline/online一致性、publish/freshness/sourcecoverage、身份/consent、SDK/region/network、HA/restart/resize、working set/峰值和backgroundjobs。FeaturelookupP50/P95/P99、onlinefreshness、模型质量/转化lift/因果、业务qualification是不同指标；本研究都未实测。合成A6200+50N/B23200+16N在N500百万读取支持单元各31200，非nativeprice/QPS/lift。全价包括gold/materialize、onlinebaseline+scale/replicas、modelserving/日志/审计/网络/迁移，保留源业务权威。"
+      ]
+    ],
+    "architecture_note": "获准零售facts→goldfeatureversions→offlinePIT/onlinepublishedlatest→受审模型候选→currentcatalog/consent/业务权威；两种读取与质量/动作独立。",
+    "diagram_title": "零售推荐：offline PIT 与 online latest 分开",
+    "flow": [
+      "Approvedevents / Identity",
+      "Gold / Featureversions",
+      "Offline / PIT labels",
+      "Online / Publishedlatest",
+      "Model / Reviewedcandidates",
+      "Catalogconsent / Authority"
+    ],
+    "control_plane": "Feature/model/label版本；event/available/source时点；materialize/publish；caller/consent/region；HA/预算/审计；sourceauthority",
+    "diagram_boundary": "Latest不回填历史标签；NULL/过期不默认0；feature/model候选不保证商品可售或授权营销/下单。",
+    "lanes": [
+      [
+        "Fabricgold",
+        "AzureMLspec/PIT",
+        "ADLS/Redis/materialize",
+        "Model/onlinecandidates",
+        "Catalog/consent/review"
+      ],
+      [
+        "UC/Deltafeatures",
+        "PIT/modelmetadata",
+        "Lakebase/CDFpublish",
+        "Serving/lookup",
+        "Catalog/consent/review"
+      ],
+      [
+        "Snowflakefeatures",
+        "ASOF/featureviews",
+        "Postgres/onlineconfigs",
+        "Model/RESTfeatures",
+        "Catalog/consent/review"
+      ],
+      [
+        "BigQueryfeatures",
+        "History/metadata",
+        "OnlineFeatureViewsync",
+        "Model/featurelookup",
+        "Catalog/consent/review"
+      ],
+      [
+        "Lake/features",
+        "Offlinehistory",
+        "Onlinelatest/TTL",
+        "SageMaker/runtime",
+        "Catalog/consent/review"
+      ]
+    ],
+    "boundary": "OfflinePIT、online latest/exactlookup、featurefreshness、modelquality、currentstock/consent和业务authority不同。",
+    "decision": "flowchart TD\n A[零售推荐feature需求] --> B{每请求需keylookup?}\n B -->|否| O[Batch/gold/PIT]\n B -->|是| N[Onlinefeatures/serving]\n O --> T[Entity/label/time/version合同]\n N --> T\n T --> P[Materialize/publish/NULL/age/rights]\n P --> V{Feature/模型/业务PoC分别通过?}\n V -->|否| H[HOLD;不猜0]\n V -->|是| R[候选/当前catalogconsent]\n R --> S[业务authority独立]",
+    "architecture": "flowchart LR\n E[Approvedevents] --> G[Gold/features]\n G --> O[OfflinePIT/labels]\n G --> N[Publishedonlinefeatures]\n O --> M[Versionedmodel/evaluation]\n N --> Q[Featurelookup/model]\n M --> Q\n I[Currentidentity/consent] -.-> Q\n Q --> C[Candidateproducts]\n A[Currentcatalog/stock/price] --> C\n C --> R[Reviewedbusinessauthority]",
+    "sequence": "sequenceDiagram\n participant U as User\n participant R as Recommender\n participant F as Features\n participant C as Catalog\n U->>R: Approvedrequest/identity\n R->>F: Entitykeys/version/currentlookup\n F-->>R: Features/age/NULL/error\n R->>C: Currenteligibility/price/stock\n C-->>R: Allowedcandidates/HOLD\n R-->>U: Reviewedrecommendations\n Note over U,C: PITtraining/quality/authorityseparate",
+    "headers": [
+      "组合",
+      "Offline",
+      "Online",
+      "合同/运维",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/AzureML [A1][A2]",
+        "Spec/PIT/ADLS",
+        "Redis/materialize",
+        "Intervals/source_delay/RBAC",
+        "窗口/versions/region",
+        "CU/Spark/store/model"
+      ],
+      [
+        "Databricks [A3–A5]",
+        "UC/PIT/labels",
+        "Lakebase/latest/exact",
+        "CDF/loggedmodel/HA",
+        "Keys/NULL/override/roles",
+        "Lakebase/compute/model"
+      ],
+      [
+        "Snowflake [A6][A7]",
+        "ASOF/views",
+        "Postgres/latest/stream",
+        "RefreshvsSync/cloud/roles",
+        "Working set/HA/P99",
+        "Baseline/scale/model"
+      ],
+      [
+        "Google [A8]",
+        "BQhistory",
+        "FeatureViewrefresh",
+        "Metadata/API/mode待核",
+        "当前source/region/roles",
+        "BQ/store/model"
+      ],
+      [
+        "AWS [A9–A11]",
+        "AppendonlyS3/Athena",
+        "Latest/TTL",
+        "Eventtime/throughput/IAM",
+        "History/expiry/age",
+        "Store/compute/model"
+      ]
+    ],
+    "matrix_note": "不是同QPS/latency/lift榜；Fabric为组合，onlinePIT/历史exact/ASOF与source时点/权限分别验。",
+    "cost_note": "Synthetic USD/月：N百万读取支持单元；A6200+50N/B23200+16N，500时各31200。非nativeprice/QPS/效果。",
+    "volume_label": "百万读取支持单元N",
+    "volume_unit": "million retrieval-support units",
+    "crossover_label": "合成在线特征支持交点",
+    "crossover_note": "500不是store吞吐、模型lift、ROI或真实price。",
+    "acceptance": "未跑featureSQL/online/model/客户数据；PIT/lookup/freshness/NULL/权限/region/HA/P95/model/lift待PoC。",
+    "checklist": [
+      "Retailpurpose/consent/sourceowner",
+      "Entitykeys/label/event/availabletime",
+      "Feature/model/definitionversions",
+      "PIT/ASOF/latest/exact不混",
+      "NULL/late/correction/coverage",
+      "Materialize/publish/age/expiry",
+      "Trustedcaller/override/roles",
+      "HA/restart/resize/working set",
+      "Feature/model/lift分别测",
+      "Catalogauthority/全价双跑"
+    ],
+    "radar": "FreshAzure12月11interval/materialization、Databricks12月23Lakebase/timekeys、SnowflakeonlinePostgres/cloud/费用；Googleindexedcurrentheading，不推断API退役。[A1–A11] 不是当天launch/模型或云性能bench。",
+    "review_note": "零售Data/ML/推荐/平台/identity团队；公开合同/合成预算，无真实画像/训练/预测/营销动作。",
+    "workbench_title": "Offline PIT、online latest与模型/商品门禁分层",
+    "priority_label": "Feature需求",
+    "priorities": [
+      "离线训练/PIT",
+      "线上latest/自动lookup",
+      "历史exact/expired/NULL",
+      "模型效果/业务动作"
+    ],
+    "rules": [
+      "冻结标签/事件/可用time、featureversions和sourcecoverage，不用未来latest。",
+      "发布/时效/keys/caller/HA/费用分别核，不把online等PIT。",
+      "Exact历史不等ASOF；NULL/过期HOLD或获准fallback，不能静默0。",
+      "Feature质量、模型/lift、当前stock/price/consent和authority各验，不自动营销/下单。"
+    ],
+    "rule_note": "离线规则，不跑featurestores/models/营销。",
+    "invalid": "输入未通过：有限非负预算值必填，空白未知。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五组合offline、online与currentauthority不同",
+    "acceptance_title": "不认证PIT/feature/model/lift/P95",
+    "radar_title": "当前interval/keys/Lakebase/Postgres/TTL合同",
+    "card_titles": [
+      "离线时点特征与线上最新特征不是同一查询",
+      "Online latest/exact timestamp 不等训练ASOF",
+      "五feature组合的source、publish与权限不同",
+      "Gold→offlinePIT/onlinefeatures→model→currentcatalog",
+      "500百万读取支持单位合成交点，各31200美元",
+      "未跑feature/modelbench，lookupP95/lift未知",
+      "先闭合time/feature/caller，再选在线store"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "PIT",
+        "今天latest可填旧标签？",
+        "✕ Futureleakage",
+        "时点"
+      ],
+      [
+        "Online",
+        "Exacttimestamp就是ASOF？",
+        "✕ Contract不同",
+        "核keys"
+      ],
+      [
+        "NULL",
+        "跳回旧非NULL/当0？",
+        "✕ 明确合同",
+        "HOLD"
+      ],
+      [
+        "TTL",
+        "到期即全部删除？",
+        "✕ Background/history",
+        "age核"
+      ],
+      [
+        "Model",
+        "Feature可读即lift/可售？",
+        "✕ 独立门禁",
+        "评测"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际训练泄漏、推荐错误或客户营销效果。",
+    "sensitivity_note": "只缩放合成支持0.75/1/1.25，不是lookup latency/QPS/lift/modelbenchmark。",
+    "good": [
+      "RetailData+ML候选",
+      "PIT/publish/source治理",
+      "Feature/model/business分层"
+    ],
+    "bad": [
+      "Latest当历史训练truth",
+      "TTL/green代完整资格",
+      "模型候选自动业务动作"
+    ]
+  },
+  "en": {
+    "title": "Retail Feature Store FAQ: offline point-in-time features and online latest values are different queries",
+    "disclaimer": "Retailcandidates/synthetic support. No realprofiles/training/inference/conversion/cloudFSbenchmarks ormarketing/pricing/orders.",
+    "summary": [
+      "**Offline:whatwasknownthen**:label/event/availability/version/late/NULL, not today'slatest.",
+      "**Online:whatcanbereadnow**:entity/latest/publish/freshness/expiry/errors/caller, notallwarehouseaggregatesperrequest. [A1–A11]",
+      "**Fabric/AzureMLvsDatabrickscomposition**:gold/specs/ADLSRedis/SparkvsUC/Lakebase/CDF/loggedmodel. [A1–A5]",
+      "**Snowflake/Google/AWScontracts differ**:Postgresrefresh/sync, BQmetadata/views, latestonline/historyoffline/TTL. [A6–A11]",
+      "**Featuresnotquality/eligibilityproof**:model/lift/stock/price/consent/authorityseparate, notbenchmarks."
+    ],
+    "qa": [
+      [
+        "Why not query one warehouse profile?",
+        "Separate training/batchevaluation fromonlinecandidates. Approvedevents → entity/timequality → versionedgold → PITtrainingandpublishedonlinelookup. Events/availability/materialization/publish/requests differ. Identity/consent/currentcatalog/modelquality independent. Unknownnotzero, candidatesnottransactionauthority. Batchfirstifnoneedonlinekeylookup."
+      ],
+      [
+        "How do PIT/history/latest/exact differ?",
+        "PITmatchesfeaturesavailablebylabeltime, late/corrections/availabilitycutoffs stillneedcontracts. DatabricksTIMESERIES/lookuptimestampsASOFnotDeltaTime Travel, NULLnot skipped. [A4] Online timeseriesusuallylatest, plainSTRING historicalkeys exact-matchnotASOF/range. [A3][A4] SnowflakeASOF/BQhistory/AWSofflinehistoryneedlabel/versions, timecontractsnotautomatictruth. [A6][A8][A9]"
+      ],
+      [
+        "How choose Fabric/AzureML vsDatabricks?",
+        "FabricgoldplusAzureMLspecs/immutableversions/RBAC/Spark/ADLSRedis—notnativeFabricFS. [A1] Intervalstatus/source_delay/2000limits/runtime/disable-reenable/bootstrap differ, greenjobnotwholewindow. [A2] UCCDF/keys/publish/Lakebase/SDK/conditionalCMK/HA separate. [A3] Loggedmodellookup/credentials/type/payloadoverride requiretrustedcallers, notautomaticquality. [A5] Platformskillsfirst, store/modelcosts/identityseparate."
+      ],
+      [
+        "How distinguish Snowflake online fromhybrid/batch?",
+        "Managed/externalviews/ASOF/lineage, GAonlinePostgres. [A6] Offline refresh_freq/target_lag/stream/request differ, nottargetSLA. [A7] AWS/Azureonly/nocurrentGCPChinaGov, account roles/auth/network/SDK/RUNNING/table-ready. Continuousbaselinebilling, XSnonHA/resize/autoscale/cold/working-set/peaks/backfillsneedPoC. VendorP50/roughQPSnotourbench/P99promise, hybridnotallstream/REST."
+      ],
+      [
+        "What Google/AWS latest/TTL limits matter?",
+        "CurrentGoogleindexedheadingAgentPlatformFeature Store, BQoffline/metadata/onlineFeature Viewrefresh. No separateofflinecopynotonlinezero-copy/perrequestBQ. FullTLSfailed, noAPIretirement/modes/regionsinferred. [A8] AWSonline latest/offlineappendonlyS3Athena, eventtime/schema/throughput/rights differ. [A9][A10] TTLeventtime+duration/null/recordoverride/futuregroupdefaults/backgrounddays/offlinehistory—notimmediateerasure/ageSLA. [A11] Applicationqualifiesage/consent/authority."
+      ],
+      [
+        "How separate feature, model andbusinessPoCs/TCO?",
+        "Approvedcasescoverkeys/label-event-availability/NULL/late/corrections/backfill/versions/consistency/publish/freshness/coverage/identity/SDK/regions/network/HA/resize/working-set/peaks/backgroundjobs. LookupP50/P95/P99, freshness, quality/lift/causality, eligibilityseparateandunknownhere. SyntheticA6200+50N/B23200+16Ncross500 millionretrievalsupportunits/31200each, native prices/QPS/liftnotmeasured. Allgold/materialization/storebaseline/replicas/model/log/audit/network/overlapcosts."
+      ]
+    ],
+    "architecture_note": "Approvedfacts → versionedfeatures → offlinePIT/onlinepublishedlatest → modelcandidates → currentcatalog/consent/authority.",
+    "diagram_title": "Retail: separateoffline PIT andonline latest",
+    "flow": [
+      "Approvedevents",
+      "Gold/versions",
+      "Offline/PITlabels",
+      "Online/latest",
+      "Model/candidates",
+      "Catalog/authority"
+    ],
+    "control_plane": "Feature/model/labelversions; event/availability/source time; materialize/publish; caller/consent/region; HA/budgets/audit",
+    "diagram_boundary": "Latestnotoldlabeltruth, NULL/expirednotzero, features/candidatesnotstock/marketingauthority.",
+    "lanes": [
+      [
+        "Fabricgold",
+        "AzureMLspec/PIT",
+        "ADLS/Redismaterialize",
+        "Model/candidates",
+        "Catalog/consent"
+      ],
+      [
+        "UC/Deltafeatures",
+        "PIT/modelmetadata",
+        "Lakebase/CDFpublish",
+        "Serving/lookup",
+        "Catalog/consent"
+      ],
+      [
+        "Snowflakefeatures",
+        "ASOF/featureviews",
+        "Postgres/configs",
+        "Model/RESTfeatures",
+        "Catalog/consent"
+      ],
+      [
+        "BigQueryfeatures",
+        "History/metadata",
+        "OnlineFeature Viewsync",
+        "Model/lookup",
+        "Catalog/consent"
+      ],
+      [
+        "Lake/features",
+        "Offlinehistory",
+        "Online latest/TTL",
+        "SageMaker/runtime",
+        "Catalog/consent"
+      ]
+    ],
+    "boundary": "PIT/latest/exact/freshness/modelquality/catalog/consent/authority differ.",
+    "decision": "flowchart TD\n A[Retailfeatures] --> B{Perrequestkeylookup?}\n B -->|No| O[Batch/gold/PIT]\n B -->|Yes| N[Onlinefeatures]\n O --> T[Keys/labels/time/versions]\n N --> T\n T --> P[Publish/NULL/age/rights]\n P --> V{Feature/model/businessPoCs?}\n V -->|No| H[HOLD nozero]\n V -->|Yes| R[Currentcatalog/consent]\n R --> S[Separateauthority]",
+    "architecture": "flowchart LR\n E[Approvedevents] --> G[Gold/features]\n G --> O[OfflinePIT/labels]\n G --> N[Publishedfeatures]\n O --> M[Model/evaluation]\n N --> Q[Lookup/model]\n M --> Q\n I[Identity/consent] -.-> Q\n Q --> C[Candidates]\n A[Currentcatalog] --> C\n C --> R[Review/authority]",
+    "sequence": "sequenceDiagram\n participant U as User\n participant R as Recommender\n participant F as Features\n participant C as Catalog\n U->>R: Request/identity\n R->>F: Keys/version/lookup\n F-->>R: Features/age/NULL/error\n R->>C: Currenteligibility\n C-->>R: Candidates/HOLD\n R-->>U: Recommendations\n Note over U,C: PIT/quality/authorityseparate",
+    "headers": [
+      "Composition",
+      "Offline",
+      "Online",
+      "Contracts/ops",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/AzureML [A1][A2]",
+        "Specs/PIT/ADLS",
+        "Redis/materialize",
+        "Intervals/delay/RBAC",
+        "Windows/versions",
+        "CU/Spark/store/model"
+      ],
+      [
+        "Databricks [A3–A5]",
+        "UC/PIT/labels",
+        "Lakebase/latest/exact",
+        "CDF/loggedmodel/HA",
+        "Keys/NULL/overrides",
+        "Lakebase/compute/model"
+      ],
+      [
+        "Snowflake [A6][A7]",
+        "ASOF/views",
+        "Postgres/latest/stream",
+        "Refresh/sync/regions",
+        "Working set/HA/P99",
+        "Baseline/scale/model"
+      ],
+      [
+        "Google [A8]",
+        "BQhistory",
+        "Feature Viewrefresh",
+        "Metadata/APImodes",
+        "Source/regions/roles",
+        "BQ/store/model"
+      ],
+      [
+        "AWS [A9–A11]",
+        "AppendonlyS3/Athena",
+        "Latest/TTL",
+        "Eventtime/throughput",
+        "History/expiry/age",
+        "Store/compute/model"
+      ]
+    ],
+    "matrix_note": "No equivalentQPS/latency/lift rankings. Fabriciscomposition, PIT/history/exact/time/rights differ.",
+    "cost_note": "Synthetic USD/month:Nmillionretrievalsupportunits.A6200+50N/B23200+16Ncross500/31200each. Notnative prices/QPS/lift.",
+    "volume_label": "Million retrieval-support units N",
+    "volume_unit": "million retrieval-support units",
+    "crossover_label": "Synthetic online-feature support crossover",
+    "crossover_note": "500isn'tthroughput/lift/ROI/native price.",
+    "acceptance": "No FSqueries/models/customerdata.PIT/lookup/freshness/NULL/rights/regions/HA/P95/lift requirePoCs.",
+    "checklist": [
+      "Purpose/consent/sourceowners",
+      "Keys/label/event/availability",
+      "Feature/model versions",
+      "PIT/ASOF/latest/exactseparate",
+      "NULL/late/corrections",
+      "Publish/materialize/age/expiry",
+      "Callers/overrides/roles",
+      "HA/resize/working set",
+      "Feature/model/lift tests",
+      "Catalogauthority/fullquotes"
+    ],
+    "radar": "FreshDecember 11Azureintervals/December 23Lakebase/timekeys/SnowflakePostgresregionscosts. GoogleindexedheadingnotAPIretirement. [A1–A11] Notdaylaunch/native/modelbench.",
+    "review_note": "RetailData/ML/recommendations/platform/identity. Public/synthetic, no profiles/training/predictions/actions.",
+    "workbench_title": "Separate PIT, latest, models andcataloggates",
+    "priority_label": "Feature need",
+    "priorities": [
+      "Offline/PITtraining",
+      "Online/latestlookup",
+      "Historicalexact/expired/NULL",
+      "Model/businessactions"
+    ],
+    "rules": [
+      "Freeze labels/event/availability/versions/coverage, nofuturelatest.",
+      "Publish/freshness/keys/caller/HA/costseparate, onlineisn'tPIT.",
+      "Exactisn'tASOF, NULL/ageexplicitHOLD/approvedfallback, no silentzero.",
+      "Features/models/lift/currentcatalog/consent/authority independentlyqualified."
+    ],
+    "rule_note": "Offline, no featurestores/models/marketing.",
+    "invalid": "Input blocked:finite nonnegativebudgets required, blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Offline, online andauthority contracts differ",
+    "acceptance_title": "No PIT/feature/model/lift/P95certification",
+    "radar_title": "Current intervals/keys/Lakebase/Postgres/TTL",
+    "card_titles": [
+      "Offline point-in-time features and online latest values are different queries",
+      "Online latest/exact timestamps aren'ttraining ASOF",
+      "Fivefeature compositions differ in sources, publish andrights",
+      "Gold → PIT/onlinefeatures → model → currentcatalog",
+      "500 million retrieval-support units cross at synthetic31200 dollars",
+      "No feature/model runs means lookupP95/lift unknown",
+      "Close time, features andcallers beforeonline selection"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "PIT",
+        "Latestfillsoldlabels?",
+        "✕ Futureleakage",
+        "Time"
+      ],
+      [
+        "Online",
+        "ExacttimestampisASOF?",
+        "✕ Different",
+        "Keys"
+      ],
+      [
+        "NULL",
+        "Skiptooldvalue/zero?",
+        "✕ Contract",
+        "HOLD"
+      ],
+      [
+        "TTL",
+        "Expirydeletesallhistory?",
+        "✕ Background/history",
+        "Age"
+      ],
+      [
+        "Model",
+        "Readablefeaturesprovelift?",
+        "✕ Separate",
+        "Evaluate"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualleakage/recommendationerrors/customerlift.",
+    "sensitivity_note": "Onlysupport0.75/1/1.25, notlookup/QPS/lift/modelbenchmark.",
+    "good": [
+      "RetailData+MLcandidates",
+      "PIT/publish/sourcegovernance",
+      "Feature/model/businessseparation"
+    ],
+    "bad": [
+      "Latestashistoricaltruth",
+      "TTL/greenaseligibility",
+      "Candidatesasautomaticactions"
+    ]
+  }
+}

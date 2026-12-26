@@ -1,0 +1,90 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-online-feature-store",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 6200,
+    "b_fixed": 23200,
+    "a_unit": 50,
+    "b_unit": 16,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 11200,
+      "b": 24800
+    },
+    {
+      "volume": 500,
+      "a": 31200,
+      "b": 31200
+    },
+    {
+      "volume": 1000,
+      "a": 56200,
+      "b": 39200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 24950,
+      "b": 29200
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 31200,
+      "b": 31200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 37450,
+      "b": 33200
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11"
+  ]
+}
