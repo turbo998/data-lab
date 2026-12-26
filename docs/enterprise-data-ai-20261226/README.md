@@ -13,6 +13,7 @@
 | [零售营销实验选型 FAQ：5%对6%是描述差异，不自动证明增量或授权触达](../retail-campaign-experiment-metrics-selection-faq.md) | Assignment/exposure、转换counts、描述比例、统计因果、currentpurpose和触达批准分别验收；不从一个percent推赢家。 |
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
 | [SaaS数据产品退出选型 FAQ：共享引用、获准迁出、应用迁移与副本退出不是同一件事](../saas-data-product-exit-sharing-selection-faq.md) | 数据read、许可copy、开放format、全应用迁移、currentrights与copyexit不同；每段批准与receipt。 |
+| [SaaS订阅留存选型 FAQ：NRR110%与GRR80%可以同时成立，MRR不等会计收入](../saas-subscription-retention-contracts-selection-faq.md) | Billing状态、monthlyMRR、openingretention、cash/accounting、currententitlement和客户动作不同；不能从percent决定资格。 |
 | [SaaS客服问数选型 FAQ：当前套餐权益、文档读权与工单动作必须分别验证](../saas-support-entitlement-rag-selection-faq.md) | 身份/权益authority、源读权、nativeAgent/tool、保存答案及业务动作不同；未知/HOLD不换subject求green。 |
 
 ## Reproduce / 本地复现

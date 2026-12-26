@@ -1,0 +1,141 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared monthly-normalized USD cents and customer/cohort completeness only; not billing normalization, FX, recognized revenue, real identity or customer actions.",
+  "cases": [
+    {
+      "label": "Opening200USD, retained220USD, gross160USD, new50USD excluded",
+      "input": {
+        "currency": "USD",
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "a",
+            "opening_cents": 10000,
+            "closing_cents": 16000
+          },
+          {
+            "customer_id": "b",
+            "opening_cents": 10000,
+            "closing_cents": 6000
+          },
+          {
+            "customer_id": "new",
+            "opening_cents": 0,
+            "closing_cents": 5000
+          }
+        ]
+      },
+      "result": {
+        "state": "descriptive-only",
+        "declared_customers": 3,
+        "unknown_customers": 0,
+        "opening_mrr_cents": 20000,
+        "retained_mrr_cents": 22000,
+        "gross_retained_cents": 16000,
+        "expansion_cents": 6000,
+        "contraction_cents": 4000,
+        "new_mrr_excluded_cents": 5000,
+        "nrr_fraction": 1.1,
+        "grr_fraction": 0.8,
+        "accounting_revenue_verified": false,
+        "source_verified": false,
+        "customer_action_authorized": false
+      }
+    },
+    {
+      "label": "Unknown retained MRR HOLDs",
+      "input": {
+        "currency": "USD",
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "a",
+            "opening_cents": 10000,
+            "closing_cents": null
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_customers": 1,
+        "unknown_customers": 1,
+        "opening_mrr_cents": null,
+        "retained_mrr_cents": null,
+        "gross_retained_cents": null,
+        "expansion_cents": null,
+        "contraction_cents": null,
+        "new_mrr_excluded_cents": null,
+        "nrr_fraction": null,
+        "grr_fraction": null,
+        "accounting_revenue_verified": false,
+        "source_verified": false,
+        "customer_action_authorized": false
+      }
+    },
+    {
+      "label": "Only new customers has no opening denominator",
+      "input": {
+        "currency": "USD",
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "new",
+            "opening_cents": 0,
+            "closing_cents": 5000
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_customers": 1,
+        "unknown_customers": 0,
+        "opening_mrr_cents": null,
+        "retained_mrr_cents": null,
+        "gross_retained_cents": null,
+        "expansion_cents": null,
+        "contraction_cents": null,
+        "new_mrr_excluded_cents": null,
+        "nrr_fraction": null,
+        "grr_fraction": null,
+        "accounting_revenue_verified": false,
+        "source_verified": false,
+        "customer_action_authorized": false
+      }
+    },
+    {
+      "label": "Incomplete monthly input HOLDs",
+      "input": {
+        "currency": "USD",
+        "complete": false,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "a",
+            "opening_cents": 10000,
+            "closing_cents": 16000
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_customers": 1,
+        "unknown_customers": 0,
+        "opening_mrr_cents": null,
+        "retained_mrr_cents": null,
+        "gross_retained_cents": null,
+        "expansion_cents": null,
+        "contraction_cents": null,
+        "new_mrr_excluded_cents": null,
+        "nrr_fraction": null,
+        "grr_fraction": null,
+        "accounting_revenue_verified": false,
+        "source_verified": false,
+        "customer_action_authorized": false
+      }
+    }
+  ]
+}

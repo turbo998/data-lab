@@ -1,0 +1,631 @@
+{
+  "slug": "saas-subscription-retention-contracts",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 4800,
+    "b_fixed": 14800,
+    "a_unit": 60,
+    "b_unit": 20,
+    "volumes": [
+      50,
+      250,
+      600
+    ]
+  },
+  "mrr_cases": [
+    {
+      "label": "Opening200USD, retained220USD, gross160USD, new50USD excluded",
+      "input": {
+        "currency": "USD",
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "a",
+            "opening_cents": 10000,
+            "closing_cents": 16000
+          },
+          {
+            "customer_id": "b",
+            "opening_cents": 10000,
+            "closing_cents": 6000
+          },
+          {
+            "customer_id": "new",
+            "opening_cents": 0,
+            "closing_cents": 5000
+          }
+        ]
+      }
+    },
+    {
+      "label": "Unknown retained MRR HOLDs",
+      "input": {
+        "currency": "USD",
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "a",
+            "opening_cents": 10000,
+            "closing_cents": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "Only new customers has no opening denominator",
+      "input": {
+        "currency": "USD",
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "new",
+            "opening_cents": 0,
+            "closing_cents": 5000
+          }
+        ]
+      }
+    },
+    {
+      "label": "Incomplete monthly input HOLDs",
+      "input": {
+        "currency": "USD",
+        "complete": false,
+        "mature": true,
+        "rows": [
+          {
+            "customer_id": "a",
+            "opening_cents": 10000,
+            "closing_cents": 16000
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "M1",
+      "title": "Stripe subscription lifecycle",
+      "url": "https://docs.stripe.com/billing/subscriptions/overview",
+      "note": "Fresh:subscription/invoice/payment/entitlements separate,collection_method canbeactivebeforepaid,pausecollectionnotpausedstatus. Notallsubscriberspaid oraccountingMRR."
+    },
+    {
+      "id": "M2",
+      "title": "Stripe subscription events",
+      "url": "https://docs.stripe.com/billing/subscriptions/webhooks",
+      "note": "Fresh:asyncevents/verifiedsource andEventBridge/EventGrid destinations;updated/paused/entitlements/invoice events differ. No sourceendpoint orbillingmutation executed."
+    },
+    {
+      "id": "M3",
+      "title": "Stripe Billing Analytics",
+      "url": "https://docs.stripe.com/billing/subscriptions/analytics",
+      "note": "Fresh:configurableMRR/discount/active definitions,MRR excludesdefaultmetered/tax/free,UsageMRRPreview,UTCexports vsaccounttimezonecharts,fixedreports vsmetricfilters. NotuniversalGRR/NRRdefinition."
+    },
+    {
+      "id": "M4",
+      "title": "Fabric Salesforce copy",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-factory/connector-salesforce-copy-activity",
+      "note": "Freshsearch:BulkAPI2/SOQL/object/report/sinkwrite scopes;ingestionnotcompletebillingevents orautomaticMRR. Fullpagequalification required beforedeployment."
+    },
+    {
+      "id": "M5",
+      "title": "Lakeflow Salesforce connector",
+      "url": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/salesforce-concepts",
+      "note": "FreshDecember23:incremental/formuladefaultfullsnapshots withspecificenhancement,SCD2/UC/schema restrictions. NotdirectStripeconnector orcompletebusinesscutoff."
+    },
+    {
+      "id": "M6",
+      "title": "UC metric views",
+      "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views/basic-modeling",
+      "note": "Freshsource/joins/filters/measures andarrayfanout;notbusinesscohortdefinition orcausalchurnmodel."
+    },
+    {
+      "id": "M7",
+      "title": "Snowflake semantic query rights",
+      "url": "https://docs.snowflake.com/en/user-guide/views-semantic/querying",
+      "note": "Fresh:standardSQL/AGGvsSEMANTIC_VIEW,normalviewSELECTnotunderlyingtableSELECT,EXECUTE AS CALLER differs;AgentsphysicalSQLpathseparate. Notallrightsidentical."
+    },
+    {
+      "id": "M8",
+      "title": "BigQuery data agents",
+      "url": "https://docs.cloud.google.com/bigquery/docs/create-data-agents",
+      "note": "Freshagent/data/logroles,currentcaller,joins/AI querycost scope;noautomaticbillingnormalization/accountingorcustomeraction."
+    },
+    {
+      "id": "M9",
+      "title": "AWS Glue zero-ETL",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-using.html",
+      "note": "Fresh:SaaS/DBsource andS3Tables/lakehouse/Redshifttargets,supportedselfmanagedDBonlyRedshifttargets;notallSaaSinclud­ingStripe ormetrictransform."
+    },
+    {
+      "id": "M10",
+      "title": "Fabric semantic models",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/semantic-models",
+      "note": "Freshindependentmodels/defaultlifecycle/mode/metrics,notautomaticbillingtruth/currententitlement."
+    }
+  ],
+  "zh": {
+    "title": "SaaS订阅留存选型 FAQ：NRR110%与GRR80%可以同时成立，MRR不等会计收入",
+    "disclaimer": "SaaS经常性收入/cohort数据产品参考，只含封存合成归一化USD金额与维护预算；无真实客户/账单，不做收入确认、税务、催收或客户流失预测。",
+    "summary": [
+      "**先固定客户群体与MRR归一化合同**：customer/subscription/invoice/payment、monthlyunits/currency/discount/trial/pastdue与截止版本不同。",
+      "**NRR与GRR不是同一增长指标**：合成opening200、retained220、逐客户cap后gross160，NRR110%/GRR80%；new50排除，不截断NRR到100%。",
+      "**Billing Analytics配置与导出不自动同口径**：discount/active definitions、UsageMRRPreview、UTC预制报告与账户timezone图表须核。[M1–M3]",
+      "**五平台采集与语义层需保留businessgold**：CRMcopy/公式字段、streams/metricviews/Agent不是billinghistory或会计确认；native接口权限分别核。[M4–M10]",
+      "**AI只读解释获准群体与版本**：Unknown/空opening/不完整/未成熟HOLD，不自动停服、催收、改价或给个体churn概率。"
+    ],
+    "qa": [
+      [
+        "SaaS经营团队说“订阅增长”，架构师先分清哪些对象？",
+        "Customer可有多个subscription；subscription状态、invoice、payment、entitlement与会计收入不同。冻结MRR定义（monthly-normalized、同currency、discount/trial/usage/pastdue范围）、openingcohort、报告期间/时区、reactivation/expansion/contraction/churn和latecorrection。Stripeactive不总意味着发票paid，pausecollection与pausedstatus不同。[M1][M2] 铜层保留获准billing事件/快照及CRM续约证据，银层keys/version/周期规范化，金层按批准合同算群体指标；当前产品资格由权威entitlements服务而非MRRdashboard决定。"
+      ],
+      [
+        "NRR110%与GRR80%怎么算，为什么新客户50不能补进留存？",
+        "合成opening客户A100/B100，closingA160/B60。Opening200，retained220，NRR220/200=110%；GRR逐客户排除expansion：min(160,100)+min(60,100)=160，再160/200=80%。不能对总retained与opening取min得到100%GRR。Expansion60/contraction40可同时发生，新客户opening0/closing50不属于openingcohort，50单列不进NRR/GRR。只核已归一化USD cents输入，不做真实FX/价格周期/税/discount解析；unknown、空opening、未成熟或不完整HOLD，真实allchurn0可为0，不授权客户动作。"
+      ],
+      [
+        "Stripe原生MRR和导出为什么可能与企业gold不同？",
+        "当前BillingAnalytics允许配置discount与active定义，默认MRR包括active/pastdue、排除tax/free/metered，usageMRR另有Preview；trialitem/多subscription等也有范围。[M3] 预制report UTC日期与dashboard账户timezone、固定schema报告与metricfilters不同，不能拿一份download当全部页面当前范围。保留definition/config/priceperiod/sourceversion及更正证据，明确企业NRR/GRR合同与Stripe原生metric不一概等同。MRR是经常性合同/订阅描述，不证明cashcollected、invoicebalance或会计收入确认，财务/税务审核独立。"
+      ],
+      [
+        "Fabric或Databricks采集CRM后能否直接预测churn/复原MRR？",
+        "不能。FabricSalesforcecopy用具体BulkAPI/SOQL/object/report合同，read与sinkupsert不同，CRMconnector不自动提供Stripe完整billingevents。[M4] LakeflowSalesforce有incremental/SCD2/UC，但formula默认fullsnapshot，特定增强与schema限制另核。[M5] Stripeevents可走获准EventGrid/EventBridge/API，先验证来源、ID/版本/late/replay，再与CRMkeys关联。[M2] UCmetricviews/semanticmodels统一approvedgold，array/one-to-manyfanout不能重复MRR；模型预测还需独立labels/PIT/验证，不能从描述NRR推个体流失概率。[M6][M10]"
+      ],
+      [
+        "Snowflake、BigQuery与AWS怎样选择，权限能统一按底表SELECT理解吗？",
+        "SnowflakeSemanticView标准SQL/AGG与SEMANTIC_VIEW语法、普通view的SELECT和EXECUTE AS CALLER底表权限不同；CortexAgent生成physicalSQL又需核实际toolcontext，不能外推为所有入口同权。[M7] BigQueryagent/data/logroles/currentcaller与queryjoins/AIcost独立，goldcohort与logvisibility另设。[M8] AWSGluezero-ETL列明SaaS/source/targets及selfmanagedDB只到Redshift，不能说所有SaaS包括Stripe都自动同步；事件/API采集旁路与CRMsource分别设计。[M9] 五家都需要versionedbillinggold、当前tenant/finance权限与unsupported/missingHOLD；“少ETL”不省业务定义。"
+      ],
+      [
+        "PoC/TCO怎样保住统计口径与客户体验？",
+        "获准synthetic/脱敏验证multi-subscription、annualmonthly归一化、discount/trial/pastdue、currency、opening/new/reactivation、late/churn/unknown、fanout、timezone/config变更、currenttenant/role/cache/export与entitlement。CanonicalSQL/版本群体与MRR原生report对账，实际财务确认/税/付款不由Agent决定。真实价含billing/API/CRMingest/history/compute/storage、semantic/BI/AI、review/log/审计/迁移双跑；nativeunits与价格缺项不混为排名。合成支持A4800+60N/B14800+20N在N250千指标维护单位各19800，不是MRR客户收益、token价或性能边界。"
+      ]
+    ],
+    "mrr_note": "合成monthly-normalized USD cents：A100→160/B100→60、新0→50。NRR110%/GRR80%，new50排除。只核声明，不做billing/FX/税/会计或客户identity验证；unknown/emptyopening/未成熟/不完整HOLD。",
+    "architecture_note": "获准billingevents/snapshots+CRM→铜层原keys→银层customer/month/currency/definitions→goldopeningcohort/MRRversions→currenttenantBI/只读AI；entitlement、财务确认与客户动作独立。",
+    "diagram_title": "SaaS订阅：MRR群体、状态与会计/权益分层",
+    "flow": [
+      "Billing/CRM / Approvedscope",
+      "Events/snapshots / Versions",
+      "Silver / Monthly currency keys",
+      "Gold / Openingcohort MRR",
+      "BI/AI / Currentrights",
+      "Finance/entitlement / Authority"
+    ],
+    "control_plane": "Customer/subscription/invoice keys；monthly/currency/discount/trial合同；opening/new/late/版本；tenant/financeRLS；审批/审计/entitlementauthority",
+    "diagram_boundary": "MRR不证明invoicepaid/会计收入/当前产品资格；NRR不预测个体churn；未知HOLD，不自动停服/改价/催收。",
+    "lanes": [
+      [
+        "Billingevents/CRM",
+        "Fabric API/SQL/CRMcopy",
+        "Silver/gold definitions",
+        "Semantic/BI/DataAgent",
+        "Finance/entitlement owner"
+      ],
+      [
+        "Billingevents/CRM",
+        "API/LakeflowSalesforce",
+        "Delta/UCcohort",
+        "Metricviews/Genie",
+        "Finance/entitlement owner"
+      ],
+      [
+        "Billingevents/CRM",
+        "Snowflake approvedingest",
+        "Gold/streams/version",
+        "Semantic/Cortex/rights",
+        "Finance/entitlement owner"
+      ],
+      [
+        "Billingevents/CRM",
+        "BigQuery approvedingest",
+        "Gold/SQL/cohort",
+        "Agent/BI/currenttenant",
+        "Finance/entitlement owner"
+      ],
+      [
+        "Billingevents/CRM",
+        "Events/Glue supportedsource",
+        "Lakehouse/gold",
+        "Query/AI/currentscope",
+        "Finance/entitlement owner"
+      ]
+    ],
+    "boundary": "Billing状态、monthlyMRR、openingretention、cash/accounting、currententitlement和客户动作不同；不能从percent决定资格。",
+    "decision": "flowchart TD\n A[SaaS订阅留存] --> D[冻结monthly/currency/discount/period]\n D --> C[Customer/openingcohort/versions]\n C --> V{完整成熟且金额已知?}\n V -->|否| H[HOLD;不缩分母]\n V -->|是| R[NRR含expansion/GRR逐客户cap]\n R --> N[NewMRR单列排除]\n N --> Q[CurrentrightsBI/只读AI]\n Q --> F[财务/entitlementauthority独立]",
+    "architecture": "flowchart LR\n B[Approvedbillingevents] --> R[Rawkeys/versions]\n C[CRMrenewal facts] --> R\n R --> S[Silvermonthly/currency/quality]\n S --> G[Goldopening/retained/gross/new]\n G --> M[Versionedsemanticmetrics]\n M --> A[CurrenttenantBI/AI]\n E[Entitlementauthority] --> P[Currentproductaccess]\n F[Financeaccounting] --> X[Recognizedrevenue/cash]\n A --> N[No automaticcustomeractions]",
+    "sequence": "sequenceDiagram\n participant B as Billingowner\n participant D as Datapipeline\n participant G as Metrics\n participant F as Financereviewer\n B-->>D: Approvedevents/config/period\n D-->>G: Normalizedcohort/amounts orHOLD\n G-->>F: NRR/GRR/new/configversions\n F->>F: Separateaccounting/cash/approval\n Note over B,F: Descriptiveretention isn'tcustomerchurnprediction",
+    "headers": [
+      "路径",
+      "输入/语义",
+      "群体合同",
+      "权限/局限",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [M2][M4][M10]",
+        "API/SQL/CRM+semantic",
+        "Goldmonthly/opening",
+        "Copy≠billingevents/readonlyAI",
+        "Config/timezone/fanout/roles",
+        "Ingest/CU/BI/AI/history"
+      ],
+      [
+        "Databricks [M5][M6]",
+        "API/Lakeflow/metricviews",
+        "Delta/UC/definitions",
+        "Formula/SCD/schema scope",
+        "Monthly/customer/arraygrain",
+        "DBU/API/state/BI"
+      ],
+      [
+        "Snowflake [M7]",
+        "Ingest/streams/semantics",
+        "Goldretention/versions",
+        "View vscaller/physicalSQL",
+        "Actualqueryrights/canonical",
+        "Warehouse/storage/AI"
+      ],
+      [
+        "Google [M8]",
+        "Ingest/SQL/Agent",
+        "Goldarms/currentcaller",
+        "Agent/data/logroles",
+        "Source/tenant/logscope",
+        "Query/AI/storage/治理"
+      ],
+      [
+        "AWS [M2][M9]",
+        "Events/Glue/lakehouse",
+        "Supportedsource+gold",
+        "Stripe非自动zeroETL",
+        "Source/targets/definitions",
+        "Events/source/query/AI"
+      ]
+    ],
+    "matrix_note": "不是五平台MRR正确率、个体churn预测或会计认证榜。原生billing与customercohort、semanticaccesspaths必须按实际合同核。",
+    "cost_note": "Synthetic USD/月：N千指标维护单位；A4800+60N/B14800+20N，250时各19800。不是订阅价、MRR收益、nativeAPI价或吞吐。",
+    "volume_label": "千指标维护单位N",
+    "volume_unit": "thousand metric-maintenance units",
+    "crossover_label": "合成订阅指标维护交点",
+    "crossover_note": "250只为维护预算，不是cohortsample、财务资格或nativeprice。",
+    "acceptance": "未读取真实billing/CRM、运行nativeSQL/Agent或财务/entitlement动作；归一化/来源/identity、会计/税、模型churn/P95均待客户授权PoC。",
+    "checklist": [
+      "Customer/subscription/invoice/payment区别",
+      "Monthly/currency/discount/trial/usage合同",
+      "Opening/new/reactivation/period版本",
+      "Rawevents/ID/late/replay验证",
+      "NRR/逐customerGRR/new排除",
+      "Zero/empty/unknown/HOLD与fanout",
+      "UTCexport/账户timezone/config核",
+      "Currenttenant/finance/querypaths负测",
+      "Cash/accounting/entitlement动作独立",
+      "全价含API/CRM/history/BI/AI/双跑"
+    ],
+    "radar": "FreshStripe定义/config/UTC与UsageMRRPreview、Lakeflow12月23formula/SCD、SnowflakeSemanticView查询权限差异和AWSsource/target矩阵已核。[M1–M9] 一处Fabricguess404已定位correctcopydoc；无12月26/27launch或MRR/churnbenchmark。",
+    "review_note": "面向SaaS经营/财务、DataAI与identity团队；公开合同/合成normalized金额，无真实账单/税/客户动作。",
+    "workbench_title": "先锁monthly群体与定义，再解释NRR/GRR",
+    "priority_label": "客户订阅问题",
+    "priorities": [
+      "MRR/NRR/GRR描述",
+      "Billing/CRM采集更正",
+      "当前产品权益",
+      "会计/催收/流失预测"
+    ],
+    "rules": [
+      "Openingcohort/currentamount定义清楚，NRR含expansion、GRR逐membercap、新客排除。",
+      "保留events/config/priceperiod，CRMcopy/SCD不代完整billingcutoff。",
+      "权威currententitlements核资格，MRR不是invoicepaid。",
+      "财务/客户action/model验证独立；AI不催收/停服或填churn概率。"
+    ],
+    "rule_note": "离线合成规则，不访问账单或客户权益。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五平台采集/语义不代MRR业务合同",
+    "acceptance_title": "不认证会计/cash/权益/churn/P95",
+    "radar_title": "当前billingconfig/CRMformula/semanticrights/targets",
+    "card_titles": [
+      "NRR110%与GRR80%可以同时成立，MRR不是会计收入",
+      "合成opening200/retained220/gross160，新50排除",
+      "五平台source、metric与queryrights不同",
+      "Billing/CRM→normalizedgold→retention→独立authority",
+      "250千维护单位合成交点，各19800美元",
+      "没有受控billing/SQL实验，不填写指标P95",
+      "先冻结monthly定义、群体与当前权利，再选平台/AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "群体",
+        "New50补入留存？",
+        "✕ Openingcohort",
+        "排除"
+      ],
+      [
+        "GRR",
+        "总金额cap即GRR？",
+        "✕ Permembercap",
+        "核定义"
+      ],
+      [
+        "billing",
+        "Active一定paid？",
+        "✕ Collection不同",
+        "核状态"
+      ],
+      [
+        "时间",
+        "UTCexport=account月？",
+        "✕ Timezone/config",
+        "对账"
+      ],
+      [
+        "AI",
+        "NRR预测个体churn？",
+        "✕ 非模型",
+        "独立验证"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际billing错误或模型性能。",
+    "sensitivity_note": "仅缩放合成指标维护费0.75/1/1.25，不是MRR增长、churnaccuracy、会计或模型benchmark。",
+    "good": [
+      "SaaS订阅cohortgold",
+      "Billing/CRM/semantic合同",
+      "Currentrights/独立财务权益"
+    ],
+    "bad": [
+      "NRR截断/新客补分母",
+      "MRR当cash/accounting",
+      "AI个体churn/停服催收"
+    ]
+  },
+  "en": {
+    "title": "Subscription retention FAQ:110% NRR and80% GRR coexist; MRR is not accounting revenue",
+    "disclaimer": "SaaS recurring-cohort design with sealed normalized USD/synthetic support. No realbilling/customers, accounting/tax/collections/churnmodels orcloudbenchmarks.",
+    "summary": [
+      "**Freeze customer/monthly definitions**: subscriptions/invoices/payments/currency/discount/trials/status/cutoffs differ.",
+      "**NRR/GRR differ**: synthetic200 opening/220retained/160gross gives110%/80%; new50 excluded.",
+      "**Billing configs/exports differ**:discount/active/usagepreview/UTC/accountcharts requireversions. [M1–M3]",
+      "**Cloud ingestion/semantics needbusinessgold**:CRM/formulas/streams/views/Agents are notbillinghistory oraccounting. [M4–M10]",
+      "**AI explains approvedcohorts only**: unknown/incomplete/immature/emptyopeningHOLD, no customeractions/churnprobabilities."
+    ],
+    "qa": [
+      [
+        "What objects must subscription growth distinguish?",
+        "Customers canhavemultiplesubscriptions; status/invoice/payment/entitlement/accounting differ. Fix normalizedmonthly/currency/discount/trial/usage/pastdue, openingcohort, period/timezone/reactivation/corrections. Active doesn'talwaysmeanpaid andpausecollection isn'tpausedstatus. [M1][M2] Approvedbillingevents/CRM → silverkeys/periods → goldcontracts. Currentfeatures useauthority, notMRR dashboards."
+      ],
+      [
+        "How can110% NRR and80% GRR both hold?",
+        "SyntheticA100 → 160/B100 → 60:opening200, retained220, NRR110%. Cap eachcustomer forGRR:min160/100+min60/100=160/200=80%, notcaptotalto100%. Expansion60/contraction40 coexist. New0 → 50 isexcludedfromopeningretention. OnlynormalizedUSDdeclaredcents, noFX/billing/tax/identityvalidation. Unknown/emptyopening/incomplete/immatureHOLD; knownallchurncanbe0, nocustomeractions."
+      ],
+      [
+        "Why differ native Stripe MRRandgold?",
+        "Configurable discounts/active definitions, defaultactive/pastdue/excludedtax/free/metered, UsageMRRpreview andtrials/subscription scope differ. [M3] UTCfixed-schemaexports andaccounttimezonefilteredcharts aren'tequivalent. Preserveconfig/definitions/prices/periods/versions, andexplicitenterpriseGRR/NRR contracts.MRR doesnotverifycash/invoices/recognizedrevenue; finance/taxreview separate."
+      ],
+      [
+        "Does CRM ingestion reconstruct billing orpredictchurn?",
+        "FabricBulkAPI/SOQL/object/report/copysinks differandaren'tdirectStripehistory. [M4] Lakeflowincremental/SCD/UC/formulafullsnapshot/enhancement/schema scope needsqualification. [M5] ApprovedStripeEventGrid/EventBridge/APIpaths needverifiedIDs/versions/late/replay. [M2] Metricviews/semantics needcorrectgrains; models needindependentlabels/PIT/runs, notretentionratios asindividualprobabilities. [M6][M10]"
+      ],
+      [
+        "How differ Snowflake/BigQuery/AWS rights?",
+        "SemanticViewstandardSQL/AGG/SEMANTIC_VIEW, ordinaryviewrights andEXECUTE AS CALLERtableSELECT differ; CortexphysicalSQL hasitsowntoolcontext. [M7] BQagent/data/logroles/currentcaller/query cost differ. [M8] AWSzero-ETL hasspecifiedsources/targets, selfmanagedDBonlyRedshift—notallSaaS/Stripeautomatic. [M9] Eachneedsapprovedbillinggold/current tenants/unknownHOLD."
+      ],
+      [
+        "How validate business/costs?",
+        "Approvedtests covermulti-subscription/annualnormalization/discount/trial/pastdue/currency/cohorts/reactivation/late/fanout/timezones/config/roles/cache/export/entitlements. CanonicalversionedSQL reconciles scopedreports, notaccountingapproval. QuoteAPI/CRM/history/compute/storage/BI/AI/review/audits/overlap. SyntheticA4800+60N/B14800+20Ncross250thousandsupportunits/19800 each, notMRRbenefits orprices."
+      ]
+    ],
+    "mrr_note": "Synthetic normalizedUSD:A100 → 160/B100 → 60/new0 → 50.NRR110%/GRR80%, new50excluded. No billing/FX/tax/accounting/sourceidentityvalidation. Unknown/emptyopening/incomplete/immature HOLD.",
+    "architecture_note": "Approved billingevents/CRM → rawkeys → silvermonth/currency/config → goldopeningcohort → scopedBI/AI; entitlements/accounting/customeractions separate.",
+    "diagram_title": "Subscriptions: MRR cohorts, status andaccounting",
+    "flow": [
+      "Billing/CRM scope",
+      "Events/snapshots/versions",
+      "Monthlycurrency/keys",
+      "Openingcohort gold",
+      "Currentrights BI/AI",
+      "Finance/entitlements"
+    ],
+    "control_plane": "Customer/subscription/invoicekeys; month/currency/discount/trials; opening/new/late; tenant/finance rights; approvals/audit",
+    "diagram_boundary": "MRR is notpaid/accounting/features.NRR isn'tindividualchurnprediction. UnknownHOLD, nocustomeractions.",
+    "lanes": [
+      [
+        "Billing/CRM",
+        "FabricAPI/SQL/copy",
+        "Silver/golddefinitions",
+        "Semantic/BI/Agent",
+        "Finance/entitlementowner"
+      ],
+      [
+        "Billing/CRM",
+        "API/LakeflowCRM",
+        "Delta/UCcohorts",
+        "Metrics/Genie",
+        "Finance/entitlementowner"
+      ],
+      [
+        "Billing/CRM",
+        "ApprovedSnowflakeingest",
+        "Gold/streams/versions",
+        "Semantic/Cortex/rights",
+        "Finance/entitlementowner"
+      ],
+      [
+        "Billing/CRM",
+        "ApprovedBQingest",
+        "Gold/SQL/cohort",
+        "Agent/BI/tenants",
+        "Finance/entitlementowner"
+      ],
+      [
+        "Billing/CRM",
+        "Events/Glue sources",
+        "Lakehousegold",
+        "Scopedquery/AI",
+        "Finance/entitlementowner"
+      ]
+    ],
+    "boundary": "Status/monthlyMRR/retention/cash/accounting/features/actions differ. No qualificationfrompercentages.",
+    "decision": "flowchart TD\n A[Subscriptionretention] --> D[Month/currency/config/period]\n D --> C[Customers/openingcohort/versions]\n C --> V{Complete mature knownamounts?}\n V -->|No| H[HOLD keepdenominator]\n V -->|Yes| R[NRRexpansion/GRRpercustomer]\n R --> N[NewMRRseparate]\n N --> Q[ScopedBI/AI]\n Q --> F[Finance/entitlements separate]",
+    "architecture": "flowchart LR\n B[Approvedbillingevents] --> R[Rawkeys/versions]\n C[CRMrenewals] --> R\n R --> S[Silvermonth/currency]\n S --> G[Goldopening/retained/gross/new]\n G --> M[Versionedmetrics]\n M --> A[ScopedBI/AI]\n E[Entitlementauthority] --> P[Currentaccess]\n F[Accountingauthority] --> X[Revenue/cash]\n A --> N[Nocustomeractions]",
+    "sequence": "sequenceDiagram\n participant B as Billingowner\n participant D as Datapipeline\n participant G as Metrics\n participant F as Financereviewer\n B-->>D: Approvedevents/config/period\n D-->>G: Normalizedamounts orHOLD\n G-->>F: Retention/new/configversions\n F->>F: Separateaccounting/cash\n Note over B,F: Retentionisnotindividualchurnprediction",
+    "headers": [
+      "Path",
+      "Ingest/semantics",
+      "Cohort",
+      "Rights/limits",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [M2][M4][M10]",
+        "API/SQL/CRM/semantic",
+        "Monthly/openinggold",
+        "Copynotbillinghistory",
+        "Config/timezones/rights",
+        "Ingest/CU/BI/AI"
+      ],
+      [
+        "Databricks [M5][M6]",
+        "API/Lakeflow/metrics",
+        "Delta/UCdefinitions",
+        "Formula/SCD/schema",
+        "Units/arrays/cohorts",
+        "DBU/state/BI"
+      ],
+      [
+        "Snowflake [M7]",
+        "Streams/semantics",
+        "Goldretention/versions",
+        "View/caller/physicalSQL",
+        "Actualqueryrights",
+        "Query/storage/AI"
+      ],
+      [
+        "Google [M8]",
+        "Ingest/SQL/Agent",
+        "Gold/currentcaller",
+        "Agent/data/logroles",
+        "Source/tenant/logscope",
+        "Query/AI/storage"
+      ],
+      [
+        "AWS [M2][M9]",
+        "Events/Glue/lakehouse",
+        "Supportedsources/gold",
+        "NotallSaaS/Stripe",
+        "Targets/config/keys",
+        "Events/query/AI"
+      ]
+    ],
+    "matrix_note": "NotMRRaccuracy/individualchurn/accounting rankings. Nativebilling/cohorts/semanticrights differ.",
+    "cost_note": "Synthetic USD/month:Nthousandmetric-supportunits.A4800+60N/B14800+20N. Cross250/19800 each, notprices/MRRbenefits.",
+    "volume_label": "Thousand metric-maintenance units N",
+    "volume_unit": "thousand metric-maintenance units",
+    "crossover_label": "Synthetic retention-support crossover",
+    "crossover_note": "250 isbudget, notcohortsample/accounting/native price.",
+    "acceptance": "No realbilling/CRM/SQL/Agent/actions. Normalization/source/identity/accounting/tax/churn/P95 needapprovedPoCs.",
+    "checklist": [
+      "Separatecustomers/subscriptions/invoices",
+      "Month/currency/discount/trial/usage",
+      "Opening/new/reactivation/versions",
+      "Events/IDs/late/replay",
+      "NRR/GRRpercustomer/newexcluded",
+      "Zero/empty/unknown/fanout",
+      "UTC/accounttimezones/config",
+      "Currenttenant/finance/queryrights",
+      "Accounting/features/actions separate",
+      "QuoteAPI/history/BI/AI/overlap"
+    ],
+    "radar": "Fresh Stripeconfigs/UTC/UsageMRRpreview, December 23formulas/SCD, semanticqueryrights andAWSsource/target matrix. [M1–M9] CorrectedFabricdocguess. No December 26/27launch/retentionbenchmark.",
+    "review_note": "For SaaSoperations/finance/Data+AI/identity. Public/synthetic, noaccounts/taxes/actions.",
+    "workbench_title": "Fix monthlycohorts/definitions before NRR/GRR",
+    "priority_label": "Subscription question",
+    "priorities": [
+      "DescriptiveMRR/retention",
+      "Billing/CRM corrections",
+      "Currentfeatures",
+      "Accounting/collections/churn"
+    ],
+    "rules": [
+      "Openingcohort/NRRexpansion/GRRmembercaps, newexcluded.",
+      "Retain events/config/price periods; CRM isn'tbillingclose.",
+      "Currententitlementsverifyfeatures, MRR isn'tpaid.",
+      "Finance/actions/models independent, AI doesn'tcollect/predictchurn."
+    ],
+    "rule_note": "Offline/nobilling orcustomeraccess.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Ingestion/semantics do notdefine MRR",
+    "acceptance_title": "No accounting/cash/features/churn/P95 certification",
+    "radar_title": "Currentconfigs/formulas/semanticrights/targets",
+    "card_titles": [
+      "110% NRR and80% GRR coexist; MRR is notaccountingrevenue",
+      "Synthetic200opening/220retained/160gross, new50excluded",
+      "Five source/metric/queryright scopes differ",
+      "Billing/CRM → normalizedgold → retention → separateauthority",
+      "250thousand support units cross at synthetic19800 dollars",
+      "No controlled billing/SQLruns means no metricP95",
+      "Freeze monthlydefinitions/cohorts/rights beforeplatforms/AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Cohort",
+        "New50 increasesretention?",
+        "✕ Openingcohort",
+        "Exclude"
+      ],
+      [
+        "GRR",
+        "Capaggregatetotal?",
+        "✕ Permember",
+        "Definition"
+      ],
+      [
+        "Status",
+        "Activealwayspaid?",
+        "✕ Collection",
+        "Verify"
+      ],
+      [
+        "Time",
+        "UTCexportequalsaccountmonth?",
+        "✕ Config/timezone",
+        "Reconcile"
+      ],
+      [
+        "AI",
+        "NRR predictsindividualchurn?",
+        "✕ Notmodel",
+        "Independentruns"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualbilling/model errors.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notMRR/churnaccuracy/accounting/modelbenchmark.",
+    "good": [
+      "SaaScohortgold",
+      "Billing/CRM/metriccontracts",
+      "Rights/separatefinance/features"
+    ],
+    "bad": [
+      "NRRcaps/newcustomerinflation",
+      "MRRascash/accounting",
+      "AIchurn/collections/accesschanges"
+    ]
+  }
+}

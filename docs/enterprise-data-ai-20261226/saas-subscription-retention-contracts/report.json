@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-subscription-retention-contracts",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 4800,
+    "b_fixed": 14800,
+    "a_unit": 60,
+    "b_unit": 20,
+    "volumes": [
+      50,
+      250,
+      600
+    ]
+  },
+  "break_even": 250,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 7800,
+      "b": 15800
+    },
+    {
+      "volume": 250,
+      "a": 19800,
+      "b": 19800
+    },
+    {
+      "volume": 600,
+      "a": 40800,
+      "b": 26800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 250,
+      "a": 16050,
+      "b": 18550
+    },
+    {
+      "multiplier": 1,
+      "volume": 250,
+      "a": 19800,
+      "b": 19800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 250,
+      "a": 23550,
+      "b": 21050
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 250,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10"
+  ]
+}

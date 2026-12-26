@@ -13,6 +13,7 @@
 | [Retail campaign FAQ:5% versus6% is descriptive, not verified incremental impact](../retail-campaign-experiment-metrics-selection-faq.en.md) | Assignment/exposure, counts, descriptive rates, causal review, purpose andactivation differ. No percentages aswinners. |
 | [Retail refund FAQ: requests, returned goods, settlements and payment authority differ](../retail-returns-refund-reconciliation-selection-faq.en.md) | Payment authority, replication, reconciliation, read-only answers and case approvals differ. Events and snapshots need explicit contracts. |
 | [SaaS data-product exit FAQ: references, authorized copies, application migration and retained-copy exit differ](../saas-data-product-exit-sharing-selection-faq.en.md) | Reads, licensedcopies, formats, applications, current rights andexitdiffer. Eachneedsapproval/receipts. |
+| [Subscription retention FAQ:110% NRR and80% GRR coexist; MRR is not accounting revenue](../saas-subscription-retention-contracts-selection-faq.en.md) | Status/monthlyMRR/retention/cash/accounting/features/actions differ. No qualificationfrompercentages. |
 | [SaaS support FAQ: current plan entitlement, document access and ticket actions need separate evidence](../saas-support-entitlement-rag-selection-faq.en.md) | Identity/eligibility, source reads, tools, stored outputs andactions differ. Unknown/errors HOLD withoutchanging subjects. |
 
 ## Reproduce / 本地复现

@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const {refundReview} = require('./refund-review.cjs');
 const {inspectionReview} = require('./inspection-review.cjs');
 const {experimentReview} = require('./experiment-review.cjs');
+const {mrrCohortReview} = require('./mrr-cohort-review.cjs');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('current-shift topics preserve bilingual guides, seven architecture cards, offline scripts and exact seals', () => {
@@ -92,6 +93,17 @@ test('current-shift topics preserve bilingual guides, seven architecture cards, 
         assert.ok(elements['experiment-result'].textContent.includes('"difference_percentage_points":null'));
         const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
         assert.deepEqual(summary.cases.map(item => item.result), topic.experiment_cases.map(item => experimentReview(item.input)));
+      }
+      if (topic.mrr_cases) {
+        assert.equal(elements['mrr-result'].dataset.state, 'descriptive-only');
+        assert.ok(elements['mrr-result'].textContent.includes('"nrr_fraction":1.1'));
+        assert.ok(elements['mrr-result'].textContent.includes('"grr_fraction":0.8'));
+        elements['mrr-case'].value = '1';
+        elements['mrr-case'].change();
+        assert.equal(elements['mrr-result'].dataset.state, 'hold');
+        assert.ok(elements['mrr-result'].textContent.includes('"opening_mrr_cents":null'));
+        const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
+        assert.deepEqual(summary.cases.map(item => item.result), topic.mrr_cases.map(item => mrrCohortReview(item.input)));
       }
       const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
       assert.ok(svg.includes('CONTROL PLANE') && svg.includes('DATA PLANE'));
