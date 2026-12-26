@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-regulatory-data-products",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 10000,
+    "b_fixed": 24000,
+    "a_unit": 80,
+    "b_unit": 40,
+    "volumes": [
+      50,
+      350,
+      700
+    ]
+  },
+  "break_even": 350,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 14000,
+      "b": 26000
+    },
+    {
+      "volume": 350,
+      "a": 38000,
+      "b": 38000
+    },
+    {
+      "volume": 700,
+      "a": 66000,
+      "b": 52000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 350,
+      "a": 31000,
+      "b": 34500
+    },
+    {
+      "multiplier": 1,
+      "volume": 350,
+      "a": 38000,
+      "b": 38000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 350,
+      "a": 45000,
+      "b": 41500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 350,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 700,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10"
+  ]
+}

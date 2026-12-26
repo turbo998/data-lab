@@ -19,27 +19,27 @@ Limit nonmedical property intake and inventory forms/policies/endorsements/repai
 
 ### Q2: Does the unified DI/CU experience mean one API contract?
 
-No. DI v4 GA Layout covers text/tables/selections/structure with format-dependent page equivalents and Office image limits. [C5] CU GA2025-11-01 differs from2026-06-01-preview agentic/training features and production terms. [C1][C2] Async200MB/2000 pages and sync10MB/first5 pages differ; successful requests do not prove complete evidence. [C4] Preserve documents/page manifests and qualify models/resources/regions/AI boundaries independently.
+No. DI v4 GA Layout covers text/tables/selections/structure with format-dependent page equivalents and Office image limits. [C5] CU GA2025-11-01 differs from2026-06-01-preview agentic/training features and production terms. [C1][C2] Async200 MB/2000 pages and sync10 MB/first5 pages differ; successful requests do not prove complete evidence. [C4] Preserve documents/page manifests and qualify models/resources/regions/AI boundaries independently.
 
 ### Q3: Can confidence/grounding skip liability review?
 
-No. Parser confidence is not customer-calibrated accuracy, signature authenticity or insurance liability. Grounding locates evidence, not its truth/current validity. All document field types can have confidence, but training excludes generated fields and labels do not repair OCR. Preview built analyzers omit runtime samples while design storage retains them. [C3] Cross-check IDs/dates/currency/amounts against core facts and versions;partial/conflict/unknown HOLD, payment approval separate.
+No. Parser confidence is not customer-calibrated accuracy, signature authenticity or insurance liability. Grounding locates evidence, not its truth/current validity. All document field types can have confidence, but training excludes generated fields and labels do not repair OCR. Preview built analyzers omit runtime samples while design storage retains them. [C3] Cross-check IDs/dates/currency/amounts against core facts and versions; partial/conflict/unknown HOLD, payment approval separate.
 
 ### Q4: What differ in Databricks/Snowflake pages and partial output?
 
-Databricks requires actual runtime/regions/serving terms, binary inputs andv2 VARIANT/HTML;pageRange is1-based but original bbox.page_id is0-based. [C6] Do not execute extracted HTML. Snowflake filters are0-based inclusive/exclusive and cannot combine with FL_FILTER_PAGES;source PageCount,processed counts and selected page arrays differ. [C7] JSON strings/NULL/error-detail objects and best-effort AGENTIC image schemas require per-field/page/error validation, not outer-success assumptions.
+Databricks requires actual runtime/regions/serving terms, binary inputs andv2 VARIANT/HTML; pageRange is1-based but original bbox.page_id is0-based. [C6] Do not execute extracted HTML. Snowflake filters are0-based inclusive/exclusive and cannot combine with FL_FILTER_PAGES; source PageCount, processed counts and selected page arrays differ. [C7] JSON strings/NULL/error-detail objects and best-effort AGENTIC image schemas require per-field/page/error validation, not outer-success assumptions.
 
 ### Q5: What fit Google/AWS and human-loop paths?
 
-Form Parser handles conventional KVPs/simple tables/checkboxes but cannot be up-trained;radio/blank/language/version/region scope differs. Custom Extractor is separate, with full-page fetch unverified here. [C8][C9] Textract Blocks/features/sync/async differ;signature locations are not authenticity andPDF/TIFF limits vary. [C10][C11] HumanLoopConfig relies on A2I with maintenance/new-customer restrictions. Build approved independent case review when ineligible,not repeated failures/account changes/old-sample assumptions.
+Form Parser handles conventional KVPs/simple tables/checkboxes but cannot be up-trained; radio/blank/language/version/region scope differs. Custom Extractor is separate, with full-page fetch unverified here. [C8][C9] Textract Blocks/features/sync/async differ; signature locations are not authenticity andPDF/TIFF limits vary. [C10][C11] HumanLoopConfig relies on A2I with maintenance/new-customer restrictions. Build approved independent case review when ineligible, not repeated failures/account changes/old-sample assumptions.
 
 ### Q6: How build and price intake without claiming automatic settlement?
 
-Controlled raw documents/core events→type/page/protection checks→native parser→typed fields/citations→silver quality/core joins→versioned gold→scoped questions/RAG→reviewed intake/missing evidence. Claim and payment authorities remain separate. Fabric Agent reads structured sources,not standalonePDF/DOCX/TXT. [C12] Approved synthetic/deidentified labels test pages/versions/currency/partial/NULL/errors/roles/caches/citations;actualprecision/recall/review rates/P95 need runs. Support A7800+60N/B16800+30N crosses at300 thousand maintenance units/25800 dollars,not API pages or claims benefits.
+Controlled raw documents/core events → type/page/protection checks → native parser → typed fields/citations → silver quality/core joins → versioned gold → scoped questions/RAG → reviewed intake/missing evidence. Claim and payment authorities remain separate. Fabric Agent reads structured sources, not standalonePDF/DOCX/TXT. [C12] Approved synthetic/deidentified labels test pages/versions/currency/partial/NULL/errors/roles/caches/citations; actualprecision/recall/review rates/P95 need runs. Support A7800+60N/B16800+30N crosses at300 thousand maintenance units/25800 dollars, not API pages or claims benefits.
 
 ## 🧭 Architecture, decision tree and sequence
 
-Raw protected evidence and core authority differ;parsing→typed fields/citations→silver quality/joins→gold→current-rights questions/RAG→reviewed intake.No automatic liability/payment.
+Raw protected evidence and core authority differ; parsing → typed fields/citations → silver quality/joins → gold → current-rights questions/RAG → reviewed intake. No automatic liability/payment.
 
 ```mermaid
 flowchart TD
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ![Property intake: extraction, completeness and approval](enterprise-data-ai-20261226/insurance-property-claims-intake/architecture.en.svg)
 
-**Evidence, parsed fields, core facts, answers and liability/payment authority differ.Qualify pages/schema/errors/current rights.**
+**Evidence, parsed fields, core facts, answers and liability/payment authority differ. Qualify pages/schema/errors/current rights.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -96,14 +96,14 @@ sequenceDiagram
 | Fabric/Azure [C1–C5][C12] | DI/CU GA vs preview | Fields/grounding/pages differ | Current rights/structured Agent | Protection/pages/labels/API | Pages/tokens/BI/review |
 | Databricks [C6] | Parse/Delta/UC | VARIANT/HTML/original IDs | Serving terms/tenants | Runtime/schema/errors | AI_FUNCTIONS/compute |
 | Snowflake [C7] | OCR/layout/agentic | JSON/NULL/partial schemas | Stages/roles/audience | Pages/required fields | Parse/AI/search |
-| Google [C8][C9] | Form/custom separate | Simple table/KVP/blank | Processor/ACL/review | Custom fullpage pending | Pages/processor/slots |
+| Google [C8][C9] | Form/custom separate | Simple table/KVP/blank | Processor/ACL/review | Custom full page pending | Pages/processor/slots |
 | AWS [C10][C11] | Textract Blocks | Sync/async/features | IAM/A2I eligibility | Pages/protection/review | Feature pages/storage |
 
-Not identical models/pages/schemas or claims-accuracy rankings.Low cost cannot override missing pages/rights/partial gates.
+Not identical models/pages/schemas or claims-accuracy rankings. Low cost cannot override missing pages/rights/partial gates.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:N thousand maintenance units.Custom A=7800+60N;integrated B=16800+30N.Cross at300,25800 each.Not API-page prices or claim savings.
+Synthetic USD/month:N thousand maintenance units. Custom A=7800+60N; integrated B=16800+30N. Cross at300,25800 each. Not API-page prices or claim savings.
 
 `A = 7800 + volume × 60; B = 16800 + volume × 30`
 
@@ -113,9 +113,9 @@ Synthetic USD/month:N thousand maintenance units.Custom A=7800+60N;integrated B=
 | 300 | 25,800 | 25,800 |
 | 600 | 43,800 | 34,800 |
 
-Synthetic intake-support crossover: **300** thousand document-maintenance units. 300 is maintenance arithmetic,not page limits,approval or native prices.
+Synthetic intake-support crossover: **300** thousand document-maintenance units. 300 is maintenance arithmetic, not page limits, approval or native prices.
 
-No real customers/PHI/protected parsing or Agent runs.Customer labels/P95/legal scope/signature/liability/payment unverified.
+No real customers/PHI/protected parsing or Agent runs. Customer labels/P95/legal scope/signature/liability/payment unverified.
 
 
 ## 🛠️ Presales and production checklist
@@ -133,7 +133,7 @@ No real customers/PHI/protected parsing or Agent runs.Customer labels/P95/legal 
 
 ### Daily capability radar (verified vs unverified)
 
-Fresh December unifiedDI/CU,async2000/sync5,preview training;December23 Databricks parsing,Snowflake partial schemas/AWS maintenance verified. [C1–C11] No December26/27launch or parser benchmark.
+Fresh December unifiedDI/CU, async2000/sync5, preview training; December 23 Databricks parsing, Snowflake partial schemas/AWS maintenance verified. [C1–C11] No December 26/27launch or parser benchmark.
 
 ### Sources / 来源
 
@@ -150,4 +150,4 @@ Fresh December unifiedDI/CU,async2000/sync5,preview training;December23 Databric
 - **[C11] [Textract limits](https://docs.aws.amazon.com/textract/latest/dg/limits-document.html)** — Freshsync10MB/onepagePDF-TIFF vsasync500MB/3000pages,languagesvarybyoperation,Englishhandwriting,protectedPDF unsupported;notautomaticdocument unlocking.; accessed 2026-12-27.
 - **[C12] [Fabric Data Agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)** — Freshread-only selectedstructuredtables/semantics,currentuser,notdirectPDFDOCXTXT ingestion;region/English/outputlimits. Separate evidenceRAG andclaimsdecision authority.; accessed 2026-12-27.
 
-> For property-intake/DataAI/privacy/identity/SRE.Public/synthetic,no actual claims/payments/legal conclusions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For property-intake/Data+AI/privacy/identity/SRE. Public/synthetic, no actual claims/payments/legal conclusions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

@@ -1,0 +1,557 @@
+{
+  "slug": "financial-regulatory-data-products",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 10000,
+    "b_fixed": 24000,
+    "a_unit": 80,
+    "b_unit": 40,
+    "volumes": [
+      50,
+      350,
+      700
+    ]
+  },
+  "sources": [
+    {
+      "id": "L1",
+      "title": "Fabric time travel",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/time-travel",
+      "note": "FreshNovember19:statement-wideUTC/read-only data,latestschema,warehouse vsSQLendpointpreview/retention differs;notbusinessclose orapprovedregulatoryversion."
+    },
+    {
+      "id": "L2",
+      "title": "Fabric retention",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-retention",
+      "note": "Fresh:default30/range1–120calendar days;actualcutoff maydiffer andincreasingcannotrestorecleanedhistory. No legalretentionrequirement inferred."
+    },
+    {
+      "id": "L3",
+      "title": "Databricks table history",
+      "url": "https://docs.databricks.com/aws/en/tables/history",
+      "note": "FreshDecember23:data/logretention different,in-commit timestamps preservecopy/replicatedcommittime;history notlong-termarchive. No customerreproduction orcompleteness."
+    },
+    {
+      "id": "L4",
+      "title": "Snowflake Time Travel",
+      "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "note": "Fresh:current schema/queryhistory,object/editionretention limits,AT/BEFORE/droppedrestore,Fail-safe notordinaryhistory. Notsourceclose/legalhold."
+    },
+    {
+      "id": "L5",
+      "title": "BigQuery snapshots",
+      "url": "https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro",
+      "note": "Freshfullfetch:readonlycontentsbutmutablemetadata/expiry/access,sameorg/region andcopies differ,streambuffer/external/views restrictions. Notall-source approvedrelease orWORM."
+    },
+    {
+      "id": "L6",
+      "title": "Redshift zero-ETL history",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-history-mode.html",
+      "note": "Fresh:historydefaultoff,supportedsource/types,active/create/deleteUTC,retainedDroppedSource andstoragecosts;notbusinessvalid-time orautomaticallystableapprovedsubmission."
+    },
+    {
+      "id": "L7",
+      "title": "Redshift integration state",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/r_SVV_INTEGRATION_TABLE_STATE.html",
+      "note": "Fresh:tableSynced/Failed/Deleted/ResyncRequired/Initiated/DroppedSource/checkpoint metadata,superuser visibility;notallreportusers/sourcecompletenessor regulatorreceipt."
+    },
+    {
+      "id": "L8",
+      "title": "Immutable Blob storage",
+      "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview",
+      "note": "Publicfirstpartydocument:timebased/hold/container/versionprotectedwrite-delete independentofcurrentread/legalqualification. Protectionneverremoved forpublication."
+    },
+    {
+      "id": "L9",
+      "title": "Purview SharePoint retention",
+      "url": "https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint",
+      "note": "FreshDecember18:document/list/attachment/recordtypes differ,PreservationHoldlibrary systemcopies notdirectlyedited;versioning/locks/search/retention scope. Notuniversallegalarchive certificate."
+    },
+    {
+      "id": "L10",
+      "title": "Fabric Data Agent",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "note": "Freshcurrent-user/read-only/structuredsources;historicaldata access doesn'tgrantoldroles orsubmit/amend regulatory reports."
+    }
+  ],
+  "zh": {
+    "title": "金融监管数据产品选型 FAQ：源截止、获准报送版本与监管回执是三条证据链",
+    "disclaimer": "监管报送数据准备与解释架构参考，含合成支持预算；不使用真实金融/客户数据，不给法定口径/期限，不提交、修订或认证报送，不测云性能。",
+    "summary": [
+      "**先冻结业务截止与source完整性，不先冻一个timestamp**：账户/交易/余额/对手方/币种及更正需要可追溯mapping与获准schema。",
+      "**历史查询不等获准report release**：Fabric UTC/latestschema、Delta log/data、Snowflake object/edition、BQ snapshot与AWS history各有scope。[L1–L7]",
+      "**原版、修订版和最新经营问数分开**：release保存data/schema/SQL/metrics/roles/approval引用，后续更正不覆盖旧receipt。",
+      "**锁定archive不代当前read或法律批准**：WORM/record/retention按对象策略核，不解保护、不把保留天数写成监管统一要求。[L8][L9]",
+      "**AI只读解释当前允许的版本与差异**：生成/校验、提交、平台收到、监管受理与业务批准分别登记；unknownHOLD，不自动报送。[L10]"
+    ],
+    "qa": [
+      [
+        "金融客户要可审计监管报表，架构师先定义哪三种时间？",
+        "业务期间/截止决定哪些交易余额属于本次报送；源接收/修订时间决定截止时已掌握哪些事实；平台data/schema/SQL/metric版本决定报告如何复现。先把loan/account/transaction/counterparty与currency映射的owner、完整性、高水位、补数/late更正明确，不能只有一个“截至午夜”timestamp。铜层保留获准原事实与源keys，银层检查关联/币种/版本，金层按批准的报送mapping构造数据产品。法定规则、格式、deadline与签批由客户合格负责人决定，本研究不指定法规或真实金额。"
+      ],
+      [
+        "为什么Fabric Time Travel和更长retention不能自动满足报送复现？",
+        "Fabric statement-wide FOR TIMESTAMP AS OF以UTC查询历史data，当前schema参与，Warehouse与SQLendpointpreview及retention路径不同。[L1] 历史查询不证明源已关账、mapping/SQL/语义版本没变或当时用户roles复原。Warehouse默认30、范围1–120calendar days是技术配置，实际time_travel_retention_cutoff_date与设置可不同，调长不会恢复已清理历史。[L2] 要保存获准release的源version/完整性、schema/SQL/metrics与approval/receipt，必要archive按策略设计；不因需要复现而撤销currentRLS或延长所有敏感副本无审查。"
+      ],
+      [
+        "Databricks、Snowflake与BigQuery的历史版本有哪些不等价？",
+        "Databricks log与data retention需同时满足，默认30/7不同，in-commit timestamp改善copy/replication后timestamp解析，但不证明业务截止或全源已齐。[L3] Snowflake历史查询用current schema、edition与permanent/transient/temp窗口不同，Fail-safe不是普通自助history。[L4] BigQuerysnapshot data只读但metadata、expiry/access可改，region/org、streamingbuffer/外部表/view限制与crossregionfullcopy成本不同。[L5] 平台snapshot不自动保存审批、模型/语义、client缓存和监管回执；按报告对象清单与原始source引用核，而不是数history天数。"
+      ],
+      [
+        "AWS history/Synced能否证明报告是监管当时接受的版本？",
+        "不能。Zero-ETL history默认off、按supportedsource/type开，active/create/deleteUTC记录source变化，DroppedSource保留与成本不同；记录版本并不是业务validtime或报送批准。[L6] SVV_INTEGRATION_TABLE_STATE的Synced、checkpoint、Failed/Resync/DroppedSource是replication状态，且superuser可见，不应该直接把该视图权限扩给所有报告读者。[L7] 原source各database/表完整性、currency/key/更正和cutoff仍独立。监管submitID/receipt/ack/error/acceptance来自获准传输/监管接口，不能由一个warehouse green推“已受理”。"
+      ],
+      [
+        "报送原版、修订版、archive与Agent解释怎样配合？",
+        "以releaseID串联获准source范围、data/schema/SQL/metric版本、审批人/职责、生成hash、提交payload版本及独立receipt；修订版有parent release/更正理由，保留旧版而不覆盖回执。最新经营问数与旧版解释要清楚标识，不让聊天上下文自动选latest。BlobWORM与SharePointrecord/hold/附件/version规则不同；保留内容可能进系统PreservationHoldlibrary，不自行改/移/删这些副本或去标签。[L8][L9] Archive防篡改不授read或法律资格；Agent按当前rights只读allowedversion与差异，不能提交、更改监管结论或复活已撤角色。[L10]"
+      ],
+      [
+        "PoC/TCO如何覆盖可运营性，不能只比查询快？",
+        "用获准synthetic/脱敏数据核late/backfill/修订、错误counterpartykey/currency、缺源/unknown、schema更新、旧release与currentrole负测、cache/export/受保护archive和独立submitreceipt。生成成功/提交成功/接收/业务受理分开，空数据不当zero暴露，未经核验不说“合规”。真实预算含ingest/history/双版本、query/BI/AI、archive/hold、审计/复核/传输adapter、迁移双跑与演练；native CU/DBU/credit/slot/RPU不等价。合成支持A10000+80N/B24000+40N在N350千release维护单位各38000，不是法规成本、实际报送费用或性能拐点。"
+      ]
+    ],
+    "architecture_note": "获准source业务截止/接收版本→铜银金数据产品→release data/schema/SQL/approval→独立获准提交/receipt；旧版解释与latestanalytics分开，archive/currentread不等报送批准。",
+    "diagram_title": "监管数据：source截止、release与回执分层",
+    "flow": [
+      "Approvedsources / Business cutoff",
+      "Bronze/silver / Keys + versions",
+      "Gold / Regulatory mapping",
+      "Release / Data SQL approval",
+      "Submit/receipt / Independent",
+      "Currentrights Agent / Explain"
+    ],
+    "control_plane": "业务期间/sourcewatermark；counterparty/currency/schema/SQL/metricversion；release/correction；currentrights/retention/hold；submit/receipt/approval与审计",
+    "diagram_boundary": "History/Synced/生成green不证明监管受理或合规；旧版本仍用currentrights；不自动提交/修订或解archive保护。",
+    "lanes": [
+      [
+        "Approvedsources",
+        "Fabric mirror/warehouse",
+        "UTC/latest schema / Gold",
+        "Release/Archive + Agent",
+        "Submit/receipt owner"
+      ],
+      [
+        "Approvedsources",
+        "Databricks Delta/history",
+        "Data/log/version / Gold",
+        "Release/UC + Genie",
+        "Submit/receipt owner"
+      ],
+      [
+        "Approvedsources",
+        "Snowflake tables/history",
+        "Edition/object / Gold",
+        "Release/Cortex/Archive",
+        "Submit/receipt owner"
+      ],
+      [
+        "Approvedsources",
+        "BigQuery/snapshots",
+        "Read-onlydata/metadata",
+        "Release/Agent/Archive",
+        "Submit/receipt owner"
+      ],
+      [
+        "Approvedsources",
+        "AWS zero-ETL/history",
+        "State/checkpoint / Gold",
+        "Release/query/Archive",
+        "Submit/receipt owner"
+      ]
+    ],
+    "boundary": "业务截止、source版本、平台history、获准release与监管receipt独立；currentidentity/法律批准/retention按对象核。",
+    "decision": "flowchart TD\n A[监管数据产品需求] --> B[获准业务口径/cutoff/source范围]\n B --> C[Keys/currency/完整性/version]\n C --> V{源与mapping已核?}\n V -->|否| H[HOLD;不填zero或合规]\n V -->|是| G[Gold+release schema/SQL/approval]\n G --> R[独立获准submitID/receipt]\n R --> E[原版/修订parent/审计]\n E --> Q[Currentrights只读解释]\n Q --> T[Archive对象策略与完整TCO]",
+    "architecture": "flowchart LR\n S[Approvedsource facts] --> B[Bronze received/version]\n B --> M[Silver keys/currency/quality]\n M --> G[Gold mapping/cutoff]\n G --> R[Approvedrelease data/schema/SQL]\n R --> X[Separatesubmit adapter/receipt]\n R --> A[Protectedarchive]\n R --> Q[Currentrights Agent/BI]\n C[Corrections/parentrelease] --> R\n I[Identity/approval/retention] -.-> A\n I -.-> Q\n X --> N[No AI regulator acceptance]",
+    "sequence": "sequenceDiagram\n participant S as Source owner\n participant G as Data product owner\n participant R as Reporting approver\n participant T as Submit adapter\n participant A as Read-only Agent\n S-->>G: Approvedcutoff/version/completeness\n G-->>R: Release/data/schema/SQL evidence orHOLD\n R-->>T: Separatelyapprovedpayload\n T-->>R: Actualsubmit/receipt/error\n R-->>A: Allowedrelease/correction references\n Note over S,A: Generation/transport/acceptance aredifferent",
+    "headers": [
+      "平台路径",
+      "历史/数据",
+      "release控制",
+      "权限/局限",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [L1][L2]",
+        "UTC/data/current schema",
+        "Gold/schema/SQL/approval",
+        "Warehouse/endpoint/retention",
+        "实际cutoff/source/currentrights",
+        "CU/history/BI/AI/archive"
+      ],
+      [
+        "Databricks [L3]",
+        "Delta data+log/incommit",
+        "Versionedgold/UC/SQL",
+        "History非长期archive",
+        "Copy/schema/parentrelease",
+        "History/DBU/retention/审计"
+      ],
+      [
+        "Snowflake [L4]",
+        "Object/edition/current schema",
+        "Release/roles/semantic",
+        "TimeTravel≠Fail-safe",
+        "Retention/metadata/receipt",
+        "Storage/credits/AI/archive"
+      ],
+      [
+        "Google [L5]",
+        "Snapshot readonlydata",
+        "Release/mapping/versions",
+        "Mutablemetadata/expiry/region",
+        "Buffer/copy/currentpolicy",
+        "Snapshotcopies/query/AI"
+      ],
+      [
+        "AWS [L6][L7]",
+        "History/state/checkpoint",
+        "Gold/release/approval",
+        "Defaultoff/source/types/viewrights",
+        "Actualscope/submitreceipt",
+        "Versions/query/storage/adapter"
+      ]
+    ],
+    "matrix_note": "五平台历史功能不是统一法定保留或监管认证。Source/data/controlplane/archive与真实受理接口须逐项核，不按schema/时间天数排名。",
+    "cost_note": "Synthetic USD/月：N千release维护单位；A10000+80N/B24000+40N，350时各38000。不代表监管报价、法律期限或查询throughput。",
+    "volume_label": "千release维护单位N",
+    "volume_unit": "thousand release-maintenance units",
+    "crossover_label": "合成监管release维护交点",
+    "crossover_note": "350只为支持预算，不是法定规模、可报送资格或nativeprice。",
+    "acceptance": "未处理真实金融数据或执行submit/amend/archive保护变更；sourcecomplete、法规/格式/期限、receipt/业务受理、P95均待客户授权验证。",
+    "checklist": [
+      "业务期间/接收时间/platform版本分开",
+      "Counterparty/currency/sourcekeys获准",
+      "全源完整性/watermark/late更正",
+      "Release data/schema/SQL/metric/approval",
+      "原版/修订parent/receipt保留",
+      "Currentrights历史问数/cache/export负测",
+      "Archive/hold/record按对象策略核",
+      "Submit/receive/acceptance状态独立",
+      "不自动提交或伪填合规/zero",
+      "完整价含history/adapter/人工/审计/双跑"
+    ],
+    "radar": "重新核验Fabric实际retentioncutoff/UTC、Databricks12月23incommittimestamp、BQfullsnapshotmetadata限制及Redshifthistory/state。[L1–L7] Purview12月18retention对象规则单独核。[L9] 未确认12月26/27launch或监管性能bench。",
+    "review_note": "面向金融数据/报送、governance、privacy/identity与SRE；公开来源与合成预算，非监管/法律/财务建议或真实报送。",
+    "workbench_title": "先锁业务cutoff与release，再解释报送差异",
+    "priority_label": "客户监管数据需求",
+    "priorities": [
+      "Sourcecutoff/数据产品",
+      "原版与修订复现",
+      "只读历史解释",
+      "提交/受理/合规"
+    ],
+    "rules": [
+      "冻结业务口径/源完整性/keys/currency与版本，history不是关账。",
+      "保留release data/schema/SQL/parentapproval与独立receipt，不覆盖旧版。",
+      "Currentrights只读allowedrelease，旧data不恢复旧特权。",
+      "监管adapter/负责人独立批准，AI不自动报送或认证受理/法律资格。"
+    ],
+    "rule_note": "离线规则，不访问监管接口或真实金融数据。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五history路径不等获准监管release",
+    "acceptance_title": "不认证监管受理/法律/P95",
+    "radar_title": "当前UTC/retention/version/snapshot/history范围",
+    "card_titles": [
+      "Source截止、获准报送版本与监管回执是三条证据链",
+      "History查到旧data不证明当时schema/审批/受理",
+      "五平台history、metadata与archive不同",
+      "Source→gold→approvedrelease→独立submitreceipt",
+      "350千维护单位合成交点，各38000美元",
+      "没有真实受理接口试验，不填写报送P95",
+      "先核业务cutoff与当前权利，再选history/AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "截止",
+        "Timestamp证明源关账？",
+        "✕ Businessscope",
+        "核源"
+      ],
+      [
+        "版本",
+        "History冻结SQL/审批？",
+        "✕ Release独立",
+        "保留"
+      ],
+      [
+        "权限",
+        "旧data用旧roles？",
+        "✕ Currentrights",
+        "负测"
+      ],
+      [
+        "archive",
+        "WORM即合规/read？",
+        "✕ 策略不同",
+        "人审"
+      ],
+      [
+        "receipt",
+        "生成绿即监管受理？",
+        "✕ Transport/acceptance",
+        "核回执"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际监管失败或模型error。",
+    "sensitivity_note": "仅缩放合成release维护费0.75/1/1.25，不是法律/监管资格、P95或模型benchmark。",
+    "good": [
+      "金融监管数据产品准备",
+      "Release/更正/回执血缘",
+      "Currentrights/archive/完整TCO"
+    ],
+    "bad": [
+      "History/Synced冒充受理",
+      "Currentquery伪称旧审批复原",
+      "AI自动submit或解保护"
+    ]
+  },
+  "en": {
+    "title": "Regulatory data products FAQ: source cutoffs, approved releases and regulator receipts are separate evidence",
+    "disclaimer": "Financial reporting-data preparation/explanation with synthetic support. No real customers/financial records, legal definitions/deadlines, submissions/amendments/compliance or cloud benchmarks.",
+    "summary": [
+      "**Freeze business cutoff/source completeness first**: keys/currency/corrections need approved mappings, not one timestamp.",
+      "**History is not an approved release**: UTC/current schemas, logs/files, object retention, snapshots andzero-ETL states differ. [L1–L7]",
+      "**Original/corrected/latest products differ**: preserve data/schema/SQL/metrics/approval references andreceipts.",
+      "**Archive protections do not grant reads/legal approval**: qualify WORM/record/hold scopes without bypass. [L8][L9]",
+      "**AI explains allowed versions only**: generation, submission, receipt andacceptance areindependent; unknownHOLD. [L10]"
+    ],
+    "qa": [
+      [
+        "Which clocks must reporting products distinguish?",
+        "Business period/cutoff determines included transactions; source receipt/correction determines known facts; platform data/schema/SQL/metric versions determine reproduction. Define account/transaction/counterparty/currency owners, watermarks/completeness/late corrections. Bronze preserves approved facts, silver checks keys/currency/versions, gold implements approved mappings. Qualified customer owners supply legal schemas/deadlines/approvals, not this research."
+      ],
+      [
+        "Why do Fabric history/longer retention not prove reproducibility?",
+        "UTC statement-wide history uses current schema withWarehouse/endpoint andretention differences, not source close orfrozenmapping/SQL/roles. [L1] Default30/range1–120 calendar days istechnical; actual cutoff can differ andincreases cannot recover cleaneddata. [L2] Preserve approved source/data/schema/SQL/metrics/approval/receipts, andqualify archives/current rights without blanketretention changes."
+      ],
+      [
+        "What differs across Databricks/Snowflake/BigQuery?",
+        "Delta requires data andlogs; defaults30/7 differ, in-commit timestamps helpcopiedversions notbusinesscompleteclose. [L3] Snowflake usescurrent schema withobject/edition limits; Fail-safe isn'tordinaryhistory. [L4] BQsnapshot contentsare read-only butmetadata/expiry/access mutable; org/region/buffers/external/views/copies differ. [L5] Snapshots do notfreeze approval/semantics/clients/regulator receipts."
+      ],
+      [
+        "Does AWS history/Synced prove accepted submission?",
+        "No. History isoffbydefault for supported sources/types; UTCactiveversion andretainedtables aren'tbusinessvalidity orapproval. [L6] Table states/checkpoints reportreplication, andviewaccess isprivileged—notallreportreaders. [L7] Sourcecompleteness/currency/keys/cutoffs differ. SubmitIDs/receipts/errors/acceptance mustcome fromapprovedinterfaces, not warehousegreen."
+      ],
+      [
+        "How combine originals/corrections/archive/Agent explanations?",
+        "ReleaseIDs bind scope, data/schema/SQL/metrics, approvals, payloadhashes andindependentreceipts. Corrections retainparent/reasons/oldreceipts; latestanalytics doesn'tsilentlyreplacehistoricalrelease. ArchiveWORM/SharePointrecords/holds/attachments/versions differ; protectedsystemcopies mustnot beedited/removed. [L8][L9] Currentrights govern allowedhistory, andread-onlyAI cannot submit/amend/restoreoldprivilege. [L10]"
+      ],
+      [
+        "How validate and budget operational evidence?",
+        "Approvedsynthetic/deidentifiedtests coverlate/backfill/corrections, badkeys/currency, missing/unknown, schemachanges, oldreleases/current roles, caches/exports/archives andrealreceiptstates. Generation/transport/acceptance stayseparate, no fakecompliance orzeroexposure. Quote ingestion/history/versions/query/BI/AI/archives/review/audits/adapters/overlap. Synthetic A10000+80N/B24000+40N crosses350thousandsupportunits/38000 each, notregulatoryprices/deadlines/performance."
+      ]
+    ],
+    "architecture_note": "Approved business/source cutoff → bronze/silver/gold → versioned release/approvals → independent submission/receipt. History/latest analytics, archive/current rights andacceptance differ.",
+    "diagram_title": "Reporting: source cutoffs, releases and receipts",
+    "flow": [
+      "Approved source cutoff",
+      "Bronze/silver keys/versions",
+      "Gold reporting mapping",
+      "Release data/SQL/approval",
+      "Separate submit/receipts",
+      "Current-rights explanations"
+    ],
+    "control_plane": "Periods/watermarks; keys/currency/schema/SQL/metrics; release/corrections; rights/retention/holds; submission/receipts/approvals",
+    "diagram_boundary": "History/Synced/generation do notprove acceptance/compliance. Currentrights apply, no automatic submissions orprotection bypass.",
+    "lanes": [
+      [
+        "Approved sources",
+        "Fabric mirror/warehouse",
+        "UTC/current schema gold",
+        "Release/archive/Agent",
+        "Submission owner"
+      ],
+      [
+        "Approved sources",
+        "Delta/history",
+        "Data/log/version gold",
+        "Release/UC/Genie",
+        "Submission owner"
+      ],
+      [
+        "Approved sources",
+        "Snowflake history",
+        "Edition/object gold",
+        "Release/Cortex/archive",
+        "Submission owner"
+      ],
+      [
+        "Approved sources",
+        "BigQuery snapshots",
+        "Data vsmetadata",
+        "Release/AI/archive",
+        "Submission owner"
+      ],
+      [
+        "Approved sources",
+        "AWS history",
+        "State/checkpoints gold",
+        "Release/query/archive",
+        "Submission owner"
+      ]
+    ],
+    "boundary": "Business cutoffs, source versions, history, releases andreceipts differ. Currentidentity/legalapproval/retention areobject-specific.",
+    "decision": "flowchart TD\n A[Reporting product] --> B[Approveddefinitions/cutoff/sources]\n B --> C[Keys/currency/completeness/versions]\n C --> V{Evidencequalified?}\n V -->|No| H[HOLD notzero/compliance]\n V -->|Yes| G[Gold/release/schema/SQL/approval]\n G --> R[Separateapprovedsubmit/receipts]\n R --> E[Original/correction/audit]\n E --> Q[CurrentrightsreadonlyAI]\n Q --> T[Archivepolicies/fullTCO]",
+    "architecture": "flowchart LR\n S[Approved source facts] --> B[Bronzeversions]\n B --> M[Silverquality/keys]\n M --> G[Goldmapping/cutoff]\n G --> R[Approvedrelease]\n R --> X[Submitadapter/receipts]\n R --> A[Protectedarchive]\n R --> Q[CurrentrightsAI/BI]\n C[Corrections/parents] --> R\n I[Identity/approval/retention] -.-> A\n I -.-> Q\n X --> N[No AIacceptance claims]",
+    "sequence": "sequenceDiagram\n participant S as Sourceowner\n participant G as Dataowner\n participant R as Approver\n participant T as Submitadapter\n participant A as ReadonlyAI\n S-->>G: Approvedcutoff/versions/completeness\n G-->>R: Releaseevidence orHOLD\n R-->>T: Approvedpayload\n T-->>R: Actualreceipt/error\n R-->>A: Allowedrelease/correction\n Note over S,A: Generation/transport/acceptance differ",
+    "headers": [
+      "Platform",
+      "History/data",
+      "Release controls",
+      "Rights/limits",
+      "PoC gates",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [L1][L2]",
+        "UTC/current schema",
+        "Gold/SQL/approval",
+        "Warehouse/endpoint/retention",
+        "Actualcutoff/source/rights",
+        "CU/history/BI/AI/archive"
+      ],
+      [
+        "Databricks [L3]",
+        "Data/log/incommit",
+        "Versionedgold/UC/SQL",
+        "Historynotarchive",
+        "Copy/schema/parents",
+        "Storage/DBU/audits"
+      ],
+      [
+        "Snowflake [L4]",
+        "Object/edition/schema",
+        "Release/roles/semantics",
+        "HistoryvsFail-safe",
+        "Retention/metadata/receipts",
+        "Storage/credits/AI"
+      ],
+      [
+        "Google [L5]",
+        "Snapshotread-onlydata",
+        "Mappings/versions",
+        "Mutablemetadata/regions",
+        "Buffer/copies/policies",
+        "Copies/query/AI"
+      ],
+      [
+        "AWS [L6][L7]",
+        "History/state/checkpoints",
+        "Gold/release/approval",
+        "Defaultoff/types/viewrights",
+        "Scope/actualreceipts",
+        "Versions/query/adapters"
+      ]
+    ],
+    "matrix_note": "Not universallegalretention/regulatorycertification. Historydays cannotrankcomplete reportingproducts.",
+    "cost_note": "Synthetic USD/month:Nthousandreleasesupportunits.A10000+80N/B24000+40N. Cross350/38000 each, notlegalprices/deadlines/throughput.",
+    "volume_label": "Thousand release-maintenance units N",
+    "volume_unit": "thousand release-maintenance units",
+    "crossover_label": "Synthetic reporting-support crossover",
+    "crossover_note": "350 issupport arithmetic, notlegal/nativeeligibility.",
+    "acceptance": "No real financialdata/submissions/amendments/protectionchanges. Source/legal/schema/deadline/receipts/acceptance/P95 requireapprovedcustomer validation.",
+    "checklist": [
+      "Separatebusiness/source/platform clocks",
+      "Approvedcounterparty/currency/keys",
+      "Sourcecompleteness/watermarks/corrections",
+      "Release data/schema/SQL/approval",
+      "Original/correction/receipt lineage",
+      "Currentrights/history/cache/export tests",
+      "Archive/hold/recordscope",
+      "Submit/receive/acceptance independent",
+      "No auto-submit/fakecompliance/zero",
+      "Quotehistory/adapters/review/audits/overlap"
+    ],
+    "radar": "Fresh Fabriccutoff/UTC, December 23incommit, BQsnapshot metadata andRedshiftstates/history. [L1–L7] December 18Purviewobjectrules separate. [L9] No December 26/27launch orreportingbenchmark.",
+    "review_note": "For financialreporting/Data+AI/governance/privacy/SRE. Public/synthetic, notlegal/accounting/regulatoryadvice.",
+    "workbench_title": "Fix cutoffs and approved releases before explanations",
+    "priority_label": "Reporting need",
+    "priorities": [
+      "Sourcecutoff/data products",
+      "Original/corrected releases",
+      "Historical explanations",
+      "Submission/acceptance/legal"
+    ],
+    "rules": [
+      "Freeze source completeness/keys/currency/versions; historyisn'tclose.",
+      "Keep release/schema/SQL/parents/approvals/receipts.",
+      "Currentrights govern olddata, nooldprivilege restoration.",
+      "Approvedadapters/owners submit; AIcan't certifyacceptance/law."
+    ],
+    "rule_note": "Offline, no regulatorinterfaces/financialrecords.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "History is not approved reporting release",
+    "acceptance_title": "No acceptance/legal/P95 certification",
+    "radar_title": "Currenthistory/retention/version/snapshot scope",
+    "card_titles": [
+      "Source cutoffs, approved releases and receipts are separate evidence",
+      "Old data does notfreeze schema, approval oracceptance",
+      "Fivehistory/metadata/archive scopes differ",
+      "Source → gold → approved release → independentreceipt",
+      "350thousand support units cross at synthetic38000 dollars",
+      "No realinterface tests means no reportingP95",
+      "Qualify business cutoffs/current rights beforehistory/AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Cutoff",
+        "Timestamp provesclose?",
+        "✕ Businessscope",
+        "Sources"
+      ],
+      [
+        "Version",
+        "HistoryfreezesSQL/approval?",
+        "✕ Releaseseparate",
+        "Preserve"
+      ],
+      [
+        "Rights",
+        "Olddata restoresoldroles?",
+        "✕ Currentrights",
+        "Negative tests"
+      ],
+      [
+        "Archive",
+        "WORMcertifiescompliance?",
+        "✕ Policies differ",
+        "Review"
+      ],
+      [
+        "Receipt",
+        "Generated meansaccepted?",
+        "✕ Independentreceipt",
+        "Verify"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notrealregulator/model errors.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notlegal/P95/modelbenchmark.",
+    "good": [
+      "Financialreportingdata preparation",
+      "Release/correction/receiptlineage",
+      "Rights/archive/full TCO"
+    ],
+    "bad": [
+      "History/Synced asacceptance",
+      "Queries asoldapprovalrestoration",
+      "AI submits/removesprotection"
+    ]
+  }
+}

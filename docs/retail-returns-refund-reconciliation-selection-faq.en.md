@@ -39,7 +39,7 @@ Three normalized declarations yield requested10000+5000−1000=14000 cents, sett
 
 ## 🧭 Architecture, decision tree and sequence
 
-Operational authority is separate from approved events/snapshots→bronze keys→silver grain/currency/version→gold reconciliation→current-audience BI/read-only Agent→reviewed cases and actual receipts.
+Operational authority is separate from approved events/snapshots → bronze keys → silver grain/currency/version → gold reconciliation → current-audience BI/read-only Agent → reviewed cases and actual receipts.
 
 ```mermaid
 flowchart TD
@@ -104,7 +104,7 @@ Not fastest refunds or uniform price rankings. Source rights, events, cross-sour
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:N thousand maintenance units. Custom A=5600+70N;integrated B=14000+30N. Crossover210,20300 each. Not native price, payment amount or performance.
+Synthetic USD/month:N thousand maintenance units. Custom A=5600+70N; integrated B=14000+30N. Crossover210,20300 each. Not native price, payment amount or performance.
 
 `A = 5600 + volume × 70; B = 14000 + volume × 30`
 
@@ -147,7 +147,7 @@ Only normalized refund IDs, signed cents and explicit complete/mature declaratio
 
 ### Daily capability radar (verified vs unverified)
 
-December26 fresh references distinguish Fabric rights/reseed,December23 CT/CDC,stream offsets and current AWS sources/states. [R1][R3–R8] No verified December26 launch or refund benchmark.
+December 26 fresh references distinguish Fabric rights/reseed, December 23 CT/CDC, stream offsets and current AWS sources/states. [R1][R3–R8] No verified December 26 launch or refund benchmark.
 
 ### Sources / 来源
 
@@ -160,4 +160,4 @@ December26 fresh references distinguish Fabric rights/reseed,December23 CT/CDC,s
 - **[R7] [AWS zero-ETL](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html)** — Fresh fetch lists supported databases, applications and self-managed sources; source-specific regional/configuration qualification, not zero business transformations or free capacity.; accessed 2026-12-26.
 - **[R8] [AWS zero-ETL considerations](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl.reqs-lims.html)** — Fresh fetch: destination read-only, no transformations during replication, Synced-state query default, retained targets after source deletion, collation/trailing-key/PK/independent-database restrictions. Do not weaken query-state or truncate fields for a green reconciliation.; accessed 2026-12-26.
 
-> For retail operations/finance/DataAI/identity/SRE. Public-source and synthetic declarations, AI-assisted synthesis, no actual refunds. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For retail operations/finance/Data+AI/identity/SRE. Public-source and synthetic declarations, AI-assisted synthesis, no actual refunds. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

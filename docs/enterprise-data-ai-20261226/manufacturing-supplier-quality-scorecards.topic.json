@@ -1,21 +1,154 @@
 {
   "slug": "manufacturing-supplier-quality-scorecards",
   "verified_on": "2026-12-27",
-  "cost": {"a_fixed": 6400, "b_fixed": 18400, "a_unit": 80, "b_unit": 30, "volumes": [50, 240, 500]},
+  "cost": {
+    "a_fixed": 6400,
+    "b_fixed": 18400,
+    "a_unit": 80,
+    "b_unit": 30,
+    "volumes": [
+      50,
+      240,
+      500
+    ]
+  },
   "inspection_cases": [
-    {"label": "Six passed, two failed, two pending inspections", "input": {"complete": true, "mature": true, "rows": [{"inspection_id": "i1", "outcome": "pass"}, {"inspection_id": "i2", "outcome": "pass"}, {"inspection_id": "i3", "outcome": "pass"}, {"inspection_id": "i4", "outcome": "pass"}, {"inspection_id": "i5", "outcome": "pass"}, {"inspection_id": "i6", "outcome": "pass"}, {"inspection_id": "i7", "outcome": "fail"}, {"inspection_id": "i8", "outcome": "fail"}, {"inspection_id": "i9", "outcome": "pending"}, {"inspection_id": "i10", "outcome": "pending"}]}},
-    {"label": "Unknown result is not pending or failed", "input": {"complete": true, "mature": true, "rows": [{"inspection_id": "i1", "outcome": "pass"}, {"inspection_id": "i2", "outcome": null}]}},
-    {"label": "All pending has no finalized pass denominator", "input": {"complete": true, "mature": true, "rows": [{"inspection_id": "i1", "outcome": "pending"}]}},
-    {"label": "Incomplete input HOLDs despite known results", "input": {"complete": false, "mature": true, "rows": [{"inspection_id": "i1", "outcome": "pass"}]}}
+    {
+      "label": "Six passed, two failed, two pending inspections",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i2",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i3",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i4",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i5",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i6",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i7",
+            "outcome": "fail"
+          },
+          {
+            "inspection_id": "i8",
+            "outcome": "fail"
+          },
+          {
+            "inspection_id": "i9",
+            "outcome": "pending"
+          },
+          {
+            "inspection_id": "i10",
+            "outcome": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Unknown result is not pending or failed",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i2",
+            "outcome": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "All pending has no finalized pass denominator",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Incomplete input HOLDs despite known results",
+      "input": {
+        "complete": false,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pass"
+          }
+        ]
+      }
+    }
   ],
   "sources": [
-    {"id": "D1", "title": "Fabric table constraints", "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/table-constraints", "note": "Fresh fetch: Warehouse/SQLendpoint PK/UNIQUE nonclustered NOT ENFORCED,FK NOT ENFORCED,ALTER constraints notinlineCREATE. Not automatic source dedupe or supplier-quality certification."},
-    {"id": "D2", "title": "Lakeflow expectations", "url": "https://docs.databricks.com/aws/en/ldp/expectations", "note": "Fresh December23: warn keepsinvalid,drop removes beforetarget,fail stops/rollsback relevantupdate;failmetrics notrecorded;triggeredparallelflows/continuousdependencies differ. SQLconstraints exclude cross-table subqueries/externalcalls."},
-    {"id": "D3", "title": "Snowflake data quality checks", "url": "https://docs.snowflake.com/en/user-guide/data-quality-intro", "note": "Fresh:DMFmeasurement vs expectation/outcome,serverless schedule/default hourly,anomalyvolumefreshness notsupplierfault;tablekind/reader/share/trial restrictions and separate logging costs."},
-    {"id": "D4", "title": "Knowledge Catalog auto data quality", "url": "https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview", "note": "Freshfullfetch succeeded:formerlyDataplex,per-tableDataScan,rowlevel threshold vs aggregate,customcross-table SQL,dimensions/templates/scopes;supports listedBigQuery/Iceberg/SAPDelta/Hive—notuniversal connectors."},
-    {"id": "D5", "title": "AWS Glue Data Quality", "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html", "note": "Fresh:catalogvsETL entrymatrix,rulepassedscore notproductpassrate,failed-recordidentification differs,nested/listlimitations. Overviewdynamicrulesmatrix conflicts with narrowerDQDLnote;actualentryqualification required."},
-    {"id": "D6", "title": "DQDL specific semantics", "url": "https://docs.aws.amazon.com/glue/latest/dg/dqdl.html", "note": "Fresh:case-sensitive rules,defaultcompositecolumn/table thencombine vs explicitROW,evaluationratio/threshold limitations;specificnoteDynamicRulesonlyETL. Do not silently resolveoverviewconflict as allentrysupport."},
-    {"id": "D7", "title": "Fabric Data Agent", "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent", "note": "Fresh requesting-user/read-only structured sources/Purview,not supplierdisqualification/POwrite/inspectioncontrol;region/language/output separate."}
+    {
+      "id": "D1",
+      "title": "Fabric table constraints",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/table-constraints",
+      "note": "Fresh fetch: Warehouse/SQLendpoint PK/UNIQUE nonclustered NOT ENFORCED,FK NOT ENFORCED,ALTER constraints notinlineCREATE. Not automatic source dedupe or supplier-quality certification."
+    },
+    {
+      "id": "D2",
+      "title": "Lakeflow expectations",
+      "url": "https://docs.databricks.com/aws/en/ldp/expectations",
+      "note": "Fresh December23: warn keepsinvalid,drop removes beforetarget,fail stops/rollsback relevantupdate;failmetrics notrecorded;triggeredparallelflows/continuousdependencies differ. SQLconstraints exclude cross-table subqueries/externalcalls."
+    },
+    {
+      "id": "D3",
+      "title": "Snowflake data quality checks",
+      "url": "https://docs.snowflake.com/en/user-guide/data-quality-intro",
+      "note": "Fresh:DMFmeasurement vs expectation/outcome,serverless schedule/default hourly,anomalyvolumefreshness notsupplierfault;tablekind/reader/share/trial restrictions and separate logging costs."
+    },
+    {
+      "id": "D4",
+      "title": "Knowledge Catalog auto data quality",
+      "url": "https://docs.cloud.google.com/knowledge-catalog/docs/auto-data-quality-overview",
+      "note": "Freshfullfetch succeeded:formerlyDataplex,per-tableDataScan,rowlevel threshold vs aggregate,customcross-table SQL,dimensions/templates/scopes;supports listedBigQuery/Iceberg/SAPDelta/Hive—notuniversal connectors."
+    },
+    {
+      "id": "D5",
+      "title": "AWS Glue Data Quality",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+      "note": "Fresh:catalogvsETL entrymatrix,rulepassedscore notproductpassrate,failed-recordidentification differs,nested/listlimitations. Overviewdynamicrulesmatrix conflicts with narrowerDQDLnote;actualentryqualification required."
+    },
+    {
+      "id": "D6",
+      "title": "DQDL specific semantics",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/dqdl.html",
+      "note": "Fresh:case-sensitive rules,defaultcompositecolumn/table thencombine vs explicitROW,evaluationratio/threshold limitations;specificnoteDynamicRulesonlyETL. Do not silently resolveoverviewconflict as allentrysupport."
+    },
+    {
+      "id": "D7",
+      "title": "Fabric Data Agent",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "note": "Fresh requesting-user/read-only structured sources/Purview,not supplierdisqualification/POwrite/inspectioncontrol;region/language/output separate."
+    }
   ],
   "zh": {
     "title": "制造供应商评分选型 FAQ：数据规则通过率、已决质检合格率与采购决定不同",
@@ -28,119 +161,475 @@
       "**AI只读解释当前允许的scorecard**：采购配额、扣款、停供、验收放行由获准ERP/QMS与负责人决定；数据green不等业务批准。[D7]"
     ],
     "qa": [
-      ["供应商说你们评分不公平，架构师先冻结什么合同？", "固定supplier/site/product/POline/receipt/inspection键、批次或件数粒度、业务期间/时区、复检/撤销/更正和cutoff。Delivery、质量、价格/费用、完成率分别定义，不把三类分子拼一个任意“AI质量分”。ERP/WMS/QMS权威原记录进铜层，银层检查键/单位/状态/版本，金层保留原始分母、已决分母和pending/unknown；采购政策与阈值由业务owner批准。目录或pipeline的规则通过率只描述那套数据规则，不能证明实际货物合格率。"],
-      ["同一10次检验为什么可以同时75%合格与80%完成？", "这是明确标注的合成合同：6pass、2fail已决，2pending未决。已决合格率6/(6+2)=75%，完成率(6+2)/10=80%；不把pending当失败得60%，也不删pending后称100%完成。只有normalized输入声明，不能从中证明现场检验、抽样代表性或supplieridentity。全部pending无已决分母、empty/unknown/不完整/未成熟HOLD；明确已决全fail则合格率可为0。实际企业还需定义复检取首/末版本、行/件/批次权重，不能由AI补默认。"],
-      ["Fabric的主外键与Databricks expectations能自动担保正确scorecard吗？", "不能。Fabric Warehouse/SQLendpoint的PK/UNIQUE需NONCLUSTERED NOT ENFORCED，FK也NOT ENFORCED，声明不等数据自动去重/关联校验。[D1] Databricks warn默认保留违规数据，drop在写target前丢行，fail停止相关update并有具体flow范围/metrics差异；cross-table subquery不在普通expectation表达式里。[D2] 先在银层准备可验证join/标准状态与quarantine，保存输入/剔除/更正counts。为追green丢掉失败检验会缩小业务分母，不能给供应商评分提分；目标角色/AI输出scope另测。"],
-      ["Snowflake与Google质量服务能否自动判供应商质量下降？", "Snowflake DMF先测某个数据属性，expectation才定义pass/fail；volumefreshness异常不等采购质量恶化。默认hourly DMFs、serverless/日志成本、支持tablekinds/reader/share/trial限制需核。[D3] GoogleKnowledgeCatalog DataScan按支持table规则运行，rowlevel阈值、aggregate一次table结果和fraction-of-rules评分不同；customSQL可做跨表关联，采样/过滤/增量会改变扫描范围。[D4] 它们可监控银层完整性与freshness，但QMS质量结果、PO关联、已决分母和当前supplieraccess仍由业务gold定义；scan成功不证明全部来源齐或货物合格。"],
-      ["Glue规则得分/OR条件为什么容易与业务订单判定混淆？", "GlueDQ score是通过的规则比例，Catalog与ETL有不同source、failedrow和增量能力，不是pass检验数比例。[D5] DQDL composite默认先评每个column/table规则再合并；需要行级OR时显式ROW模式，ratio/threshold型规则又有约束。[D6] Overview与specificreference对DynamicRules支持有不一致，不假装全部入口都支持；按实际API/version与customerPoC确认，必要时HOLD。规则推荐/anomaly并非供应商故障预测，不能自动修改PO、扣款或停供；保留原始不合格记录与审批链。"],
-      ["TCO/PoC如何做，AI问数能替代什么？", "构造获准synthetic/脱敏案例验证重复键、复检更正、pending/unknown、空群体、错误join、drop分母、source晚到/scanfilter/currentrole/cache/export；canonicalSQL与metric版本同一合同。FabricAgent是只读structured/currentuser，解释获准gold，不控制QMS/ERP采购。[D7] 真实成本含ingest/compute/storage、scan频率/过滤/日志、BI/AI、人工复核/审计/迁移双跑；nativeunits不能直接比算力。合成A6400+80N/B18400+30N在N240千scorecard维护单位各25600。不是厂商报价、检验吞吐、采购折扣或真实供应商表现。"]
+      [
+        "供应商说你们评分不公平，架构师先冻结什么合同？",
+        "固定supplier/site/product/POline/receipt/inspection键、批次或件数粒度、业务期间/时区、复检/撤销/更正和cutoff。Delivery、质量、价格/费用、完成率分别定义，不把三类分子拼一个任意“AI质量分”。ERP/WMS/QMS权威原记录进铜层，银层检查键/单位/状态/版本，金层保留原始分母、已决分母和pending/unknown；采购政策与阈值由业务owner批准。目录或pipeline的规则通过率只描述那套数据规则，不能证明实际货物合格率。"
+      ],
+      [
+        "同一10次检验为什么可以同时75%合格与80%完成？",
+        "这是明确标注的合成合同：6pass、2fail已决，2pending未决。已决合格率6/(6+2)=75%，完成率(6+2)/10=80%；不把pending当失败得60%，也不删pending后称100%完成。只有normalized输入声明，不能从中证明现场检验、抽样代表性或supplieridentity。全部pending无已决分母、empty/unknown/不完整/未成熟HOLD；明确已决全fail则合格率可为0。实际企业还需定义复检取首/末版本、行/件/批次权重，不能由AI补默认。"
+      ],
+      [
+        "Fabric的主外键与Databricks expectations能自动担保正确scorecard吗？",
+        "不能。Fabric Warehouse/SQLendpoint的PK/UNIQUE需NONCLUSTERED NOT ENFORCED，FK也NOT ENFORCED，声明不等数据自动去重/关联校验。[D1] Databricks warn默认保留违规数据，drop在写target前丢行，fail停止相关update并有具体flow范围/metrics差异；cross-table subquery不在普通expectation表达式里。[D2] 先在银层准备可验证join/标准状态与quarantine，保存输入/剔除/更正counts。为追green丢掉失败检验会缩小业务分母，不能给供应商评分提分；目标角色/AI输出scope另测。"
+      ],
+      [
+        "Snowflake与Google质量服务能否自动判供应商质量下降？",
+        "Snowflake DMF先测某个数据属性，expectation才定义pass/fail；volumefreshness异常不等采购质量恶化。默认hourly DMFs、serverless/日志成本、支持tablekinds/reader/share/trial限制需核。[D3] GoogleKnowledgeCatalog DataScan按支持table规则运行，rowlevel阈值、aggregate一次table结果和fraction-of-rules评分不同；customSQL可做跨表关联，采样/过滤/增量会改变扫描范围。[D4] 它们可监控银层完整性与freshness，但QMS质量结果、PO关联、已决分母和当前supplieraccess仍由业务gold定义；scan成功不证明全部来源齐或货物合格。"
+      ],
+      [
+        "Glue规则得分/OR条件为什么容易与业务订单判定混淆？",
+        "GlueDQ score是通过的规则比例，Catalog与ETL有不同source、failedrow和增量能力，不是pass检验数比例。[D5] DQDL composite默认先评每个column/table规则再合并；需要行级OR时显式ROW模式，ratio/threshold型规则又有约束。[D6] Overview与specificreference对DynamicRules支持有不一致，不假装全部入口都支持；按实际API/version与customerPoC确认，必要时HOLD。规则推荐/anomaly并非供应商故障预测，不能自动修改PO、扣款或停供；保留原始不合格记录与审批链。"
+      ],
+      [
+        "TCO/PoC如何做，AI问数能替代什么？",
+        "构造获准synthetic/脱敏案例验证重复键、复检更正、pending/unknown、空群体、错误join、drop分母、source晚到/scanfilter/currentrole/cache/export；canonicalSQL与metric版本同一合同。FabricAgent是只读structured/currentuser，解释获准gold，不控制QMS/ERP采购。[D7] 真实成本含ingest/compute/storage、scan频率/过滤/日志、BI/AI、人工复核/审计/迁移双跑；nativeunits不能直接比算力。合成A6400+80N/B18400+30N在N240千scorecard维护单位各25600。不是厂商报价、检验吞吐、采购折扣或真实供应商表现。"
+      ]
     ],
     "inspection_note": "合成10个normalized检验ID：6pass/2fail/2pending。已决合格75%，完成80%；未知不能当pending，未决不能当failed。只核声明，不验证现场/来源/供应商或批准采购动作。",
     "architecture_note": "ERP/WMS/QMS权威→raw原键/版本→silver数据校验与quarantine→gold质量/交付/完成分母→当前scope BI/只读Agent→采购/QMS人审；技术DQ与业务结果分开。",
     "diagram_title": "供应商scorecard：数据质量与产品结果分层",
-    "flow": ["ERP/WMS/QMS / Authority", "Raw keys/versions / Scope", "Silver DQ/quarantine", "Gold finalized/pending / Grain", "BI/Agent / Current rights", "Reviewer / Separate actions"],
+    "flow": [
+      "ERP/WMS/QMS / Authority",
+      "Raw keys/versions / Scope",
+      "Silver DQ/quarantine",
+      "Gold finalized/pending / Grain",
+      "BI/Agent / Current rights",
+      "Reviewer / Separate actions"
+    ],
     "control_plane": "Supplier/PO/inspection键；单位/期间/复检version；DQ规则/scan范围；分母/pending/unknown；RLS/CLS；业务owner与审计",
     "diagram_boundary": "DQ规则分不等产品合格率；丢坏数据不改原业务分母；不自动扣款/停供/PO写回或现场检验。",
     "lanes": [
-      ["ERP/WMS/QMS", "Fabric raw/silver", "SQL checks / NOT ENFORCED", "Gold/semantic/Agent", "Procurement reviewer"],
-      ["ERP/WMS/QMS", "Lakeflow raw/silver", "Warn/drop/fail / Quarantine", "UCgold/Genie", "Procurement reviewer"],
-      ["ERP/WMS/QMS", "Snowflake raw/silver", "DMF/expectations / Scope", "Gold/Cortex/BI", "Procurement reviewer"],
-      ["ERP/WMS/QMS", "BigQuery/raw/silver", "Knowledge DataScan / Scope", "Gold/Agent/BI", "Procurement reviewer"],
-      ["ERP/WMS/QMS", "AWS raw/silver", "Glue Catalog/ETL/DQDL", "Gold/query/AI", "Procurement reviewer"]
+      [
+        "ERP/WMS/QMS",
+        "Fabric raw/silver",
+        "SQL checks / NOT ENFORCED",
+        "Gold/semantic/Agent",
+        "Procurement reviewer"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "Lakeflow raw/silver",
+        "Warn/drop/fail / Quarantine",
+        "UCgold/Genie",
+        "Procurement reviewer"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "Snowflake raw/silver",
+        "DMF/expectations / Scope",
+        "Gold/Cortex/BI",
+        "Procurement reviewer"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "BigQuery/raw/silver",
+        "Knowledge DataScan / Scope",
+        "Gold/Agent/BI",
+        "Procurement reviewer"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "AWS raw/silver",
+        "Glue Catalog/ETL/DQDL",
+        "Gold/query/AI",
+        "Procurement reviewer"
+      ]
     ],
     "boundary": "业务检验结果、数据校验、gold分母、AI解释与采购authority独立；保留缺项与更正，不以score替代批准。",
     "decision": "flowchart TD\n A[供应商质量看板] --> B[冻结supplier/PO/检验粒度与截止]\n B --> D[Silver数据规则/currentrights]\n D --> N{业务来源完整/成熟?}\n N -->|否| H[HOLD;不缩分母]\n N -->|是| G[Gold已决pass/fail与pending]\n G --> P{有已决分母?}\n P -->|否| U[未知合格率;保留pending]\n P -->|是| Q[已决合格+完成率分别报告]\n Q --> A1[只读Agent/currentscope]\n A1 --> R[获准QMS/采购人审]",
     "architecture": "flowchart LR\n E[ERP采购订单] --> R[Raw keys/versions]\n W[WMS收货] --> R\n Q[QMS结果/复检] --> R\n R --> S[Silver关联/DQ/quarantine]\n S --> G[Gold已决/未决/未知分母]\n G --> A[Currentrights BI/Agent]\n A --> P[人审采购case]\n C[DQ规则/扫描scope] -.-> S\n I[身份/政策/审计] -.-> A\n P --> N[No automatic supplier actions]",
     "sequence": "sequenceDiagram\n participant O as Source owners\n participant D as Data quality\n participant G as Gold metrics\n participant R as Procurement reviewer\n O-->>D: Approved keys/versions/results\n D-->>G: Valid/quarantine counts andscope\n G-->>R: Finalized/pending/unknown orHOLD\n R->>R: Currentrights/businesspolicy\n Note over O,R: Technicalrule score isnot supplier product quality",
-    "headers": ["路径", "质量机制", "gold/分母", "运维边界", "PoC门禁", "TCO"],
+    "headers": [
+      "路径",
+      "质量机制",
+      "gold/分母",
+      "运维边界",
+      "PoC门禁",
+      "TCO"
+    ],
     "matrix": [
-      ["Fabric [D1][D7]", "SQL checks/NOT ENFORCED", "独立数据核/semantic", "Source/target权限独立", "Duplicate/join/currentuser", "CU/BI/AI/检查/人工"],
-      ["Databricks [D2]", "Warn/drop/fail", "Quarantine/输入分母", "Flow范围/failmetrics", "复检/掉行/规则join", "DBU/pipeline/state/日志"],
-      ["Snowflake [D3]", "DMF+expectation", "Measurement不等合格", "Schedule/serverless/tablekind", "Actualscan/currentrole", "DMF/Logging/AI/BI"],
-      ["Google [D4]", "DataScan/ruletemplates", "Row/aggregate/rulescore不同", "支持tables/过滤/增量", "Scanscope/denominators", "Scan/query/存储/人工"],
-      ["AWS [D5][D6]", "Catalog/ETL/DQDL", "规则比例不等检验比例", "ROW/column/Dynamic差异", "Entry/version/failedrows", "DPU/scan/log/BI/AI"]
+      [
+        "Fabric [D1][D7]",
+        "SQL checks/NOT ENFORCED",
+        "独立数据核/semantic",
+        "Source/target权限独立",
+        "Duplicate/join/currentuser",
+        "CU/BI/AI/检查/人工"
+      ],
+      [
+        "Databricks [D2]",
+        "Warn/drop/fail",
+        "Quarantine/输入分母",
+        "Flow范围/failmetrics",
+        "复检/掉行/规则join",
+        "DBU/pipeline/state/日志"
+      ],
+      [
+        "Snowflake [D3]",
+        "DMF+expectation",
+        "Measurement不等合格",
+        "Schedule/serverless/tablekind",
+        "Actualscan/currentrole",
+        "DMF/Logging/AI/BI"
+      ],
+      [
+        "Google [D4]",
+        "DataScan/ruletemplates",
+        "Row/aggregate/rulescore不同",
+        "支持tables/过滤/增量",
+        "Scanscope/denominators",
+        "Scan/query/存储/人工"
+      ],
+      [
+        "AWS [D5][D6]",
+        "Catalog/ETL/DQDL",
+        "规则比例不等检验比例",
+        "ROW/column/Dynamic差异",
+        "Entry/version/failedrows",
+        "DPU/scan/log/BI/AI"
+      ]
     ],
     "matrix_note": "不是五平台DQ成熟度或供应商产品质量排名。采样/过滤/规则/drop作用对象及权限合同不同，业务指标不能从产品headline推。",
     "cost_note": "Synthetic USD/月：N千scorecard维护单位；A=6400+80N/B=18400+30N，在240各25600。不是scan/API报价、采购收益或检验规模上限。",
-    "volume_label": "千scorecard维护单位N", "volume_unit": "thousand scorecard-maintenance units",
-    "crossover_label": "合成scorecard维护交点", "crossover_note": "240是预算算术，不是合格threshold、vendorperformance或采购资格。",
+    "volume_label": "千scorecard维护单位N",
+    "volume_unit": "thousand scorecard-maintenance units",
+    "crossover_label": "合成scorecard维护交点",
+    "crossover_note": "240是预算算术，不是合格threshold、vendorperformance或采购资格。",
     "acceptance": "没有实际QMS检验、nativeDQscan、supplierPII或ERP写回；sourcecomplete/现场结果/真实指标及P95待获准客户PoC。",
-    "checklist": ["冻结supplier/PO/receipt/inspection粒度", "复检/撤销/期间/cutoff版本", "Pass/fail/pending/unknown分母独立", "DQrulescore不代业务合格率", "保留warn/drop/quarantine输入证据", "Scan过滤/采样/增量scope核", "Currentrole/tenant/cache/export负测", "Dynamic规则specific/overview冲突记录", "业务扣款/停供/放行由authority批准", "补scan频率/log/BI/AI/人工/双跑"],
+    "checklist": [
+      "冻结supplier/PO/receipt/inspection粒度",
+      "复检/撤销/期间/cutoff版本",
+      "Pass/fail/pending/unknown分母独立",
+      "DQrulescore不代业务合格率",
+      "保留warn/drop/quarantine输入证据",
+      "Scan过滤/采样/增量scope核",
+      "Currentrole/tenant/cache/export负测",
+      "Dynamic规则specific/overview冲突记录",
+      "业务扣款/停供/放行由authority批准",
+      "补scan频率/log/BI/AI/人工/双跑"
+    ],
     "radar": "重新核验FabricNOT ENFORCED、Lakeflow12月23warn/drop/fail与SnowflakeDMF；Googlefullfetch转KnowledgeCatalog并支持列明外部table类型；Glueoverview/specificDynamic差异保留待PoC。[D1–D6] 无12月26/27launch或质量bench。",
     "review_note": "面向制造采购、供应商运营、QMS/DataAI/治理团队；公开合同/合成群体，不运行现场检测或商业处置。",
     "workbench_title": "先定义检验群体与业务分母，再选DQ管线",
     "priority_label": "客户scorecard需求",
-    "priorities": ["采购质量/交付汇总", "数据规则与quarantine", "待决/复检更正", "扣款/停供/放行"],
-    "rules": ["Gold区分产品质量、交付、完成率；统一grain/cutoff/currentrights。", "按nativewarn/drop/fail/scan作用对象核，保留输入和隔离证据。", "Pending不是failed，unknown不补零，复检/更正版本明确。", "技术DQ/AI不直接执行采购/QMS动作，authority审批独立。"],
+    "priorities": [
+      "采购质量/交付汇总",
+      "数据规则与quarantine",
+      "待决/复检更正",
+      "扣款/停供/放行"
+    ],
+    "rules": [
+      "Gold区分产品质量、交付、完成率；统一grain/cutoff/currentrights。",
+      "按nativewarn/drop/fail/scan作用对象核，保留输入和隔离证据。",
+      "Pending不是failed，unknown不补零，复检/更正版本明确。",
+      "技术DQ/AI不直接执行采购/QMS动作，authority审批独立。"
+    ],
     "rule_note": "离线规则/合成声明，不访问供应商数据或写PO。",
-    "invalid": "输入未通过：有限非负预算值必填，空白不是零。", "no_crossover": "无非负交点",
-    "matrix_title": "五DQ路径与业务质量不是同一种分", "acceptance_title": "不认证真实supplier质量/P95或处置", "radar_title": "当前NOT ENFORCED/expectation/DMF/DataScan/DQDL",
-    "card_titles": ["数据规则分、已决合格率与采购批准不同", "合成6pass/2fail/2pending：75%合格和80%完成", "五平台DQ作用对象与保留分母不同", "Raw结果→silver校验→gold分母→人审采购", "240千维护单位合成交点，各25600美元", "没有native/现场试验，不填写supplier质量P95", "先冻结业务群体与当前权利，再挑省运维工具"],
-    "card_headers": ["SCENARIO", "QUESTION/TASK", "DESIGN ANSWER", "ACTION"],
-    "card_cases": [["分母", "Pending当failed？", "✕ 未决不同", "定义"], ["SQL", "PK声明自动去重？", "✕ NOT ENFORCED", "校验"], ["drop", "删fail数据提高供应商分？", "✕ 原分母保留", "人审"], ["score", "DQ规则分=产品合格？", "✕ 作用对象不同", "分层"], ["AI", "自动停供/扣款？", "✕ 非authority", "批准"]],
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五DQ路径与业务质量不是同一种分",
+    "acceptance_title": "不认证真实supplier质量/P95或处置",
+    "radar_title": "当前NOT ENFORCED/expectation/DMF/DataScan/DQDL",
+    "card_titles": [
+      "数据规则分、已决合格率与采购批准不同",
+      "合成6pass/2fail/2pending：75%合格和80%完成",
+      "五平台DQ作用对象与保留分母不同",
+      "Raw结果→silver校验→gold分母→人审采购",
+      "240千维护单位合成交点，各25600美元",
+      "没有native/现场试验，不填写supplier质量P95",
+      "先冻结业务群体与当前权利，再挑省运维工具"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "分母",
+        "Pending当failed？",
+        "✕ 未决不同",
+        "定义"
+      ],
+      [
+        "SQL",
+        "PK声明自动去重？",
+        "✕ NOT ENFORCED",
+        "校验"
+      ],
+      [
+        "drop",
+        "删fail数据提高供应商分？",
+        "✕ 原分母保留",
+        "人审"
+      ],
+      [
+        "score",
+        "DQ规则分=产品合格？",
+        "✕ 作用对象不同",
+        "分层"
+      ],
+      [
+        "AI",
+        "自动停供/扣款？",
+        "✕ 非authority",
+        "批准"
+      ]
+    ],
     "card_failure": "✕为架构误读，不是实际供应商质量、模型错误或处罚事实。",
     "sensitivity_note": "仅缩放合成scorecard支持费0.75/1/1.25，不是现场合格率、DQaccuracy/P95或模型benchmark。",
-    "good": ["制造供应商质量gold", "NativeDQ/quarantine/scanscope", "Currentrights与人审"],
-    "bad": ["DQrulescore当产品质量", "Drop缩小业务分母", "AI自动停供/扣款/放行"]
+    "good": [
+      "制造供应商质量gold",
+      "NativeDQ/quarantine/scanscope",
+      "Currentrights与人审"
+    ],
+    "bad": [
+      "DQrulescore当产品质量",
+      "Drop缩小业务分母",
+      "AI自动停供/扣款/放行"
+    ]
   },
   "en": {
     "title": "Supplier scorecards FAQ: data-rule scores, finalized inspection pass rates and procurement actions differ",
     "disclaimer": "Procurement/receiving-quality Data+AI design with synthetic outcomes/support. No real inspections, native scans, supplier sanctions, PO writes or cloud benchmarks.",
-    "summary": ["**Freeze supplier/order/lot/inspection grain**: quality, delivery, price and pending work are separate.", "**Two denominators on one synthetic cohort**:6pass/2fail/2pending gives75% finalized pass and80% completion.", "**Fabric keys do not enforce deduplication**: Warehouse PK/FK/UNIQUE are NOT ENFORCED. [D1]", "**DQ actions/scans measure different things**: warn/drop/fail,DMFs,DataScans andDQDL do not replace business outcomes. [D2–D6]", "**Read-only AI explains approved scorecards**: ERP/QMS reviewers own sanctions, releases and payments. [D7]"],
+    "summary": [
+      "**Freeze supplier/order/lot/inspection grain**: quality, delivery, price and pending work are separate.",
+      "**Two denominators on one synthetic cohort**:6pass/2fail/2pending gives75% finalized pass and80% completion.",
+      "**Fabric keys do not enforce deduplication**: Warehouse PK/FK/UNIQUE are NOT ENFORCED. [D1]",
+      "**DQ actions/scans measure different things**: warn/drop/fail, DMFs, DataScans andDQDL do not replace business outcomes. [D2–D6]",
+      "**Read-only AI explains approved scorecards**: ERP/QMS reviewers own sanctions, releases and payments. [D7]"
+    ],
     "qa": [
-      ["What makes a supplier scorecard fair?", "Freeze supplier/site/product/PO-line/receipt/inspection keys, lot/unit grain, period/timezone,retests/corrections andcutoff. Define quality/delivery/price/completion separately,not an arbitrary AI score. Raw authoritative ERP/WMS/QMS evidence feeds silver keys/units/status/versions andgold original/finalized/pending/unknown denominators. Business owners approve policies;technical rule pass scores are not actual product quality."],
-      ["How can75% pass and80% complete both be correct?", "In the synthetic ten inspections,six pass,two fail andtwo pending. Finalized pass is6/8=75%;completion8/10=80%. Pending isnotfailed andexcluding it doesnotmean100% completion. Normalized declarations do not verify physical tests,sampling orsupplier identity. Empty/all-pending/unknown/incomplete/immature HOLD;known finalized all-fail canbe0. Real retest/grain/weight contracts needbusiness approval."],
-      ["Do Fabric keys/Lakeflow expectations guarantee correct gold?", "No. Fabric key constraints are declared NOT ENFORCED,not automatic dedupe/integrity. [D1] Lakeflow warns/keeps,drops beforetarget orfails a relevant update;flow scope/metrics differ,andordinary expressions exclude cross-table subqueries. [D2] Prepare validated joins andquarantine,saving input/dropped/corrected counts. Dropping failed inspections cannot shrink business denominators to improve supplier ratings. Current rights/output scope are separate."],
-      ["Do Snowflake/Google checks detect supplier deterioration?", "DMFs measure data properties;expectations define pass/fail.Volume/freshness anomalies are notsupplier product faults. Schedule/serverless/logging/table/reader/share/trial scope matters. [D3] Knowledge Catalog DataScans have row thresholds,aggregate results,rules-based scores and supported table/sampling/filter/incremental scope. [D4] They monitor data,notQMS truth/PO mappings/finalized denominators/current audiences. Success doesnotprove complete sources orqualifiedgoods."],
-      ["Why do Glue scores/composite OR differ from order predicates?", "Glue scores count passed rules,notpassed inspections;Catalog/ETL sources,failed-row andincremental features differ. [D5] DQDL composite defaults combine column/table rules;explicit ROW changes evaluation andratio/threshold rules have limits. [D6] Overview andspecific DynamicRules support differ,soactual entry/version PoC staysrequired. Recommendations/anomalies are not supplier forecasts;preserve failures andapprovals,not automatic PO/sanctions."],
-      ["How validate and price this architecture?", "Approved synthetic/deidentified cases cover duplicates/retests/pending/unknown/empty/fanout/drop-denominators/late/scanscope/current roles/caches/exports withversionedcanonicalSQL. Fabric Agent reads scoped structuredgold,not QMS/procurement controls. [D7] Quote scans/frequency/logs/compute/storage/BI/AI/review/audits/migration overlap. Synthetic A6400+80N/B18400+30N crosses at240 thousand support units/25600 each,not native prices or supplier performance."]
+      [
+        "What makes a supplier scorecard fair?",
+        "Freeze supplier/site/product/PO-line/receipt/inspection keys, lot/unit grain, period/timezone, retests/corrections andcutoff. Define quality/delivery/price/completion separately, not an arbitrary AI score. Raw authoritative ERP/WMS/QMS evidence feeds silver keys/units/status/versions andgold original/finalized/pending/unknown denominators. Business owners approve policies; technical rule pass scores are not actual product quality."
+      ],
+      [
+        "How can75% pass and80% complete both be correct?",
+        "In the synthetic ten inspections, six pass, two fail andtwo pending. Finalized pass is6/8=75%; completion8/10=80%. Pending is notfailed andexcluding it doesnotmean100% completion. Normalized declarations do not verify physical tests, sampling orsupplier identity. Empty/all-pending/unknown/incomplete/immature HOLD; known finalized all-fail canbe0. Real retest/grain/weight contracts needbusiness approval."
+      ],
+      [
+        "Do Fabric keys/Lakeflow expectations guarantee correct gold?",
+        "No. Fabric key constraints are declared NOT ENFORCED, not automatic dedupe/integrity. [D1] Lakeflow warns/keeps, drops beforetarget orfails a relevant update; flow scope/metrics differ, andordinary expressions exclude cross-table subqueries. [D2] Prepare validated joins andquarantine, saving input/dropped/corrected counts. Dropping failed inspections cannot shrink business denominators to improve supplier ratings. Current rights/output scope are separate."
+      ],
+      [
+        "Do Snowflake/Google checks detect supplier deterioration?",
+        "DMFs measure data properties; expectations define pass/fail. Volume/freshness anomalies are notsupplier product faults. Schedule/serverless/logging/table/reader/share/trial scope matters. [D3] Knowledge Catalog DataScans have row thresholds, aggregate results, rules-based scores and supported table/sampling/filter/incremental scope. [D4] They monitor data, notQMS truth/PO mappings/finalized denominators/current audiences. Success doesnotprove complete sources orqualifiedgoods."
+      ],
+      [
+        "Why do Glue scores/composite OR differ from order predicates?",
+        "Glue scores count passed rules, notpassed inspections; Catalog/ETL sources, failed-row andincremental features differ. [D5] DQDL composite defaults combine column/table rules; explicit ROW changes evaluation andratio/threshold rules have limits. [D6] Overview andspecific DynamicRules support differ, soactual entry/version PoC staysrequired. Recommendations/anomalies are not supplier forecasts; preserve failures andapprovals, not automatic PO/sanctions."
+      ],
+      [
+        "How validate and price this architecture?",
+        "Approved synthetic/deidentified cases cover duplicates/retests/pending/unknown/empty/fanout/drop-denominators/late/scanscope/current roles/caches/exports withversionedcanonicalSQL. Fabric Agent reads scoped structuredgold, not QMS/procurement controls. [D7] Quote scans/frequency/logs/compute/storage/BI/AI/review/audits/migration overlap. Synthetic A6400+80N/B18400+30N crosses at240 thousand support units/25600 each, not native prices or supplier performance."
+      ]
     ],
-    "inspection_note": "Ten normalized declarations:6pass/2fail/2pending.Finalized pass75%,completion80%. Unknown isnotpending;pending isnotfailed. No real tests/source/identity or procurement authority verified.",
-    "architecture_note": "ERP/WMS/QMS→raw versions→silver DQ/quarantine→gold business denominators→current-rights BI/read-onlyAI→reviewed procurement.Technical DQ isnotproductquality.",
+    "inspection_note": "Ten normalized declarations:6pass/2fail/2pending. Finalized pass75%, completion80%. Unknown is notpending; pending is notfailed. No real tests/source/identity or procurement authority verified.",
+    "architecture_note": "ERP/WMS/QMS → raw versions → silver DQ/quarantine → gold business denominators → current-rights BI/read-onlyAI → reviewed procurement. Technical DQ is notproduct quality.",
     "diagram_title": "Supplier scorecards: data checks and product outcomes",
-    "flow": ["ERP/WMS/QMS authority", "Raw keys/versions", "Silver DQ/quarantine", "Gold finalized/pending grain", "BI/Agent current rights", "Reviewer/separate actions"],
-    "control_plane": "Supplier/PO/inspection keys;units/retests/cutoffs;rules/scanscope;denominators/pending/unknown;RLS/CLS;owners/audit",
-    "diagram_boundary": "Rule scores are not product pass rates.Drops do not revise business denominators.No sanctions/PO writes/physical tests.",
-    "lanes": [
-      ["ERP/WMS/QMS", "Fabric raw/silver", "SQL/NOT ENFORCED", "Gold/semantic Agent", "Procurement review"],
-      ["ERP/WMS/QMS", "Lakeflow raw/silver", "Warn/drop/fail/quarantine", "UC gold/Genie", "Procurement review"],
-      ["ERP/WMS/QMS", "Snowflake raw/silver", "DMFs/expectations", "Gold/Cortex/BI", "Procurement review"],
-      ["ERP/WMS/QMS", "BigQuery raw/silver", "Knowledge DataScan", "Gold/Agent/BI", "Procurement review"],
-      ["ERP/WMS/QMS", "AWS raw/silver", "Glue Catalog/ETL/DQDL", "Gold/query/AI", "Procurement review"]
+    "flow": [
+      "ERP/WMS/QMS authority",
+      "Raw keys/versions",
+      "Silver DQ/quarantine",
+      "Gold finalized/pending grain",
+      "BI/Agent current rights",
+      "Reviewer/separate actions"
     ],
-    "boundary": "Business results,data validation,denominators,AI explanations andauthority differ.Keep missing/corrected evidence.",
+    "control_plane": "Supplier/PO/inspection keys; units/retests/cutoffs; rules/scanscope; denominators/pending/unknown; RLS/CLS; owners/audit",
+    "diagram_boundary": "Rule scores are not product pass rates. Drops do not revise business denominators. No sanctions/PO writes/physical tests.",
+    "lanes": [
+      [
+        "ERP/WMS/QMS",
+        "Fabric raw/silver",
+        "SQL/NOT ENFORCED",
+        "Gold/semantic Agent",
+        "Procurement review"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "Lakeflow raw/silver",
+        "Warn/drop/fail/quarantine",
+        "UC gold/Genie",
+        "Procurement review"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "Snowflake raw/silver",
+        "DMFs/expectations",
+        "Gold/Cortex/BI",
+        "Procurement review"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "BigQuery raw/silver",
+        "Knowledge DataScan",
+        "Gold/Agent/BI",
+        "Procurement review"
+      ],
+      [
+        "ERP/WMS/QMS",
+        "AWS raw/silver",
+        "Glue Catalog/ETL/DQDL",
+        "Gold/query/AI",
+        "Procurement review"
+      ]
+    ],
+    "boundary": "Business results, data validation, denominators, AI explanations andauthority differ. Keep missing/corrected evidence.",
     "decision": "flowchart TD\n A[Supplier scorecards] --> B[Keys grain cutoff]\n B --> D[Silver checks/current rights]\n D --> N{Complete mature sources?}\n N -->|No| H[HOLD retain denominator]\n N -->|Yes| G[Gold finalized/pending]\n G --> P{Finalized denominator exists?}\n P -->|No| U[Unknown pass rate]\n P -->|Yes| Q[Pass andcompletion separately]\n Q --> I[Scoped read-only AI]\n I --> R[Approved ERP/QMS review]",
     "architecture": "flowchart LR\n E[ERP orders] --> R[Raw keys/versions]\n W[WMS receipts] --> R\n Q[QMS results/retests] --> R\n R --> S[Silver joins/DQ/quarantine]\n S --> G[Gold denominators]\n G --> A[Scoped BI/Agent]\n A --> P[Procurement review]\n C[Rules/scanscope] -.-> S\n I[Identity/policies] -.-> A\n P --> N[No automaticactions]",
     "sequence": "sequenceDiagram\n participant O as Source owners\n participant D as DQ pipeline\n participant G as Gold metrics\n participant R as Reviewer\n O-->>D: Approved keys/results\n D-->>G: Valid/quarantine counts/scope\n G-->>R: Finalized/pending/unknown orHOLD\n R->>R: Currentrights/businesspolicy\n Note over O,R: Rule score isnot product quality",
-    "headers": ["Path", "DQ mechanism", "Gold/denominator", "Operations", "PoC gates", "TCO"],
-    "matrix": [
-      ["Fabric [D1][D7]", "SQL/NOT ENFORCED", "Independent integrity/semantic", "Source/target rights", "Duplicates/joins/user", "CU/BI/AI/checks"],
-      ["Databricks [D2]", "Warn/drop/fail", "Quarantine/input scope", "Flow/failmetrics", "Retests/drops/joins", "DBU/state/logs"],
-      ["Snowflake [D3]", "DMF+expectation", "Measurements notgoods", "Schedule/serverless/kinds", "Actualscan/roles", "DMF/logging/AI"],
-      ["Google [D4]", "DataScan/templates", "Rows/aggregates/rule scores", "Tables/filter/incremental", "Scope/denominators", "Scan/query/review"],
-      ["AWS [D5][D6]", "Catalog/ETL/DQDL", "Rules notinspections", "ROW/column/dynamic", "Entry/version/failedrows", "DPU/scan/logs"]
+    "headers": [
+      "Path",
+      "DQ mechanism",
+      "Gold/denominator",
+      "Operations",
+      "PoC gates",
+      "TCO"
     ],
-    "matrix_note": "Not DQ maturity/supplier rankings.Native scope/actions/rights andbusiness metrics differ.",
-    "cost_note": "Synthetic USD/month:N thousand scorecard-supportunits.A=6400+80N/B=18400+30N.Cross240/25600 each.Not scanprices or procurement benefits.",
-    "volume_label": "Thousand scorecard-maintenance units N", "volume_unit": "thousand scorecard-maintenance units",
-    "crossover_label": "Synthetic scorecard crossover", "crossover_note": "240 isarithmetic,not qualitythreshold orsupplier eligibility.",
-    "acceptance": "No real inspections/nativeDQ/supplierPII/ERP writes.Completeness/identity/results/actualP95 needapprovedPoCs.",
-    "checklist": ["Fix supplier/order/inspection grain", "Version retests/corrections/cutoff", "Separate finalized/pending/unknown", "Rulescores notproductpass", "Keep drop/quarantine evidence", "Qualify sampling/filter/incremental", "Test roles/caches/exports", "Record dynamic-support conflict", "Authority owns procurement actions", "Quote scans/logs/BI/AI/review/overlap"],
-    "radar": "Fresh NOT ENFORCED,LakeflowDecember23 actions/DMFs;GooglefullfetchKnowledge tables;Glue DynamicRules overview/specific gap retained. [D1–D6] NoDecember26/27launch orqualitybenchmark.",
-    "review_note": "For procurement/supplieroperations/QMS/DataAI/governance.Public/synthetic,no physicaltests/business sanctions.",
+    "matrix": [
+      [
+        "Fabric [D1][D7]",
+        "SQL/NOT ENFORCED",
+        "Independent integrity/semantic",
+        "Source/target rights",
+        "Duplicates/joins/user",
+        "CU/BI/AI/checks"
+      ],
+      [
+        "Databricks [D2]",
+        "Warn/drop/fail",
+        "Quarantine/input scope",
+        "Flow/failmetrics",
+        "Retests/drops/joins",
+        "DBU/state/logs"
+      ],
+      [
+        "Snowflake [D3]",
+        "DMF+expectation",
+        "Measurements notgoods",
+        "Schedule/serverless/kinds",
+        "Actualscan/roles",
+        "DMF/logging/AI"
+      ],
+      [
+        "Google [D4]",
+        "DataScan/templates",
+        "Rows/aggregates/rule scores",
+        "Tables/filter/incremental",
+        "Scope/denominators",
+        "Scan/query/review"
+      ],
+      [
+        "AWS [D5][D6]",
+        "Catalog/ETL/DQDL",
+        "Rules notinspections",
+        "ROW/column/dynamic",
+        "Entry/version/failedrows",
+        "DPU/scan/logs"
+      ]
+    ],
+    "matrix_note": "Not DQ maturity/supplier rankings. Native scope/actions/rights andbusiness metrics differ.",
+    "cost_note": "Synthetic USD/month:N thousand scorecard-supportunits.A=6400+80N/B=18400+30N. Cross240/25600 each. Not scanprices or procurement benefits.",
+    "volume_label": "Thousand scorecard-maintenance units N",
+    "volume_unit": "thousand scorecard-maintenance units",
+    "crossover_label": "Synthetic scorecard crossover",
+    "crossover_note": "240 isarithmetic, not qualitythreshold orsupplier eligibility.",
+    "acceptance": "No real inspections/nativeDQ/supplierPII/ERP writes. Completeness/identity/results/actualP95 needapprovedPoCs.",
+    "checklist": [
+      "Fix supplier/order/inspection grain",
+      "Version retests/corrections/cutoff",
+      "Separate finalized/pending/unknown",
+      "Rulescores notproductpass",
+      "Keep drop/quarantine evidence",
+      "Qualify sampling/filter/incremental",
+      "Test roles/caches/exports",
+      "Record dynamic-support conflict",
+      "Authority owns procurement actions",
+      "Quote scans/logs/BI/AI/review/overlap"
+    ],
+    "radar": "Fresh NOT ENFORCED, LakeflowDecember 23 actions/DMFs; GooglefullfetchKnowledge tables; Glue DynamicRules overview/specific gap retained. [D1–D6] No December 26/27launch orqualitybenchmark.",
+    "review_note": "For procurement/supplieroperations/QMS/Data+AI/governance. Public/synthetic, no physicaltests/business sanctions.",
     "workbench_title": "Define business cohorts/denominators before DQ tools",
     "priority_label": "Scorecard requirement",
-    "priorities": ["Quality/delivery gold", "Data rules/quarantine", "Pending/retest corrections", "Sanctions/releases"],
-    "rules": ["Separate quality/delivery/completion andfix grain/cutoff/rights.", "Qualify actions/scans andkeep input/quarantine receipts.", "Pending isn'tfailed;unknown staysunknown;versionretests.", "DQ/AI do notoperate ERP/QMS,authority separate."],
-    "rule_note": "Offline/synthetic,no supplier access/POwrites.",
-    "invalid": "Input blocked:finite nonnegativebudgets required;blank isunknown.", "no_crossover": "No nonnegative crossover",
-    "matrix_title": "DQ paths and business quality are different scores", "acceptance_title": "No supplier/P95/action certification", "radar_title": "Current SQL/expectation/DMF/DataScan/DQDL scope",
-    "card_titles": ["Data-rule scores, finalized pass rates and approvals differ", "Synthetic6pass/2fail/2pending gives75% pass and80% complete", "Five DQ paths cannot erase original business denominators", "Raw results → silver checks → gold → procurement review", "240 thousand support units cross at synthetic25600 dollars", "No native/physical tests means no supplier quality P95", "Define cohorts/current rights before choosing managed checks"],
-    "card_headers": ["SCENARIO", "QUESTION/TASK", "DESIGN ANSWER", "ACTION"],
-    "card_cases": [["Cohort", "Pending meansfailed?", "✕ Unfinalized", "Define"], ["SQL", "PK auto-dedupes?", "✕ NOT ENFORCED", "Check"], ["Drop", "Remove failures to raise score?", "✕ Keep denominator", "Review"], ["Score", "DQ means productpass?", "✕ Different objects", "Separate"], ["AI", "Auto-sanction supplier?", "✕ No authority", "Approve"]],
-    "card_failure": "✕ means misconceptions,not actualquality/modelerror/sanctions.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25,not physicalpass/DQaccuracy/P95/modelbenchmark.",
-    "good": ["Manufacturing supplier gold", "DQ/quarantine/scanscope", "Currentrights/human review"],
-    "bad": ["Rulescores asproductquality", "Drops shrinkbusiness denominator", "AI automaticsanctions/releases"]
+    "priorities": [
+      "Quality/delivery gold",
+      "Data rules/quarantine",
+      "Pending/retest corrections",
+      "Sanctions/releases"
+    ],
+    "rules": [
+      "Separate quality/delivery/completion andfix grain/cutoff/rights.",
+      "Qualify actions/scans andkeep input/quarantine receipts.",
+      "Pending isn'tfailed; unknown staysunknown; versionretests.",
+      "DQ/AI do notoperate ERP/QMS, authority separate."
+    ],
+    "rule_note": "Offline/synthetic, no supplier access/POwrites.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blank isunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "DQ paths and business quality are different scores",
+    "acceptance_title": "No supplier/P95/action certification",
+    "radar_title": "Current SQL/expectation/DMF/DataScan/DQDL scope",
+    "card_titles": [
+      "Data-rule scores, finalized pass rates and approvals differ",
+      "Synthetic6pass/2fail/2pending gives75% pass and80% complete",
+      "Five DQ paths cannot erase original business denominators",
+      "Raw results → silver checks → gold → procurement review",
+      "240 thousand support units cross at synthetic25600 dollars",
+      "No native/physical tests means no supplier quality P95",
+      "Define cohorts/current rights before choosing managed checks"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Cohort",
+        "Pending meansfailed?",
+        "✕ Unfinalized",
+        "Define"
+      ],
+      [
+        "SQL",
+        "PK auto-dedupes?",
+        "✕ NOT ENFORCED",
+        "Check"
+      ],
+      [
+        "Drop",
+        "Remove failures to raise score?",
+        "✕ Keep denominator",
+        "Review"
+      ],
+      [
+        "Score",
+        "DQ means productpass?",
+        "✕ Different objects",
+        "Separate"
+      ],
+      [
+        "AI",
+        "Auto-sanction supplier?",
+        "✕ No authority",
+        "Approve"
+      ]
+    ],
+    "card_failure": "✕ means misconceptions, not actualquality/modelerror/sanctions.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, not physicalpass/DQaccuracy/P95/modelbenchmark.",
+    "good": [
+      "Manufacturing supplier gold",
+      "DQ/quarantine/scanscope",
+      "Currentrights/human review"
+    ],
+    "bad": [
+      "Rulescores asproduct quality",
+      "Drops shrinkbusiness denominator",
+      "AI automaticsanctions/releases"
+    ]
   }
 }

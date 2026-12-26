@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [金融监管数据产品选型 FAQ：源截止、获准报送版本与监管回执是三条证据链](../financial-regulatory-data-products-selection-faq.md) | 业务截止、source版本、平台history、获准release与监管receipt独立；currentidentity/法律批准/retention按对象核。 |
 | [财产保险报案资料选型 FAQ：字段提取、证据齐备与理赔批准是三道门](../insurance-property-claims-intake-selection-faq.md) | 原始证据、解析结果、corefacts、问数/RAG与保险责任/支付不同。页/字段/partial/当前权限逐段验收。 |
 | [制造供应商评分选型 FAQ：数据规则通过率、已决质检合格率与采购决定不同](../manufacturing-supplier-quality-scorecards-selection-faq.md) | 业务检验结果、数据校验、gold分母、AI解释与采购authority独立；保留缺项与更正，不以score替代批准。 |
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |

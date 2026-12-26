@@ -8,38 +8,38 @@
 - **Freeze supplier/order/lot/inspection grain**: quality, delivery, price and pending work are separate.
 - **Two denominators on one synthetic cohort**:6pass/2fail/2pending gives75% finalized pass and80% completion.
 - **Fabric keys do not enforce deduplication**: Warehouse PK/FK/UNIQUE are NOT ENFORCED. [D1]
-- **DQ actions/scans measure different things**: warn/drop/fail,DMFs,DataScans andDQDL do not replace business outcomes. [D2–D6]
+- **DQ actions/scans measure different things**: warn/drop/fail, DMFs, DataScans andDQDL do not replace business outcomes. [D2–D6]
 - **Read-only AI explains approved scorecards**: ERP/QMS reviewers own sanctions, releases and payments. [D7]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: What makes a supplier scorecard fair?
 
-Freeze supplier/site/product/PO-line/receipt/inspection keys, lot/unit grain, period/timezone,retests/corrections andcutoff. Define quality/delivery/price/completion separately,not an arbitrary AI score. Raw authoritative ERP/WMS/QMS evidence feeds silver keys/units/status/versions andgold original/finalized/pending/unknown denominators. Business owners approve policies;technical rule pass scores are not actual product quality.
+Freeze supplier/site/product/PO-line/receipt/inspection keys, lot/unit grain, period/timezone, retests/corrections andcutoff. Define quality/delivery/price/completion separately, not an arbitrary AI score. Raw authoritative ERP/WMS/QMS evidence feeds silver keys/units/status/versions andgold original/finalized/pending/unknown denominators. Business owners approve policies; technical rule pass scores are not actual product quality.
 
 ### Q2: How can75% pass and80% complete both be correct?
 
-In the synthetic ten inspections,six pass,two fail andtwo pending. Finalized pass is6/8=75%;completion8/10=80%. Pending isnotfailed andexcluding it doesnotmean100% completion. Normalized declarations do not verify physical tests,sampling orsupplier identity. Empty/all-pending/unknown/incomplete/immature HOLD;known finalized all-fail canbe0. Real retest/grain/weight contracts needbusiness approval.
+In the synthetic ten inspections, six pass, two fail andtwo pending. Finalized pass is6/8=75%; completion8/10=80%. Pending is notfailed andexcluding it doesnotmean100% completion. Normalized declarations do not verify physical tests, sampling orsupplier identity. Empty/all-pending/unknown/incomplete/immature HOLD; known finalized all-fail canbe0. Real retest/grain/weight contracts needbusiness approval.
 
 ### Q3: Do Fabric keys/Lakeflow expectations guarantee correct gold?
 
-No. Fabric key constraints are declared NOT ENFORCED,not automatic dedupe/integrity. [D1] Lakeflow warns/keeps,drops beforetarget orfails a relevant update;flow scope/metrics differ,andordinary expressions exclude cross-table subqueries. [D2] Prepare validated joins andquarantine,saving input/dropped/corrected counts. Dropping failed inspections cannot shrink business denominators to improve supplier ratings. Current rights/output scope are separate.
+No. Fabric key constraints are declared NOT ENFORCED, not automatic dedupe/integrity. [D1] Lakeflow warns/keeps, drops beforetarget orfails a relevant update; flow scope/metrics differ, andordinary expressions exclude cross-table subqueries. [D2] Prepare validated joins andquarantine, saving input/dropped/corrected counts. Dropping failed inspections cannot shrink business denominators to improve supplier ratings. Current rights/output scope are separate.
 
 ### Q4: Do Snowflake/Google checks detect supplier deterioration?
 
-DMFs measure data properties;expectations define pass/fail.Volume/freshness anomalies are notsupplier product faults. Schedule/serverless/logging/table/reader/share/trial scope matters. [D3] Knowledge Catalog DataScans have row thresholds,aggregate results,rules-based scores and supported table/sampling/filter/incremental scope. [D4] They monitor data,notQMS truth/PO mappings/finalized denominators/current audiences. Success doesnotprove complete sources orqualifiedgoods.
+DMFs measure data properties; expectations define pass/fail. Volume/freshness anomalies are notsupplier product faults. Schedule/serverless/logging/table/reader/share/trial scope matters. [D3] Knowledge Catalog DataScans have row thresholds, aggregate results, rules-based scores and supported table/sampling/filter/incremental scope. [D4] They monitor data, notQMS truth/PO mappings/finalized denominators/current audiences. Success doesnotprove complete sources orqualifiedgoods.
 
 ### Q5: Why do Glue scores/composite OR differ from order predicates?
 
-Glue scores count passed rules,notpassed inspections;Catalog/ETL sources,failed-row andincremental features differ. [D5] DQDL composite defaults combine column/table rules;explicit ROW changes evaluation andratio/threshold rules have limits. [D6] Overview andspecific DynamicRules support differ,soactual entry/version PoC staysrequired. Recommendations/anomalies are not supplier forecasts;preserve failures andapprovals,not automatic PO/sanctions.
+Glue scores count passed rules, notpassed inspections; Catalog/ETL sources, failed-row andincremental features differ. [D5] DQDL composite defaults combine column/table rules; explicit ROW changes evaluation andratio/threshold rules have limits. [D6] Overview andspecific DynamicRules support differ, soactual entry/version PoC staysrequired. Recommendations/anomalies are not supplier forecasts; preserve failures andapprovals, not automatic PO/sanctions.
 
 ### Q6: How validate and price this architecture?
 
-Approved synthetic/deidentified cases cover duplicates/retests/pending/unknown/empty/fanout/drop-denominators/late/scanscope/current roles/caches/exports withversionedcanonicalSQL. Fabric Agent reads scoped structuredgold,not QMS/procurement controls. [D7] Quote scans/frequency/logs/compute/storage/BI/AI/review/audits/migration overlap. Synthetic A6400+80N/B18400+30N crosses at240 thousand support units/25600 each,not native prices or supplier performance.
+Approved synthetic/deidentified cases cover duplicates/retests/pending/unknown/empty/fanout/drop-denominators/late/scanscope/current roles/caches/exports withversionedcanonicalSQL. Fabric Agent reads scoped structuredgold, not QMS/procurement controls. [D7] Quote scans/frequency/logs/compute/storage/BI/AI/review/audits/migration overlap. Synthetic A6400+80N/B18400+30N crosses at240 thousand support units/25600 each, not native prices or supplier performance.
 
 ## 🧭 Architecture, decision tree and sequence
 
-ERP/WMS/QMS→raw versions→silver DQ/quarantine→gold business denominators→current-rights BI/read-onlyAI→reviewed procurement.Technical DQ isnotproductquality.
+ERP/WMS/QMS → raw versions → silver DQ/quarantine → gold business denominators → current-rights BI/read-onlyAI → reviewed procurement. Technical DQ is notproduct quality.
 
 ```mermaid
 flowchart TD
@@ -84,7 +84,7 @@ sequenceDiagram
 
 ![Supplier scorecards: data checks and product outcomes](enterprise-data-ai-20261226/manufacturing-supplier-quality-scorecards/architecture.en.svg)
 
-**Business results,data validation,denominators,AI explanations andauthority differ.Keep missing/corrected evidence.**
+**Business results, data validation, denominators, AI explanations andauthority differ. Keep missing/corrected evidence.**
 
 ## 📊 Platform and architecture decision matrix
 
@@ -96,11 +96,11 @@ sequenceDiagram
 | Google [D4] | DataScan/templates | Rows/aggregates/rule scores | Tables/filter/incremental | Scope/denominators | Scan/query/review |
 | AWS [D5][D6] | Catalog/ETL/DQDL | Rules notinspections | ROW/column/dynamic | Entry/version/failedrows | DPU/scan/logs |
 
-Not DQ maturity/supplier rankings.Native scope/actions/rights andbusiness metrics differ.
+Not DQ maturity/supplier rankings. Native scope/actions/rights andbusiness metrics differ.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:N thousand scorecard-supportunits.A=6400+80N/B=18400+30N.Cross240/25600 each.Not scanprices or procurement benefits.
+Synthetic USD/month:N thousand scorecard-supportunits.A=6400+80N/B=18400+30N. Cross240/25600 each. Not scanprices or procurement benefits.
 
 `A = 6400 + volume × 80; B = 18400 + volume × 30`
 
@@ -110,9 +110,9 @@ Synthetic USD/month:N thousand scorecard-supportunits.A=6400+80N/B=18400+30N.Cro
 | 240 | 25,600 | 25,600 |
 | 500 | 46,400 | 33,400 |
 
-Synthetic scorecard crossover: **240** thousand scorecard-maintenance units. 240 isarithmetic,not qualitythreshold orsupplier eligibility.
+Synthetic scorecard crossover: **240** thousand scorecard-maintenance units. 240 isarithmetic, not qualitythreshold orsupplier eligibility.
 
-No real inspections/nativeDQ/supplierPII/ERP writes.Completeness/identity/results/actualP95 needapprovedPoCs.
+No real inspections/nativeDQ/supplierPII/ERP writes. Completeness/identity/results/actualP95 needapprovedPoCs.
 
 
 ## 🛠️ Presales and production checklist
@@ -130,7 +130,7 @@ No real inspections/nativeDQ/supplierPII/ERP writes.Completeness/identity/result
 
 ### Synthetic inspection cohort / 合成质检群体
 
-Ten normalized declarations:6pass/2fail/2pending.Finalized pass75%,completion80%. Unknown isnotpending;pending isnotfailed. No real tests/source/identity or procurement authority verified.
+Ten normalized declarations:6pass/2fail/2pending. Finalized pass75%, completion80%. Unknown is notpending; pending is notfailed. No real tests/source/identity or procurement authority verified.
 
 | Case | State | Declared | Finalized | Finalized pass fraction | Completion fraction |
 | --- | --- | --- | --- | --- | --- |
@@ -143,7 +143,7 @@ Ten normalized declarations:6pass/2fail/2pending.Finalized pass75%,completion80%
 
 ### Daily capability radar (verified vs unverified)
 
-Fresh NOT ENFORCED,LakeflowDecember23 actions/DMFs;GooglefullfetchKnowledge tables;Glue DynamicRules overview/specific gap retained. [D1–D6] NoDecember26/27launch orqualitybenchmark.
+Fresh NOT ENFORCED, LakeflowDecember 23 actions/DMFs; GooglefullfetchKnowledge tables; Glue DynamicRules overview/specific gap retained. [D1–D6] No December 26/27launch orqualitybenchmark.
 
 ### Sources / 来源
 
@@ -155,4 +155,4 @@ Fresh NOT ENFORCED,LakeflowDecember23 actions/DMFs;GooglefullfetchKnowledge tabl
 - **[D6] [DQDL specific semantics](https://docs.aws.amazon.com/glue/latest/dg/dqdl.html)** — Fresh:case-sensitive rules,defaultcompositecolumn/table thencombine vs explicitROW,evaluationratio/threshold limitations;specificnoteDynamicRulesonlyETL. Do not silently resolveoverviewconflict as allentrysupport.; accessed 2026-12-27.
 - **[D7] [Fabric Data Agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)** — Fresh requesting-user/read-only structured sources/Purview,not supplierdisqualification/POwrite/inspectioncontrol;region/language/output separate.; accessed 2026-12-27.
 
-> For procurement/supplieroperations/QMS/DataAI/governance.Public/synthetic,no physicaltests/business sanctions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For procurement/supplieroperations/QMS/Data+AI/governance. Public/synthetic, no physicaltests/business sanctions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
