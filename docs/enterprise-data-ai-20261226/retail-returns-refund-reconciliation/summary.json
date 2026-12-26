@@ -1,0 +1,113 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Declared request/settlement amounts and complete/mature evidence only; not real source identity, financial settlement, privacy approval or refund authority.",
+  "cases": [
+    {
+      "label": "Three declared refunds with a partial settlement and reversal",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "refund_id": "r1",
+            "requested_cents": 10000,
+            "settled_cents": 10000
+          },
+          {
+            "refund_id": "r2",
+            "requested_cents": 5000,
+            "settled_cents": 3000
+          },
+          {
+            "refund_id": "r3",
+            "requested_cents": -1000,
+            "settled_cents": -1000
+          }
+        ]
+      },
+      "result": {
+        "state": "review-ready",
+        "declared_rows": 3,
+        "unknown_rows": 0,
+        "requested_cents": 14000,
+        "settled_cents": 12000,
+        "difference_cents": 2000,
+        "refund_authorized": false,
+        "source_verified": false
+      }
+    },
+    {
+      "label": "An unknown settlement is not zero",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "refund_id": "r1",
+            "requested_cents": 10000,
+            "settled_cents": null
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_rows": 1,
+        "unknown_rows": 1,
+        "requested_cents": null,
+        "settled_cents": null,
+        "difference_cents": null,
+        "refund_authorized": false,
+        "source_verified": false
+      }
+    },
+    {
+      "label": "Known amounts with incomplete evidence HOLD",
+      "input": {
+        "complete": false,
+        "mature": true,
+        "rows": [
+          {
+            "refund_id": "r1",
+            "requested_cents": 10000,
+            "settled_cents": 10000
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_rows": 1,
+        "unknown_rows": 0,
+        "requested_cents": null,
+        "settled_cents": null,
+        "difference_cents": null,
+        "refund_authorized": false,
+        "source_verified": false
+      }
+    },
+    {
+      "label": "An immature cutoff HOLDs",
+      "input": {
+        "complete": true,
+        "mature": false,
+        "rows": [
+          {
+            "refund_id": "r1",
+            "requested_cents": 10000,
+            "settled_cents": 10000
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_rows": 1,
+        "unknown_rows": 0,
+        "requested_cents": null,
+        "settled_cents": null,
+        "difference_cents": null,
+        "refund_authorized": false,
+        "source_verified": false
+      }
+    }
+  ]
+}

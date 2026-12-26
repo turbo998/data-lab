@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-returns-refund-reconciliation",
+  "verified_on": "2026-12-26",
+  "model": {
+    "a_fixed": 5600,
+    "b_fixed": 14000,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      50,
+      210,
+      400
+    ]
+  },
+  "break_even": 210,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 9100,
+      "b": 15500
+    },
+    {
+      "volume": 210,
+      "a": 20300,
+      "b": 20300
+    },
+    {
+      "volume": 400,
+      "a": 33600,
+      "b": 26000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 210,
+      "a": 16625,
+      "b": 18725
+    },
+    {
+      "multiplier": 1,
+      "volume": 210,
+      "a": 20300,
+      "b": 20300
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 210,
+      "a": 23975,
+      "b": 21875
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 210,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+  ]
+}

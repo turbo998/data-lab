@@ -4,7 +4,13 @@
 > [Repository catalog and maintenance boundaries](https://github.com/turbo998/ai-research-public/blob/main/docs/governance/repository-portfolio.en.md) · Primary entry for data-platform experiments; cross-repository workshop copies are compatibility snapshots, not independent implementations.
 <!-- /repository-portfolio-navigation -->
 
-## Current enterprise Data+AI research (2026-12-25)
+## Current enterprise Data+AI research (2026-12-26)
+
+[Enterprise applications, five-platform architectures and synthetic reconciliation](docs/enterprise-data-ai-20261226/README.en.md) · [中文](docs/enterprise-data-ai-20261226/README.md).
+
+[Retail reverse logistics/refunds](docs/retail-returns-refund-reconciliation-selection-faq.en.md): requests, returns, settlements, current reads and payment authority differ. Public contracts and synthetic budgets are not measurements.
+
+## Enterprise Data+AI archive (2026-12-25)
 
 [Enterprise scenarios, five-platform architectures and complete quotation worksheets](docs/enterprise-data-ai-20261225/README.en.md) · [中文](docs/enterprise-data-ai-20261225/README.md).
 

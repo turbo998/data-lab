@@ -1,0 +1,17 @@
+# Enterprise Data+AI architecture selection · 2026-12-26
+
+> Public official sources plus explicitly synthetic costs. No cloud performance tests. Each guide answers one enterprise architecture decision.
+
+[中文](README.md) · [H5](index.en.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [Retail refund FAQ: requests, returned goods, settlements and payment authority differ](../retail-returns-refund-reconciliation-selection-faq.en.md) | Payment authority, replication, reconciliation, read-only answers and case approvals differ. Events and snapshots need explicit contracts. |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261226\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).

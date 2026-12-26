@@ -1,0 +1,17 @@
+# 企业 Data+AI 架构选型研究 · 2026-12-26
+
+> 公开官方来源 + 明确合成成本假设；未开展云端性能测试。每篇回答一个真实业务架构决策。
+
+[English](README.en.md) · [H5](index.html)
+
+| Topic / 专题 | Decision / 核心边界 |
+| --- | --- |
+| [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
+
+## Reproduce / 本地复现
+
+`node docs\enterprise-data-ai-20261226\render.cjs <topic.json>`
+
+`node --test docs\enterprise-data-ai-20261220\render.test.cjs`
+
+All report values are generated from topic JSON inputs. Missing cloud latency remains null. Files are hashed in each topic's seal.json. [Icon terms](assets/NOTICE.md).

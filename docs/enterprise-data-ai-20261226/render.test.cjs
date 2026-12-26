@@ -1,0 +1,70 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const vm = require('node:vm');
+const {refundReview} = require('./refund-review.cjs');
+const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+
+test('current-shift topics preserve bilingual guides, seven architecture cards, offline scripts and exact seals', () => {
+  const topics = fs.readdirSync(__dirname).filter(name => name.endsWith('.topic.json'));
+  assert.ok(topics.length > 0);
+  for (const name of topics) {
+    const topic = JSON.parse(fs.readFileSync(path.join(__dirname, name)));
+    assert.ok(['2026-12-26', '2026-12-27'].includes(topic.verified_on));
+    const directory = path.join(__dirname, topic.slug);
+    const report = JSON.parse(fs.readFileSync(path.join(directory, 'report.json')));
+    assert.equal(report.provenance, 'synthetic');
+    assert.equal(report.cloud_benchmark_executed, false);
+    assert.ok(report.latency.every(row => row.primary_ms === null && row.baseline_ms === null));
+    const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json')));
+    for (const [file, digest] of Object.entries(seal.files)) assert.equal(hash(fs.readFileSync(path.join(directory, file))), digest);
+    for (const locale of ['zh-CN', 'en']) {
+      const guide = fs.readFileSync(path.join(__dirname, '..', `${topic.slug}-selection-faq${locale === 'en' ? '.en' : ''}.md`), 'utf8');
+      assert.equal((guide.match(/^## /gm) || []).length, 6);
+      assert.equal((guide.match(/```mermaid/g) || []).length, 3);
+      const cards = fs.readFileSync(path.join(directory, `cards.${locale}.html`), 'utf8');
+      assert.equal((cards.match(/<article class="card"/g) || []).length, 7);
+      assert.ok(cards.includes("default-src 'none'; style-src 'unsafe-inline'"));
+      assert.doesNotMatch(cards, /<script\b/);
+      const html = fs.readFileSync(path.join(directory, `workbench.${locale}.html`), 'utf8');
+      assert.doesNotMatch(html, /C:\\Users\\|session-state|<iframe\b|<form\b/);
+      const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+      assert.doesNotMatch(script, /\r|\bfetch\(|XMLHttpRequest|document\.cookie/);
+      assert.ok(html.includes(`script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`));
+      const elements = Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], {
+        value: '', textContent: '', dataset: {}, addEventListener(event, callback) {this[event] = callback;}
+      }]));
+      for (const match of html.matchAll(/<input\b[^>]*>/g)) {
+        const id = match[0].match(/\bid="([^"]+)"/)?.[1];
+        if (id) elements[id].value = match[0].match(/\bvalue="([^"]*)"/)?.[1] || '';
+      }
+      elements.priority.value = '0';
+      vm.runInNewContext(script, {URLSearchParams, Intl,
+        window: {location: {search: '?scoutTheme=light'}, matchMedia: () => ({matches: true})},
+        document: {documentElement: {setAttribute(key, value) {elements.theme = value;}},
+          getElementById: id => elements[id],
+          querySelectorAll: selector => Object.entries(elements)
+            .filter(([id]) => selector.includes('quote-') ? id.startsWith('quote-') : id !== 'theme')
+            .map(([, element]) => element)}
+      });
+      assert.equal(elements.theme, 'light');
+      for (let index = 0; index < 5; index++) assert.equal(elements[`quote-${index}-result`].dataset.state, 'unknown');
+      if (topic.refund_cases) {
+        const expected = refundReview(topic.refund_cases[0].input);
+        assert.equal(elements['refund-result'].dataset.state, expected.state);
+        assert.ok(elements['refund-result'].textContent.includes('"difference_cents":2000'));
+        elements['refund-case'].value = '1';
+        elements['refund-case'].change();
+        assert.equal(elements['refund-result'].dataset.state, 'hold');
+        assert.ok(elements['refund-result'].textContent.includes('"settled_cents":null'));
+        const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
+        assert.deepEqual(summary.cases.map(item => item.result), topic.refund_cases.map(item => refundReview(item.input)));
+      }
+      const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
+      assert.ok(svg.includes('CONTROL PLANE') && svg.includes('DATA PLANE'));
+      assert.equal((svg.match(/<image /g) || []).length, 1);
+    }
+  }
+});

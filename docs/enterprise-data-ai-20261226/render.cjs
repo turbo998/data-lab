@@ -1,0 +1,72 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const shared = require('../enterprise-data-ai-20261220/render.cjs');
+const previous = require('../enterprise-data-ai-20261225/render.cjs');
+const {refundReview} = require('./refund-review.cjs');
+const root = __dirname;
+const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(file) {
+  const resolved = path.resolve(file);
+  assert.equal(path.dirname(resolved), root, 'Only current-shift topic inputs are accepted');
+  assert.ok(resolved.endsWith('.topic.json'));
+  const topic = JSON.parse(fs.readFileSync(resolved, 'utf8'));
+  assert.ok(['2026-12-26', '2026-12-27'].includes(topic.verified_on));
+  assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
+  shared.renderTopic(resolved, root);
+  const directory = path.join(root, topic.slug);
+  if (topic.refund_cases) {
+    fs.writeFileSync(path.join(directory, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Declared request/settlement amounts and complete/mature evidence only; not real source identity, financial settlement, privacy approval or refund authority.',
+      cases: topic.refund_cases.map(item => ({label: item.label, input: item.input, result: refundReview(item.input)}))
+    }, null, 2) + '\n');
+  }
+  for (const lang of ['zh', 'en']) {
+    const locale = lang === 'zh' ? 'zh-CN' : 'en';
+    const svgPath = path.join(directory, `architecture.${locale}.svg`);
+    const original = fs.readFileSync(svgPath, 'utf8');
+    const svg = previous.diagram(topic, lang);
+    fs.writeFileSync(svgPath, svg);
+    const htmlPath = path.join(directory, `workbench.${locale}.html`);
+    let html = fs.readFileSync(htmlPath, 'utf8')
+      .replace(original.replace('<svg ', '<svg class="arch" '), svg.replace('<svg ', '<svg class="arch" '));
+    const originalScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(originalScript);
+    const quote = previous.quoteSection(lang, topic.quote_names);
+    let extra = '';
+    if (topic.refund_cases) {
+      const label = lang === 'zh' ? '合成退款复核：申请金额不等结算金额' : 'Synthetic refund review: requested is not settled';
+      const section = `<section class="panel"><h2>${label}</h2><p>${escape(topic[lang].refund_note)}</p><label>${lang === 'zh' ? '声明情形' : 'Declared case'}<select id="refund-case">${topic.refund_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="refund-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      extra = `\n(()=>{${refundReview.toString()}\nconst cases=${JSON.stringify(topic.refund_cases).replace(/</g, '\\u003c')},control=document.getElementById('refund-case'),output=document.getElementById('refund-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic refund case');const result=refundReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
+    }
+    const script = (originalScript + quote.script + extra).replace(/\r\n?/g, '\n');
+    html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
+      .replace(originalScript, () => script)
+      .replace(/script-src 'sha256-[^']+'/, `script-src 'sha256-${crypto.createHash('sha256').update(script).digest('base64')}'`);
+    fs.writeFileSync(htmlPath, html);
+    const guidePath = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
+    let guide = fs.readFileSync(guidePath, 'utf8');
+    if (topic.refund_cases) {
+      const rows = topic.refund_cases.map(item => {
+        const result = refundReview(item.input);
+        return `| ${item.label} | ${result.state} | ${result.requested_cents ?? 'unknown'} | ${result.settled_cents ?? 'unknown'} | ${result.difference_cents ?? 'unknown'} |`;
+      }).join('\n');
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      guide = guide.replace(anchor, `\n### Synthetic request/settlement review / 合成申请与结算复核\n\n${topic[lang].refund_note}\n\n| Case | State | Requested cents | Settled cents | Difference cents |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
+    }
+    fs.writeFileSync(guidePath, guide);
+  }
+  previous.reseal(directory);
+  shared.buildIndex(root);
+  console.log(`Current shift 2026-12-26 sealed: ${topic.slug}`);
+}
+
+if (require.main === module) {
+  assert.ok(process.argv.length > 2, 'Usage: node render.cjs <current-shift.topic.json> [...]');
+  for (const file of process.argv.slice(2)) render(file);
+}
+module.exports = {render};
