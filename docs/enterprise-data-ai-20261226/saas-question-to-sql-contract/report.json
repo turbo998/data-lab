@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-question-to-sql-contract",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 9800,
+    "b_fixed": 25800,
+    "a_unit": 40,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 13800,
+      "b": 26600
+    },
+    {
+      "volume": 500,
+      "a": 29800,
+      "b": 29800
+    },
+    {
+      "volume": 1000,
+      "a": 49800,
+      "b": 33800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 24800,
+      "b": 28800
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 29800,
+      "b": 29800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 34800,
+      "b": 30800
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10"
+  ]
+}
