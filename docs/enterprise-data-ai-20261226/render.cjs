@@ -94,6 +94,10 @@ function render(file) {
     fs.writeFileSync(htmlPath, html);
     const guidePath = path.join(root, '..', `${topic.slug}-selection-faq${lang === 'en' ? '.en' : ''}.md`);
     let guide = fs.readFileSync(guidePath, 'utf8');
+    if (topic.primary_icon === 'azure-ai-search') {
+      guide = guide.replace('[Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons)',
+        '[Azure official icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)');
+    }
     if (topic.refund_cases) {
       const rows = topic.refund_cases.map(item => {
         const result = refundReview(item.input);
@@ -130,6 +134,23 @@ function render(file) {
   }
   previous.reseal(directory);
   shared.buildIndex(root);
+  const iconTopics = fs.readdirSync(root).filter(name => name.endsWith('.topic.json'))
+    .map(name => JSON.parse(fs.readFileSync(path.join(root, name))))
+    .some(item => item.primary_icon === 'azure-ai-search');
+  if (iconTopics) {
+    const oldAssets = path.join(root, '..', 'enterprise-data-ai-20261225', 'assets');
+    const iconBytes = fs.readFileSync(path.join(oldAssets, 'azure-ai-search.svg'));
+    assert.equal(crypto.createHash('sha256').update(iconBytes).digest('hex'), 'f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38');
+    fs.writeFileSync(path.join(root, 'assets', 'azure-ai-search.svg'), iconBytes);
+    const provenance = JSON.parse(fs.readFileSync(path.join(oldAssets, 'azure-ai-search-provenance.json')));
+    fs.writeFileSync(path.join(root, 'assets', 'azure-ai-search-provenance.json'), JSON.stringify({
+      ...provenance, current_shift_check: '2026-12-26',
+      reuse_note: 'Retained unmodified first-party icon; exact hash checked. No new archive download or vendor attestation in this shift.'
+    }, null, 2) + '\n');
+    fs.appendFileSync(path.join(root, 'assets', 'NOTICE.md'),
+      '\nAzure AI Search uses the unmodified Microsoft Cognitive Search icon. No recoloring or substitution. ' +
+      '[Official terms](https://learn.microsoft.com/en-us/azure/architecture/icons/) · [Provenance](azure-ai-search-provenance.json).\n');
+  }
   console.log(`Current shift 2026-12-26 sealed: ${topic.slug}`);
 }
 

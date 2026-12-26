@@ -12,3 +12,5 @@ flipped, rotated, recolored or used to represent another product.
 未为第三方产品绘制替代图标；其他组件以带名称的架构方框表达。
 
 Terms / 使用条款: <https://learn.microsoft.com/en-us/fabric/fundamentals/icons>.
+
+Azure AI Search uses the unmodified Microsoft Cognitive Search icon. No recoloring or substitution. [Official terms](https://learn.microsoft.com/en-us/azure/architecture/icons/) · [Provenance](azure-ai-search-provenance.json).

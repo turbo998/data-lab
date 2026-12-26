@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-product-hybrid-retrieval",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 5200,
+    "b_fixed": 15200,
+    "a_unit": 50,
+    "b_unit": 25,
+    "volumes": [
+      100,
+      400,
+      800
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 10200,
+      "b": 17700
+    },
+    {
+      "volume": 400,
+      "a": 25200,
+      "b": 25200
+    },
+    {
+      "volume": 800,
+      "a": 45200,
+      "b": 35200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 20200,
+      "b": 22700
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 25200,
+      "b": 25200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 30200,
+      "b": 27700
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12"
+  ]
+}

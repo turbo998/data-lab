@@ -108,6 +108,11 @@ test('current-shift topics preserve bilingual guides, seven architecture cards, 
       const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
       assert.ok(svg.includes('CONTROL PLANE') && svg.includes('DATA PLANE'));
       assert.equal((svg.match(/<image /g) || []).length, 1);
+      if (topic.primary_icon === 'azure-ai-search') {
+        assert.ok(svg.includes('Azure AI Search official icon'));
+        const bytes = Buffer.from(svg.match(/data:image\/svg\+xml;base64,([^"]+)/)[1], 'base64');
+        assert.equal(hash(bytes), 'f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38');
+      }
     }
   }
 });

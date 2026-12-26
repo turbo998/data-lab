@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-12-26",
+  "source": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip",
+  "terms": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+  "archive_sha256": "f293d99252b3638557dd08ccbff9f2529083473d39b373fb2af29a7200351339",
+  "entry": "Azure_Public_Service_Icons/Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg",
+  "icon_sha256": "f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38",
+  "icon_bytes": 1146,
+  "unmodified": true,
+  "method": "Downloaded the official archive linked by Azure Architecture Center and extracted this exact SVG entry without editing its bytes.",
+  "raw_archive_exported": false,
+  "current_shift_check": "2026-12-26",
+  "reuse_note": "Retained unmodified first-party icon; exact hash checked. No new archive download or vendor attestation in this shift."
+}
