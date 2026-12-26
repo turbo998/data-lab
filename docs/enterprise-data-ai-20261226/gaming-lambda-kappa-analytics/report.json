@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "gaming-lambda-kappa-analytics",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 11000,
+    "b_fixed": 27500,
+    "a_unit": 30,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      750,
+      1500
+    ]
+  },
+  "break_even": 750,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 14000,
+      "b": 28300
+    },
+    {
+      "volume": 750,
+      "a": 33500,
+      "b": 33500
+    },
+    {
+      "volume": 1500,
+      "a": 56000,
+      "b": 39500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 750,
+      "a": 27875,
+      "b": 32000
+    },
+    {
+      "multiplier": 1,
+      "volume": 750,
+      "a": 33500,
+      "b": 33500
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 750,
+      "a": 39125,
+      "b": 35000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 750,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+  ]
+}
