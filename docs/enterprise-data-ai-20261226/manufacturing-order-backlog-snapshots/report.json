@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-order-backlog-snapshots",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 6200,
+    "b_fixed": 18200,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      75,
+      300,
+      600
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 75,
+      "a": 11450,
+      "b": 20450
+    },
+    {
+      "volume": 300,
+      "a": 27200,
+      "b": 27200
+    },
+    {
+      "volume": 600,
+      "a": 48200,
+      "b": 36200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 21950,
+      "b": 24950
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 27200,
+      "b": 27200
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 32450,
+      "b": 29450
+    }
+  ],
+  "latency": [
+    {
+      "volume": 75,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+  ]
+}

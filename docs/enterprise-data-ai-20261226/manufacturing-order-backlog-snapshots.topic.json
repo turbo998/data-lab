@@ -1,0 +1,545 @@
+{
+  "slug": "manufacturing-order-backlog-snapshots",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 6200,
+    "b_fixed": 18200,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      75,
+      300,
+      600
+    ]
+  },
+  "sources": [
+    {
+      "id": "B1",
+      "title": "Fabric fact-table modeling",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables",
+      "note": "Fresh:transaction/periodic/accumulating facts,semiadditive snapshots/nonadditive ratios/grain/currency;a snapshotbalanceisnotcrossdateflow. Notallbusinessunits automatically additive."
+    },
+    {
+      "id": "B2",
+      "title": "Databricks CDC and snapshots",
+      "url": "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+      "note": "FreshDecember23:currentSCD1 vsSCD2/bitemporal business/systemhistory;feeds/snapshots differ. Datahistorynotcustomerfullsourcevalidation."
+    },
+    {
+      "id": "B3",
+      "title": "Lakeflow AUTO CDC",
+      "url": "https://docs.databricks.com/aws/en/ldp/cdc",
+      "note": "FreshDecember23:AUTO CDC/feed vs FROM SNAPSHOT,SQL/Python supported,currentSCD1combinedordering domain/constraints,absentkeys innewauthoritativesnapshot deleted;notpartialextractsafe."
+    },
+    {
+      "id": "B4",
+      "title": "Snowflake dynamic tables",
+      "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+      "note": "Fresh:SELECTpipeline/dependencies/atomicrefresh,ADAPTIVE/full/customrefresh scope,targetlag best-effortminimum60s;notactualendtoendbacklogSLA."
+    },
+    {
+      "id": "B5",
+      "title": "BigQuery materialized views",
+      "url": "https://docs.cloud.google.com/bigquery/docs/materialized-views-use",
+      "note": "Freshofficialsearch:append/leftjoin-sidechanges versusbaseupdates/deletes/rightjoinchanges fallback,staleness/partition/dependency scope. Fullfetchtransportfailed,noqueryPoC."
+    },
+    {
+      "id": "B6",
+      "title": "Redshift MV refresh",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh.html",
+      "note": "Fresh:incremental/fullrefresh bySQL,manualnestedCASCADE versusdependencyorder,autorefrinterval/minimum/default300s andunsupportedDISTINCT/windows/outerjoins;notallpipelinefreshness."
+    },
+    {
+      "id": "B7",
+      "title": "Redshift AutoMV",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-auto-mv.html",
+      "note": "Fresh:workload-drivenopportunisticcreation/refresh/rewrite,notguaranteedforanyeligiblequery;separatelimits/basefallback/currentresults. Notproductionmetrics approval."
+    },
+    {
+      "id": "B8",
+      "title": "Fabric Data Agent",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "note": "Freshread-only selectedsources/currentuser,notERPorderrelease/reservation/workflowcontrol;historicalcontext/outputlimits separate."
+    }
+  ],
+  "zh": {
+    "title": "制造订单积压选型 FAQ：订单流量、日结余额与里程碑快照不能混算",
+    "disclaimer": "制造销售订单/供应链积压看板与Data+AI参考，只有合成维护预算；不读真实订单或运行cloudCDC/MV，不排产、释放订单或控制设备，不宣称库存/延迟实测。",
+    "summary": [
+      "**业务要看flow还是balance先说清**：新增/取消/交付事件、某日open余额和订单milestone状态是三类事实；periodicbalance不能跨日期SUM。[B1]",
+      "**日结/分钟看板先评估简单batch/增量**：不为“实时”先买双Lambda路径；需要state/replay才核Kappa的retention/keys/更正和来源完整性。",
+      "**Snapshot与CDC不是同样输入**：缺key可能是source删除也可能partialextract；Lakeflow统一SCD1需要authoritative完整snapshot与同排序域，不能强行合并。[B2][B3]",
+      "**DT/MV刷新成功不证明全部base与业务freshness**：Snowflakebest-effortlag、BigQueryfallback、Redshiftnestedrefresh/AutoMV各有scope。[B4–B7]",
+      "**Gold语义与AI按当前scope只读解释**：订单释放、供应承诺、预留与排产在权威ERP/业务服务，不从analytics余额自动下指令。[B8]"
+    ],
+    "qa": [
+      [
+        "客户要“订单积压越来越少”，为什么不能直接SUM每天open数量？",
+        "新增/取消/交付是期间flow，某日未完成数量/金额是balance，订单受理/交付/关闭milestone是accumulatingstate。Periodic余额跨日期SUM会重复计算同一未交付订单，不能作为“当前积压”；应明确期末/指定日/批准平均等定义。[B1] Orderline、产品单位、货币、site、拆分/重复/更正与业务日期角色先固定。Transaction、periodic和accumulatinggold分层，比例保存分子/分母；跨不同单位/currency或跨site重复订单也不能盲加。AI解释哪个时间口径，不擅自补成一个综合库存数。"
+      ],
+      [
+        "Lambda、Kappa或批量架构如何按团队和SLA取舍？",
+        "日结或可容忍分钟级refresh、现有ERP提取/SQL团队，先用受控batch/增量快照与简单gold；不是每天都需要流处理。需要低延迟订单变化与可回放state时，Kappa需完整获准event、稳定key/sequence、late/replay/retention和backfill合同；仅currenttablechange不等全部milestone。Lambda保留batch与speed两条逻辑时要核重复、统一定义和最终对账/成本，不自动比Kappa更稳或更贵。业务SLA/峰值/故障恢复按客户获准PoC验证，没有端到端结果不填vendorP95或保证排产。"
+      ],
+      [
+        "Databricks CDC FROM SNAPSHOT与feed合并能省掉完整性检查吗？",
+        "不能。AUTO CDC与FROM SNAPSHOT的source、keys、sequence及SCD1/SCD2/bitemporal目标不同，SQL/Python当前支持矩阵须核。[B2][B3] 统一snapshot+feed的SCD1要求同排序域/键/类型/triggered等约束；新authoritativesnapshot缺key会当删除，而newerCDC可恢复。[B3] Partialfile、分页未齐、sourceACL变了或字段筛选不能冒充完整snapshot；unknown/HOLD而非批量消掉open订单。保留原始snapshotmanifest/highwater与event版本，currentstate和历史milestone分工，完整性/权限不由API名字保证。"
+      ],
+      [
+        "Snowflake与BigQuery的自动刷新能保证看板总是最新吗？",
+        "SnowflakeDT支持SELECT依赖pipeline与atomicrefresh、ADAPTIVE/full/custom等模式，但targetlag是best-effort且最低60秒，不是固定每秒时钟或整链SLA。[B4] BigQueryMVappend/左侧增量与update/delete/右join变更不同，可能回退basequery，staleness/partition/dependency影响cost和结果；本轮fullfetch失败只据officialsearch。[B5] 原始业务eventage、source完整性、silver/gold、semantic/BIcache和当前roles分别验。刷新成功或query快不证明ERP当前全部变化已到，更不允许AI自动释放订单/供应承诺。"
+      ],
+      [
+        "Redshift MV/AutoMV如何避免“already up to date”误读？",
+        "ManualnestedMV要CASCADE或依赖次序处理，刷新当前MV不自动把所有upstream补齐；SQLconstructs导致incremental或fullrefresh。[B6] AutoRefreshinterval是技术调度，AutoMV是workload驱动机会型优化，不保证任意eligiblequery创建MV；basefallback、资源/支持条件不同。[B7] 不能把某个MV日志“up-to-date”当全source/业务截止成功，也不把不支持DISTINCT/window/outerjoin等强改成错误口径来省刷新。保留真实dependency/watermark/版本与fallback成本，缺源/陈旧/unknown明确HOLD。"
+      ],
+      [
+        "五平台PoC/TCO怎样覆盖订单业务，不只测吞吐？",
+        "获准synthetic/脱敏PoC核orderline/units/currency/多date角色、snapshot与事件flow、late/取消/复开/拆单、partialextract/缺key、CDC重放、MVdependencies/fallback、semanticcache/currentrole/export。固定opening/flow/ending关系与允许source范围，再评估batch/stream/mixed；实际ERP订单/预留/排产authority独立，DataAgent只读。[B8] 全价含ingest/state/history、refresh/fallback/query/BI/AI、SRE/审计/人工与迁移双跑，nativeunits不当等价性能。合成支持A6200+70N/B18200+30N在N300千积压维护单位各27200，只是预算，不是真吞吐、库存或客户收益。"
+      ]
+    ],
+    "architecture_note": "ERP订单/事件/完整snapshots→bronze版本/manifest→silverkeys/units/flowstate→transaction/periodic/accumulatinggold→当前rights BI/只读AI；订单authority与控制独立。",
+    "diagram_title": "订单积压：flow、余额、milestones分层",
+    "flow": [
+      "ERPevents/snapshots / Scope",
+      "Bronze manifests/versions",
+      "Silver keys/units/state",
+      "Gold flow/balance/milestones",
+      "BI/AI / Currentrights",
+      "SeparateERP / Authority"
+    ],
+    "control_plane": "Orderline/date/units/currency；snapshot完整性/keys/sequence；late/replay/retention；MV依赖/刷新；RLS/CLS/cache；业务SLA/审计",
+    "diagram_boundary": "周期余额不可跨日期SUM；partial不是删除；refresh不证明全sourcefresh；不自动承诺/排产/释放订单。",
+    "lanes": [
+      [
+        "ERPevents/snapshot",
+        "Fabric raw/silver",
+        "SQLquality/gold facts",
+        "Semantic/DataAgent/BI",
+        "ERP businessauthority"
+      ],
+      [
+        "ERPevents/snapshot",
+        "Lakeflow feed/snapshot",
+        "SCD/current/history",
+        "UCgold/Genie/BI",
+        "ERP businessauthority"
+      ],
+      [
+        "ERPevents/snapshot",
+        "Snowflake raw/DT",
+        "Dependencies/lag/gold",
+        "Semantic/Cortex/BI",
+        "ERP businessauthority"
+      ],
+      [
+        "ERPevents/snapshot",
+        "BigQuery raw/MV",
+        "Mutation/fallback/gold",
+        "Agent/BI/currentrights",
+        "ERP businessauthority"
+      ],
+      [
+        "ERPevents/snapshot",
+        "AWS raw/MV/stream",
+        "Nestedrefresh/AutoMV",
+        "Query/AI/currentrights",
+        "ERP businessauthority"
+      ]
+    ],
+    "boundary": "业务flow、余额和milestones、source完整性、native刷新、AI解释与ERP动作不同。未知/HOLD保留原始证据。",
+    "decision": "flowchart TD\n A[制造订单积压需求] --> B[定义flow/balance/milestone/grain]\n B --> F{需要低延迟state/replay?}\n F -->|否| S[批量/增量snapshot+gold]\n F -->|是| K[获准events/keys/retentionKappa]\n S --> C[Source完整性/单位/版本]\n K --> C\n C --> L{需要双batch/speed逻辑?}\n L -->|是| M[Lambda统一口径/最终对账]\n L -->|否| G[单gold路径]\n M --> G\n G --> V[MV/BI/currentrights/PoC]\n V --> R[只读解释;ERPauthority独立]",
+    "architecture": "flowchart LR\n E[ApprovedERPevents] --> B[Bronzeversions]\n S[Authoritativesnapshots] --> B\n B --> Q[Silverkeys/sequence/units]\n Q --> T[Transactionflow]\n Q --> P[Periodicbalance]\n Q --> A[Accumulatingmilestones]\n T --> G[Versionedgold/semantics]\n P --> G\n A --> G\n G --> I[ScopedBI/AI]\n X[Partial/unknown/late] --> H[HOLD]\n I --> N[NoautomaticERPactions]",
+    "sequence": "sequenceDiagram\n participant E as ERPowner\n participant D as Dataowner\n participant M as MV/semanticowner\n participant B as Businessreviewer\n E-->>D: Approvedevents/snapshotmanifest\n D-->>M: Completegold/versions orHOLD\n M-->>B: Actualdependencies/freshness/rights\n B->>B: Flow/balance/cutoffreview\n Note over E,B: Refreshgreen isn't ERPauthority",
+    "headers": [
+      "路径",
+      "输入/加工",
+      "事实/语义",
+      "运维边界",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [B1][B8]",
+        "Batch/增量raw/silver",
+        "Transaction/periodic/accumulating",
+        "Semantic/cache/目标RLS",
+        "Grain/time/units/currentuser",
+        "CU/ingest/BI/AI/审计"
+      ],
+      [
+        "Databricks [B2][B3]",
+        "Feed/SNAPSHOT/SCD",
+        "Current/history/gold",
+        "Ordering/absentkeys/完整性",
+        "Partial/late/replay/contracts",
+        "DBU/state/retention"
+      ],
+      [
+        "Snowflake [B4]",
+        "Raw/DTpipeline",
+        "SELECT/gold/semantic",
+        "Lag/mode/dependencies",
+        "Actualsource/fallback/rights",
+        "Refresh/storage/cloudservices"
+      ],
+      [
+        "Google [B5]",
+        "Raw/MV/basefallback",
+        "Exactfacts/currentgold",
+        "Mutations/joins/staleness",
+        "Native/rules/units待PoC",
+        "Query/refresh/storage"
+      ],
+      [
+        "AWS [B6][B7]",
+        "Raw/MV/AutoMV",
+        "Flow/balancegold",
+        "NestedCASCADE/constructs",
+        "Dependencies/recompute/rights",
+        "Query/state/MV/AI"
+      ]
+    ],
+    "matrix_note": "不是五平台最快库存/排产或Lambda/Kappa统一成本排名。事实类型、source完整性、刷新/回退、currentrights与业务SLA分别核。",
+    "cost_note": "Synthetic USD/月：N千积压维护单位；A6200+70N/B18200+30N，300时各27200。不代表库存规模/throughput、nativeprice或客户收益。",
+    "volume_label": "千积压维护单位N",
+    "volume_unit": "thousand backlog-maintenance units",
+    "crossover_label": "合成积压维护交点",
+    "crossover_note": "300只为维护预算，不是实时SLA、订单资格或nativeprice。",
+    "acceptance": "未跑真实ERP/CDC/MV/Agent或读取订单；source完整性、当前库存/积压、业务时效/identity/P95和排产动作均待授权PoC。",
+    "checklist": [
+      "定义flow/balance/milestone/grain",
+      "Units/currency/date角色不可混加",
+      "Snapshot完整性/分页/ACLscope",
+      "Feedkey/sequence/late/replay合同",
+      "Lambda/Kappa/batch按需而非headline",
+      "保留partial/unknown/HOLD",
+      "MVdependencies/mode/fallback核",
+      "BI/semantic/cache/currentrole负测",
+      "ERP预留/排产/释放authority独立",
+      "全价含state/history/refresh/人工/双跑"
+    ],
+    "radar": "FreshFacttypes、Lakeflow12月23SQL/PythonSCD1feed+snapshot约束、SnowflakeADAPTIVE/minlag与AWSnested/AutoMV已核。[B1–B7] Googlefullfetch失败不填native性能，无12月26/27launch或backlogbenchmark。",
+    "review_note": "面向制造销售运营/供应链、DataAI与SRE/identity团队；公开合同/合成预算，无现场控制或真实订单。",
+    "workbench_title": "先定义flow与余额，再选批流/刷新路径",
+    "priority_label": "客户订单看板",
+    "priorities": [
+      "日结/周期余额",
+      "实时变化/回放",
+      "里程碑流程分析",
+      "承诺/排产/释放"
+    ],
+    "rules": [
+      "周期余额不能跨日期SUM，定义ending/average与单位。",
+      "获准完整events/snapshots、keys/sequence/late/replay核，不以partial当delete。",
+      "Accumulatingmilestones与transactiongold分开，刷新依赖/当前权限核。",
+      "分析/AI不直接操作ERP或设备，业务authority独立批准。"
+    ],
+    "rule_note": "离线规则，不访问订单或执行ERP动作。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五路径都需正确事实与source完整性",
+    "acceptance_title": "不认证真实库存/ERP/SLA/P95",
+    "radar_title": "当前facttypes/snapshot/DT/MV/AutoMV",
+    "card_titles": [
+      "订单流量、日结余额与milestones是三类事实",
+      "周期余额不能跨日期SUM，比例需要原分母",
+      "五平台snapshot/CDC/MV刷新合同不同",
+      "ERP证据→silver→三类gold→currentrightsAI",
+      "300千维护单位合成交点，各27200美元",
+      "没有ERP到BI整链试验，不填写积压P95",
+      "先锁业务事实、完整性与当前权利，再挑批流"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "余额",
+        "跨日SUM当当前积压？",
+        "✕ Semiadditive",
+        "定义"
+      ],
+      [
+        "snapshot",
+        "缺key即source删除？",
+        "✕ Partial未知",
+        "HOLD"
+      ],
+      [
+        "架构",
+        "实时必买双Lambda？",
+        "✕ 按SLA/team",
+        "选择"
+      ],
+      [
+        "MV",
+        "Up-to-date全upstreamfresh？",
+        "✕ Dependency",
+        "验证"
+      ],
+      [
+        "AI",
+        "余额自动承诺/排产？",
+        "✕ Authority",
+        "批准"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际库存/刷新失败或模型error。",
+    "sensitivity_note": "仅缩放合成积压支持费0.75/1/1.25，不是现场throughput、库存freshness/P95或模型benchmark。",
+    "good": [
+      "制造订单flow/balancegold",
+      "批流/snapshot/refresh职责",
+      "Currentrights与业务review"
+    ],
+    "bad": [
+      "周期余额跨日期相加",
+      "Partial当authoritative删除",
+      "AI自动排产/订单释放"
+    ]
+  },
+  "en": {
+    "title": "Order backlog FAQ: transaction flows, periodic balances and milestone snapshots are different facts",
+    "disclaimer": "Manufacturing order/supply-chain Data+AI design andsynthetic support. No realorders/ERP/CDC/MVs, production control orcloud performance.",
+    "summary": [
+      "**Define flows versus balances**: events, datedopen balances andmilestone states differ; periodicbalances are notcross-timeSUM. [B1]",
+      "**Start with simple batch/incremental when adequate**: realtime doesnotrequire dualLambda; Kappa needscompleteevents/replay.",
+      "**Snapshots andCDC inputs differ**: absentkeys inpartialextracts are notauthoritativedeletions; qualifiedSCD1ordering required. [B2][B3]",
+      "**Refreshgreen isn'tfullfreshness**: DTlag/MVfallback/dependencies/AutoMV differ. [B4–B7]",
+      "**AI reads scopedgold**: ERP owns promises/reservations/scheduling/orderactions. [B8]"
+    ],
+    "qa": [
+      [
+        "Why not SUM daily open balances?",
+        "New/cancel/delivery events areflow; datedopen quantities/amounts arebalance; milestonesareaccumulatingstate. Periodicbalances acrossdates repeatorders, notcurrentbacklog. Define ending/date/approvedaverages. [B1] Fix lines/products/units/currency/sites/splits/corrections/date roles; transactions/periodic/accumulating gold andratio numerators/denominators differ. No blindsumacross units/currencies/duplicate sites."
+      ],
+      [
+        "How choose Lambda, Kappa orbatch?",
+        "Daily/minute-tolerant SQL teams shouldstart withsimplebatch/incremental gold. Low-latencystate/replay needsapprovedcompleteevents/keys/sequence/late/retention/backfill, not justlatestchanges. Dualbatch/speedLambda needsdedupe/consistentmeaning/reconciliation andfullcosts, notautomatic superiority. CustomerSLA/peaks/recovery needPoC, no unmeasuredP95 orproduction guarantees."
+      ],
+      [
+        "Do snapshot/feed APIs guarantee completeness?",
+        "AUTO CDC/FROM SNAPSHOT differininputs/keys/sequence/SCD1/SCD2/bitemporal targets/interfaces. [B2][B3] CombinedSCD1requires sameordering/key/types/triggered constraints; absentkeys innewauthoritativesnapshots deleted, newerCDCcanrestore. [B3] Partialpages/ACL changes/files aren'tcomplete snapshots—HOLD, notmassbacklog deletion. Preserve manifests/highwaters/versions andseparatecurrentstate/history."
+      ],
+      [
+        "Do Snowflake/BigQuery automatic refreshes guarantee current dashboards?",
+        "DTs supportatomicdependency/SELECT refreshwithmodes, butbest-effortminimum60slag isn'tfullSLA. [B4] BQMVappend/joins versusmutations/dependencies canfallback tobasequery withstaleness/partition/cost scope; fullfetchunverifiedhere. [B5] Sourceage/completeness/gold/semantics/caches/rights eachneedtests. Fastqueries/greenrefresh do notapproveorders."
+      ],
+      [
+        "How avoid Redshift up-to-date misunderstandings?",
+        "NestedmanualMVs needCASCADE ordependencyorder; queryconstructs determineincremental/fullrefresh. [B6] AutoMV isopportunisticworkloadoptimization, notguaranteedcreation; fallback/resources/source limitations differ. [B7] Do notreplaceDISTINCT/windows/outerjoinmeaning forcheaprefresh. Recorddependency/watermarks/modes/fallbackcost andunknownHOLD."
+      ],
+      [
+        "How validate and compare full costs?",
+        "Approvedtests covergrain/units/currency/date roles, snapshots/flows, late/cancellation/reopen/splits, partial/absentkeys/replay/dependencies/fallback/caches/roles/export. Defineopening/flows/ending andscope beforebatch/stream/mixed.ERPauthorityseparate, Agentread-only. [B8] Quote ingestion/state/history/refresh/query/BI/AI/SRE/review/overlap. SyntheticA6200+70N/B18200+30Ncross300thousandsupportunits/27200 each, notnative prices/throughput."
+      ]
+    ],
+    "architecture_note": "Approved ERPevents/snapshots → bronze manifests → silverkeys/units/state → transaction/periodic/accumulatinggold → scopedBI/AI. Authority/control separate.",
+    "diagram_title": "Backlog: flows, balances and milestones",
+    "flow": [
+      "ERPevents/snapshots",
+      "Bronze manifests",
+      "Silverkeys/units/state",
+      "Gold facts/contracts",
+      "Scoped BI/AI",
+      "Separate ERPauthority"
+    ],
+    "control_plane": "Line/date/unit/currency; complete snapshots/keys/sequence; late/replay/retention; MVdependencies; RLS/caches; businessSLA/audit",
+    "diagram_boundary": "Periodicbalances notcross-dateSUM. Partialis notdeletion. Refreshisn'tfullsourcefresh. No automaticorder/controlactions.",
+    "lanes": [
+      [
+        "ERPevents/snapshots",
+        "Fabric raw/silver",
+        "SQLquality/gold",
+        "Semantic/BI/Agent",
+        "ERPauthority"
+      ],
+      [
+        "ERPevents/snapshots",
+        "Lakeflowfeed/snapshot",
+        "SCD/current/history",
+        "UC/Genie/BI",
+        "ERPauthority"
+      ],
+      [
+        "ERPevents/snapshots",
+        "Snowflake raw/DT",
+        "Dependencies/lag/gold",
+        "Semantic/Cortex/BI",
+        "ERPauthority"
+      ],
+      [
+        "ERPevents/snapshots",
+        "BigQuery raw/MV",
+        "Mutation/fallback",
+        "Agent/BI/rights",
+        "ERPauthority"
+      ],
+      [
+        "ERPevents/snapshots",
+        "AWS raw/MVs",
+        "Nested/AutoMV",
+        "Query/AI/rights",
+        "ERPauthority"
+      ]
+    ],
+    "boundary": "Flows/balances/milestones, source completeness, refresh, answers andERPauthority differ. UnknownHOLD.",
+    "decision": "flowchart TD\n A[Backlogrequirement] --> B[Facttypes/grain]\n B --> F{Lowlatencystate/replay?}\n F -->|No| S[Batch/incremental snapshots]\n F -->|Yes| K[Approvedevents/Kappa]\n S --> C[Completeness/units/versions]\n K --> C\n C --> L{Dualbatch/speed needed?}\n L -->|Yes| M[Lambda consistentreconciliation]\n L -->|No| G[Single goldpath]\n M --> G\n G --> V[MV/BI/rights/PoC]\n V --> R[ReadonlyAI,authorityseparate]",
+    "architecture": "flowchart LR\n E[Approvedevents] --> B[Bronzeversions]\n S[Authoritativesnapshots] --> B\n B --> Q[Silverkeys/units]\n Q --> T[Transactionflow]\n Q --> P[Periodicbalance]\n Q --> A[Accumulatingstate]\n T --> G[Goldsemantics]\n P --> G\n A --> G\n G --> I[ScopedBI/AI]\n X[Partial/unknown] --> H[HOLD]\n I --> N[NoERPactions]",
+    "sequence": "sequenceDiagram\n participant E as ERPowner\n participant D as Dataowner\n participant M as MV/semanticowner\n participant B as Reviewer\n E-->>D: Events/snapshotmanifest\n D-->>M: Gold/versions orHOLD\n M-->>B: Dependencies/freshness/rights\n B->>B: Flow/balance/cutoffreview\n Note over E,B: Refreshgreen isn'tauthority",
+    "headers": [
+      "Path",
+      "Inputs",
+      "Facts/semantics",
+      "Operations",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [B1][B8]",
+        "Batch/incremental",
+        "Threefacttypes",
+        "Semantics/cache/RLS",
+        "Grain/units/user",
+        "CU/BI/AI/review"
+      ],
+      [
+        "Databricks [B2][B3]",
+        "Feed/snapshot/SCD",
+        "Current/history",
+        "Ordering/completeness",
+        "Partial/late/replay",
+        "DBU/state/history"
+      ],
+      [
+        "Snowflake [B4]",
+        "Raw/DTpipeline",
+        "SELECT/gold",
+        "Lag/modes/dependencies",
+        "Source/rights/fallback",
+        "Refresh/storage/services"
+      ],
+      [
+        "Google [B5]",
+        "Raw/MV/base",
+        "Exactfacts/gold",
+        "Mutations/joins/stale",
+        "Native/units pending",
+        "Query/refresh/storage"
+      ],
+      [
+        "AWS [B6][B7]",
+        "Raw/MV/AutoMV",
+        "Flows/balances",
+        "Nestedrefresh/constructs",
+        "Recompute/rights",
+        "Query/state/AI"
+      ]
+    ],
+    "matrix_note": "Notfastestinventory/production/LambdaKappa costrankings. Facts/completeness/refresh/rights/SLA eachverified.",
+    "cost_note": "Synthetic USD/month:Nthousandbacklog-supportunits.A6200+70N/B18200+30N. Cross300/27200 each, notinventory/throughput/prices.",
+    "volume_label": "Thousand backlog-maintenance units N",
+    "volume_unit": "thousand backlog-maintenance units",
+    "crossover_label": "Synthetic backlog crossover",
+    "crossover_note": "300 isbudget, notrealtime/order/nativeeligibility.",
+    "acceptance": "No realERP/CDC/MV/Agent/orders. Source/backlog/identity/SLA/P95/actions requireapprovedPoCs.",
+    "checklist": [
+      "Definefacttypes/grain",
+      "Units/currency/dateroles",
+      "Snapshotcomplete/pages/ACLscope",
+      "Feedkeys/sequence/replay",
+      "Choosebatch/stream bycontract",
+      "Partial/unknown/HOLD",
+      "MVdependencies/fallback",
+      "Semantics/caches/roles",
+      "ERP/controlauthority separate",
+      "Quote state/history/refresh/overlap"
+    ],
+    "radar": "Freshfacttypes, December 23feed+snapshotconstraints, DTADAPTIVE/minlag/nestedAutoMV. [B1–B7] Googlefullfetchfailed, noDecember 26/27launch/benchmark.",
+    "review_note": "For manufacturing/supplychain/Data+AI/SRE/identity. Public/synthetic, noorders/control.",
+    "workbench_title": "Define flows/balances before batch/stream paths",
+    "priority_label": "Backlog need",
+    "priorities": [
+      "Periodic balances",
+      "Realtime changes/replay",
+      "Milestoneanalytics",
+      "Promises/scheduling/releases"
+    ],
+    "rules": [
+      "No cross-datebalancesums, fixending/average/units.",
+      "Completeevents/snapshots/sequence, partialnotdelete.",
+      "Separatefacts/dependencies/current rights.",
+      "Analytics/AI donotoperateERP/equipment."
+    ],
+    "rule_note": "Offline, noorder/ERPactions.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Every path needs facts andcompleteness",
+    "acceptance_title": "No inventory/ERP/SLA/P95 certification",
+    "radar_title": "Currentfacts/snapshots/DT/MV/AutoMV",
+    "card_titles": [
+      "Flows, periodic balances and milestones aredifferent facts",
+      "Periodicbalances cannotbe SUMmed across dates",
+      "Five snapshot/CDC/MV contracts differ",
+      "ERP evidence → silver → facts → scopedAI",
+      "300thousand supportunits cross at synthetic27200 dollars",
+      "No ERP-to-BI runs means no backlogP95",
+      "Fix businessfacts/completeness/rights beforebatchstream"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Balance",
+        "Cross-dateSUM iscurrentbacklog?",
+        "✕ Semiadditive",
+        "Define"
+      ],
+      [
+        "Snapshot",
+        "Absentkey meanssource deleted?",
+        "✕ Partialunknown",
+        "HOLD"
+      ],
+      [
+        "Architecture",
+        "Realtime alwaysdualLambda?",
+        "✕ Contract/team",
+        "Select"
+      ],
+      [
+        "MV",
+        "Up-to-date meansallupstream?",
+        "✕ Dependency",
+        "Verify"
+      ],
+      [
+        "AI",
+        "Balance authorizesERP?",
+        "✕ Authority",
+        "Approve"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualinventory/refresh/model errors.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notphysicalthroughput/freshness/P95/modelbenchmark.",
+    "good": [
+      "Manufacturing backlogfacts",
+      "Batchstream/snapshot/refresh",
+      "Currentrights/businessreview"
+    ],
+    "bad": [
+      "Cross-timebalancesums",
+      "Partialasauthoritativedeletion",
+      "AIautomaticorder/control"
+    ]
+  }
+}
