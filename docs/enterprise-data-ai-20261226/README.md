@@ -24,6 +24,7 @@
 | [集团零售数据权限 FAQ：复制、BI、Agent 与索引必须分别验收当前读权](../retail-cross-engine-data-permissions-selection-faq.md) | Source/query/files、RLS/CLS/mask、authorizedengine、ETL/index/caches、control管理与businessauthority不同。 |
 | [零售问数上线 FAQ：配置可部署不等 data、current rights 与结果可发布](../retail-data-agent-release-gates-selection-faq.md) | Definitionstage、draft/published、data/version、ALM/currentqueryidentity、quality/consumer与businessauthority不同。 |
 | [零售加盟商门户选型 FAQ：嵌入URL、数据身份、许可与AI问数是四份合同](../retail-franchise-embedded-analytics-selection-faq.md) | Portal身份、nativequery/data权限、嵌入session、license、AI/exports与实际业务动作不同；不能用URL串值证明readscope。 |
+| [零售双语问数 FAQ：翻译界面不等 native中文、指标同义或data权限](../retail-multilingual-question-routing-selection-faq.md) | Original/glossary/nativequestionlanguage、semanticmetric、currentqueryidentity、history/results、docRAG与actionauthority不同。 |
 | [零售 OLTP 同步选型 FAQ：Mirroring、Debezium/Kafka、Fivetran 与 ADF 先比语义再比成本](../retail-oltp-cdc-platforms-selection-faq.md) | Source log/snapshot、capture checkpoint、sink/query可见、业务goldfreshness、currentrights与交易authority不同。 |
 | [零售实时推荐 Feature Store 选型 FAQ：离线时点特征与线上最新特征不是同一查询](../retail-online-feature-store-selection-faq.md) | OfflinePIT、online latest/exactlookup、featurefreshness、modelquality、currentstock/consent和业务authority不同。 |
 | [集团零售多引擎湖仓 FAQ：开放表格式不等 catalog、写权、完整 schema 与平台迁移](../retail-open-table-interoperability-selection-faq.md) | Fileformat、catalog权威、currentmetadata、clientread/write、FGA/schema/业务semantics与完整迁移不同。 |

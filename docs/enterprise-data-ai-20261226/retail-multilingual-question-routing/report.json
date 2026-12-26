@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-multilingual-question-routing",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 10000,
+    "b_fixed": 20000,
+    "a_unit": 24,
+    "b_unit": 4,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 12400,
+      "b": 20400
+    },
+    {
+      "volume": 500,
+      "a": 22000,
+      "b": 22000
+    },
+    {
+      "volume": 1000,
+      "a": 34000,
+      "b": 24000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 19000,
+      "b": 21500
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 22000,
+      "b": 22000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 25000,
+      "b": 22500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7"
+  ]
+}
