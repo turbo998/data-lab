@@ -351,97 +351,97 @@
     ]
   },
   "en": {
-    "title": "Retail OLTP replication FAQ: compare Mirroring, Debezium/Kafka, Fivetran and ADF semantics before costs",
-    "disclaimer": "Member/orderanalytics andsyntheticbudgets. No realtransactions/PII/nativeCDC/Kafka/SQLorlatencyruns; no marketing/reservations/refunds.",
+    "title": "Retail OLT P replication FAQ: compare Mirroring, Debezium/Kafka, Fivetran and ADF semantics before costs",
+    "disclaimer": "Member/order analytics and synthetic budgets. No real transactions/PII/native CDC/Kafka/SQL or latency runs; no marketing/reservations/refunds.",
     "summary": [
-      "**Supportedcurrentreplica/existingFabric**:qualifyobjects/types/deletes/DDL/identity, zeroETLisn't zero-copy/cost/SLA. [A1–A4]",
-      "**Replay/multipleconsumers**:Kafka/Debezium ownlogs/snapshots/idempotentsinks/oncall, EOSisn'tE2Ebusinessonce. [A5][A6]",
-      "**Managedconnectors**:Fivetran monthlyactivekeys/connections/resynccontracts, updatesaren'tMAR. [A7][A8]",
-      "**ExistingADF**:CDCPreview/Copy/watermark/Fabric differ, limits/continuouscosts. [A9]",
-      "**Fivecloudtargets**:gateway/apply, journal/softdelete, merge/append andAWSsource/state/history differ. [A10–A16]"
+      "**Supported current replica/existing Fabric**: qualify objects/types/deletes/DDL/identity, zero ETL isn't zero-copy/cost/SLA. [A1–A4]",
+      "**Replay/multiple consumers**: Kafka/Debezium own logs/snapshots/i dem potent sinks/on call, EOS isn't E2E business once. [A5][A6]",
+      "**Managed connectors**: Fivetran monthly active keys/connections/resync contracts, updates aren't MAR. [A7][A8]",
+      "**Existing ADF**: CDC Preview/Copy/watermark/Fabric differ, limits/continuous costs. [A9]",
+      "**Five cloud targets**: gateway/apply, journal/soft delete, merge/append and AWS source/state/history differ. [A10–A16]"
     ],
     "qa": [
       [
         "What business contract comes first?",
-        "Currentstateversuschangehistory, analyticsversusdecisions. Definekeys/tenants/versions/times/updates/deletes/TTL/corrections/coverage/rights/retention. Rawpositions → silveridempotence/quality → canonicalgold → BI/Agent. Currentreplica isn'tauditledger, capturecheckpointisn'tqueryfreshness, missing/NULLisn't zero. Sourcecontrolsorders/refunds/marketing."
+        "Current state versus change history, analytics versus decisions. Define keys/tenants/versions/times/updates/deletes/TTL/corrections/coverage/rights/retention. Raw positions → silver i dem po ten ce/quality → canonical gold → BI/Agent. Current replica isn't audit ledger, capture checkpoint isn't query freshness, missing/NULL isn't zero. Source controls orders/refunds/marketing."
       ],
       [
         "Which Fabric source boundaries matter?",
-        "SQLprimary/CDCconflicts/1000tables/types/LOB/precision/DDLreseed/sourcepoliciesnotpropagated. [A1] SpecificAzurePostgresversions/tier/primary/HA/PITR/owner/DDL/fullreseed/TRUNCATE/types differ, notallproviders. [A2] CosmosNoSQL/continuousbackup/writehub/TTL/identity/keyrotation/private/CMK/typeNULL differ. [A3] Snowflakeobjects/views12 h/backoff/stage/case/DDLreseed/computeegressaren'tallinstantorders. [A4] Targetrights/quality/coverage/costs/freshnessseparate."
+        "SQL primary/CDC conflicts/1000tables/types/LOB/precision/DDL re seed/source policies not propagated. [A1] Specific Azure Postgres versions/tier/primary/HA/PIT R/owner/DDL/full re seed/TRUNCATE/types differ, not all providers. [A2] Cosmos No SQL/continuous backup/write hub/TTL/identity/key rotation/private/CMK/type NULL differ. [A3] Snowflake objects/views12 h/back off/stage/case/DDL re seed/compute egress aren't all instant orders. [A4] Target rights/quality/coverage/costs/freshness separate."
       ],
       [
-        "Why isn't openCDC free E2Eexactly-once?",
-        "Postgressnapshot/WAL/offsets/topics/logretention/restarts/generatedcolumns/DDL/dedicatedidentity/sinksneedoperations. [A5] Defaultatleastonce/nointernaldedup; distributedConnect/version/config/listedconnectorsparticipateinEOSwithdocumentededgecases. [A6] NotallDBs/sinks/businesssideeffects/recoveriesonce. Fixedkeys/versions/idempotence/errors/replay/retention/oncalltests remain. Brokerdeliveryisn'tanalyticsortransactionauthorization."
+        "Why isn't open CDC free E2E exactly-once?",
+        "Postgres snapshot/WAL/offsets/topics/log retention/restarts/generated columns/DDL/dedicated identity/sinks need operations. [A5] Default atleast once/no internal ded up; distributed Connect/version/config/listed connectors participate in EOS with documented edge cases. [A6] Not all DBs/sinks/business side effects/recoveries once. Fixed keys/versions/i dem po ten ce/errors/replay/retention/on call tests remain. Broker delivery isn't analytics or transaction authorization."
       ],
       [
         "How compare Fivetran/ADF/Kafka bills?",
-        "Fivetranunique monthlykeysperconnection/target/table, same-keyupdatesnotrecounted; historical/incremental/resyncchangesdiffer. [A7][A8] Officialindexedonly/full406, prices/contracts unverified.ADFCDCPreview source/target/noSHIR/complex/lastpublishedconfig,4GeneralPurposevCoreswhileprocessing—notallCopy/Fabric. [A9] Kafkaaddsbrokers/Connect/logstorage/network/people. Managedpathsaddsource/target/reloads/audit/overlap.N/MAR/events/GB/CU/vCore aren'tequivalent, usecompletequotes."
+        "Fivetran unique monthly keys per connection/target/table, same-key updates not recounted; historical/incremental/resync changes differ. [A7][A8] Official indexed only/full406, prices/contracts unverified.ADF CDC Preview source/target/no SHIR/complex/last published config,4General Purpose v Cores while processing—not all Copy/Fabric. [A9] Kafka adds brokers/Connect/log storage/network/people. Managed paths add source/target/reloads/audit/overlap.N/MAR/events/GB/CU/v Core aren't equivalent, use complete quotes."
       ],
       [
         "What target semantics differ?",
-        "Lakeflowcontinuouspaidclassicgateway/30 daystage/serverlessapplyschedules differ, Postgresnode/slots canmissafterfailover. [A10][A11] Openflowcurrent+journal/keys/softdelete/ignoredTRUNCATE/newcolumnnobackfill/rename-history/newkeychangesfollowfreshbody, olderindexdiffers. [A12] BQmergecurrent/nohistory, noPKappendonly/staleness/LOBrequirequalification, indexedonly/fullTLSfailed. [A13][A14] AWSsource/region/defaultSynced/read-onlybase/historyexceptions/keys/collation/noingesttransform/FAILED-oldqueryabledata differ. [A15][A16] Rights/gold/completeness/freshness independent, nooldfactsastransactions."
+        "Lake flow continuous paid classic gateway/30 day stage/server less apply schedules differ, Postgres node/slots can miss after fail over. [A10][A11] Open flow current+journal/keys/soft delete/ignored TRUNCATE/new column no backfill/rename-history/new key changes follow fresh body, older index differs. [A12] BQ merge current/no history, no PK append only/staleness/LOB require qualification, indexed only/full TLS failed. [A13][A14] AWS source/region/default Synced/read-only base/history exceptions/keys/collation/no ingest transform/F AI LED-old query able data differ. [A15][A16] Rights/gold/completeness/freshness independent, no old facts as transactions."
       ],
       [
         "What PoC/TCO gates apply?",
-        "Approvedsources/columns/identity, snapshots/keys/deletes/TTL/precisionNULL/LOB/schema/replay/outages/HA/PITR/reseed/logpressure/goldqueryfreshness/currentRLS. Shadowcanonicalcounts/amounts/corrections, nogreenconnectorproof. Nativeperformance/repetitionsunknown. SyntheticA3200+48N/B16400+15Ncross400 millionunits/22400each, notMAR/CU/eventsprices. Allsource/connector/query/BI/AI/network/operations/reload/overlapcosts, sourceauthority."
+        "Approved sources/columns/identity, snapshots/keys/deletes/TTL/precision NULL/LOB/schema/replay/outages/HA/PIT R/re seed/log pressure/gold query freshness/current RLS. Shadow canonical counts/amounts/corrections, no green connector proof. Native performance/repetitions unknown. Synthetic A3200+48N/B16400+15N cross400 million units/22400each, not MAR/CU/events prices. All source/connector/query/BI/AI/network/operations/reload/overlap costs, source authority."
       ]
     ],
-    "architecture_note": "RetailOLTP → approvedcapture → bronze/silver/gold → current rightsBI/Agent. Checkpoints/queryfreshness/authority separate.",
-    "diagram_title": "Retail CDC: qualify sources beforefive targets",
+    "architecture_note": "Retail OLT P → approved capture → bronze/silver/gold → current rights BI/Agent. Checkpoints/query freshness/authority separate.",
+    "diagram_title": "Retail CDC: qualify sources before five targets",
     "flow": [
-      "OLTP/keys/versions",
+      "OLT P/keys/versions",
       "Capture/snapshots",
       "Bronze/positions/errors",
-      "Silver/goldquality",
+      "Silver/gold quality",
       "BI/Agent/rights",
-      "Sourceauthority"
+      "Source authority"
     ],
-    "control_plane": "Sources/keys/deletes/TTL/schema/coverage; logs/replay/reseed; capture/queryidentity; RLS/network; goldfreshness/fullcosts",
-    "diagram_boundary": "Replica isn'thistory, capture isn'tgoldfreshness, NULL/missingHOLD. Norefund/marketing/orderauthority.",
+    "control_plane": "Sources/keys/deletes/TTL/schema/coverage; logs/replay/re seed; capture/query identity; RLS/network; gold freshness/full costs",
+    "diagram_boundary": "Replica isn't history, capture isn't gold freshness, NULL/missing HOLD. No refund/marketing/order authority.",
     "lanes": [
       [
-        "RetailOLTP",
+        "Retail OLT P",
         "Mirroring/ADF/CDC",
-        "OneLakegold",
-        "FabricBI/Agent",
+        "OneLake gold",
+        "Fabric BI/Agent",
         "Rights/review"
       ],
       [
-        "RetailOLTP",
-        "Lakeflow/CDC",
-        "Delta/UCgold",
-        "DatabricksBI/Agent",
+        "Retail OLT P",
+        "Lake flow/CDC",
+        "Delta/UC gold",
+        "Databricks BI/Agent",
         "Rights/review"
       ],
       [
-        "RetailOLTP",
-        "Openflow/Fivetran",
-        "Snowflakegold",
+        "Retail OLT P",
+        "Open flow/Fivetran",
+        "Snowflake gold",
         "Cortex/BI",
         "Rights/review"
       ],
       [
-        "RetailOLTP",
-        "Datastream/CDC",
-        "BigQuerygold",
+        "Retail OLT P",
+        "Data stream/CDC",
+        "BigQuery gold",
         "BQ/Looker/Agent",
         "Rights/review"
       ],
       [
-        "RetailOLTP",
-        "NativezeroETL/CDC",
-        "Redshift/lakegold",
+        "Retail OLT P",
+        "Native zero ETL/CDC",
+        "Redshift/lake gold",
         "Quick/AI",
         "Rights/review"
       ]
     ],
-    "boundary": "Logs/snapshots, capturepositions, sink/queryvisibility, goldfreshness/current rights/authority differ.",
+    "boundary": "Logs/snapshots, capture positions, sink/query visibility, gold freshness/current rights/authority differ.",
     "decision": "flowchart TD\n A[Retailreplication] --> K[Keys/deletes/TTL/schema/history]\n K --> F{Supportedcurrentreplica?}\n F -->|Yes| M[Managedmirroring/zeroETL]\n F -->|No| E{Replay/multiconsumers?}\n E -->|Yes| D[Kafka/idempotence/oncall]\n E -->|No| S[Connector/ADFmode]\n M --> G[Coverage/types/rights]\n D --> G\n S --> G\n G --> V{Goldfreshness/quality/costtested?}\n V -->|No| H[HOLD]\n V -->|Yes| R[Readonlyanalytics/sourceauthority]",
     "architecture": "flowchart LR\n S[RetailOLTP] --> C[Approvedcapture]\n C --> B[Bronze/positions/errors]\n B --> G[Canonicalgold]\n G --> Q[BI/Agentqueries]\n I[Currentidentity/policy] -.-> Q\n P[Retention/schema/coverage] -.-> C\n Q --> R[Reviewedanalytics]\n S --> A[Transactionauthority]\n R -.-> N[Noautomaticwrites]",
     "sequence": "sequenceDiagram\n participant S as Source\n participant C as Capture\n participant G as Gold\n participant U as User\n S->>C: Snapshot/changes/positions\n C->>G: Records/errors\n G-->>U: Allowedfacts/HOLD\n Note over S,U: Checkpointisn'tfreshness/authority",
     "headers": [
       "Target/path",
-      "Inputsemantics",
+      "Input semantics",
       "Latency/concurrency",
       "Governance/ops",
       "PoC",
@@ -450,17 +450,17 @@
     "matrix": [
       [
         "Fabric [A1–A4][A9]",
-        "Mirroring/ADFdifferent",
-        "Object/E2Eunknown",
-        "No automaticpolicycopy",
-        "Types/DDL/TTL/reseed",
+        "Mirroring/ADF different",
+        "Object/E2E unknown",
+        "No automatic policy copy",
+        "Types/DDL/TTL/re seed",
         "CU/source/connector"
       ],
       [
         "Databricks [A10][A11]",
         "Gateway/stage/apply",
         "Capture!=queries",
-        "Classic/serverless/UC",
+        "Classic/server less/UC",
         "Slots/node/coverage",
         "Gateway/apply/BI/AI"
       ],
@@ -468,13 +468,13 @@
         "Snowflake [A12][A7]",
         "Current/journal",
         "Schedules/unknown",
-        "Keys/softdelete",
+        "Keys/soft delete",
         "TRUNCATE/schema",
         "Runtime/query/reload"
       ],
       [
         "Google [A13][A14]",
-        "Merge/appendonly",
+        "Merge/append only",
         "Staleness/unknown",
         "PK/events/roles",
         "History/LOB/coverage",
@@ -483,60 +483,60 @@
       [
         "AWS [A15][A16]",
         "Source/target/history",
-        "Sourcespecific/unknown",
+        "Source specific/unknown",
         "Synced/roles/collation",
-        "Keys/oldFAILEDdata",
+        "Keys/old F AI LED data",
         "Source/query/BI/AI"
       ]
     ],
-    "matrix_note": "Fourcapture/integrationoptionsandfivecloudtargets aredifferentdimensions, notidenticalSLA/costrankings.",
-    "cost_note": "Synthetic USD/month:Nmillionprocessingunits.A3200+48N/B16400+15Ncross400/22400each. NotMAR/events/CU/vCore/native price.",
+    "matrix_note": "Four capture/integration options and five cloud targets are different dimensions, not identical SLA/cost rankings.",
+    "cost_note": "Synthetic USD/month: N million processing units.A3200+48N/B16400+15N cross400/22400each. Not MAR/events/CU/v Core/native price.",
     "volume_label": "Million processing units N",
     "volume_unit": "million processing units",
     "crossover_label": "Synthetic CDC support crossover",
-    "crossover_note": "400 doesn'tprove reliability/performance/native prices.",
-    "acceptance": "No nativeCDC/Kafka/SQL/source pressure/freshness/quality/rights/deletes/recovery/price PoC.",
+    "crossover_note": "400 doesn't prove reliability/performance/native prices.",
+    "acceptance": "No native CDC/Kafka/SQL/source pressure/freshness/quality/rights/deletes/recovery/price PoC.",
     "checklist": [
-      "Currentstate/historypurpose",
+      "Current state/history purpose",
       "Sources/versions/keys/tenants",
       "Snapshots/corrections/deletes/TTL",
-      "Types/precisionNULL/LOB/schema",
-      "Logs/retention/idempotence",
-      "HA/nodes/PITR/reseed",
-      "Capture → goldfreshness",
+      "Types/precision NULL/LOB/schema",
+      "Logs/retention/i dem po ten ce",
+      "HA/nodes/PIT R/re seed",
+      "Capture → gold freshness",
       "Roles/RLS/CLS/network",
-      "Non-equivalentbillingunits",
+      "Non-equivalent billing units",
       "Authority/overlap/audit"
     ],
-    "radar": "FreshCosmosDecember 21/LakeflowDecember 23/Openflowbodydiffersolderindex, ADFstillPreview. [A1–A16] Fivetran/Google indexedonly, notfullprice/performancechecks ordaylaunch.",
-    "review_note": "RetailDataIntegration/DBA/platform/BI/AI/identity. Public/synthetic, no PII/nativechanges.",
-    "workbench_title": "Separate current replicas, replay andconnector orchestration",
+    "radar": "Fresh Cosmos December 21/Lake flow December 23/Open flow body differs older index, ADF still Preview. [A1–A16] Fivetran/Google indexed only, not full price/performance checks or day launch.",
+    "review_note": "Retail Data Integration/DBA/platform/BI/AI/identity. Public/synthetic, no PII/native changes.",
+    "workbench_title": "Separate current replicas, replay and connector orchestration",
     "priority_label": "Replication need",
     "priorities": [
-      "Currentanalyticsreplica",
-      "Replay/multiconsumers",
-      "SaaS/ADForchestration",
-      "Businessactions"
+      "Current analytics replica",
+      "Replay/multi consumers",
+      "SaaS/ADF orchestration",
+      "Business actions"
     ],
     "rules": [
-      "Qualifyobjects/types/rights/deletes/goldfreshness.",
-      "OwnKafka/logs/idempotentsinks/recovery, oncallnotgenericEOS.",
-      "Quoteconnector/MAR/ADFmodecosts separately.",
-      "Sourceownsorders/refunds/marketing, notreplicas/oldfacts."
+      "Qualify objects/types/rights/deletes/gold freshness.",
+      "Own Kafka/logs/i dem potent sinks/recovery, on call not generic EOS.",
+      "Quote connector/MAR/ADF mode costs separately.",
+      "Source owns orders/refunds/marketing, not replicas/old facts."
     ],
-    "rule_note": "Offline, noCDC/SQL/transactions.",
-    "invalid": "Input blocked:finite nonnegativebudgets required, blankunknown.",
-    "no_crossover": "No nonnegative crossover",
-    "matrix_title": "Targets andcapturecomponentsare differentdimensions",
+    "rule_note": "Offline, no CDC/SQL/transactions.",
+    "invalid": "Input blocked: finite non negative budgets required, blank unknown.",
+    "no_crossover": "No non negative crossover",
+    "matrix_title": "Targets and capture components are different dimensions",
     "acceptance_title": "No CDC/freshness/coverage/rights/price certification",
-    "radar_title": "Currentsource/object/schema/billingboundaries",
+    "radar_title": "Current source/object/schema/billing boundaries",
     "card_titles": [
       "Current replicas, event streams and orchestration have different contracts",
       "Four Fabric sources differ in objects, deletes, DDL and rights",
       "Capture, apply, queries and business freshness aren't interchangeable",
-      "OLTP → capture → gold → current rightsBI/Agent",
+      "OLT P → capture → gold → current rights BI/Agent",
       "400 million processing units cross at synthetic22400 dollars",
-      "No native CDC runs means P95 andcoverage are unknown",
+      "No native CDC runs means P95 and coverage are unknown",
       "Qualify sources/deletes/rights before full-cost selection"
     ],
     "card_headers": [
@@ -548,46 +548,46 @@
     "card_cases": [
       [
         "Replica",
-        "Currentstatehasallhistory?",
+        "Current state has all history?",
         "✕ Contracts",
         "Separate"
       ],
       [
         "EOS",
-        "KafkaEOSmeansbusinessonce?",
+        "Kafka EOS means business once?",
         "✕ Sinks/authority",
         "Test"
       ],
       [
         "MAR",
-        "Everyupdatecountsagain?",
+        "Every update counts again?",
         "✕ Keys/month",
         "Quote"
       ],
       [
         "DDL",
-        "Newcolumnsbackfillold rows?",
-        "✕ Connectordependent",
+        "New columns backfill old rows?",
+        "✕ Connector dependent",
         "Qualify"
       ],
       [
         "Delete",
-        "Soft/TTL/TRUNCATEidentical?",
+        "Soft/TTL/TRUNCATE identical?",
         "✕ Coverage",
         "HOLD"
       ]
     ],
-    "card_failure": "✕ meansmisconceptions, notobservedCDC losses/performance/customerincidents.",
-    "sensitivity_note": "Onlysyntheticvariable support0.75/1/1.25, notlogthroughput/MAR/nativeCDCbenchmark.",
+    "card_failure": "✕ means misconceptions, not observed CDC losses/performance/customer incidents.",
+    "sensitivity_note": "Only synthetic variable support0.75/1/1.25, not log throughput/MAR/native CDC benchmark.",
     "good": [
-      "RetailOLTP → BI/AI",
-      "Capture/apply/queryfreshness",
-      "Sources/deletes/rights/fullquotes"
+      "Retail OLT P → BI/AI",
+      "Capture/apply/query freshness",
+      "Sources/deletes/rights/full quotes"
     ],
     "bad": [
-      "ZeroETLaszero-copy/cost/SLA",
-      "EOS/greenascorrectness",
-      "Oldfactsastransactionauthority"
+      "Zero ETL as zero-copy/cost/SLA",
+      "EOS/green as correctness",
+      "Old facts as transaction authority"
     ]
   }
 }

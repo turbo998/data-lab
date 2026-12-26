@@ -20,6 +20,7 @@
 | [零售实时推荐 Feature Store 选型 FAQ：离线时点特征与线上最新特征不是同一查询](../retail-online-feature-store-selection-faq.md) | OfflinePIT、online latest/exactlookup、featurefreshness、modelquality、currentstock/consent和业务authority不同。 |
 | [零售商品混合检索选型 FAQ：语义相似、精确SKU、当前可售与用户读权是四道门](../retail-product-hybrid-retrieval-selection-faq.md) | 数据/index/embedding、SKU/业务filter、currentrights/commerce、候选解释与交易authority不同；unknown不默认可售。 |
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
+| [多租户 SaaS 分析成本 FAQ：归因、预算提醒、算力上限与业务 SLA 是四个合同](../saas-analytics-cost-controls-selection-faq.md) | Tenantidentity/RLS、成本归因、nativebudget/config/queue、完整bill与业务SLA不是一个自动控制。 |
 | [SaaS数据产品退出选型 FAQ：共享引用、获准迁出、应用迁移与副本退出不是同一件事](../saas-data-product-exit-sharing-selection-faq.md) | 数据read、许可copy、开放format、全应用迁移、currentrights与copyexit不同；每段批准与receipt。 |
 | [SaaS订阅留存选型 FAQ：NRR110%与GRR80%可以同时成立，MRR不等会计收入](../saas-subscription-retention-contracts-selection-faq.md) | Billing状态、monthlyMRR、openingretention、cash/accounting、currententitlement和客户动作不同；不能从percent决定资格。 |
 | [SaaS客服问数选型 FAQ：当前套餐权益、文档读权与工单动作必须分别验证](../saas-support-entitlement-rag-selection-faq.md) | 身份/权益authority、源读权、nativeAgent/tool、保存答案及业务动作不同；未知/HOLD不换subject求green。 |

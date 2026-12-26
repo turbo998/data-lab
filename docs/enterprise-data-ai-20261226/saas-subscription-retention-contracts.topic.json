@@ -389,91 +389,91 @@
   },
   "en": {
     "title": "Subscription retention FAQ:110% NRR and80% GRR coexist; MRR is not accounting revenue",
-    "disclaimer": "SaaS recurring-cohort design with sealed normalized USD/synthetic support. No realbilling/customers, accounting/tax/collections/churnmodels orcloudbenchmarks.",
+    "disclaimer": "SaaS recurring-cohort design with sealed normalized USD/synthetic support. No real billing/customers, accounting/tax/collections/churn models or cloud benchmarks.",
     "summary": [
       "**Freeze customer/monthly definitions**: subscriptions/invoices/payments/currency/discount/trials/status/cutoffs differ.",
       "**NRR/GRR differ**: synthetic200 opening/220retained/160gross gives110%/80%; new50 excluded.",
-      "**Billing configs/exports differ**:discount/active/usagepreview/UTC/accountcharts requireversions. [M1–M3]",
-      "**Cloud ingestion/semantics needbusinessgold**:CRM/formulas/streams/views/Agents are notbillinghistory oraccounting. [M4–M10]",
-      "**AI explains approvedcohorts only**: unknown/incomplete/immature/emptyopeningHOLD, no customeractions/churnprobabilities."
+      "**Billing config s/exports differ**: discount/active/usage preview/UTC/account charts require versions. [M1–M3]",
+      "**Cloud ingestion/semantics need business gold**: CRM/formulas/streams/views/Agents are not billing history or accounting. [M4–M10]",
+      "**AI explains approved cohorts only**: unknown/incomplete/immature/empty opening HOLD, no customer actions/churn probabilities."
     ],
     "qa": [
       [
         "What objects must subscription growth distinguish?",
-        "Customers canhavemultiplesubscriptions; status/invoice/payment/entitlement/accounting differ. Fix normalizedmonthly/currency/discount/trial/usage/pastdue, openingcohort, period/timezone/reactivation/corrections. Active doesn'talwaysmeanpaid andpausecollection isn'tpausedstatus. [M1][M2] Approvedbillingevents/CRM → silverkeys/periods → goldcontracts. Currentfeatures useauthority, notMRR dashboards."
+        "Customers can have multiple subscriptions; status/in voice/payment/entitlement/accounting differ. Fix normalized monthly/currency/discount/trial/usage/past due, opening cohort, period/timezone/reactivation/corrections. Active doesn't always mean paid and pause collection isn't paused status. [M1][M2] Approved billing events/CRM → silver keys/periods → gold contracts. Current features use authority, not MRR dashboards."
       ],
       [
         "How can110% NRR and80% GRR both hold?",
-        "SyntheticA100 → 160/B100 → 60:opening200, retained220, NRR110%. Cap eachcustomer forGRR:min160/100+min60/100=160/200=80%, notcaptotalto100%. Expansion60/contraction40 coexist. New0 → 50 isexcludedfromopeningretention. OnlynormalizedUSDdeclaredcents, noFX/billing/tax/identityvalidation. Unknown/emptyopening/incomplete/immatureHOLD; knownallchurncanbe0, nocustomeractions."
+        "Synthetic A100 → 160/B100 → 60: opening200, retained220, NRR110%. Cap each customer for GRR: min160/100+min60/100=160/200=80%, not cap total to100%. Expansion60/contraction40 coexist. New0 → 50 is excluded from opening retention. Only normalized USD declared cents, noFX/billing/tax/identity validation. Unknown/empty opening/incomplete/immature HOLD; known all churn can be0, no customer actions."
       ],
       [
-        "Why differ native Stripe MRRandgold?",
-        "Configurable discounts/active definitions, defaultactive/pastdue/excludedtax/free/metered, UsageMRRpreview andtrials/subscription scope differ. [M3] UTCfixed-schemaexports andaccounttimezonefilteredcharts aren'tequivalent. Preserveconfig/definitions/prices/periods/versions, andexplicitenterpriseGRR/NRR contracts.MRR doesnotverifycash/invoices/recognizedrevenue; finance/taxreview separate."
+        "Why differ native Stripe MRR and gold?",
+        "Configurable discounts/active definitions, default active/past due/excluded tax/free/metered, Usage MRR preview and trials/subscription scope differ. [M3] UTC fixed-schema exports and account timezone filtered charts aren't equivalent. Preserve config/definitions/prices/periods/versions, and explicit enterprise GRR/NRR contracts.MRR does not verify cash/invoices/recognized revenue; finance/tax review separate."
       ],
       [
-        "Does CRM ingestion reconstruct billing orpredictchurn?",
-        "FabricBulkAPI/SOQL/object/report/copysinks differandaren'tdirectStripehistory. [M4] Lakeflowincremental/SCD/UC/formulafullsnapshot/enhancement/schema scope needsqualification. [M5] ApprovedStripeEventGrid/EventBridge/APIpaths needverifiedIDs/versions/late/replay. [M2] Metricviews/semantics needcorrectgrains; models needindependentlabels/PIT/runs, notretentionratios asindividualprobabilities. [M6][M10]"
+        "Does CRM ingestion reconstruct billing or predict churn?",
+        "Fabric Bulk API/SO QL/object/report/copy sinks differ and aren't direct Stripe history. [M4] Lake flow incremental/SCD/UC/formula full snapshot/enhancement/schema scope needs qualification. [M5] Approved Stripe Event Grid/Event Bridge/API paths need verified IDs/versions/late/replay. [M2] Metric views/semantics need correct grains; models need independent labels/PIT/runs, not retention ratios as individual probabilities. [M6][M10]"
       ],
       [
         "How differ Snowflake/BigQuery/AWS rights?",
-        "SemanticViewstandardSQL/AGG/SEMANTIC_VIEW, ordinaryviewrights andEXECUTE AS CALLERtableSELECT differ; CortexphysicalSQL hasitsowntoolcontext. [M7] BQagent/data/logroles/currentcaller/query cost differ. [M8] AWSzero-ETL hasspecifiedsources/targets, selfmanagedDBonlyRedshift—notallSaaS/Stripeautomatic. [M9] Eachneedsapprovedbillinggold/current tenants/unknownHOLD."
+        "Semantic View standard SQL/AGG/SEMANTIC_VIEW, ordinary view rights and EXE CU TE AS CALLER table SELECT differ; Cortex physical SQL has its own tool context. [M7] BQ agent/data/log roles/current caller/query cost differ. [M8] AWS zero-ETL has specified sources/targets, self managed DB only Redshift—not all SaaS/Stripe automatic. [M9] Each needs approved billing gold/current tenants/unknown HOLD."
       ],
       [
         "How validate business/costs?",
-        "Approvedtests covermulti-subscription/annualnormalization/discount/trial/pastdue/currency/cohorts/reactivation/late/fanout/timezones/config/roles/cache/export/entitlements. CanonicalversionedSQL reconciles scopedreports, notaccountingapproval. QuoteAPI/CRM/history/compute/storage/BI/AI/review/audits/overlap. SyntheticA4800+60N/B14800+20Ncross250thousandsupportunits/19800 each, notMRRbenefits orprices."
+        "Approved tests cover multi-subscription/annual normalization/discount/trial/past due/currency/cohorts/reactivation/late/fan out/timezones/config/roles/cache/export/entitlements. Canonical versioned SQL reconciles scoped reports, not accounting approval. Quote API/CRM/history/compute/storage/BI/AI/review/audits/overlap. Synthetic A4800+60N/B14800+20N cross250thousand support units/19800 each, not MRR benefits or prices."
       ]
     ],
-    "mrr_note": "Synthetic normalizedUSD:A100 → 160/B100 → 60/new0 → 50.NRR110%/GRR80%, new50excluded. No billing/FX/tax/accounting/sourceidentityvalidation. Unknown/emptyopening/incomplete/immature HOLD.",
-    "architecture_note": "Approved billingevents/CRM → rawkeys → silvermonth/currency/config → goldopeningcohort → scopedBI/AI; entitlements/accounting/customeractions separate.",
-    "diagram_title": "Subscriptions: MRR cohorts, status andaccounting",
+    "mrr_note": "Synthetic normalized USD: A100 → 160/B100 → 60/new0 → 50.NRR110%/GRR80%, new50excluded. No billing/FX/tax/accounting/source identity validation. Unknown/empty opening/incomplete/immature HOLD.",
+    "architecture_note": "Approved billing events/CRM → raw keys → silver month/currency/config → gold opening cohort → scoped BI/AI; entitlements/accounting/customer actions separate.",
+    "diagram_title": "Subscriptions: MRR cohorts, status and accounting",
     "flow": [
       "Billing/CRM scope",
       "Events/snapshots/versions",
-      "Monthlycurrency/keys",
-      "Openingcohort gold",
-      "Currentrights BI/AI",
+      "Monthly currency/keys",
+      "Opening cohort gold",
+      "Current rights BI/AI",
       "Finance/entitlements"
     ],
-    "control_plane": "Customer/subscription/invoicekeys; month/currency/discount/trials; opening/new/late; tenant/finance rights; approvals/audit",
-    "diagram_boundary": "MRR is notpaid/accounting/features.NRR isn'tindividualchurnprediction. UnknownHOLD, nocustomeractions.",
+    "control_plane": "Customer/subscription/in voice keys; month/currency/discount/trials; opening/new/late; tenant/finance rights; approvals/audit",
+    "diagram_boundary": "MRR is not paid/accounting/features.NRR isn't individual churn prediction. Unknown HOLD, no customer actions.",
     "lanes": [
       [
         "Billing/CRM",
-        "FabricAPI/SQL/copy",
-        "Silver/golddefinitions",
+        "Fabric API/SQL/copy",
+        "Silver/gold definitions",
         "Semantic/BI/Agent",
-        "Finance/entitlementowner"
+        "Finance/entitlement owner"
       ],
       [
         "Billing/CRM",
-        "API/LakeflowCRM",
-        "Delta/UCcohorts",
+        "API/Lake flow CR M",
+        "Delta/UC cohorts",
         "Metrics/Genie",
-        "Finance/entitlementowner"
+        "Finance/entitlement owner"
       ],
       [
         "Billing/CRM",
-        "ApprovedSnowflakeingest",
+        "Approved Snowflake ingest",
         "Gold/streams/versions",
         "Semantic/Cortex/rights",
-        "Finance/entitlementowner"
+        "Finance/entitlement owner"
       ],
       [
         "Billing/CRM",
-        "ApprovedBQingest",
+        "Approved BQ ingest",
         "Gold/SQL/cohort",
         "Agent/BI/tenants",
-        "Finance/entitlementowner"
+        "Finance/entitlement owner"
       ],
       [
         "Billing/CRM",
         "Events/Glue sources",
-        "Lakehousegold",
-        "Scopedquery/AI",
-        "Finance/entitlementowner"
+        "Lakehouse gold",
+        "Scoped query/AI",
+        "Finance/entitlement owner"
       ]
     ],
-    "boundary": "Status/monthlyMRR/retention/cash/accounting/features/actions differ. No qualificationfrompercentages.",
+    "boundary": "Status/monthly MRR/retention/cash/accounting/features/actions differ. No qualification from percentages.",
     "decision": "flowchart TD\n A[Subscriptionretention] --> D[Month/currency/config/period]\n D --> C[Customers/openingcohort/versions]\n C --> V{Complete mature knownamounts?}\n V -->|No| H[HOLD keepdenominator]\n V -->|Yes| R[NRRexpansion/GRRpercustomer]\n R --> N[NewMRRseparate]\n N --> Q[ScopedBI/AI]\n Q --> F[Finance/entitlements separate]",
     "architecture": "flowchart LR\n B[Approvedbillingevents] --> R[Rawkeys/versions]\n C[CRMrenewals] --> R\n R --> S[Silvermonth/currency]\n S --> G[Goldopening/retained/gross/new]\n G --> M[Versionedmetrics]\n M --> A[ScopedBI/AI]\n E[Entitlementauthority] --> P[Currentaccess]\n F[Accountingauthority] --> X[Revenue/cash]\n A --> N[Nocustomeractions]",
     "sequence": "sequenceDiagram\n participant B as Billingowner\n participant D as Datapipeline\n participant G as Metrics\n participant F as Financereviewer\n B-->>D: Approvedevents/config/period\n D-->>G: Normalizedamounts orHOLD\n G-->>F: Retention/new/configversions\n F->>F: Separateaccounting/cash\n Note over B,F: Retentionisnotindividualchurnprediction",
@@ -489,15 +489,15 @@
       [
         "Fabric [M2][M4][M10]",
         "API/SQL/CRM/semantic",
-        "Monthly/openinggold",
-        "Copynotbillinghistory",
+        "Monthly/opening gold",
+        "Copy not billing history",
         "Config/timezones/rights",
         "Ingest/CU/BI/AI"
       ],
       [
         "Databricks [M5][M6]",
-        "API/Lakeflow/metrics",
-        "Delta/UCdefinitions",
+        "API/Lake flow/metrics",
+        "Delta/UC definitions",
         "Formula/SCD/schema",
         "Units/arrays/cohorts",
         "DBU/state/BI"
@@ -505,77 +505,77 @@
       [
         "Snowflake [M7]",
         "Streams/semantics",
-        "Goldretention/versions",
-        "View/caller/physicalSQL",
-        "Actualqueryrights",
+        "Gold retention/versions",
+        "View/caller/physical SQL",
+        "Actual query rights",
         "Query/storage/AI"
       ],
       [
         "Google [M8]",
         "Ingest/SQL/Agent",
-        "Gold/currentcaller",
-        "Agent/data/logroles",
-        "Source/tenant/logscope",
+        "Gold/current caller",
+        "Agent/data/log roles",
+        "Source/tenant/log scope",
         "Query/AI/storage"
       ],
       [
         "AWS [M2][M9]",
         "Events/Glue/lakehouse",
-        "Supportedsources/gold",
-        "NotallSaaS/Stripe",
+        "Supported sources/gold",
+        "Not all SaaS/Stripe",
         "Targets/config/keys",
         "Events/query/AI"
       ]
     ],
-    "matrix_note": "NotMRRaccuracy/individualchurn/accounting rankings. Nativebilling/cohorts/semanticrights differ.",
-    "cost_note": "Synthetic USD/month:Nthousandmetric-supportunits.A4800+60N/B14800+20N. Cross250/19800 each, notprices/MRRbenefits.",
+    "matrix_note": "Not MRR accuracy/individual churn/accounting rankings. Native billing/cohorts/semantic rights differ.",
+    "cost_note": "Synthetic USD/month: N thousand metric-support units.A4800+60N/B14800+20N. Cross250/19800 each, not prices/MRR benefits.",
     "volume_label": "Thousand metric-maintenance units N",
     "volume_unit": "thousand metric-maintenance units",
     "crossover_label": "Synthetic retention-support crossover",
-    "crossover_note": "250 isbudget, notcohortsample/accounting/native price.",
-    "acceptance": "No realbilling/CRM/SQL/Agent/actions. Normalization/source/identity/accounting/tax/churn/P95 needapprovedPoCs.",
+    "crossover_note": "250 is budget, not cohort sample/accounting/native price.",
+    "acceptance": "No real billing/CRM/SQL/Agent/actions. Normalization/source/identity/accounting/tax/churn/P95 need approved P oCs.",
     "checklist": [
-      "Separatecustomers/subscriptions/invoices",
+      "Separate customers/subscriptions/invoices",
       "Month/currency/discount/trial/usage",
       "Opening/new/reactivation/versions",
       "Events/IDs/late/replay",
-      "NRR/GRRpercustomer/newexcluded",
-      "Zero/empty/unknown/fanout",
-      "UTC/accounttimezones/config",
-      "Currenttenant/finance/queryrights",
+      "NRR/GRR per customer/new excluded",
+      "Zero/empty/unknown/fan out",
+      "UTC/account timezones/config",
+      "Current tenant/finance/query rights",
       "Accounting/features/actions separate",
-      "QuoteAPI/history/BI/AI/overlap"
+      "Quote API/history/BI/AI/overlap"
     ],
-    "radar": "Fresh Stripeconfigs/UTC/UsageMRRpreview, December 23formulas/SCD, semanticqueryrights andAWSsource/target matrix. [M1–M9] CorrectedFabricdocguess. No December 26/27launch/retentionbenchmark.",
-    "review_note": "For SaaSoperations/finance/Data+AI/identity. Public/synthetic, noaccounts/taxes/actions.",
-    "workbench_title": "Fix monthlycohorts/definitions before NRR/GRR",
+    "radar": "Fresh Stripe config s/UTC/Usage MRR preview, December 23formulas/SCD, semantic query rights and AWS source/target matrix. [M1–M9] Corrected Fabric doc guess. No December 26/27launch/retention benchmark.",
+    "review_note": "For SaaS operations/finance/Data+AI/identity. Public/synthetic, no accounts/taxes/actions.",
+    "workbench_title": "Fix monthly cohorts/definitions before NRR/GRR",
     "priority_label": "Subscription question",
     "priorities": [
-      "DescriptiveMRR/retention",
+      "Descriptive MRR/retention",
       "Billing/CRM corrections",
-      "Currentfeatures",
+      "Current features",
       "Accounting/collections/churn"
     ],
     "rules": [
-      "Openingcohort/NRRexpansion/GRRmembercaps, newexcluded.",
-      "Retain events/config/price periods; CRM isn'tbillingclose.",
-      "Currententitlementsverifyfeatures, MRR isn'tpaid.",
-      "Finance/actions/models independent, AI doesn'tcollect/predictchurn."
+      "Opening cohort/NRR expansion/GRR member caps, new excluded.",
+      "Retain events/config/price periods; CRM isn't billing close.",
+      "Current entitlements verify features, MRR isn't paid.",
+      "Finance/actions/models independent, AI doesn't collect/predict churn."
     ],
-    "rule_note": "Offline/nobilling orcustomeraccess.",
-    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
-    "no_crossover": "No nonnegative crossover",
-    "matrix_title": "Ingestion/semantics do notdefine MRR",
+    "rule_note": "Offline/no billing or customer access.",
+    "invalid": "Input blocked: finite non negative budgets required; blank unknown.",
+    "no_crossover": "No non negative crossover",
+    "matrix_title": "Ingestion/semantics do not define MRR",
     "acceptance_title": "No accounting/cash/features/churn/P95 certification",
-    "radar_title": "Currentconfigs/formulas/semanticrights/targets",
+    "radar_title": "Current config s/formulas/semantic rights/targets",
     "card_titles": [
-      "110% NRR and80% GRR coexist; MRR is notaccountingrevenue",
+      "110% NRR and80% GRR coexist; MRR is not accounting revenue",
       "Synthetic200opening/220retained/160gross, new50excluded",
-      "Five source/metric/queryright scopes differ",
-      "Billing/CRM → normalizedgold → retention → separateauthority",
+      "Five source/metric/query right scopes differ",
+      "Billing/CRM → normalized gold → retention → separate authority",
       "250thousand support units cross at synthetic19800 dollars",
-      "No controlled billing/SQLruns means no metricP95",
-      "Freeze monthlydefinitions/cohorts/rights beforeplatforms/AI"
+      "No controlled billing/SQL runs means no metric P95",
+      "Freeze monthly definitions/cohorts/rights before platforms/AI"
     ],
     "card_headers": [
       "SCENARIO",
@@ -586,46 +586,46 @@
     "card_cases": [
       [
         "Cohort",
-        "New50 increasesretention?",
-        "✕ Openingcohort",
+        "New50 increases retention?",
+        "✕ Opening cohort",
         "Exclude"
       ],
       [
         "GRR",
-        "Capaggregatetotal?",
-        "✕ Permember",
+        "Cap aggregate total?",
+        "✕ Per member",
         "Definition"
       ],
       [
         "Status",
-        "Activealwayspaid?",
+        "Active always paid?",
         "✕ Collection",
         "Verify"
       ],
       [
         "Time",
-        "UTCexportequalsaccountmonth?",
+        "UTC export equals account month?",
         "✕ Config/timezone",
         "Reconcile"
       ],
       [
         "AI",
-        "NRR predictsindividualchurn?",
-        "✕ Notmodel",
-        "Independentruns"
+        "NRR predicts individual churn?",
+        "✕ Not model",
+        "Independent runs"
       ]
     ],
-    "card_failure": "✕ meansmisconceptions, notactualbilling/model errors.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notMRR/churnaccuracy/accounting/modelbenchmark.",
+    "card_failure": "✕ means misconceptions, not actual billing/model errors.",
+    "sensitivity_note": "Only synthetic support scaled0.75/1/1.25, not MRR/churn accuracy/accounting/model benchmark.",
     "good": [
-      "SaaScohortgold",
-      "Billing/CRM/metriccontracts",
-      "Rights/separatefinance/features"
+      "SaaS cohort gold",
+      "Billing/CRM/metric contracts",
+      "Rights/separate finance/features"
     ],
     "bad": [
-      "NRRcaps/newcustomerinflation",
-      "MRRascash/accounting",
-      "AIchurn/collections/accesschanges"
+      "NRR caps/new customer inflation",
+      "MRR as cash/accounting",
+      "AI churn/collections/access changes"
     ]
   }
 }

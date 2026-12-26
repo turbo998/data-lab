@@ -6,7 +6,7 @@
 ## 📌 Executive selection boundaries
 
 - **Freeze the business grain first**: order lines, return lines, parcels, refund requests and settlements differ.
-- **Fabric suits existing SQL/Power BI teams only after source and target gates**: CDC conflicts, reseeds and independent target rights matter. [R1]
+- **Fabric suits existing SQL/Power BI teams only after source and target gates**: CDC conflicts, re seeds and independent target rights matter. [R1]
 - **CT and table deltas are not complete business event logs**: qualify approved events/history for Databricks or Snowflake paths. [R3–R5]
 - **Google/AWS still need reconciliation gold**: replication is not joining, closing or current identity. [R6–R8]
 - **Agents explain, never refund**: synthetic140 requested/120 settled/20 difference; unknown/immature/incomplete HOLD.
@@ -19,19 +19,19 @@ OMS lines, WMS parcels/inspection, service requests and payment/finance approval
 
 ### Q2: Does Fabric mirroring preserve source rights and financial completeness?
 
-No. Writable-primary and source-CDC constraints, nonpropagated RLS/object permissions/masks, DDL reseeds and type/time precision need qualification. [R1] Do not remove protections or truncate financial fields for green. Set and negatively test target raw/gold/semantic/cache rights. Fabric Agent uses current-user read-only access, not the ingestion principal's authority. [R2] Single-table freshness is not a shared OMS/WMS/payment close.
+No. Writable-primary and source-CDC constraints, non propagated RLS/object permissions/masks, DDL re seeds and type/time precision need qualification. [R1] Do not remove protections or truncate financial fields for green. Set and negatively test target raw/gold/semantic/cache rights. Fabric Agent uses current-user read-only access, not the ingestion principal's authority. [R2] Single-table freshness is not a shared OMS/WMS/payment close.
 
 ### Q3: Do Databricks/Snowflake capture every refund state transition?
 
-Not from current table changes alone. SQL Server CT captures changed rows, while CDC retains operations with different source load/retention/privileges. [R3][R4] Snowflake streams store offsets and expose minimal changes; SELECT does not advance, committed DML consumption does. [R5] Preserve approved business events/outbox or qualified history when intermediate transitions matter. Specify IDs/versions/late/replay and independent consumers, not one shared offset as every consumer's replay.
+Not from current table changes alone. SQL Server CT captures changed rows, while CDC retains operations with different source load/retention/privileges. [R3][R4] Snowflake streams store offsets and expose minimal changes; SELECT does not advance, committed DML consumption does. [R5] Preserve approved business events/out box or qualified history when intermediate transitions matter. Specify IDs/versions/late/replay and independent consumers, not one shared offset as every consumer's replay.
 
 ### Q4: Why can BigQuery/AWS managed replication still produce differences?
 
-CDC ordering/apply/max_staleness affects observed versions; business time is not arrival time. Google full fetch failed, leaving official-search evidence and native PoCs pending. [R6] Current AWS zero-ETL includes databases, applications and self-managed sources. [R7] Read-only destinations, no inline transformations, Synced queries, retained targets and key/collation/independent-database limits still matter. [R8] Do not query incomplete states or truncate fields to force green. Separate gold and current audiences; missing data is not zero refunds.
+CDC ordering/apply/max_staleness affects observed versions; business time is not arrival time. Google full fetch failed, leaving official-search evidence and native P oCs pending. [R6] Current AWS zero-ETL includes databases, applications and self-managed sources. [R7] Read-only destinations, no inline transformations, Synced queries, retained targets and key/collation/independent-database limits still matter. [R8] Do not query incomplete states or truncate fields to force green. Separate gold and current audiences; missing data is not zero refunds.
 
 ### Q5: How route differences without accidental refunds?
 
-Record source scope, refund keys, versions/cutoff, missing evidence and current rights per case. Agents explain allowed evidence; payment/finance authorities own approvals, idempotent execution and receipts. Equal balances do not verify identity/currency/period, and logistics does not verify settlement. Test unknowns, bad joins, reversals, withdrawal and caches. This exercise reads no real PII and certifies no customer settlement.
+Record source scope, refund keys, versions/cutoff, missing evidence and current rights per case. Agents explain allowed evidence; payment/finance authorities own approvals, i dem potent execution and receipts. Equal balances do not verify identity/currency/period, and logistics does not verify settlement. Test unknowns, bad joins, reversals, withdrawal and caches. This exercise reads no real PII and certifies no customer settlement.
 
 ### Q6: What do the synthetic arithmetic and TCO prove?
 
@@ -94,7 +94,7 @@ sequenceDiagram
 
 | Path | Input contract | Gold/access | Operations | PoC gates | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric [R1][R2] | Primary mirror/CDC conflict | Target RLS/semantics | DDL reseed/types | Grain/completeness/user | CU/storage/BI/AI/review |
+| Fabric [R1][R2] | Primary mirror/CDC conflict | Target RLS/semantics | DDL re seed/types | Grain/completeness/user | CU/storage/BI/AI/review |
 | Databricks [R3][R4] | CT/CDC/events | Delta/gold/UC | Source rights/retention/replay | Transitions/versions/keys | DBU/history/support |
 | Snowflake [R5] | Ingest/offset changes | Gold/roles/semantics | Consumption/schema/retention | Net changes not all events | Warehouse/ingest/AI |
 | BigQuery [R6] | CDC ordering/apply | Gold/current audience | Staleness/runtime merge | Native/cutoff pending | Apply/query/storage/AI |
@@ -104,7 +104,7 @@ Not fastest refunds or uniform price rankings. Source rights, events, cross-sour
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:N thousand maintenance units. Custom A=5600+70N; integrated B=14000+30N. Crossover210,20300 each. Not native price, payment amount or performance.
+Synthetic USD/month: N thousand maintenance units. Custom A=5600+70N; integrated B=14000+30N. Crossover210,20300 each. Not native price, payment amount or performance.
 
 `A = 5600 + volume × 70; B = 14000 + volume × 30`
 
@@ -116,7 +116,7 @@ Synthetic USD/month:N thousand maintenance units. Custom A=5600+70N; integrated 
 
 Synthetic refund-support crossover: **210** thousand reconciliation-maintenance units. 210 is support arithmetic, not refund authority, payment SLA or native price.
 
-No real CDC/warehouse/payment/Agent or customer records. P95/source completeness/identity/currency/cutoff/legal/settlement need approved customer PoCs. Google full-page failure remains unverified.
+No real CDC/warehouse/payment/Agent or customer records. P95/source completeness/identity/currency/cutoff/legal/settlement need approved customer P oCs. Google full-page failure remains unverified.
 
 
 ## 🛠️ Presales and production checklist
@@ -126,9 +126,9 @@ No real CDC/warehouse/payment/Agent or customer records. P95/source completeness
 - [ ] Fix currency/tax/coupons/shipping/partials
 - [ ] Define event/snapshot/CT/CDC/offset paths
 - [ ] Test target rights/users/caches
-- [ ] Late/reseed/duplicate/unknown/HOLD
+- [ ] Late/re seed/duplicate/unknown/HOLD
 - [ ] Cross-source cutoff/completeness receipts
-- [ ] Separate reviewed idempotent authority
+- [ ] Separate reviewed i dem potent authority
 - [ ] No weakened query states/truncation
 - [ ] Quote history/replay/BI/AI/review/overlap
 
@@ -147,7 +147,7 @@ Only normalized refund IDs, signed cents and explicit complete/mature declaratio
 
 ### Daily capability radar (verified vs unverified)
 
-December 26 fresh references distinguish Fabric rights/reseed, December 23 CT/CDC, stream offsets and current AWS sources/states. [R1][R3–R8] No verified December 26 launch or refund benchmark.
+December 26 fresh references distinguish Fabric rights/re seed, December 23 CT/CDC, stream offsets and current AWS sources/states. [R1][R3–R8] No verified December 26 launch or refund benchmark.
 
 ### Sources / 来源
 

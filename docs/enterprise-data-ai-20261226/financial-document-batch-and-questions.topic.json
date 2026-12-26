@@ -399,92 +399,92 @@
     ]
   },
   "en": {
-    "title": "Research-document Data+AI FAQ: batch completion, per-document evidence and interactive SLAs differ",
-    "disclaimer": "Authorized report-processing/structured-question design with synthetic adapter receipts/support. No real/internal uploads, models/APIbenchmarks, investment advice orpublishing.",
+    "title": "Research-document Data+AI FAQ: batch completion, per-document evidence and interactive S LAs differ",
+    "disclaimer": "Authorized report-processing/structured-question design with synthetic adapter receipts/support. No real/internal uploads, models/API benchmarks, investment advice or publishing.",
     "summary": [
-      "**Separate batch preparation andonlinequestions**: docs/licenses/versions/fields/citations/gold/current reads differ.",
-      "**Jobcomplete isn'tallsuccess**: match IDs/errors/missing/schema/citations, notoutputorder.",
-      "**Azure24 hours isatarget**: model/region/quota/cancelpartial/workcharges differ,50%headline isn'tfull TCO. [J1]",
-      "**SQLAI/Async/nativepayloads differ**:COMPLETEDerrors, NULLrows, Google/AWSformats/toolscope needadapters. [J2–J8]",
-      "**Rerun/publication approvals separate**:5expected/4returned/3success/1error/1missing issynthetic, notmodelresults. [J9]"
+      "**Separate batch preparation and online questions**: docs/licenses/versions/fields/citations/gold/current reads differ.",
+      "**Job complete isn't all success**: match IDs/errors/missing/schema/citations, not output order.",
+      "**Azure24 hours is a target**: model/region/quota/cancel partial/work charges differ,50%headline isn't full TCO. [J1]",
+      "**SQL AI/A sync/native payloads differ**: COMPLETED errors, NULL rows, Google/AWS formats/tools cope need adapters. [J2–J8]",
+      "**Rerun/publication approvals separate**:5expected/4returned/3success/1error/1missing is synthetic, not model results. [J9]"
     ],
     "qa": [
       [
         "Why not batch every research question?",
-        "Scope licensed/approved documents, versions/pages/language/currentaudiences/retention. Tasks canpreparefields/summaries asynchronously, whileinteractivefacts/RAG requireownfreshness/latency/identitycontracts. Raw → silverperrequestquality → versionedgold → read-onlyallowedfacts. Jobcompletion doesn'tverifyall docs/quality/onlineSLA, anddoesn'tauthorize publishing orinvestmentactions."
+        "Scope licensed/approved documents, versions/pages/language/current audiences/retention. Tasks can prepare fields/summaries asynchronously, while interactive facts/RAG require own freshness/latency/identity contracts. Raw → silver per request quality → versioned gold → read-only allowed facts. Job completion doesn't verify all docs/quality/on lineS LA, and doesn't authorize publishing or investment actions."
       ],
       [
         "What mean Azure24 h/discount/quota?",
-        "Global/DataZoneBatch hasmodel/region/enqueuedquotacontracts.24hisatarget, notexpiry; cancelremainingwork/keepcompletedandpaycompletedwork. [J1] 50%vsGlobalStandard doesn'thalveevery storage/query/network/reviewbill. Modeltablesareolder, notallnewmodelavailability; qualify deployment/API/inputmodel/geography/customerapproval. Outputorderdiffers, usecustom_id. Nojobsrunhere."
+        "Global/Data Zone Batch has model/region/en queued quota contracts.24his a target, not expiry; cancel remaining work/keep completed and pay completed work. [J1] 50%vs Global Standard doesn't halve every storage/query/network/review bill. Model tables are older, not all new model availability; qualify deployment/API/input model/geography/customer approval. Output order differs, usecustom_id. No jobs run here."
       ],
       [
-        "Why differ Databricks Async andSQLAI success?",
-        "Compute/inferencebilling, ClassicSQL/runtime/functioninterfaces differ. [J2] AsyncGAuseslistedfunctions/UCrefs/params/customIDs; COMPLETEDcancontainerrors, FAILEDhasnooutput_ref, noservicefailedretry. [J3] SnowflakeNULLrowerrors maynotfailquery; error_details/models/roles/schemaadherence differ. [J4][J5] Nativeadapters preserveIDs/errors andvalidateversions/requiredfacts/citations, notexit0/100%asallgood."
+        "Why differ Databricks A sync and SQL AI success?",
+        "Compute/inference billing, Classic SQL/runtime/function interfaces differ. [J2] A sync GA uses listed functions/UC refs/params/custom IDs; COMPLETED can contain errors, FAILEDhasnooutput_ref, no service failed retry. [J3] Snowflake NULL row errors may not fail query; error_details/models/roles/schema adherence differ. [J4][J5] Native adapters preserve IDs/errors and validate versions/required facts/citations, not exit0/100%as all good."
       ],
       [
-        "What differ Google/AWS payloads andtools?",
-        "GoogleJSONL/serviceagent/models/outputregions andnativeIDs requireverifiedmapping, notuniversalcustom_id. [J6] BedrockInvokeModel/Converse differs, notprovisioned; Converse toolConfigunsupported whilemodelnativeInvokeModeltoolformats differ. [J7] recordId/modelOutput/error/processedmanifest arenotaccuracy. [J8] Batchtoolrequests don'tautomaticallyexecute; missing/unknownHOLD, rights/license/retentionseparate."
+        "What differ Google/AWS payloads and tools?",
+        "Google JSON L/service agent/models/output regions and native IDs require verified mapping, notuniversalcustom_id. [J6] Bedrock Invoke Model/Converse differs, not provisioned; Converse tool Config unsupported while model native Invoke Model tool formats differ. [J7] record Id/model Output/error/processed manifest are not accuracy. [J8] Batch tool requests don't automatically execute; missing/unknown HOLD, rights/license/retention separate."
       ],
       [
         "How manage partials/reruns/publication?",
-        "Freeze document/task/version/expectedIDs. Matchresults byID, keepknownerrors/missing/unknown/validation, notroworder orzero defaults. Rerunsneedapprovedscope/idempotency/versions/completedworkcosts, notblindall-jobrepeat. Schema/citation/current reads/review gateapprovedgold/releases. FabricAgentstructuredquestions differfromparser/scheduler/RAG. [J9] Localvalidationisadeclaration, notmodel/source/publication proof."
+        "Freeze document/task/version/expected IDs. Match results by ID, keep known errors/missing/unknown/validation, not row order or zero defaults. Reruns need approved scope/i dem potency/versions/completed work costs, not blind all-job repeat. Schema/citation/current reads/review gate approved gold/releases. Fabric Agent structured questions differ from parser/scheduler/RAG. [J9] Local validation is a declaration, not model/source/publication proof."
       ],
       [
         "What PoC/TCO avoid fake benchmarks?",
-        "Approvedtests coverlicense/version/IDs/outoforder/duplicates/extra/missing/errors/jobterminal/files/schema/citations/roles/cache/cancel/rerun/regions. Actualmodelquality/latency/tokens/costneedsealedruns, unknownhere. Quote compute/models/queues/pages/data/history/BI/RAG/review/audits/overlap. SyntheticA4000+40N/B14000+20Ncross500thousandsupportunits/24000 each, notAPIprices/performance/benefits."
+        "Approved tests cover license/version/IDs/out of order/duplicates/extra/missing/errors/job terminal/files/schema/citations/roles/cache/cancel/rerun/regions. Actual model quality/latency/tokens/cost need sealed runs, unknown here. Quote compute/models/queues/pages/data/history/BI/RAG/review/audits/overlap. Synthetic A4000+40N/B14000+20N cross500thousand support units/24000 each, not API prices/performance/benefits."
       ]
     ],
-    "batch_note": "Synthetic normalizedadapter:5expected IDs,4unorderedresults with3success/1error, missinge → HOLD. NotnativeAPI/modeltests. Validationsaredeclarations, accuracy=null, publish/rerun=false.",
-    "architecture_note": "Approveddocs/expectedIDs → nativequeue/adapter → perrequesterrors/validation → approvedgold → scopedinteractivequestions. Rerun/publish/finance authority separate.",
-    "diagram_title": "Research documents: batch receipts, gold andonline questions",
+    "batch_note": "Synthetic normalized adapter:5expected IDs,4unordered results with3success/1error, missing e → HOLD. Not native API/model tests. Validations are declarations, accuracy=null, publish/rerun=false.",
+    "architecture_note": "Approved docs/expected IDs → native queue/adapter → per request errors/validation → approved gold → scoped interactive questions. Rerun/publish/finance authority separate.",
+    "diagram_title": "Research documents: batch receipts, gold and online questions",
     "flow": [
-      "Approveddocs/tasks",
-      "ExpectedIDs/nativeadapter",
+      "Approved docs/tasks",
+      "Expected IDs/native adapter",
       "Batch/SQL queues",
-      "Perdoc/errors/validation",
-      "Gold/currentquestions",
-      "Reviewer/no autopublish"
+      "Per doc/errors/validation",
+      "Gold/current questions",
+      "Reviewer/no auto publish"
     ],
     "control_plane": "Licenses/docs/tasks/versions/IDs; API/model/region/queue; errors/validation; rights/retention; rerun/publication/audit",
-    "diagram_boundary": "Completed/SQL0 isn'tperdocsuccess/accuracy. Batchtargetis notonlineSLA. UnknownHOLD, norepeat/publish/actions.",
+    "diagram_boundary": "Completed/SQL0 isn't per doc success/accuracy. Batch target is not on lineS LA. Unknown HOLD, no repeat/publish/actions.",
     "lanes": [
       [
-        "Approveddocs/facts",
-        "Fabric/FoundryBatch",
-        "customIDs/partial",
+        "Approved docs/facts",
+        "Fabric/Foundry Batch",
+        "custom IDs/partial",
         "Gold/Agent/RAG",
-        "Researchreviewer"
+        "Research reviewer"
       ],
       [
-        "Approveddocs/facts",
-        "DatabricksAI/Async",
-        "UCrefs/errors",
+        "Approved docs/facts",
+        "Databricks AI/A sync",
+        "UC refs/errors",
         "Gold/Genie/queries",
-        "Researchreviewer"
+        "Research reviewer"
       ],
       [
-        "Approveddocs/facts",
-        "SnowflakeSQLAI",
+        "Approved docs/facts",
+        "Snowflake SQL AI",
         "NULL/error/schema",
         "Gold/Cortex/questions",
-        "Researchreviewer"
+        "Research reviewer"
       ],
       [
-        "Approveddocs/facts",
-        "GoogleGCS/BQbatch",
+        "Approved docs/facts",
+        "Google GCS/BQ batch",
         "Payload/regions",
         "Gold/Agent/RAG",
-        "Researchreviewer"
+        "Research reviewer"
       ],
       [
-        "Approveddocs/facts",
-        "Bedrockbatch",
-        "recordIDs/manifest",
+        "Approved docs/facts",
+        "Bedrock batch",
+        "record IDs/manifest",
         "Gold/query/RAG",
-        "Researchreviewer"
+        "Research reviewer"
       ]
     ],
-    "boundary": "Jobs/receipts/quality/source/rights/gold/questions/publication differ. Nomodelsexecuted.",
+    "boundary": "Jobs/receipts/quality/source/rights/gold/questions/publication differ. No models executed.",
     "decision": "flowchart TD\n A[ResearchDataAI] --> B{Onlineorbatch?}\n B -->|Online| Q[Currentfacts/RAG/contracts]\n B -->|Batch| D[Approveddocs/tasks/expectedIDs]\n D --> N[Nativeadapter]\n N --> R[PerID errors/schema/citations]\n R --> V{Completevalidatedreadable?}\n V -->|No| H[HOLD/reviewnoblindrepeat]\n V -->|Yes| G[Approvedgold]\n G --> Q\n Q --> P[Separateuse/publicationapproval]",
     "architecture": "flowchart LR\n D[Approvedtasks] --> M[ExpectedIDs/versions]\n M --> A[Nativeadapter/queue]\n A --> R[Responses/errors]\n R --> V[Schema/citations/rights]\n V --> G[Approvedgold]\n G --> Q[InteractiveAgent/RAG]\n I[Identity/license] -.-> D\n I -.-> Q\n X[Missing/unknown] --> H[HOLD]\n G --> P[Separatereview]",
     "sequence": "sequenceDiagram\n participant O as Evidenceowner\n participant A as Adapter\n participant N as Providerjob\n participant R as Reviewer\n O-->>A: ApprovedIDs/versions\n A-->>N: Separatelyapprovedinput\n N-->>A: Results/errors/status\n A-->>R: Coverage/validation/HOLD\n R->>R: Rights/quality/approval\n Note over O,R: Nojobs/modelsruninthisstudy",
@@ -499,23 +499,23 @@
     "matrix": [
       [
         "Fabric/Foundry [J1][J9]",
-        "Global/DataZoneBatch",
-        "customIDs/partial",
+        "Global/Data Zone Batch",
+        "custom IDs/partial",
         "Models/regions/quota",
         "Docs/IDs/quality",
         "Tokens/store/review"
       ],
       [
         "Databricks [J2][J3]",
-        "SQL/Asyncfunctions",
-        "UCrefs/errors",
-        "COMPLETEDnotallgood",
+        "SQL/A sync functions",
+        "UC refs/errors",
+        "COMPLETED not all good",
         "Params/IDs/rights",
         "Compute/model/storage"
       ],
       [
         "Snowflake [J4][J5]",
-        "SQLAIrows",
+        "SQL AI rows",
         "NULL/value/error",
         "Roles/models/types",
         "Facts/schema/cites",
@@ -523,70 +523,70 @@
       ],
       [
         "Google [J6]",
-        "GCS/BQbatch",
-        "Payloadmapping",
+        "GCS/BQ batch",
+        "Payload mapping",
         "Agent/regions/model",
-        "ExpectedIDs/outputs",
+        "Expected IDs/outputs",
         "Batch/store/query"
       ],
       [
         "AWS [J7][J8]",
-        "InvokeModel/Converse",
-        "recordID/errors/manifest",
-        "PT/tool/modelscope",
+        "Invoke Model/Converse",
+        "record ID/errors/manifest",
+        "PT/tool/model scope",
         "Coverage/current rights",
         "Models/S3/review"
       ]
     ],
-    "matrix_note": "Notmodelbenchmarks/uniformdiscount/SLA rankings. Jobs/rows/queues/quality/data/identity differ.",
-    "cost_note": "Synthetic USD/month:Nthousanddocument-supportunits.A4000+40N/B14000+20N. Cross500/24000 each, not tokens/accuracy/throughput.",
+    "matrix_note": "Not model benchmarks/uniform discount/SLA rankings. Jobs/rows/queues/quality/data/identity differ.",
+    "cost_note": "Synthetic USD/month: N thousand document-support units.A4000+40N/B14000+20N. Cross500/24000 each, not tokens/accuracy/throughput.",
     "volume_label": "Thousand document-maintenance units N",
     "volume_unit": "thousand document-maintenance units",
     "crossover_label": "Synthetic batch-support crossover",
-    "crossover_note": "500 isbudget, notbatchlimits/quota/SLA/price.",
-    "acceptance": "No models/APIs/jobs/SQLbenchmarks/realuploads. Accuracy/latency/tokens/nativecost/source/regions/rights unverified.",
+    "crossover_note": "500 is budget, not batch limits/quota/SLA/price.",
+    "acceptance": "No models/API s/jobs/SQL benchmarks/real uploads. Accuracy/latency/tokens/native cost/source/regions/rights unverified.",
     "checklist": [
-      "Separatebatch/onlinescope",
-      "Docs/license/version/expectedIDs",
-      "Qualifynative model/API/regions",
-      "Adapterparams/input/output",
+      "Separate batch/online scope",
+      "Docs/license/version/expected IDs",
+      "Qualify native model/API/regions",
+      "Adapter params/input/output",
       "IDs/extra/missing/errors/HOLD",
-      "Terminalnotallsuccess",
-      "Schema/citations/rightsreview",
-      "Reruns/idempotency/cost",
-      "Approvedgold/publishauthority",
-      "Quotemodel/Data+AI/review/overlap"
+      "Terminal not all success",
+      "Schema/citations/rights review",
+      "Reruns/i dem potency/cost",
+      "Approved gold/publish authority",
+      "Quote model/Data+AI/review/overlap"
     ],
-    "radar": "FreshDecember 23AI/AsyncGA, multirowerrors, Googlebatch/Bedrocktoolformats. [J2–J8] OlderAzure24htargetnotallnewmodels. No December 26/27launch/modelbenchmark.",
-    "review_note": "For researchoperations/Data+AI/LLMplatforms/identity/SRE. Public/synthetic, notinvestment/model evaluation.",
-    "workbench_title": "Fix expected IDs andonline contracts before batchAI",
+    "radar": "Fresh December 23AI/A sync GA, multi row errors, Google batch/Bedrock tool formats. [J2–J8] Older Azure24h target not all new models. No December 26/27launch/model benchmark.",
+    "review_note": "For research operations/Data+AI/LL M platforms/identity/SRE. Public/synthetic, not investment/model evaluation.",
+    "workbench_title": "Fix expected IDs and online contracts before batch AI",
     "priority_label": "Document task",
     "priorities": [
-      "Batchfields/summaries",
-      "Perrequest/partial receipts",
-      "Interactivefacts/RAG",
+      "Batch fields/summaries",
+      "Per request/partial receipts",
+      "Interactive facts/RAG",
       "Reruns/publication/actions"
     ],
     "rules": [
-      "Qualifylicenses/models/regions/expectedIDs, batchnotonlineSLA.",
-      "MatchIDs/nativeerrors, Completed/SQL0notallgood.",
-      "Gold/current rights/query/RAG separate, no unmeasuredquality.",
-      "Approvedrerun/publication/finance scopes, noblindrepeat."
+      "Qualify licenses/models/regions/expected IDs, batch not on lineS LA.",
+      "Match IDs/native errors, Completed/SQL0not all good.",
+      "Gold/current rights/query/RAG separate, no un measured quality.",
+      "Approved rerun/publication/finance scopes, no blind repeat."
     ],
-    "rule_note": "Offline/norealjobs oruploads.",
-    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
-    "no_crossover": "No nonnegative crossover",
+    "rule_note": "Offline/no real jobs or uploads.",
+    "invalid": "Input blocked: finite non negative budgets required; blank unknown.",
+    "no_crossover": "No non negative crossover",
     "matrix_title": "Batch/per-record contracts differ",
     "acceptance_title": "No model/tokens/cost/P95 certification",
-    "radar_title": "Currentqueues/partial/errors/IDs/tools",
+    "radar_title": "Current queues/partial/errors/IDs/tools",
     "card_titles": [
       "Batch completion, per-document evidence and interactive questions differ",
       "Synthetic5IDs/4results/3success/1error/1missing → HOLD",
-      "Five job, row, schema andidentity contracts differ",
-      "Expectedmanifest → adapter → IDvalidation → gold",
-      "500thousand supportunits cross at synthetic24000 dollars",
+      "Five job, row, schema and identity contracts differ",
+      "Expected manifest → adapter → ID validation → gold",
+      "500thousand support units cross at synthetic24000 dollars",
       "No model/job runs means no batch/online P95",
-      "Qualify licenses, IDs andcurrent rights beforebatch/AI"
+      "Qualify licenses, IDs and current rights before batch/AI"
     ],
     "card_headers": [
       "SCENARIO",
@@ -597,46 +597,46 @@
     "card_cases": [
       [
         "Job",
-        "Completedmeansallgood?",
-        "✕ Perrequest",
+        "Completed means all good?",
+        "✕ Per request",
         "Errors"
       ],
       [
         "IDs",
-        "Associatebyroworder?",
-        "✕ Outoforder",
+        "Associate by row order?",
+        "✕ Out of order",
         "Match"
       ],
       [
         "SQL",
-        "Exit0/NULL isfree success?",
+        "Exit0/NULL is free success?",
         "✕ Errors/cost",
         "Review"
       ],
       [
         "Schema",
-        "JSONmeansfacts correct?",
+        "JSON means facts correct?",
         "✕ Quality",
         "Citations"
       ],
       [
         "Rerun",
-        "Failedautorerunsall?",
+        "Failed auto reruns all?",
         "✕ Scope/cost",
         "Approve"
       ]
     ],
-    "card_failure": "✕ meansmisconceptions, notactualmodel/cloudfailurerates.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notaccuracy/token/latency/APIbenchmarks.",
+    "card_failure": "✕ means misconceptions, not actual model/cloud failure rates.",
+    "sensitivity_note": "Only synthetic support scaled0.75/1/1.25, not accuracy/token/latency/API benchmarks.",
     "good": [
-      "ResearchData+AI layers",
+      "Research Data+AI layers",
       "Adapter/IDs/errors/quality",
-      "Batch/online/publicationowners"
+      "Batch/online/publication owners"
     ],
     "bad": [
-      "Jobpercent asmodelquality",
-      "Missing/NULLaszerosuccess",
-      "Blindreruns/autopublish/actions"
+      "Job percent as model quality",
+      "Missing/NULL as zero success",
+      "Blind reruns/auto publish/actions"
     ]
   }
 }

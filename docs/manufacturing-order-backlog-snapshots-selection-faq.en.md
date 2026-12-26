@@ -1,45 +1,45 @@
 # Order backlog FAQ: transaction flows, periodic balances and milestone snapshots are different facts
 
 > [中文](manufacturing-order-backlog-snapshots-selection-faq.md) · [H5](enterprise-data-ai-20261226/manufacturing-order-backlog-snapshots/workbench.en.html) · [7-Card](enterprise-data-ai-20261226/manufacturing-order-backlog-snapshots/cards.en.html)
-> Manufacturing order/supply-chain Data+AI design andsynthetic support. No realorders/ERP/CDC/MVs, production control orcloud performance. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Manufacturing order/supply-chain Data+AI design and synthetic support. No real orders/ERP/CDC/MVs, production control or cloud performance. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Define flows versus balances**: events, datedopen balances andmilestone states differ; periodicbalances are notcross-timeSUM. [B1]
-- **Start with simple batch/incremental when adequate**: realtime doesnotrequire dualLambda; Kappa needscompleteevents/replay.
-- **Snapshots andCDC inputs differ**: absentkeys inpartialextracts are notauthoritativedeletions; qualifiedSCD1ordering required. [B2][B3]
-- **Refreshgreen isn'tfullfreshness**: DTlag/MVfallback/dependencies/AutoMV differ. [B4–B7]
-- **AI reads scopedgold**: ERP owns promises/reservations/scheduling/orderactions. [B8]
+- **Define flows versus balances**: events, dated open balances and milestone states differ; periodic balances are not cross-time SUM. [B1]
+- **Start with simple batch/incremental when adequate**: realtime does not require dual Lambda; Kappa needs complete events/replay.
+- **Snapshots and CDC inputs differ**: absent keys in partial extracts are not authoritative deletions; qualified SCD1ordering required. [B2][B3]
+- **Refresh green isn't full freshness**: DT lag/MV fallback/dependencies/Auto MV differ. [B4–B7]
+- **AI reads scoped gold**: ERP owns promises/reservations/scheduling/order actions. [B8]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: Why not SUM daily open balances?
 
-New/cancel/delivery events areflow; datedopen quantities/amounts arebalance; milestonesareaccumulatingstate. Periodicbalances acrossdates repeatorders, notcurrentbacklog. Define ending/date/approvedaverages. [B1] Fix lines/products/units/currency/sites/splits/corrections/date roles; transactions/periodic/accumulating gold andratio numerators/denominators differ. No blindsumacross units/currencies/duplicate sites.
+New/cancel/delivery events are flow; dated open quantities/amounts are balance; milestones are accumulating state. Periodic balances across dates repeat orders, not current backlog. Define ending/date/approved averages. [B1] Fix lines/products/units/currency/sites/splits/corrections/date roles; transactions/periodic/accumulating gold and ratio numerators/denominators differ. No blind sum across units/currencies/duplicate sites.
 
-### Q2: How choose Lambda, Kappa orbatch?
+### Q2: How choose Lambda, Kappa or batch?
 
-Daily/minute-tolerant SQL teams shouldstart withsimplebatch/incremental gold. Low-latencystate/replay needsapprovedcompleteevents/keys/sequence/late/retention/backfill, not justlatestchanges. Dualbatch/speedLambda needsdedupe/consistentmeaning/reconciliation andfullcosts, notautomatic superiority. CustomerSLA/peaks/recovery needPoC, no unmeasuredP95 orproduction guarantees.
+Daily/minute-tolerant SQL teams should start with simple batch/incremental gold. Low-latency state/replay needs approved complete events/keys/sequence/late/retention/backfill, not just latest changes. Dual batch/speed Lambda needs de dupe/consistent meaning/reconciliation and full costs, not automatic superiority. CustomerS LA/peaks/recovery need Po C, no un measured P95 or production guarantees.
 
-### Q3: Do snapshot/feed APIs guarantee completeness?
+### Q3: Do snapshot/feed API s guarantee completeness?
 
-AUTO CDC/FROM SNAPSHOT differininputs/keys/sequence/SCD1/SCD2/bitemporal targets/interfaces. [B2][B3] CombinedSCD1requires sameordering/key/types/triggered constraints; absentkeys innewauthoritativesnapshots deleted, newerCDCcanrestore. [B3] Partialpages/ACL changes/files aren'tcomplete snapshots—HOLD, notmassbacklog deletion. Preserve manifests/highwaters/versions andseparatecurrentstate/history.
+AUTO CDC/FROM SNAPSHOT differ in inputs/keys/sequence/SCD1/SCD2/bi temporal targets/interfaces. [B2][B3] Combined SCD1requires same ordering/key/types/triggered constraints; absent keys in new authoritative snapshots deleted, newer CDC can restore. [B3] Partial pages/ACL changes/files aren't complete snapshots—HOLD, not mass backlog deletion. Preserve manifests/high waters/versions and separate current state/history.
 
 ### Q4: Do Snowflake/BigQuery automatic refreshes guarantee current dashboards?
 
-DTs supportatomicdependency/SELECT refreshwithmodes, butbest-effortminimum60slag isn'tfullSLA. [B4] BQMVappend/joins versusmutations/dependencies canfallback tobasequery withstaleness/partition/cost scope; fullfetchunverifiedhere. [B5] Sourceage/completeness/gold/semantics/caches/rights eachneedtests. Fastqueries/greenrefresh do notapproveorders.
+DTs support atomic dependency/SELECT refresh with modes, but best-effort minimum60slag isn't fullS LA. [B4] BQ MV append/joins versus mutations/dependencies can fallback to base query with staleness/partition/cost scope; full fetch unverified here. [B5] Source age/completeness/gold/semantics/caches/rights each need tests. Fast queries/green refresh do not approve orders.
 
 ### Q5: How avoid Redshift up-to-date misunderstandings?
 
-NestedmanualMVs needCASCADE ordependencyorder; queryconstructs determineincremental/fullrefresh. [B6] AutoMV isopportunisticworkloadoptimization, notguaranteedcreation; fallback/resources/source limitations differ. [B7] Do notreplaceDISTINCT/windows/outerjoinmeaning forcheaprefresh. Recorddependency/watermarks/modes/fallbackcost andunknownHOLD.
+Nested manual MV s need CASCADE or dependency order; query constructs determine incremental/full refresh. [B6] Auto MV is opportunistic workload optimization, not guaranteed creation; fallback/resources/source limitations differ. [B7] Do not replace DISTINCT/windows/outer join meaning for cheap refresh. Record dependency/watermarks/modes/fallback cost and unknown HOLD.
 
 ### Q6: How validate and compare full costs?
 
-Approvedtests covergrain/units/currency/date roles, snapshots/flows, late/cancellation/reopen/splits, partial/absentkeys/replay/dependencies/fallback/caches/roles/export. Defineopening/flows/ending andscope beforebatch/stream/mixed.ERPauthorityseparate, Agentread-only. [B8] Quote ingestion/state/history/refresh/query/BI/AI/SRE/review/overlap. SyntheticA6200+70N/B18200+30Ncross300thousandsupportunits/27200 each, notnative prices/throughput.
+Approved tests cover grain/units/currency/date roles, snapshots/flows, late/cancellation/reopen/splits, partial/absent keys/replay/dependencies/fallback/caches/roles/export. Define opening/flows/ending and scope before batch/stream/mixed.ERP authority separate, Agent read-only. [B8] Quote ingestion/state/history/refresh/query/BI/AI/SRE/review/overlap. Synthetic A6200+70N/B18200+30N cross300thousand support units/27200 each, not native prices/throughput.
 
 ## 🧭 Architecture, decision tree and sequence
 
-Approved ERPevents/snapshots → bronze manifests → silverkeys/units/state → transaction/periodic/accumulatinggold → scopedBI/AI. Authority/control separate.
+Approved ERP events/snapshots → bronze manifests → silver keys/units/state → transaction/periodic/accumulating gold → scoped BI/AI. Authority/control separate.
 
 ```mermaid
 flowchart TD
@@ -88,23 +88,23 @@ sequenceDiagram
 
 ![Backlog: flows, balances and milestones](enterprise-data-ai-20261226/manufacturing-order-backlog-snapshots/architecture.en.svg)
 
-**Flows/balances/milestones, source completeness, refresh, answers andERPauthority differ. UnknownHOLD.**
+**Flows/balances/milestones, source completeness, refresh, answers and ERP authority differ. Unknown HOLD.**
 
 ## 📊 Platform and architecture decision matrix
 
 | Path | Inputs | Facts/semantics | Operations | PoC | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric [B1][B8] | Batch/incremental | Threefacttypes | Semantics/cache/RLS | Grain/units/user | CU/BI/AI/review |
+| Fabric [B1][B8] | Batch/incremental | Three fact types | Semantics/cache/RLS | Grain/units/user | CU/BI/AI/review |
 | Databricks [B2][B3] | Feed/snapshot/SCD | Current/history | Ordering/completeness | Partial/late/replay | DBU/state/history |
-| Snowflake [B4] | Raw/DTpipeline | SELECT/gold | Lag/modes/dependencies | Source/rights/fallback | Refresh/storage/services |
-| Google [B5] | Raw/MV/base | Exactfacts/gold | Mutations/joins/stale | Native/units pending | Query/refresh/storage |
-| AWS [B6][B7] | Raw/MV/AutoMV | Flows/balances | Nestedrefresh/constructs | Recompute/rights | Query/state/AI |
+| Snowflake [B4] | Raw/DT pipeline | SELECT/gold | Lag/modes/dependencies | Source/rights/fallback | Refresh/storage/services |
+| Google [B5] | Raw/MV/base | Exact facts/gold | Mutations/joins/stale | Native/units pending | Query/refresh/storage |
+| AWS [B6][B7] | Raw/MV/Auto MV | Flows/balances | Nested refresh/constructs | Re compute/rights | Query/state/AI |
 
-Notfastestinventory/production/LambdaKappa costrankings. Facts/completeness/refresh/rights/SLA eachverified.
+Not fastest inventory/production/Lambda Kappa cost rankings. Facts/completeness/refresh/rights/SLA each verified.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nthousandbacklog-supportunits.A6200+70N/B18200+30N. Cross300/27200 each, notinventory/throughput/prices.
+Synthetic USD/month: N thousand backlog-support units.A6200+70N/B18200+30N. Cross300/27200 each, not inventory/throughput/prices.
 
 `A = 6200 + volume × 70; B = 18200 + volume × 30`
 
@@ -114,27 +114,27 @@ Synthetic USD/month:Nthousandbacklog-supportunits.A6200+70N/B18200+30N. Cross300
 | 300 | 27,200 | 27,200 |
 | 600 | 48,200 | 36,200 |
 
-Synthetic backlog crossover: **300** thousand backlog-maintenance units. 300 isbudget, notrealtime/order/nativeeligibility.
+Synthetic backlog crossover: **300** thousand backlog-maintenance units. 300 is budget, not realtime/order/native eligibility.
 
-No realERP/CDC/MV/Agent/orders. Source/backlog/identity/SLA/P95/actions requireapprovedPoCs.
+No real ERP/CDC/MV/Agent/orders. Source/backlog/identity/SLA/P95/actions require approved P oCs.
 
 
 ## 🛠️ Presales and production checklist
 
-- [ ] Definefacttypes/grain
-- [ ] Units/currency/dateroles
-- [ ] Snapshotcomplete/pages/ACLscope
-- [ ] Feedkeys/sequence/replay
-- [ ] Choosebatch/stream bycontract
+- [ ] Define fact types/grain
+- [ ] Units/currency/date roles
+- [ ] Snapshot complete/pages/A CL scope
+- [ ] Feed keys/sequence/replay
+- [ ] Choose batch/stream by contract
 - [ ] Partial/unknown/HOLD
-- [ ] MVdependencies/fallback
+- [ ] MV dependencies/fallback
 - [ ] Semantics/caches/roles
-- [ ] ERP/controlauthority separate
+- [ ] ERP/control authority separate
 - [ ] Quote state/history/refresh/overlap
 
 ### Daily capability radar (verified vs unverified)
 
-Freshfacttypes, December 23feed+snapshotconstraints, DTADAPTIVE/minlag/nestedAutoMV. [B1–B7] Googlefullfetchfailed, noDecember 26/27launch/benchmark.
+Fresh fact types, December 23feed+snapshot constraints, DT ADAPTIVE/min lag/nested Auto MV. [B1–B7] Google full fetch failed, no December 26/27launch/benchmark.
 
 ### Sources / 来源
 
@@ -147,4 +147,4 @@ Freshfacttypes, December 23feed+snapshotconstraints, DTADAPTIVE/minlag/nestedAut
 - **[B7] [Redshift AutoMV](https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-auto-mv.html)** — Fresh:workload-drivenopportunisticcreation/refresh/rewrite,notguaranteedforanyeligiblequery;separatelimits/basefallback/currentresults. Notproductionmetrics approval.; accessed 2026-12-27.
 - **[B8] [Fabric Data Agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)** — Freshread-only selectedsources/currentuser,notERPorderrelease/reservation/workflowcontrol;historicalcontext/outputlimits separate.; accessed 2026-12-27.
 
-> For manufacturing/supplychain/Data+AI/SRE/identity. Public/synthetic, noorders/control. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For manufacturing/supply chain/Data+AI/SRE/identity. Public/synthetic, no orders/control. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

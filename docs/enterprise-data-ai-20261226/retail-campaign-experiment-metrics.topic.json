@@ -373,42 +373,42 @@
   },
   "en": {
     "title": "Retail campaign FAQ:5% versus6% is descriptive, not verified incremental impact",
-    "disclaimer": "Campaign Data+AI design with sealed synthetic arm counts/support. No real users/ads/randomization/statistical tests/model benchmarks or activation.",
+    "disclaimer": "Campaign Data+AI design with sealed synthetic arm counts/support. No real users/ads/random iz ation/statistical tests/model benchmarks or activation.",
     "summary": [
-      "**Freeze units/assignment/conversion contracts**: users/devices/visits/orders andexposures differ.",
-      "**Descriptive is notcausal**: synthetic50/1000=5%,60/1000=6%,+1point/+20% relative. No verified randomization/statistics/winner.",
-      "**Semantics do notdesign experiments**: grain/joins/denominators/current rights/versioning remain required. [E1][E3–E5]",
-      "**Approximation/suppression is notexactzero**: query/output contracts andprivacy qualification differ. [E6–E8]",
-      "**Rollout is notstable user assignment**: technicalrouting andbusinessrandomization areseparate; AI doesnotactivate. [E2][E9]"
+      "**Freeze units/assignment/conversion contracts**: users/devices/visits/orders and exposures differ.",
+      "**Descriptive is not causal**: synthetic50/1000=5%,60/1000=6%,+1point/+20% relative. No verified random iz ation/statistics/winner.",
+      "**Semantics do not design experiments**: grain/joins/denominators/current rights/version ing remain required. [E1][E3–E5]",
+      "**Approximation/suppression is not exact zero**: query/output contracts and privacy qualification differ. [E6–E8]",
+      "**Rollout is not stable user assignment**: technical routing and business random iz ation are separate; AI does not activate. [E2][E9]"
     ],
     "qa": [
       [
         "What must a conversion experiment freeze?",
-        "Experimentalunits, assignment/version, eligibility/exposure/conversion windows, exclusions/late/refunds/netrevenue andcurrentpurpose. Repeat exposures cannotrepeatmembers; joins/orderlines canmultiplyrows. Raw evidence → silver IDs/contamination/versions → goldarms/cutoff. Randomization/A-A/sample-ratio/contamination/peeking/statistical plans needqualified review, not justdata tables."
+        "Experimental units, assignment/version, eligibility/exposure/conversion windows, exclusion s/late/refunds/net revenue and current purpose. Repeat exposures cannot repeat members; joins/order lines can multiply rows. Raw evidence → silver IDs/contamination/versions → gold arms/cutoff. Random iz ation/A-A/sample-ratio/contamination/peeking/statistical plans need qualified review, not just data tables."
       ],
       [
         "Why isn't5% versus6% proof of20% growth?",
-        "Syntheticcontrol50/1000 andtreatment60/1000 give1percentagepoint and20% relative difference. Descriptive-only:identity/assignment/exposure/maturity/significance unverified. No p-values/CI/power/winner/revenuebenefits. Zero baseline hasunknownrelative; empty/unknown/incomplete/immatureHOLD. Real netrevenue/refunds/costs needseparate evidence."
+        "Synthetic control50/1000 and treatment60/1000 give1percentage point and20% relative difference. Descriptive-only: identity/assignment/exposure/maturity/significance unverified. No p-values/CI/power/winner/revenue benefits. Zero baseline has unknown relative; empty/unknown/incomplete/immature HOLD. Real net revenue/refunds/costs need separate evidence."
       ],
       [
         "How prevent semantic denominator drift?",
-        "Fabricsemanticitems/defaultmodel lifecycle andDirectLake/Import/DirectQuery consumption differ. [E1] UCmeasures/dimensions needcorrectjoins/arraygrain/canonicalSQL, not averagedsegmentrates. [E3][E4] Snowflakefacts/metrics/dimensions andCortexphysicalSQL differ. [E5] Fix goldunits/arms/conversion/window/version/currentRLS. Semantics don'tverifyrandomization orallgeneratedSQL."
+        "Fabric semantic items/default model lifecycle and Direct Lake/Import/Direct Query consumption differ. [E1] UC measures/dimensions need correct joins/array grain/canonical SQL, not averaged segment rates. [E3][E4] Snowflake facts/metrics/dimensions and Cortex physical SQL differ. [E5] Fix gold units/arms/conversion/window/version/current RLS. Semantics don't verify random iz ation or all generated SQL."
       ],
       [
         "Are endpoint routing/mirrors A-B assignment?",
-        "AzureMLbluegreen/mirrors/traffic validate deployments/requests, not stablebusinessunits orcomplete outcomes. [E2] Define repeatunitarms, cross-device exposure/fallback/model versions. Mirroroutputs aren'tactualcustomerexposure. Realtimehealthmonitoring isn'tmature-window/winner evidence; rollout/rollback/purpose/activation approvals stayseparate. No endpointdeployed."
+        "Azure ML bluegreen/mirrors/traffic validate deployments/requests, not stable business units or complete outcomes. [E2] Define repeat unit arms, cross-device exposure/fallback/model versions. Mirror outputs aren't actual customer exposure. Realtime health monitoring isn't mature-window/winner evidence; rollout/rollback/purpose/activation approvals stay separate. No endpoint deployed."
       ],
       [
         "How affect BigQuery/AWS partner results?",
-        "APPROX_COUNT_DISTINCT isastatisticalestimate, notactualcount; error/resource tradeoffs needPoC, full pageunverifiedhere. [E6] CleanRoomsrules/templates/outputconstraints enforceownerscope; missing suppressedrows aren'tzero. [E7][E8] Partnerpurposes/results/retention/currentaudiences needreview. Group thresholds/hashedIDs aren'tanonymity; executableselection isn'tcausalproof."
+        "APPROX_COUNT_DISTINCT is a statistical estimate, not actual count; error/resource tradeoffs need Po C, full page unverified here. [E6] Clean Rooms rules/templates/output constraints enforce owner scope; missing suppressed rows aren't zero. [E7][E8] Partner purposes/results/retention/current audiences need review. Group thresholds/has he dID s aren't anonymity; executables election isn't causal proof."
       ],
       [
         "How compare PoC/TCO honestly?",
-        "Approvedsynthetic/deidentifiedtests coverduplicates/crossarm/missingexposure/late/refunds/fanout/zero/unknown/approx/suppression/roles/caches/exports withfixedcanonicals. Actualcausal/ROI requiresindependentexperiment evidence; AIonlyexplainscounts. [E9] Quote ingestion/history/state/query/BI/AI/experimentplatform/partners/review/overlap. Synthetic A5000+50N/B15000+25N crosses400thousandsupportunits/25000 each, notad/tokenprices orperformance."
+        "Approved synthetic/de identified tests cover duplicates/cross arm/missing exposure/late/refunds/fan out/zero/unknown/approx/suppression/roles/caches/exports with fixed canonical s. Actual causal/ROI requires independent experiment evidence; AI only explains counts. [E9] Quote ingestion/history/state/query/BI/AI/experiment platform/partners/review/overlap. Synthetic A5000+50N/B15000+25N crosses400thousand support units/25000 each, not ad/token prices or performance."
       ]
     ],
-    "experiment_note": "Only declared eligible/converted counts andcomplete/mature flags.5%/6%,+1point/+20% aredescriptive; causal=false, winner=null, activation=false. Unknown/empty/incomplete/immature HOLD; zerobaselinehasunknownrelative.",
-    "architecture_note": "Approvedassignment/exposure/orders → silverunits/versions → goldarms/windows/netrevenue → semantics/read-onlyAI. Statistics/rollout/activation authority separate.",
+    "experiment_note": "Only declared eligible/converted counts and complete/mature flags.5%/6%,+1point/+20% are descriptive; causal=false, winner=null, activation=false. Unknown/empty/incomplete/immature HOLD; zero baseline has unknown relative.",
+    "architecture_note": "Approved assignment/exposure/orders → silver units/versions → gold arms/windows/net revenue → semantics/read-only AI. Statistics/rollout/activation authority separate.",
     "diagram_title": "Campaigns: assignment, observations and causal review",
     "flow": [
       "Assignment/unit scope",
@@ -416,10 +416,10 @@
       "Silver IDs/versions",
       "Gold arms/window",
       "Scoped semantic/AI",
-      "Experiment review/noactivation"
+      "Experiment review/no activation"
     ],
-    "control_plane": "Purpose/identity/unit/arms; assignment/exposure/windows/version; late/refunds/unknown; RLS; statistics/rollout; partneroutputs/audit",
-    "diagram_boundary": "Descriptions/semantics/rollout don'tverifycausality/winners. Approx/suppressednotexactzero, no autoactivation.",
+    "control_plane": "Purpose/identity/unit/arms; assignment/exposure/windows/version; late/refunds/unknown; RLS; statistics/rollout; partner outputs/audit",
+    "diagram_boundary": "Descriptions/semantics/rollout don't verify causality/winners. Approx/suppressed not exact zero, no auto activation.",
     "lanes": [
       [
         "Assignment/events",
@@ -457,7 +457,7 @@
         "Experiment review"
       ]
     ],
-    "boundary": "Assignment/exposure, counts, descriptive rates, causal review, purpose andactivation differ. No percentages aswinners.",
+    "boundary": "Assignment/exposure, counts, descriptive rates, causal review, purpose and activation differ. No percentages as winners.",
     "decision": "flowchart TD\n A[Campaign effects] --> U[Unit/arms/eligibility/window]\n U --> S[Approvedsourceevidence]\n S --> C{Complete mature knowncounts?}\n C -->|No| H[HOLD notzero]\n C -->|Yes| D[Descriptivegold]\n D --> R{Randomization/statistics verified?}\n R -->|No| N[Descriptiveonly nowinner]\n R -->|Yes| E[Independentreview]\n N --> Q[ScopedreadonlyAI]\n E --> Q\n Q --> P[Separateactivation/rollout]",
     "architecture": "flowchart LR\n A[Approvedassignment] --> R[Rawunits/events]\n E[Exposure/conversion] --> R\n O[Orders/refunds] --> R\n R --> S[SilverIDs/versions]\n S --> G[Goldcounts/windows]\n G --> M[Semanticcontract]\n M --> I[CurrentrightsBI/AI]\n T[Statisticalplan] --> P[Independentreview]\n G --> P\n I --> N[Noautomaticwinner]",
     "sequence": "sequenceDiagram\n participant A as Assignmentowner\n participant D as Datapipeline\n participant M as Metrics\n participant R as Reviewer\n A-->>D: Approvedunits/arms\n D-->>M: Counts/cutoff orHOLD\n M-->>R: Descriptiverates/evidence\n R->>R: Independentrandomization/statistics\n Note over A,R: Descriptiveisnotcausalwinner",
@@ -474,7 +474,7 @@
         "Fabric [E1][E2][E9]",
         "Semantic/BI/Agent",
         "Units/arms/gold",
-        "Routingnotassignment",
+        "Routing not assignment",
         "Windows/refresh/roles",
         "CU/BI/AI/experiments"
       ],
@@ -483,56 +483,56 @@
         "Metrics/Genie",
         "Joins/arrays/units",
         "UC/current identity",
-        "Fanout/counts/version",
+        "Fan out/counts/version",
         "DBU/state/query"
       ],
       [
         "Snowflake [E5]",
         "Semantic/Cortex",
         "Facts/arms/metrics",
-        "Roles/physicalSQL",
-        "Canonicals/window",
+        "Roles/physical SQL",
+        "Canonical s/window",
         "Credits/storage/AI"
       ],
       [
         "Google [E6]",
         "Gold/AI/BI",
         "Exact/approx",
-        "Estimatesnottruth",
+        "Estimates not truth",
         "Native/errors/units",
         "Query/storage/AI"
       ],
       [
         "AWS [E7][E8]",
         "Gold/templates",
-        "Partneroutputs",
+        "Partner outputs",
         "Suppression/owners",
-        "Alloweddenominators",
-        "Scan/partners/AI"
+        "Allowed denominators",
+        "S can/partners/AI"
       ]
     ],
-    "matrix_note": "Not marketinguplift/causal rankings. Semantics/counts/partnercontrols andrandomization/activation differ.",
-    "cost_note": "Synthetic USD/month:Nthousandexperiment-supportunits.A5000+50N/B15000+25N. Cross400/25000 each. Notads/benefits/modelprices.",
+    "matrix_note": "Not marketing uplift/causal rankings. Semantics/counts/partner controls and random iz ation/activation differ.",
+    "cost_note": "Synthetic USD/month: N thousand experiment-support units.A5000+50N/B15000+25N. Cross400/25000 each. Not ads/benefits/model prices.",
     "volume_label": "Thousand experiment-maintenance units N",
     "volume_unit": "thousand experiment-maintenance units",
     "crossover_label": "Synthetic experiment crossover",
-    "crossover_note": "400 ismaintenance, notstatisticalsample/native price.",
-    "acceptance": "No realrandomization/users/statistical/causal/cloud/AI/activation.P-values/CI/ROI/P95 unknown.",
+    "crossover_note": "400 is maintenance, not statistical sample/native price.",
+    "acceptance": "No real random iz ation/users/statistical/causal/cloud/AI/activation.P-values/CI/ROI/P95 unknown.",
     "checklist": [
       "Fix units/arms/exposure",
-      "Conversion/netrevenue/refund windows",
-      "Rawversions/late evidence",
-      "Duplicates/crossarm/fanout",
+      "Conversion/net revenue/refund windows",
+      "Raw versions/late evidence",
+      "Duplicates/cross arm/fan out",
       "Empty/zero/unknown HOLD",
       "Metric/refresh/current roles",
-      "Approx/suppressionnotzero",
-      "Independentstatisticalreview",
-      "Separateactivation/rollout",
-      "Quotehistory/partners/review/overlap"
+      "Approx/suppression not zero",
+      "Independent statistical review",
+      "Separate activation/rollout",
+      "Quote history/partners/review/overlap"
     ],
-    "radar": "Freshsemanticlifecycle/December 23metricgrain, Snowflakeconcepts/approx/CleanRoomsverified; December 11technicalrolloutnotexperimentation. [E1–E8] No December 26/27launch/causalbenchmark.",
-    "review_note": "For retailgrowth/Data+AI/experimentation/governance. Public/synthetic, noactualmarketing/statisticalcertification.",
-    "workbench_title": "Fix units and windows before descriptive conversions",
+    "radar": "Fresh semantic lifecycle/December 23metric grain, Snowflake concepts/approx/Clean Rooms verified; December 11technical rollout not experimentation. [E1–E8] No December 26/27launch/causal benchmark.",
+    "review_note": "For retail growth/Data+AI/experimentation/governance. Public/synthetic, no actual marketing/statistical certification.",
+    "workbench_title": "Fix units and windows before descriptive con versions",
     "priority_label": "Campaign question",
     "priorities": [
       "Descriptive conversion/revenue",
@@ -541,25 +541,25 @@
       "Winner/rollout/activation"
     ],
     "rules": [
-      "Onlyknowncomplete/maturecounts; nocausalclaims withoutreview.",
+      "Only known complete/mature counts; no causal claims without review.",
       "Fix units/arms/windows/joins/approx/metrics.",
-      "Qualifytemplates/outputs/purpose; missingnotzero/anonymity.",
-      "Review/authority separate, AIcan'tchoosewinner/activate."
+      "Qualify templates/outputs/purpose; missing not zero/anonymity.",
+      "Review/authority separate, AI can't choose winner/activate."
     ],
-    "rule_note": "Offline, no adexperiments/customeractivation.",
-    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
-    "no_crossover": "No nonnegative crossover",
-    "matrix_title": "Semantics doesnotdesign experiments",
+    "rule_note": "Offline, no ad experiments/customer activation.",
+    "invalid": "Input blocked: finite non negative budgets required; blank unknown.",
+    "no_crossover": "No non negative crossover",
+    "matrix_title": "Semantics does not design experiments",
     "acceptance_title": "No causal/winner/ROI/P95 certification",
-    "radar_title": "Currentgrain/approx/partner/rollout scope",
+    "radar_title": "Current grain/approx/partner/rollout scope",
     "card_titles": [
-      "5% versus6% isdescriptive, notverified incrementalimpact",
-      "Synthetic+1point andrelative+20% aredifferent units",
+      "5% versus6% is descriptive, not verified incremental impact",
+      "Synthetic+1point and relative+20% are different units",
       "Five metric/count/partner-output scopes differ",
-      "Assignment → unitgold → descriptive → independentreview",
+      "Assignment → unit gold → descriptive → independent review",
       "400thousand support units cross at synthetic25000 dollars",
-      "No controlled experiment/fullruns means no campaignP95",
-      "Qualify units, purpose andstatistics beforeplatforms/AI"
+      "No controlled experiment/full runs means no campaign P95",
+      "Qualify units, purpose and statistics before platforms/AI"
     ],
     "card_headers": [
       "SCENARIO",
@@ -570,46 +570,46 @@
     "card_cases": [
       [
         "Units",
-        "Everyexposure asmember?",
-        "✕ Differentgrain",
-        "Fixunits"
+        "Every exposure as member?",
+        "✕ Different grain",
+        "Fix units"
       ],
       [
         "Difference",
         "6/5 proves20%causal?",
-        "✕ Descriptiveonly",
+        "✕ Descriptive only",
         "Review"
       ],
       [
         "Approx",
-        "Estimate as exactarms?",
-        "✕ Statisticalestimate",
+        "Estimate as exact arms?",
+        "✕ Statistical estimate",
         "Contract"
       ],
       [
         "Partner",
-        "Missing iszero/anonymous?",
+        "Missing is zero/anonymous?",
         "✕ Suppression",
         "HOLD"
       ],
       [
         "Rollout",
-        "Routing israndomunit?",
-        "✕ Separateexperiment",
+        "Routing is random unit?",
+        "✕ Separate experiment",
         "Review"
       ]
     ],
-    "card_failure": "✕ meansmisconceptions, notactualexperiment/model errors/losses.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notp-values/CI/power/causal/modelbenchmarks.",
+    "card_failure": "✕ means misconceptions, not actual experiment/model errors/losses.",
+    "sensitivity_note": "Only synthetic support scaled0.75/1/1.25, not p-values/CI/power/causal/model benchmarks.",
     "good": [
       "Retail experiment gold",
-      "Canonicalunits/metrics/windows",
-      "Currentrights/independentreview"
+      "Canonical units/metrics/windows",
+      "Current rights/independent review"
     ],
     "bad": [
-      "Descriptiveuplift aswinner",
+      "Descriptive uplift as winner",
       "Approx/suppression zero-fill",
-      "AI automarketing/budgets"
+      "AI auto marketing/budgets"
     ]
   }
 }

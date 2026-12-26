@@ -1,45 +1,45 @@
 # Subscription retention FAQ:110% NRR and80% GRR coexist; MRR is not accounting revenue
 
 > [中文](saas-subscription-retention-contracts-selection-faq.md) · [H5](enterprise-data-ai-20261226/saas-subscription-retention-contracts/workbench.en.html) · [7-Card](enterprise-data-ai-20261226/saas-subscription-retention-contracts/cards.en.html)
-> SaaS recurring-cohort design with sealed normalized USD/synthetic support. No realbilling/customers, accounting/tax/collections/churnmodels orcloudbenchmarks. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> SaaS recurring-cohort design with sealed normalized USD/synthetic support. No real billing/customers, accounting/tax/collections/churn models or cloud benchmarks. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
 - **Freeze customer/monthly definitions**: subscriptions/invoices/payments/currency/discount/trials/status/cutoffs differ.
 - **NRR/GRR differ**: synthetic200 opening/220retained/160gross gives110%/80%; new50 excluded.
-- **Billing configs/exports differ**:discount/active/usagepreview/UTC/accountcharts requireversions. [M1–M3]
-- **Cloud ingestion/semantics needbusinessgold**:CRM/formulas/streams/views/Agents are notbillinghistory oraccounting. [M4–M10]
-- **AI explains approvedcohorts only**: unknown/incomplete/immature/emptyopeningHOLD, no customeractions/churnprobabilities.
+- **Billing config s/exports differ**: discount/active/usage preview/UTC/account charts require versions. [M1–M3]
+- **Cloud ingestion/semantics need business gold**: CRM/formulas/streams/views/Agents are not billing history or accounting. [M4–M10]
+- **AI explains approved cohorts only**: unknown/incomplete/immature/empty opening HOLD, no customer actions/churn probabilities.
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: What objects must subscription growth distinguish?
 
-Customers canhavemultiplesubscriptions; status/invoice/payment/entitlement/accounting differ. Fix normalizedmonthly/currency/discount/trial/usage/pastdue, openingcohort, period/timezone/reactivation/corrections. Active doesn'talwaysmeanpaid andpausecollection isn'tpausedstatus. [M1][M2] Approvedbillingevents/CRM → silverkeys/periods → goldcontracts. Currentfeatures useauthority, notMRR dashboards.
+Customers can have multiple subscriptions; status/in voice/payment/entitlement/accounting differ. Fix normalized monthly/currency/discount/trial/usage/past due, opening cohort, period/timezone/reactivation/corrections. Active doesn't always mean paid and pause collection isn't paused status. [M1][M2] Approved billing events/CRM → silver keys/periods → gold contracts. Current features use authority, not MRR dashboards.
 
 ### Q2: How can110% NRR and80% GRR both hold?
 
-SyntheticA100 → 160/B100 → 60:opening200, retained220, NRR110%. Cap eachcustomer forGRR:min160/100+min60/100=160/200=80%, notcaptotalto100%. Expansion60/contraction40 coexist. New0 → 50 isexcludedfromopeningretention. OnlynormalizedUSDdeclaredcents, noFX/billing/tax/identityvalidation. Unknown/emptyopening/incomplete/immatureHOLD; knownallchurncanbe0, nocustomeractions.
+Synthetic A100 → 160/B100 → 60: opening200, retained220, NRR110%. Cap each customer for GRR: min160/100+min60/100=160/200=80%, not cap total to100%. Expansion60/contraction40 coexist. New0 → 50 is excluded from opening retention. Only normalized USD declared cents, noFX/billing/tax/identity validation. Unknown/empty opening/incomplete/immature HOLD; known all churn can be0, no customer actions.
 
-### Q3: Why differ native Stripe MRRandgold?
+### Q3: Why differ native Stripe MRR and gold?
 
-Configurable discounts/active definitions, defaultactive/pastdue/excludedtax/free/metered, UsageMRRpreview andtrials/subscription scope differ. [M3] UTCfixed-schemaexports andaccounttimezonefilteredcharts aren'tequivalent. Preserveconfig/definitions/prices/periods/versions, andexplicitenterpriseGRR/NRR contracts.MRR doesnotverifycash/invoices/recognizedrevenue; finance/taxreview separate.
+Configurable discounts/active definitions, default active/past due/excluded tax/free/metered, Usage MRR preview and trials/subscription scope differ. [M3] UTC fixed-schema exports and account timezone filtered charts aren't equivalent. Preserve config/definitions/prices/periods/versions, and explicit enterprise GRR/NRR contracts.MRR does not verify cash/invoices/recognized revenue; finance/tax review separate.
 
-### Q4: Does CRM ingestion reconstruct billing orpredictchurn?
+### Q4: Does CRM ingestion reconstruct billing or predict churn?
 
-FabricBulkAPI/SOQL/object/report/copysinks differandaren'tdirectStripehistory. [M4] Lakeflowincremental/SCD/UC/formulafullsnapshot/enhancement/schema scope needsqualification. [M5] ApprovedStripeEventGrid/EventBridge/APIpaths needverifiedIDs/versions/late/replay. [M2] Metricviews/semantics needcorrectgrains; models needindependentlabels/PIT/runs, notretentionratios asindividualprobabilities. [M6][M10]
+Fabric Bulk API/SO QL/object/report/copy sinks differ and aren't direct Stripe history. [M4] Lake flow incremental/SCD/UC/formula full snapshot/enhancement/schema scope needs qualification. [M5] Approved Stripe Event Grid/Event Bridge/API paths need verified IDs/versions/late/replay. [M2] Metric views/semantics need correct grains; models need independent labels/PIT/runs, not retention ratios as individual probabilities. [M6][M10]
 
 ### Q5: How differ Snowflake/BigQuery/AWS rights?
 
-SemanticViewstandardSQL/AGG/SEMANTIC_VIEW, ordinaryviewrights andEXECUTE AS CALLERtableSELECT differ; CortexphysicalSQL hasitsowntoolcontext. [M7] BQagent/data/logroles/currentcaller/query cost differ. [M8] AWSzero-ETL hasspecifiedsources/targets, selfmanagedDBonlyRedshift—notallSaaS/Stripeautomatic. [M9] Eachneedsapprovedbillinggold/current tenants/unknownHOLD.
+Semantic View standard SQL/AGG/SEMANTIC_VIEW, ordinary view rights and EXE CU TE AS CALLER table SELECT differ; Cortex physical SQL has its own tool context. [M7] BQ agent/data/log roles/current caller/query cost differ. [M8] AWS zero-ETL has specified sources/targets, self managed DB only Redshift—not all SaaS/Stripe automatic. [M9] Each needs approved billing gold/current tenants/unknown HOLD.
 
 ### Q6: How validate business/costs?
 
-Approvedtests covermulti-subscription/annualnormalization/discount/trial/pastdue/currency/cohorts/reactivation/late/fanout/timezones/config/roles/cache/export/entitlements. CanonicalversionedSQL reconciles scopedreports, notaccountingapproval. QuoteAPI/CRM/history/compute/storage/BI/AI/review/audits/overlap. SyntheticA4800+60N/B14800+20Ncross250thousandsupportunits/19800 each, notMRRbenefits orprices.
+Approved tests cover multi-subscription/annual normalization/discount/trial/past due/currency/cohorts/reactivation/late/fan out/timezones/config/roles/cache/export/entitlements. Canonical versioned SQL reconciles scoped reports, not accounting approval. Quote API/CRM/history/compute/storage/BI/AI/review/audits/overlap. Synthetic A4800+60N/B14800+20N cross250thousand support units/19800 each, not MRR benefits or prices.
 
 ## 🧭 Architecture, decision tree and sequence
 
-Approved billingevents/CRM → rawkeys → silvermonth/currency/config → goldopeningcohort → scopedBI/AI; entitlements/accounting/customeractions separate.
+Approved billing events/CRM → raw keys → silver month/currency/config → gold opening cohort → scoped BI/AI; entitlements/accounting/customer actions separate.
 
 ```mermaid
 flowchart TD
@@ -79,25 +79,25 @@ sequenceDiagram
  Note over B,F: Retentionisnotindividualchurnprediction
 ```
 
-![Subscriptions: MRR cohorts, status andaccounting](enterprise-data-ai-20261226/saas-subscription-retention-contracts/architecture.en.svg)
+![Subscriptions: MRR cohorts, status and accounting](enterprise-data-ai-20261226/saas-subscription-retention-contracts/architecture.en.svg)
 
-**Status/monthlyMRR/retention/cash/accounting/features/actions differ. No qualificationfrompercentages.**
+**Status/monthly MRR/retention/cash/accounting/features/actions differ. No qualification from percentages.**
 
 ## 📊 Platform and architecture decision matrix
 
 | Path | Ingest/semantics | Cohort | Rights/limits | PoC | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric [M2][M4][M10] | API/SQL/CRM/semantic | Monthly/openinggold | Copynotbillinghistory | Config/timezones/rights | Ingest/CU/BI/AI |
-| Databricks [M5][M6] | API/Lakeflow/metrics | Delta/UCdefinitions | Formula/SCD/schema | Units/arrays/cohorts | DBU/state/BI |
-| Snowflake [M7] | Streams/semantics | Goldretention/versions | View/caller/physicalSQL | Actualqueryrights | Query/storage/AI |
-| Google [M8] | Ingest/SQL/Agent | Gold/currentcaller | Agent/data/logroles | Source/tenant/logscope | Query/AI/storage |
-| AWS [M2][M9] | Events/Glue/lakehouse | Supportedsources/gold | NotallSaaS/Stripe | Targets/config/keys | Events/query/AI |
+| Fabric [M2][M4][M10] | API/SQL/CRM/semantic | Monthly/opening gold | Copy not billing history | Config/timezones/rights | Ingest/CU/BI/AI |
+| Databricks [M5][M6] | API/Lake flow/metrics | Delta/UC definitions | Formula/SCD/schema | Units/arrays/cohorts | DBU/state/BI |
+| Snowflake [M7] | Streams/semantics | Gold retention/versions | View/caller/physical SQL | Actual query rights | Query/storage/AI |
+| Google [M8] | Ingest/SQL/Agent | Gold/current caller | Agent/data/log roles | Source/tenant/log scope | Query/AI/storage |
+| AWS [M2][M9] | Events/Glue/lakehouse | Supported sources/gold | Not all SaaS/Stripe | Targets/config/keys | Events/query/AI |
 
-NotMRRaccuracy/individualchurn/accounting rankings. Nativebilling/cohorts/semanticrights differ.
+Not MRR accuracy/individual churn/accounting rankings. Native billing/cohorts/semantic rights differ.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nthousandmetric-supportunits.A4800+60N/B14800+20N. Cross250/19800 each, notprices/MRRbenefits.
+Synthetic USD/month: N thousand metric-support units.A4800+60N/B14800+20N. Cross250/19800 each, not prices/MRR benefits.
 
 `A = 4800 + volume × 60; B = 14800 + volume × 20`
 
@@ -107,27 +107,27 @@ Synthetic USD/month:Nthousandmetric-supportunits.A4800+60N/B14800+20N. Cross250/
 | 250 | 19,800 | 19,800 |
 | 600 | 40,800 | 26,800 |
 
-Synthetic retention-support crossover: **250** thousand metric-maintenance units. 250 isbudget, notcohortsample/accounting/native price.
+Synthetic retention-support crossover: **250** thousand metric-maintenance units. 250 is budget, not cohort sample/accounting/native price.
 
-No realbilling/CRM/SQL/Agent/actions. Normalization/source/identity/accounting/tax/churn/P95 needapprovedPoCs.
+No real billing/CRM/SQL/Agent/actions. Normalization/source/identity/accounting/tax/churn/P95 need approved P oCs.
 
 
 ## 🛠️ Presales and production checklist
 
-- [ ] Separatecustomers/subscriptions/invoices
+- [ ] Separate customers/subscriptions/invoices
 - [ ] Month/currency/discount/trial/usage
 - [ ] Opening/new/reactivation/versions
 - [ ] Events/IDs/late/replay
-- [ ] NRR/GRRpercustomer/newexcluded
-- [ ] Zero/empty/unknown/fanout
-- [ ] UTC/accounttimezones/config
-- [ ] Currenttenant/finance/queryrights
+- [ ] NRR/GRR per customer/new excluded
+- [ ] Zero/empty/unknown/fan out
+- [ ] UTC/account timezones/config
+- [ ] Current tenant/finance/query rights
 - [ ] Accounting/features/actions separate
-- [ ] QuoteAPI/history/BI/AI/overlap
+- [ ] Quote API/history/BI/AI/overlap
 
 ### Synthetic MRR cohort / 合成MRR群体
 
-Synthetic normalizedUSD:A100 → 160/B100 → 60/new0 → 50.NRR110%/GRR80%, new50excluded. No billing/FX/tax/accounting/sourceidentityvalidation. Unknown/emptyopening/incomplete/immature HOLD.
+Synthetic normalized USD: A100 → 160/B100 → 60/new0 → 50.NRR110%/GRR80%, new50excluded. No billing/FX/tax/accounting/source identity validation. Unknown/empty opening/incomplete/immature HOLD.
 
 | Case | State | Opening cents | NRR fraction | GRR fraction |
 | --- | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ Synthetic normalizedUSD:A100 → 160/B100 → 60/new0 → 50.NRR110%/GRR80%, new
 
 ### Daily capability radar (verified vs unverified)
 
-Fresh Stripeconfigs/UTC/UsageMRRpreview, December 23formulas/SCD, semanticqueryrights andAWSsource/target matrix. [M1–M9] CorrectedFabricdocguess. No December 26/27launch/retentionbenchmark.
+Fresh Stripe config s/UTC/Usage MRR preview, December 23formulas/SCD, semantic query rights and AWS source/target matrix. [M1–M9] Corrected Fabric doc guess. No December 26/27launch/retention benchmark.
 
 ### Sources / 来源
 
@@ -155,4 +155,4 @@ Fresh Stripeconfigs/UTC/UsageMRRpreview, December 23formulas/SCD, semanticqueryr
 - **[M9] [AWS Glue zero-ETL](https://docs.aws.amazon.com/glue/latest/dg/zero-etl-using.html)** — Fresh:SaaS/DBsource andS3Tables/lakehouse/Redshifttargets,supportedselfmanagedDBonlyRedshifttargets;notallSaaSinclud­ingStripe ormetrictransform.; accessed 2026-12-27.
 - **[M10] [Fabric semantic models](https://learn.microsoft.com/en-us/fabric/data-warehouse/semantic-models)** — Freshindependentmodels/defaultlifecycle/mode/metrics,notautomaticbillingtruth/currententitlement.; accessed 2026-12-27.
 
-> For SaaSoperations/finance/Data+AI/identity. Public/synthetic, noaccounts/taxes/actions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For SaaS operations/finance/Data+AI/identity. Public/synthetic, no accounts/taxes/actions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

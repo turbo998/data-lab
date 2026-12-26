@@ -316,12 +316,12 @@
   },
   "en": {
     "title": "SaaS support FAQ: current plan entitlement, document access and ticket actions need separate evidence",
-    "disclaimer": "Multitenant support SQL/RAG design and synthetic maintenance. No real accounts/plans/tickets/Agents, tenant-isolation certification or model/cloud benchmarks.",
+    "disclaimer": "Multi tenant support SQL/RAG design and synthetic maintenance. No real accounts/plans/tickets/Agents, tenant-isolation certification or model/cloud benchmarks.",
     "summary": [
       "**Verify current tenant/user/plan in authoritative services**: prompts, metadata and chat history are not eligibility.",
       "**Separate Fabric facts and Search documents**: operation callers and delegated document users differ. [S1–S3]",
-      "**Modes/tool contexts/Agent roles matter**: successful answers do not prove required evidence or shareable outputs. [S4–S8]",
-      "**Managed and custom KB permissions differ**: native connectors/ACLs, filters and hybrid-store scope are separate. [S9][S10]",
+      "**Modes/tool contexts/Agent roles matter**: successful answers do not prove required evidence or share able outputs. [S4–S8]",
+      "**Managed and custom KB permissions differ**: native connectors/A CLs, filters and hybrid-store scope are separate. [S9][S10]",
       "**Unknown/authorization errors HOLD**: no missing-token/unfiltered/elevated fallback; business actions remain separate."
     ],
     "qa": [
@@ -331,26 +331,26 @@
       ],
       [
         "What are Microsoft's token/API/chunk boundaries?",
-        "Fabric Agent uses current-user read-only structured sources, not direct files, andhas region/language/output limits. [S3] Listed SharePoint/ADLS/Blob/pushACL flows areGA in2026-10-01; Purview/OneLake remain separate. [S1][S2] Authorization allows Search operations; the delegated header evaluates document users, not ingestion/app authority. Preserve trusted source/permission mappings on chunks; content fields cannot grant access. Direct search/lookups/KB/MCP differ, anderrors cannotremove identity or use elevated fallback."
+        "Fabric Agent uses current-user read-only structured sources, not direct files, and has region/language/output limits. [S3] Listed Share Point/ADLS/Blob/push A CL flows are GA in2026-10-01; Purview/OneLake remain separate. [S1][S2] Authorization allows Search operations; the delegated header evaluates document users, not ingestion/app authority. Preserve trusted source/permission mappings on chunks; content fields cannot grant access. Direct search/lookups/KB/MCP differ, and errors cannot remove identity or use elevated fallback."
       ],
       [
         "Can Genie folder filters prove tenant isolation?",
-        "No. Chat structured/Agent files differ. File analysis uses whole managed volumes, current-user READ VOLUME andqualified regions/entitlements; folder subsets cannot be attached. [S4][S5] Partition approved products/volumes or define controlled retrieval, then test tenants/roles. Automatic index sync isn't a revocation SLA. Trusted assets are verified logic, not current entitlement; benchmarks are evaluation-only."
+        "No. Chat structured/Agent files differ. File analysis uses whole managed volumes, current-user READ VOLUME and qualified regions/entitlements; folder subsets cannot be attached. [S4][S5] Partition approved products/volumes or define controlled retrieval, then test tenants/roles. Automatic index sync isn't a revocation SLA. Trusted assets are verified logic, not current entitlement; benchmarks are evaluation-only."
       ],
       [
         "Why can Cortex/BigQuery answers lack required evidence?",
-        "Cortex has tool-specific contexts andgeneral-LLM answers withouttools. Defaultaccept warns on named failures, mayomit discovered resources, andreject doesnotprecheckall custom/SQL/code. [S6][S7] Required entitlement/policy evidence mustgate support answers. BigQuery Agent/data/log roles differ; log writer access doesn'tgrant customer source access. [S8] Test tenancy, query/retrieval, stored outputs andactions separately. This reference restricts actions, not aclaimthat allnativeAgents are read-only."
+        "Cortex has tool-specific contexts and general-LLM answers without tools. Default accept warns on named failures, may omit discovered resources, and reject does not pre check all custom/SQL/code. [S6][S7] Required entitlement/policy evidence must gate support answers. BigQuery Agent/data/log roles differ; log writer access doesn't grant customer source access. [S8] Test tenancy, query/retrieval, stored outputs and actions separately. This reference restricts actions, not a claim that all native Agents are read-only."
       ],
       [
-        "How choose ManagedKB versus custom retrieval?",
-        "Bedrock ManagedKB provides listed native connectors/ACLs exceptWebCrawler, withothermanagedfeatures. CustomKB doesnotinheritthatdocument-permission contract. [S9] Filters/operators/reservedfields andHYBRID stores/textfields differ; chunk limits aren'tfinalcounts. [S10] Self-built Postgres/vector paths need trusted tenant/source ACL/chunks/citations/cache/revocation contracts, notLLM-authored authfilters. Pass isolation/evidence gates before costs."
+        "How choose Managed KB versus custom retrieval?",
+        "Bedrock Managed KB provides listed native connectors/A CLs except Web Crawl er, with other managed features. Custom KB does not inherit that document-permission contract. [S9] Filters/operators/reserved fields and HYBRID stores/text fields differ; chunk limits aren't final counts. [S10] Self-built Postgres/vector paths need trusted tenant/source ACL/chunks/citations/cache/revocation contracts, not LL M-authored au th filters. Pass isolation/evidence gates before costs."
       ],
       [
         "How validate costs and business actions?",
-        "Approved tests covertenant/role/plan/version changes, missing tools/warnings, ACL grants/sync/lookups/citations/volumes/caches/exports/regions. Unknown eligibility is notguessed anderrors never escalate. CanonicalSQL/documents/corefacts agree. Ticket actions require separate intent, leasttoolscope, idempotent receipts andapproval. Actualquality/recall/P95 need runs. Synthetic A3600+30N/B15600+10N crosses600thousand supportunits/21600 each, not tokenprices orservicebenefits."
+        "Approved tests cover tenant/role/plan/version changes, missing tools/warnings, ACL grants/sync/lookups/citations/volumes/caches/exports/regions. Unknown eligibility is not guessed and errors never escalate. Canonical SQL/documents/core facts agree. Ticket actions require separate intent, least tools cope, i dem potent receipts and approval. Actual quality/recall/P95 need runs. Synthetic A3600+30N/B15600+10N crosses600thousand support units/21600 each, not token prices or service benefits."
       ]
     ],
-    "architecture_note": "Trusted app identity → current entitlement/facts plusindependently authorized documents → scoped answer/citations/cache; ticket/subscription actions have separateauthority.",
+    "architecture_note": "Trusted app identity → current entitlement/facts plus independently authorized documents → scoped answer/citations/cache; ticket/subscription actions have separate authority.",
     "diagram_title": "SaaS support: entitlements, reads, evidence and actions",
     "flow": [
       "Trusted user/tenant",
@@ -360,8 +360,8 @@
       "Caches/logs/current rights",
       "Separate action receipts"
     ],
-    "control_plane": "Identity/tenant/currentplan; trusted source ACL/chunk mappings; mode/API/region; required tools/warnings; caches/logs/retention; actions/idempotency",
-    "diagram_boundary": "App callers are not automatically document users. Filters/citations are not isolation. Errors never escalate, no automaticwrites.",
+    "control_plane": "Identity/tenant/current plan; trusted source ACL/chunk mappings; mode/API/region; required tools/warnings; caches/logs/retention; actions/i dem potency",
+    "diagram_boundary": "App callers are not automatically document users. Filters/citations are not isolation. Errors never escalate, no automatic writes.",
     "lanes": [
       [
         "Trusted user/tenant",
@@ -399,7 +399,7 @@
         "Separate ticket authority"
       ]
     ],
-    "boundary": "Identity/eligibility, source reads, tools, stored outputs andactions differ. Unknown/errors HOLD withoutchanging subjects.",
+    "boundary": "Identity/eligibility, source reads, tools, stored outputs and actions differ. Unknown/errors HOLD without changing subjects.",
     "decision": "flowchart TD\n A[Support question] --> I[Trustedtenant/user/currententitlement]\n I --> P{Eligibility/evidence verified?}\n P -->|No| H[HOLD noguesses]\n P -->|Yes| S[AllowedSQL/docs]\n S --> R[Requiredtools/ACL/version/citations]\n R --> C{Complete currentreadable evidence?}\n C -->|No| E[Unknown/error,noescalation]\n C -->|Yes| Q[Scopedreadonlyanswer]\n Q --> T{Businessaction needed?}\n T -->|Yes| W[Separateapprovedauthority]\n T -->|No| L[Currentcache/log/retention]",
     "architecture": "flowchart LR\n U[Trustedappuser] --> E[Currententitlement]\n U --> I[Query/documentidentity]\n E --> F[Allowedfacts]\n I --> F\n I --> D[ACL/versioned docs]\n F --> A[Readonlycomposition]\n D --> A\n A --> C[Citations/cache/log]\n A --> R[Separateactionapproval]\n R --> P[Authorityreceipts]\n X[Unknown/errors/revocation] --> H[HOLD]",
     "sequence": "sequenceDiagram\n participant U as Trustedapp\n participant E as Entitlementauthority\n participant Q as Querytool\n participant D as Retrievaltool\n participant A as Answerreview\n U->>E: Verifiedidentity/currentrequest\n E-->>U: Eligibility orunknown\n U->>Q: Approveddatascope\n U->>D: Delegatedidentity/version\n Q-->>A: Facts/errors\n D-->>A: Citations/errors\n A-->>U: Scopedanswer orHOLD\n Note over U,A: Noidentityfallback/businesswrites",
@@ -415,93 +415,93 @@
       [
         "Fabric/Search [S1–S3]",
         "Agent/retrieval separate",
-        "Caller/delegateduser",
+        "Caller/delegated user",
         "API/chunks/sync/preview",
         "Plan/tokens/lookups",
         "Capacity/index/AI"
       ],
       [
         "Databricks [S4][S5]",
-        "Chat/Agentfiles",
+        "Chat/Agent files",
         "UC/users/volumes",
-        "Wholevolumes/regions/skip",
-        "Tenantpartition/rights",
+        "Whole volumes/regions/skip",
+        "Tenant partition/rights",
         "Compute/parse/index"
       ],
       [
         "Snowflake [S6][S7]",
         "Analyst/Search/tools",
-        "Executioncontexts",
+        "Execution contexts",
         "Accept/warnings/omissions",
-        "Requiredevidence",
+        "Required evidence",
         "Query/search/AI/log"
       ],
       [
         "Google [S8]",
-        "Tables/customRAG",
-        "Agent/data/logroles",
-        "Customdocs/consumers",
-        "Tenants/logvisibility",
+        "Tables/custom RAG",
+        "Agent/data/log roles",
+        "Custom docs/consumers",
+        "Tenants/log visibility",
         "Query/AI/retrieval"
       ],
       [
         "AWS [S9][S10]",
-        "Managed/customKB+SQL",
-        "NativeACL/manualscope",
+        "Managed/custom KB+SQL",
+        "Native A CL/manual scope",
         "Connector/store/filter",
         "Plan/ACL/chunks",
         "Ingest/store/model"
       ]
     ],
-    "matrix_note": "Not identicalAgent/identity or tenantcertification rankings. Eligibility, reads, stored answers andactions need separateproof.",
-    "cost_note": "Synthetic USD/month:Nthousand supportunits.A3600+30N/B15600+10N. Cross600/21600 each. NotAPI/tokenprices/recall/SLA.",
+    "matrix_note": "Not identical Agent/identity or tenant certification rankings. Eligibility, reads, stored answers and actions need separate proof.",
+    "cost_note": "Synthetic USD/month: N thousand support units.A3600+30N/B15600+10N. Cross600/21600 each. Not API/token prices/recall/SLA.",
     "volume_label": "Thousand support-maintenance units N",
     "volume_unit": "thousand support-maintenance units",
     "crossover_label": "Synthetic support crossover",
-    "crossover_note": "600 issupport arithmetic, nottenantlimits/model accuracy/native price.",
-    "acceptance": "No realAgents/retrieval/identity/tenant tests/tickets. Eligibility/ACL/recall/quality/P95 needapprovedcustomerPoCs.",
+    "crossover_note": "600 is support arithmetic, not tenant limits/model accuracy/native price.",
+    "acceptance": "No real Agents/retrieval/identity/tenant tests/tickets. Eligibility/ACL/recall/quality/P95 need approved customer P oCs.",
     "checklist": [
-      "Trusted identitynotprompt/docs",
-      "Currentplan authority separate",
-      "SQL/RLS/documentACL checks",
-      "Caller/delegatedsubject separate",
-      "Trustedchunk/source mappings",
-      "Wholevolume/region/entitlements",
-      "Requiredtoolwarnings/HOLD",
-      "Managed/customfilters scope",
+      "Trusted identity not prompt/docs",
+      "Current plan authority separate",
+      "SQL/RLS/documentA CL checks",
+      "Caller/delegated subject separate",
+      "Trusted chunk/source mappings",
+      "Whole volume/region/entitlements",
+      "Required tool warnings/HOLD",
+      "Managed/custom filters scope",
       "Cache/log/export/citations tests",
-      "Approvedactions/receipts/full TCO"
+      "Approved actions/receipts/full TCO"
     ],
-    "radar": "FreshDecember 17/11 SearchGA flows andseparatepreview, December 23 Genievolumes/Cortexcontexts/AWSManagedACLverified. [S1–S10] No December 26/27launch/tenant/modelbenchmark.",
-    "review_note": "For SaaS support/product/Data+AI/identity/governance. Public/synthetic, noaccounts/businesswrites.",
+    "radar": "Fresh December 17/11 Search GA flows and separate preview, December 23 Genie volumes/Cortex contexts/AWS Managed A CL verified. [S1–S10] No December 26/27launch/tenant/model benchmark.",
+    "review_note": "For SaaS support/product/Data+AI/identity/governance. Public/synthetic, no accounts/business writes.",
     "workbench_title": "Verify current entitlements and reads before SQL/RAG",
     "priority_label": "Support need",
     "priorities": [
-      "Currentplan features",
+      "Current plan features",
       "SQL/document explanations",
       "Tenant/role revocation",
       "Ticket/plan actions"
     ],
     "rules": [
-      "Trustedapp/authority verifieseligibility; unknownnotguessed.",
-      "Facts/docs needcurrent rights/versions/requiredtools.",
-      "Qualifygrants/sync/cache/lookups, noelevatedfallback.",
-      "Separateapprovedactions/leastscope/receipts; read-onlyreference."
+      "Trusted app/authority verifies eligibility; unknown not guessed.",
+      "Facts/docs need current rights/versions/required tools.",
+      "Qualify grants/sync/cache/lookups, no elevated fallback.",
+      "Separate approved actions/least scope/receipts; read-only reference."
     ],
-    "rule_note": "Offline, no realplans/tickets.",
-    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
-    "no_crossover": "No nonnegative crossover",
-    "matrix_title": "Identity and requiredtool scopes differ",
+    "rule_note": "Offline, no real plans/tickets.",
+    "invalid": "Input blocked: finite non negative budgets required; blank unknown.",
+    "no_crossover": "No non negative crossover",
+    "matrix_title": "Identity and required tool scopes differ",
     "acceptance_title": "No tenant/eligibility/model/P95 certification",
-    "radar_title": "CurrentACL/volumes/toolcontext/ManagedKB",
+    "radar_title": "Current A CL/volumes/tool context/Managed KB",
     "card_titles": [
       "Current plans, document reads and actions are separate contracts",
       "Search caller and delegated document user are two identities",
       "Five SQL/RAG/stored-output scopes differ",
-      "Trustedtenant → currentfacts+alloweddocs → scopedanswer",
+      "Trusted tenant → current facts+allowed docs → scoped answer",
       "600thousand support units cross at synthetic21600 dollars",
-      "No controlled tenant/retrieval runs means no answerP95",
-      "Close eligibility andread gates before AI andactions"
+      "No controlled tenant/retrieval runs means no answer P95",
+      "Close eligibility and read gates before AI and actions"
     ],
     "card_headers": [
       "SCENARIO",
@@ -512,46 +512,46 @@
     "card_cases": [
       [
         "Plan",
-        "Prompttenant grantsaccess?",
+        "Prompt tenant grants access?",
         "✕ Trusted mapping",
         "Authority"
       ],
       [
         "Search",
-        "Approle isdocumentuser?",
-        "✕ Twoidentities",
+        "App role is document user?",
+        "✕ Two identities",
         "Tokens"
       ],
       [
         "Genie",
-        "Folderfilter certifiesisolation?",
-        "✕ Wholevolume",
+        "Folder filter certifies isolation?",
+        "✕ Whole volume",
         "Negative tests"
       ],
       [
         "Cortex",
-        "Answer meansalltools?",
+        "Answer means all tools?",
         "✕ Warnings/omissions",
         "HOLD"
       ],
       [
         "Action",
-        "Explanationchangesplan?",
-        "✕ Authorityseparate",
+        "Explanation changes plan?",
+        "✕ Authority separate",
         "Approve"
       ]
     ],
-    "card_failure": "✕ means misconceptions, notactualaccessincidents/modelerrorrates.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notrecall/tenant/P95/modelbenchmarks.",
+    "card_failure": "✕ means misconceptions, not actual access incidents/model error rates.",
+    "sensitivity_note": "Only synthetic support scaled0.75/1/1.25, not recall/tenant/P95/model benchmarks.",
     "good": [
-      "SaaSentitlement+RAG",
+      "SaaS entitlement+RAG",
       "Identity/tools/citations",
-      "Readonlyanswers/separateactions"
+      "Read only answers/separate actions"
     ],
     "bad": [
-      "Prompt/docsgrantauthscope",
-      "Missingtools/elevatedfallback",
-      "AI automaticplan/ticketwrites"
+      "Prompt/docs grant au th scope",
+      "Missing tools/elevated fallback",
+      "AI automatic plan/ticket writes"
     ]
   }
 }

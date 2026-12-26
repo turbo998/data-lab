@@ -1,45 +1,45 @@
 # Retail campaign FAQ:5% versus6% is descriptive, not verified incremental impact
 
 > [中文](retail-campaign-experiment-metrics-selection-faq.md) · [H5](enterprise-data-ai-20261226/retail-campaign-experiment-metrics/workbench.en.html) · [7-Card](enterprise-data-ai-20261226/retail-campaign-experiment-metrics/cards.en.html)
-> Campaign Data+AI design with sealed synthetic arm counts/support. No real users/ads/randomization/statistical tests/model benchmarks or activation. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Campaign Data+AI design with sealed synthetic arm counts/support. No real users/ads/random iz ation/statistical tests/model benchmarks or activation. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Freeze units/assignment/conversion contracts**: users/devices/visits/orders andexposures differ.
-- **Descriptive is notcausal**: synthetic50/1000=5%,60/1000=6%,+1point/+20% relative. No verified randomization/statistics/winner.
-- **Semantics do notdesign experiments**: grain/joins/denominators/current rights/versioning remain required. [E1][E3–E5]
-- **Approximation/suppression is notexactzero**: query/output contracts andprivacy qualification differ. [E6–E8]
-- **Rollout is notstable user assignment**: technicalrouting andbusinessrandomization areseparate; AI doesnotactivate. [E2][E9]
+- **Freeze units/assignment/conversion contracts**: users/devices/visits/orders and exposures differ.
+- **Descriptive is not causal**: synthetic50/1000=5%,60/1000=6%,+1point/+20% relative. No verified random iz ation/statistics/winner.
+- **Semantics do not design experiments**: grain/joins/denominators/current rights/version ing remain required. [E1][E3–E5]
+- **Approximation/suppression is not exact zero**: query/output contracts and privacy qualification differ. [E6–E8]
+- **Rollout is not stable user assignment**: technical routing and business random iz ation are separate; AI does not activate. [E2][E9]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: What must a conversion experiment freeze?
 
-Experimentalunits, assignment/version, eligibility/exposure/conversion windows, exclusions/late/refunds/netrevenue andcurrentpurpose. Repeat exposures cannotrepeatmembers; joins/orderlines canmultiplyrows. Raw evidence → silver IDs/contamination/versions → goldarms/cutoff. Randomization/A-A/sample-ratio/contamination/peeking/statistical plans needqualified review, not justdata tables.
+Experimental units, assignment/version, eligibility/exposure/conversion windows, exclusion s/late/refunds/net revenue and current purpose. Repeat exposures cannot repeat members; joins/order lines can multiply rows. Raw evidence → silver IDs/contamination/versions → gold arms/cutoff. Random iz ation/A-A/sample-ratio/contamination/peeking/statistical plans need qualified review, not just data tables.
 
 ### Q2: Why isn't5% versus6% proof of20% growth?
 
-Syntheticcontrol50/1000 andtreatment60/1000 give1percentagepoint and20% relative difference. Descriptive-only:identity/assignment/exposure/maturity/significance unverified. No p-values/CI/power/winner/revenuebenefits. Zero baseline hasunknownrelative; empty/unknown/incomplete/immatureHOLD. Real netrevenue/refunds/costs needseparate evidence.
+Synthetic control50/1000 and treatment60/1000 give1percentage point and20% relative difference. Descriptive-only: identity/assignment/exposure/maturity/significance unverified. No p-values/CI/power/winner/revenue benefits. Zero baseline has unknown relative; empty/unknown/incomplete/immature HOLD. Real net revenue/refunds/costs need separate evidence.
 
 ### Q3: How prevent semantic denominator drift?
 
-Fabricsemanticitems/defaultmodel lifecycle andDirectLake/Import/DirectQuery consumption differ. [E1] UCmeasures/dimensions needcorrectjoins/arraygrain/canonicalSQL, not averagedsegmentrates. [E3][E4] Snowflakefacts/metrics/dimensions andCortexphysicalSQL differ. [E5] Fix goldunits/arms/conversion/window/version/currentRLS. Semantics don'tverifyrandomization orallgeneratedSQL.
+Fabric semantic items/default model lifecycle and Direct Lake/Import/Direct Query consumption differ. [E1] UC measures/dimensions need correct joins/array grain/canonical SQL, not averaged segment rates. [E3][E4] Snowflake facts/metrics/dimensions and Cortex physical SQL differ. [E5] Fix gold units/arms/conversion/window/version/current RLS. Semantics don't verify random iz ation or all generated SQL.
 
 ### Q4: Are endpoint routing/mirrors A-B assignment?
 
-AzureMLbluegreen/mirrors/traffic validate deployments/requests, not stablebusinessunits orcomplete outcomes. [E2] Define repeatunitarms, cross-device exposure/fallback/model versions. Mirroroutputs aren'tactualcustomerexposure. Realtimehealthmonitoring isn'tmature-window/winner evidence; rollout/rollback/purpose/activation approvals stayseparate. No endpointdeployed.
+Azure ML bluegreen/mirrors/traffic validate deployments/requests, not stable business units or complete outcomes. [E2] Define repeat unit arms, cross-device exposure/fallback/model versions. Mirror outputs aren't actual customer exposure. Realtime health monitoring isn't mature-window/winner evidence; rollout/rollback/purpose/activation approvals stay separate. No endpoint deployed.
 
 ### Q5: How affect BigQuery/AWS partner results?
 
-APPROX_COUNT_DISTINCT isastatisticalestimate, notactualcount; error/resource tradeoffs needPoC, full pageunverifiedhere. [E6] CleanRoomsrules/templates/outputconstraints enforceownerscope; missing suppressedrows aren'tzero. [E7][E8] Partnerpurposes/results/retention/currentaudiences needreview. Group thresholds/hashedIDs aren'tanonymity; executableselection isn'tcausalproof.
+APPROX_COUNT_DISTINCT is a statistical estimate, not actual count; error/resource tradeoffs need Po C, full page unverified here. [E6] Clean Rooms rules/templates/output constraints enforce owner scope; missing suppressed rows aren't zero. [E7][E8] Partner purposes/results/retention/current audiences need review. Group thresholds/has he dID s aren't anonymity; executables election isn't causal proof.
 
 ### Q6: How compare PoC/TCO honestly?
 
-Approvedsynthetic/deidentifiedtests coverduplicates/crossarm/missingexposure/late/refunds/fanout/zero/unknown/approx/suppression/roles/caches/exports withfixedcanonicals. Actualcausal/ROI requiresindependentexperiment evidence; AIonlyexplainscounts. [E9] Quote ingestion/history/state/query/BI/AI/experimentplatform/partners/review/overlap. Synthetic A5000+50N/B15000+25N crosses400thousandsupportunits/25000 each, notad/tokenprices orperformance.
+Approved synthetic/de identified tests cover duplicates/cross arm/missing exposure/late/refunds/fan out/zero/unknown/approx/suppression/roles/caches/exports with fixed canonical s. Actual causal/ROI requires independent experiment evidence; AI only explains counts. [E9] Quote ingestion/history/state/query/BI/AI/experiment platform/partners/review/overlap. Synthetic A5000+50N/B15000+25N crosses400thousand support units/25000 each, not ad/token prices or performance.
 
 ## 🧭 Architecture, decision tree and sequence
 
-Approvedassignment/exposure/orders → silverunits/versions → goldarms/windows/netrevenue → semantics/read-onlyAI. Statistics/rollout/activation authority separate.
+Approved assignment/exposure/orders → silver units/versions → gold arms/windows/net revenue → semantics/read-only AI. Statistics/rollout/activation authority separate.
 
 ```mermaid
 flowchart TD
@@ -85,23 +85,23 @@ sequenceDiagram
 
 ![Campaigns: assignment, observations and causal review](enterprise-data-ai-20261226/retail-campaign-experiment-metrics/architecture.en.svg)
 
-**Assignment/exposure, counts, descriptive rates, causal review, purpose andactivation differ. No percentages aswinners.**
+**Assignment/exposure, counts, descriptive rates, causal review, purpose and activation differ. No percentages as winners.**
 
 ## 📊 Platform and architecture decision matrix
 
 | Path | Semantics | Data contract | Rights/limits | PoC | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric [E1][E2][E9] | Semantic/BI/Agent | Units/arms/gold | Routingnotassignment | Windows/refresh/roles | CU/BI/AI/experiments |
-| Databricks [E3][E4] | Metrics/Genie | Joins/arrays/units | UC/current identity | Fanout/counts/version | DBU/state/query |
-| Snowflake [E5] | Semantic/Cortex | Facts/arms/metrics | Roles/physicalSQL | Canonicals/window | Credits/storage/AI |
-| Google [E6] | Gold/AI/BI | Exact/approx | Estimatesnottruth | Native/errors/units | Query/storage/AI |
-| AWS [E7][E8] | Gold/templates | Partneroutputs | Suppression/owners | Alloweddenominators | Scan/partners/AI |
+| Fabric [E1][E2][E9] | Semantic/BI/Agent | Units/arms/gold | Routing not assignment | Windows/refresh/roles | CU/BI/AI/experiments |
+| Databricks [E3][E4] | Metrics/Genie | Joins/arrays/units | UC/current identity | Fan out/counts/version | DBU/state/query |
+| Snowflake [E5] | Semantic/Cortex | Facts/arms/metrics | Roles/physical SQL | Canonical s/window | Credits/storage/AI |
+| Google [E6] | Gold/AI/BI | Exact/approx | Estimates not truth | Native/errors/units | Query/storage/AI |
+| AWS [E7][E8] | Gold/templates | Partner outputs | Suppression/owners | Allowed denominators | S can/partners/AI |
 
-Not marketinguplift/causal rankings. Semantics/counts/partnercontrols andrandomization/activation differ.
+Not marketing uplift/causal rankings. Semantics/counts/partner controls and random iz ation/activation differ.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nthousandexperiment-supportunits.A5000+50N/B15000+25N. Cross400/25000 each. Notads/benefits/modelprices.
+Synthetic USD/month: N thousand experiment-support units.A5000+50N/B15000+25N. Cross400/25000 each. Not ads/benefits/model prices.
 
 `A = 5000 + volume × 50; B = 15000 + volume × 25`
 
@@ -111,27 +111,27 @@ Synthetic USD/month:Nthousandexperiment-supportunits.A5000+50N/B15000+25N. Cross
 | 400 | 25,000 | 25,000 |
 | 800 | 45,000 | 35,000 |
 
-Synthetic experiment crossover: **400** thousand experiment-maintenance units. 400 ismaintenance, notstatisticalsample/native price.
+Synthetic experiment crossover: **400** thousand experiment-maintenance units. 400 is maintenance, not statistical sample/native price.
 
-No realrandomization/users/statistical/causal/cloud/AI/activation.P-values/CI/ROI/P95 unknown.
+No real random iz ation/users/statistical/causal/cloud/AI/activation.P-values/CI/ROI/P95 unknown.
 
 
 ## 🛠️ Presales and production checklist
 
 - [ ] Fix units/arms/exposure
-- [ ] Conversion/netrevenue/refund windows
-- [ ] Rawversions/late evidence
-- [ ] Duplicates/crossarm/fanout
+- [ ] Conversion/net revenue/refund windows
+- [ ] Raw versions/late evidence
+- [ ] Duplicates/cross arm/fan out
 - [ ] Empty/zero/unknown HOLD
 - [ ] Metric/refresh/current roles
-- [ ] Approx/suppressionnotzero
-- [ ] Independentstatisticalreview
-- [ ] Separateactivation/rollout
-- [ ] Quotehistory/partners/review/overlap
+- [ ] Approx/suppression not zero
+- [ ] Independent statistical review
+- [ ] Separate activation/rollout
+- [ ] Quote history/partners/review/overlap
 
 ### Synthetic conversion arms / 合成双臂转换
 
-Only declared eligible/converted counts andcomplete/mature flags.5%/6%,+1point/+20% aredescriptive; causal=false, winner=null, activation=false. Unknown/empty/incomplete/immature HOLD; zerobaselinehasunknownrelative.
+Only declared eligible/converted counts and complete/mature flags.5%/6%,+1point/+20% are descriptive; causal=false, winner=null, activation=false. Unknown/empty/incomplete/immature HOLD; zero baseline has unknown relative.
 
 | Case | State | Control fraction | Treatment fraction | Causal effect verified |
 | --- | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ Only declared eligible/converted counts andcomplete/mature flags.5%/6%,+1point/+
 
 ### Daily capability radar (verified vs unverified)
 
-Freshsemanticlifecycle/December 23metricgrain, Snowflakeconcepts/approx/CleanRoomsverified; December 11technicalrolloutnotexperimentation. [E1–E8] No December 26/27launch/causalbenchmark.
+Fresh semantic lifecycle/December 23metric grain, Snowflake concepts/approx/Clean Rooms verified; December 11technical rollout not experimentation. [E1–E8] No December 26/27launch/causal benchmark.
 
 ### Sources / 来源
 
@@ -158,4 +158,4 @@ Freshsemanticlifecycle/December 23metricgrain, Snowflakeconcepts/approx/CleanRoo
 - **[E8] [Clean Rooms custom analysis](https://docs.aws.amazon.com/clean-rooms/latest/userguide/analysis-rules-custom.html)** — Fresh:SELECT-only templates vsallowedqueryproviders/windows/CTEs,incrementalityusecases notautomaticcausalproof;threshold+comparison/allowedcolumns scope.; accessed 2026-12-27.
 - **[E9] [Fabric Data Agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)** — Freshcurrent-user/read-only/structuredsources;notmarketingactivation/experimentwinner orpayment/CRMwrite.; accessed 2026-12-27.
 
-> For retailgrowth/Data+AI/experimentation/governance. Public/synthetic, noactualmarketing/statisticalcertification. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> For retail growth/Data+AI/experimentation/governance. Public/synthetic, no actual marketing/statistical certification. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

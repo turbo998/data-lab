@@ -1,45 +1,45 @@
-# Retail retrieval FAQ: semantic similarity, exact SKUs, current saleability and access are four gates
+# Retail retrieval FAQ: semantic similarity, exact SK Us, current sale ability and access are four gates
 
 > [中文](retail-product-hybrid-retrieval-selection-faq.md) · [H5](enterprise-data-ai-20261226/retail-product-hybrid-retrieval/workbench.en.html) · [7-Card](enterprise-data-ai-20261226/retail-product-hybrid-retrieval/cards.en.html)
-> Product-guide/retrieval design andsynthetic support. No realcatalog/customers/embeddings/ANN/models/checkout orrecall/P95 certification. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Product-guide/retrieval design and synthetic support. No real catalog/customers/embedding s/ANN/models/checkout or recall/P95 certification. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Scope SKU/attributes/business gates beforeembeddings**: similarity isn'tsaleability.
-- **Azure/Fabric teams can evaluate managedhybrid**: ingestion/models/filters/ACLs have distinct contracts. [V1–V3]
-- **ExistingDatabricks orPG assets matter**: indexes/qualitypreview andSQL/RLS/ANN/hostedversions differ. [V4–V7]
-- **Independent stores need owners**:payload/shards/partitions are notidentity/ACLs. [V8][V9]
-- **Nativecloud/embedding migrations needPoCs**:Cortexrights, BQindexes/ANN andKBstores differ; equalityofdimensions doesn'tmeancompatibility. [V10–V12]
+- **Scope SKU/attributes/business gates before embedding s**: similarity isn't sale ability.
+- **Azure/Fabric teams can evaluate managed hybrid**: ingestion/models/filters/A CLs have distinct contracts. [V1–V3]
+- **Existing Databricks or PG assets matter**: indexes/quality preview and SQL/RLS/ANN/hosted versions differ. [V4–V7]
+- **Independent stores need owners**: payload/shards/partitions are not identity/A CLs. [V8][V9]
+- **Native cloud/embedding migrations need P oCs**: Cortex rights, BQ indexes/ANN and KB stores differ; equality of dimensions doesn't mean compatibility. [V10–V12]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: Why not return vector top-k as products?
 
-Freeze approvedSKUs/packs/categories/currentaudience/purpose. Exactcodes/specifications needkeyword/hybrid andattribute filters. Currentstock/price/region/validity/identitycome fromauthoritativecommerce, notstaleembeddings. Retrievalsuggestscandidates andallowedexplanations, notcheckout/reservations. Unknown/stale/noallowedresults are notzero orautomaticpurchases.
+Freeze approved SK Us/packs/categories/current audience/purpose. Exact codes/specifications need keyword/hybrid and attribute filters. Current stock/price/region/validity/identity come from authoritative commerce, not stale embedding s. Retrieval suggests candidates and allowed explanations, not checkout/reservations. Unknown/stale/no allowed results are not zero or automatic purchases.
 
-### Q2: When use Azure Search andhow testfilters?
+### Q2: When use Azure Search and how test filters?
 
-ExistingAzure/Fabric governance can evaluate managedkeyword/vector/hybrid andvectorization, withseparatemodel/capacity/network costs. [V1][V3] Pre/post/strictpostfilter differinselectivity/false-negatives, Preview andolderindexdefaults. [V2] Businessfilters aren'tauthorization; trustedpermissions/chunks matter. Do notremove rightsforrecall. Testselectivefilters/exactSKUs/packs/revocation/lookups/currentstock/fullP95, notvendorheadlines.
+Existing Azure/Fabric governance can evaluate managed keyword/vector/hybrid and vector iz ation, with separate model/capacity/network costs. [V1][V3] Pre/post/strict post filter differ in selectivity/false-negatives, Preview and older index defaults. [V2] Business filters aren't authorization; trusted permissions/chunks matter. Do not remove rights for recall. Test selective filters/exact SK Us/packs/revocation/lookups/current stock/full P95, not vendor headlines.
 
-### Q3: How choose Databricks versus pgvector?
+### Q3: How choose Databricks versus pg vector?
 
-AI Search fitsDelta/UC assets, selectedsync/index/embeddingendpoint/entitlements andBeta/Preview/oldRRF scope. [V4][V5] ExistingPostgres/SQL/RLS teams mayusepgvectorwhenload/updates/HA fit. Exact/ANN/filtertradeoffs andhostedextensionversions needqualification, notmasterv1asallcloudavailability. [V6] Owner/superuser/BYPASSRLS/pooledidentity mustbeaudited. [V7] IndexSELECT/SQLfilters aren'talone tenancycertification; noopen-sourcefreeassumption.
+AI Search fits Delta/UC assets, selected sync/index/embedding endpoint/entitlements and Beta/Preview/old R RF scope. [V4][V5] Existing Postgres/SQL/RLS teams may use pg vector when load/updates/HA fit. Exact/ANN/filter tradeoffs and hosted extension versions need qualification, not master v1as all cloud availability. [V6] Owner/superuser/BYPASS RLS/pooled identity must be audited. [V7] Index SELECT/SQL filters aren't alone tenancy certification; no open-source free assumption.
 
-### Q4: Do Qdrant/Milvus multitenant layouts replace authorization?
+### Q4: Do Qd rant/Mil v us multi tenant layouts replace authorization?
 
-No. Payload/shards/tiered/collections/is_tenant affectresource/cost/layout, nottrustedidentity. [V8] MilvusDB/collectionRBAC differsfrompartition/keywithoutRBAC andsharedpartitions. [V9] Approvedserverconstructsscope; prompts/models do notgranttenantfilters. Testsource/index/lookup/citations/cache/log/export/backup/recovery, notphysicalpartitionlabels aslegalcertificates.
+No. Payload/shards/tiered/collections/is_tenant affect resource/cost/layout, not trusted identity. [V8] Mil v usD B/collection R BAC differs from partition/key without R BAC and shared partitions. [V9] Approved server constructs scope; prompts/models do not grant tenant filters. Test source/index/lookup/citations/cache/log/export/backup/recovery, not physical partition labels as legal certificates.
 
-### Q5: How differ nativeclouds andembeddingmigrations?
+### Q5: How differ native clouds and embedding migrations?
 
-Cortexhybrid/rerank usesowner-rights/serviceUSAGE/refresh/modelscope, notcurrentunderlyingreaders orcommerce. [V10] BQexact/ANN/VECTOR_SEARCH/AIindexPreview havequery/modelcosts. Differentmodels/versions aregenerallyincompatibleevensamedimensions; regenerate data/queryembeddings andrebuild. [V11] KBhybrid requireslistedstores/textfields andresultlimits differfromparents/Managedcustom/filters. [V12] Scores aren'tuniversalconfidence; qualifysameallowedquestions/currentgates.
+Cortex hybrid/re rank uses owner-rights/service USAGE/refresh/model scope, not current underlying readers or commerce. [V10] BQ exact/ANN/VECTOR_SEARCH/AI index Preview have query/model costs. Different models/versions are generally incompatible even same dimensions; regenerate data/query embedding s and rebuild. [V11] KB hybrid requires listed stores/text fields and result limits differ from parents/Managed custom/filters. [V12] Scores aren't universal confidence; qualify same allowed questions/current gates.
 
 ### Q6: What PoC/TCO thresholds are defensible?
 
-Approvedsame-subsetexact/ANN/hybrid/rerank comparisons coverselectivity/SKU/packs/stale/deletes/model versions/tenants/lookups/caches/HA. FullP95includesembedding/auth/retrieval/rerank/currentbusinessgate/answer. Quoteindex/store/compute/memory/storage/embedding/rebuild/dualspaces/ingest/AI/SRE/backups/network/governance/review. Unknownprices stayunknown. SyntheticA5200+50N/B15200+25Ncross400thousandsupportunits/25200 each, notvectors/RAM/recall/benefits.
+Approved same-subset exact/ANN/hybrid/re rank comparisons cover selectivity/SKU/packs/stale/deletes/model versions/tenants/lookups/caches/HA. Full P95includes embedding/au th/retrieval/re rank/current business gate/answer. Quote index/store/compute/memory/storage/embedding/rebuild/dual spaces/ingest/AI/SRE/backups/network/governance/review. Unknown prices stay unknown. Synthetic A5200+50N/B15200+25N cross400thousand support units/25200 each, not vectors/RAM/recall/benefits.
 
 ## 🧭 Architecture, decision tree and sequence
 
-Approved catalog/keys/model versions → index/trustedACL → hybridquery → current rights/commercegates → scopedcandidates/citations. Checkoutauthority separate.
+Approved catalog/keys/model versions → index/trusted A CL → hybrid query → current rights/commerce gates → scoped candidates/citations. Checkout authority separate.
 
 ```mermaid
 flowchart TD
@@ -85,25 +85,25 @@ sequenceDiagram
  Note over U,A: Similaritydoesn'tauthorizecheckout
 ```
 
-![Product retrieval: SKUs, similarity, current business and rights](enterprise-data-ai-20261226/retail-product-hybrid-retrieval/architecture.en.svg)
+![Product retrieval: SK Us, similarity, current business and rights](enterprise-data-ai-20261226/retail-product-hybrid-retrieval/architecture.en.svg)
 
-**Indexes/models/SKUs/filters, current rights/commerce, candidates andcheckoutauthority differ. Unknownnotdefaultsellable.**
+**Indexes/models/SK Us/filters, current rights/commerce, candidates and checkout authority differ. Unknown not default sell able.**
 
 ## 📊 Platform and architecture decision matrix
 
 | Cloud path | Retrieval | Rights/business | Operations | PoC | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric/Search [V1–V3] | Keyword/vector/hybrid | ACL/currentcommerce | Filters/models/oldindexes | SelectiveSKU/rights | Index/models/AI/SRE |
-| Databricks [V4][V5] | Delta/AI Search | Index/endpoints/tenancy | Beta/preview/RRFsync | Spaces/sources/roles | Endpoints/index/model |
-| Snowflake [V10] | Hybrid/rerank | Owner-rights/gates | USAGE/refresh/models | Lookup/cites/SKUs | Serving/embedding |
-| Google [V11] | Vector/AIindex | SQL/currentpolicy | Exact/ANN/Preview | Modelrebuild/quality | Query/index/AI |
-| AWS [V12] | KB/supportedstores | ACL/manualscope/gates | Hybrid/text/parents | Filters/currentfacts | Ingest/store/model |
+| Fabric/Search [V1–V3] | Keyword/vector/hybrid | ACL/current commerce | Filters/models/old indexes | Selective S KU/rights | Index/models/AI/SRE |
+| Databricks [V4][V5] | Delta/AI Search | Index/endpoints/tenancy | Beta/preview/R RF sync | Spaces/sources/roles | Endpoints/index/model |
+| Snowflake [V10] | Hybrid/re rank | Owner-rights/gates | USAGE/refresh/models | Lookup/cites/SK Us | Serving/embedding |
+| Google [V11] | Vector/AI index | SQL/current policy | Exact/ANN/Preview | Model rebuild/quality | Query/index/AI |
+| AWS [V12] | KB/supported stores | ACL/manual scope/gates | Hybrid/text/parents | Filters/current facts | Ingest/store/model |
 
-Clouds andPG/Qdrant/Milvus independentstores needseparateowners, notrecall/price rankings. Currentbusinessrights aren'tsimilarity.
+Clouds and PG/Qd rant/Mil v us independent stores need separate owners, not recall/price rankings. Current business rights aren't similarity.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nthousandretrieval-supportunits.A5200+50N/B15200+25N. Cross400/25200 each, notvectorsize/RAM/prices/recall/P95.
+Synthetic USD/month: N thousand retrieval-support units.A5200+50N/B15200+25N. Cross400/25200 each, not vector size/RAM/prices/recall/P95.
 
 `A = 5200 + volume × 50; B = 15200 + volume × 25`
 
@@ -113,27 +113,27 @@ Synthetic USD/month:Nthousandretrieval-supportunits.A5200+50N/B15200+25N. Cross4
 | 400 | 25,200 | 25,200 |
 | 800 | 45,200 | 35,200 |
 
-Synthetic retrieval crossover: **400** thousand retrieval-maintenance units. 400 isbudget, notvectors/QPS/native price/quality.
+Synthetic retrieval crossover: **400** thousand retrieval-maintenance units. 400 is budget, not vectors/QPS/native price/quality.
 
-No realembeddings/ANN/SQL/Agent/catalog/customers. Recall/currentstock/identity/HA/P95 needapprovedPoCs.
+No real embedding s/ANN/SQL/Agent/catalog/customers. Recall/current stock/identity/HA/P95 need approved P oCs.
 
 
 ## 🛠️ Presales and production checklist
 
-- [ ] ApprovedSKUs/packs/scope
-- [ ] Model/version/indexcompatibility
-- [ ] Same-subsetexact/ANN/hybrid
-- [ ] Trustedfilters/ACL/identity
+- [ ] Approved SK Us/packs/scope
+- [ ] Model/version/index compatibility
+- [ ] Same-subset exact/ANN/hybrid
+- [ ] Trusted filters/ACL/identity
 - [ ] Selective/lookup/revocation tests
-- [ ] PG/RLS/hostedversions/HA
-- [ ] Partitions aren'tauth
-- [ ] Currentcommerceauthority
+- [ ] PG/RLS/hosted versions/HA
+- [ ] Partitions aren't au th
+- [ ] Current commerce authority
 - [ ] Rebuild/spaces/cache/recovery
-- [ ] Quoteembedding/dualindex/SRE/overlap
+- [ ] Quote embedding/dual index/SRE/overlap
 
 ### Daily capability radar (verified vs unverified)
 
-Freshfilters/ACL, December 23AI Searchpreview/Beta, pgvectormaster/stores, ownersrights andBQmodel lifecycle. [V1–V12] DocsnotDecember 26/27launch orbenchmark.
+Fresh filters/ACL, December 23AI Search preview/Beta, pg vector master/stores, owners rights and BQ model lifecycle. [V1–V12] Docs not December 26/27launch or benchmark.
 
 ### Sources / 来源
 
@@ -150,4 +150,4 @@ Freshfilters/ACL, December 23AI Searchpreview/Beta, pgvectormaster/stores, owner
 - **[V11] [BigQuery vectors](https://docs.cloud.google.com/bigquery/docs/vector-search-intro)** — Freshfullfetch:VECTOR_SEARCH/AI.SEARCH exact/ANN,AIindexesPreview,modelspaces incompatibleevenequaldimensions/retirementplan,query/modelcosts separate.; accessed 2026-12-27.
 - **[V12] [Bedrock KB configuration](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html)** — FreshHybridonlylistedstores/filterabletextfield,numberOfResults maximumnotfinalparentcount,manualfilters/ManagedvsCustom scope;notcurrentstock/identity.; accessed 2026-12-27.
 
-> For retail/Data+AI/retrieval/identity/SRE. Public/synthetic, nocatalog/models/transactions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Azure official icons](https://learn.microsoft.com/en-us/azure/architecture/icons/). No internal slides, raw customer data, or credentials are included.
+> For retail/Data+AI/retrieval/identity/SRE. Public/synthetic, no catalog/models/transactions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Azure official icons](https://learn.microsoft.com/en-us/azure/architecture/icons/). No internal slides, raw customer data, or credentials are included.

@@ -323,90 +323,90 @@
   },
   "en": {
     "title": "SaaS data-product exit FAQ: references, authorized copies, application migration and retained-copy exit differ",
-    "disclaimer": "Enterprise delivery/exit design and synthetic migration. No realsharing/exports/deletions/accounts/apps, protection bypass orlegal/erasure certification.",
+    "disclaimer": "Enterprise delivery/exit design and synthetic migration. No real sharing/exports/deletions/accounts/apps, protection bypass or legal/erasure certification.",
     "summary": [
       "**Scope what customers may move**: ownership/licenses/purpose/tenants/history/metadata/AI/backups/regions first.",
-      "**References grantreads, notpermanentcopies/fullportability**: source/consumer rights andapps differ. [X1–X9]",
-      "**Native contracts differ**: delegated/users, open/nativeassets, direct/fulfillment, egresscontrols, RAM/targetgrants.",
-      "**Revocation andcopycleanup differ**: pointers/caches/exports/backups/holds needseparatereceipts. [X1][X9][X10]",
-      "**Synthetic monthlydelta2000 but24-month8000higher**: transition56000, payback28 months, old288000/new296000."
+      "**References grant reads, not permanent copies/full portability**: source/consumer rights and apps differ. [X1–X9]",
+      "**Native contracts differ**: delegated/users, open/native assets, direct/fulfillment, egress controls, RAM/target grants.",
+      "**Revocation and copy cleanup differ**: pointers/caches/exports/backups/holds need separate receipts. [X1][X9][X10]",
+      "**Synthetic monthly delta2000 but24-month8000higher**: transition56000, pay back28 months, old288000/new296000."
     ],
     "qa": [
       [
         "What must exit inventories define first?",
-        "Approvedownership/licenses/purpose/tenant scopes, raw/derived/history, third-partyrights, metadata/SQL/metrics/models/embeddings/indexes/logs/chats/exports/backups/holds/regions andowners. Readonlyshares don'tgrantpermanentcopy/resale. Openformats don'texportrestrictedassets. Missingrights/source/identityHOLD; AIcannotdecidepermission/export/deleteaccounts."
+        "Approved ownership/licenses/purpose/tenant scopes, raw/derived/history, third-party rights, metadata/SQL/metrics/models/embedding s/indexes/logs/chats/exports/backups/holds/regions and owners. Read only shares don't grant permanent copy/resale. Open formats don't export restricted assets. Missing rights/source/identity HOLD; AI cannot decide permission/export/delete accounts."
       ],
       [
         "How do shortcuts affect exit and source cleanup?",
-        "Deletingapointer leaves target; deletingcontentwithsourcewrite rights canaffectsource. These aredifferentoperations, caches/schema/paths/engines/regions matter. [X1] Passthrough/delegated/external/crosstenant andowneridentitySQL/DirectLake differ. [X2] Authorizecopies, semantic/BI/AIrebind andoldconnections separately, without protectionremoval orunneededwrites."
+        "Deleting a pointer leaves target; deleting content with source write rights can affect source. These are different operations, caches/schema/paths/engines/regions matter. [X1] Pass through/delegated/external/cross tenant and owner identity SQL/Direct Lake differ. [X2] Authorize copies, semantic/BI/AI rebind and old connections separately, without protection removal or unneeded writes."
       ],
       [
         "Do open protocols/direct shares remove all lock-in?",
-        "OpenSharingnative/open/selfmanaged differinassets/auth/connectors; tabularreads don'tcarry UCpolicies/metrics/models/Agents.OIDC/bearer/cloudtokens/URLs differ. [X3][X4] Snowflakedirectread-onlyshares/consumerRBAC differfromreaders/listings/crossregionfulfillmentwhich incurscompute/storage/egress/refresh. [X5][X6] Exitneedslicenseddata/metadata/identity/AIevidence, notopen/zero-copyslogans."
+        "Open Sharing native/open/self managed differ in assets/au th/connectors; tabular reads don't carry UC policies/metrics/models/Agents.OID C/bearer/cloud tokens/URLs differ. [X3][X4] Snowflake direct read-only shares/consumer R BAC differ from readers/listings/cross region fulfillment which incurs compute/storage/egress/refresh. [X5][X6] Exit needs licensed data/metadata/identity/AI evidence, not open/zero-copy slogans."
       ],
       [
         "Why aren't linked datasets/resource links offline exit packages?",
-        "BQread-onlylinkedresources andpublisher egresscontrols canrestrictcopy/clone/export/snapshot/CTAS/destinationwrites. [X7] Seekapprovedowner/licenseprocess, neverAPIbypass.LF/RAM/invitations/hybrid/direct/accountgrants andlinks differ; linkpermissions don'tgranttarget, creationdoesn'tverifytarget, anddeletinglink doesn'tdeletetarget. [X8][X9] Aliases/partialqueries aren'tfullscope/ownership/erasure."
+        "BQ read-only linked resources and publisher egress controls can restrict copy/clone/export/snapshot/CT AS/destination writes. [X7] Seek approved owner/license process, never API bypass.LF/RAM/invitations/hybrid/direct/account grants and links differ; link permissions don't grant target, creation doesn't verify target, and deleting link doesn't delete target. [X8][X9] Aliases/partial queries aren't full scope/ownership/erasure."
       ],
       [
-        "How prove cutover and old-platform exit?",
-        "Approved source/targetversions/counts/keys/currency/metrics, tenant/role tests, BI/AI/connectors/citations/cache/log/backup inventories supportdouble-run/canary. Writer/routes/rollback, grantrevocation andoldcopyretention needseparate approvals/receipts. Revocationdoesn'treclaimexports/protectedversions. [X10] Residual/unknownHOLD, notprotectionbypass. Noactualmigration/deletionperformed."
+        "How prove cut over and old-platform exit?",
+        "Approved source/target versions/counts/keys/currency/metrics, tenant/role tests, BI/AI/connectors/citations/cache/log/backup inventories support double-run/canary. Writer/routes/rollback, grant revocation and old copy retention need separate approvals/receipts. Revocation doesn't reclaim exports/protected versions. [X10] Residual/unknown HOLD, not protection bypass. No actual migration/deletion performed."
       ],
       [
         "Why can lower monthly costs raise horizon costs?",
-        "Syntheticold12000/new10000, migration32000, two oldoverlapmonths gives56000transition/2000delta/28-monthpayback.24-monthold288000, new240000+56000=296000,8000more. Fixedinputs, nogrowth/tax/FX/discounting/vendorbenefits. Quote copy/egress/retainedsources, SQL/metrics/RLS/identity/AI/indexrebuild/BI/licenses/review/rollback. MaintenanceA7600+70N/B19600+30Ncross300 isalsoonlysynthetic."
+        "Synthetic old12000/new10000, migration32000, two old overlap months gives56000transition/2000delta/28-month pay back.24-month old288000, new240000+56000=296000,8000more. Fixed inputs, no growth/tax/FX/discounting/vendor benefits. Quote copy/egress/retained sources, SQL/metrics/RLS/identity/AI/index rebuild/BI/licenses/review/rollback. Maintenance A7600+70N/B19600+30N cross300 is also only synthetic."
       ]
     ],
-    "architecture_note": "Approvedproduct scope → native read/copy contracts → target data/semantics/identity/AI validation → cutover → oldgrants/caches/holds receipts.",
-    "diagram_title": "SaaS exit: references, copies, apps andretention",
+    "architecture_note": "Approved product scope → native read/copy contracts → target data/semantics/identity/AI validation → cut over → old grants/caches/holds receipts.",
+    "diagram_title": "SaaS exit: references, copies, apps and retention",
     "flow": [
-      "Approvedownership/scope",
+      "Approved ownership/scope",
       "Native reference/read",
-      "Authorizedcopy/target",
+      "Authorized copy/target",
       "Semantics/identity/AI",
-      "Approvedroutes/cutover",
-      "Oldcopies/holds/receipts"
+      "Approved routes/cut over",
+      "Old copies/holds/receipts"
     ],
-    "control_plane": "License/purpose/tenant; source-targetversions; grants/regions; SQL/RLS/AI; cutover/rollback; cache/export/hold/audit",
-    "diagram_boundary": "Read is notcopy/resale. Pointer/revocationisn'terasure. No bypass/automaticexports/deletions.",
+    "control_plane": "License/purpose/tenant; source-target versions; grants/regions; SQL/RLS/AI; cut over/rollback; cache/export/hold/audit",
+    "diagram_boundary": "Read is not copy/resale. Pointer/revocation isn't erasure. No bypass/automatic exports/deletions.",
     "lanes": [
       [
-        "Approvedproduct",
+        "Approved product",
         "Fabric shortcut/identity",
-        "Authorizedcopy/gold",
+        "Authorized copy/gold",
         "BI/AI rebind",
         "Pointers/copies review"
       ],
       [
-        "Approvedproduct",
-        "OpenSharingprotocol",
+        "Approved product",
+        "Open Sharing protocol",
         "Format/assets scope",
         "UC/SQL/AI rebuild",
         "Recipients/copies review"
       ],
       [
-        "Approvedproduct",
+        "Approved product",
         "Snowflake share/listing",
         "Direct/fulfillment",
         "Roles/semantics/AI",
         "Shares/retention review"
       ],
       [
-        "Approvedproduct",
-        "BQlinked dataset",
-        "Egress/authorizedcopy",
+        "Approved product",
+        "BQ linked data set",
+        "Egress/authorized copy",
         "IAM/SQL/AI rebuild",
         "Subscriptions/copies"
       ],
       [
-        "Approvedproduct",
+        "Approved product",
         "LF/RAM/resource link",
-        "Targetgrants/copy",
+        "Target grants/copy",
         "Catalog/query/AI",
         "Links/grants/holds"
       ]
     ],
-    "boundary": "Reads, licensedcopies, formats, applications, current rights andexitdiffer. Eachneedsapproval/receipts.",
+    "boundary": "Reads, licensed copies, formats, applications, current rights and exit differ. Each needs approval/receipts.",
     "decision": "flowchart TD\n A[Productexit] --> L[License/purpose/tenant/objects]\n L --> P{Onlyapprovedlive read?}\n P -->|Yes| S[Native share/link]\n P -->|No| C[Separatecopy/regionpermission]\n S --> D[Identity/metadata/rights]\n C --> D\n D --> V{Data/semantics/AI/consumers tested?}\n V -->|No| H[HOLD nobypass]\n V -->|Yes| R[Approvedcutover/rollback]\n R --> E[Oldcopies/holds/receipts]\n E --> T[FullhorizonTCO]",
     "architecture": "flowchart LR\n S[Approvedsource] --> N[Native references]\n S --> C[Authorizedcopies]\n N --> T[Targetcatalog/data]\n C --> T\n T --> A[SQL/identity/AI]\n A --> R[Approvedroutes]\n O[Oldcache/exports/backup/holds] --> E[Exitreceipts]\n R --> E\n I[License/purpose/rights] -.-> C\n I -.-> A\n E --> H[Residual/HOLD]",
     "sequence": "sequenceDiagram\n participant O as Productowner\n participant S as Sourceplatform\n participant T as Targetowner\n participant R as Reviewer\n O-->>S: Approvedread/copy scope\n S-->>T: Nativedata/versions\n T-->>R: Keys/metrics/rights/AItests\n R-->>T: Separatecutover approval\n S-->>R: Oldcopies/holdsreceipts\n Note over O,R: Pointerremoval isn'tcompleteexit",
@@ -414,7 +414,7 @@
       "Path",
       "Delivery",
       "Target/rights",
-      "Exitlimits",
+      "Exit limits",
       "PoC",
       "TCO"
     ],
@@ -422,7 +422,7 @@
       [
         "Fabric [X1][X2]",
         "Shortcut/live/copy",
-        "Passthrough/delegated",
+        "Pass through/delegated",
         "Pointer/target/cache",
         "Engine/rights/rebind",
         "Copy/retention/BI/AI"
@@ -430,85 +430,85 @@
       [
         "Databricks [X3][X4]",
         "Native/open",
-        "Assets/OIDC/connectors",
-        "Data notfullUC/AI",
+        "Assets/OID C/connectors",
+        "Data not full UC/AI",
         "Schema/metrics/clients",
         "Egress/rebuild/history"
       ],
       [
         "Snowflake [X5][X6]",
         "Direct/listing/fulfillment",
-        "RBAC/regions",
-        "Share notallappcopies",
-        "Licensedcopy/AI",
+        "R BAC/regions",
+        "Share not all app copies",
+        "Licensed copy/AI",
         "Compute/storage/egress"
       ],
       [
         "Google [X7]",
-        "Readonlylinked data",
+        "Read only linked data",
         "IAM/RLS/egress",
-        "Readnotcopy",
-        "Owner/targetscope",
+        "Read not copy",
+        "Owner/target scope",
         "Query/copy/retention"
       ],
       [
         "AWS [X8][X9]",
         "LF/RAM/links",
-        "Linkvstargetgrants",
-        "Creationnotvalidation",
+        "Link vs target grants",
+        "Creation not validation",
         "Principals/consumers",
         "Catalog/copy/query"
       ]
     ],
-    "matrix_note": "Notzero-lockin/cheapestexit/erasure rankings. References, licenses, metadata/AI/retentiondiffer.",
-    "cost_note": "Synthetic USD/month:Nthousandproduct-supportunits.A7600+70N/B19600+30N. Cross300/28600 each. Migration/overlapseparate, notvendorprices.",
+    "matrix_note": "Not zero-lock in/cheapest exit/erasure rankings. References, licenses, metadata/AI/retention differ.",
+    "cost_note": "Synthetic USD/month: N thousand product-support units.A7600+70N/B19600+30N. Cross300/28600 each. Migration/overlap separate, not vendor prices.",
     "volume_label": "Thousand product-maintenance units N",
     "volume_unit": "thousand product-maintenance units",
     "crossover_label": "Synthetic product-exit crossover",
-    "crossover_note": "300 isbudget, nottenant/license/native price threshold.",
-    "acceptance": "No realsharing/copies/deletes/identity/AI migration. License/rights/availability/exit/P95 needapprovedPoCs.",
+    "crossover_note": "300 is budget, not tenant/license/native price threshold.",
+    "acceptance": "No real sharing/copies/deletes/identity/AI migration. License/rights/availability/exit/P95 need approved P oCs.",
     "checklist": [
       "Ownership/licenses/purpose/tenant",
-      "Live reads vs copypermissions",
+      "Live reads vs copy permissions",
       "Objects/versions/regions",
-      "Nativeidentity/engine/assets",
+      "Native identity/engine/assets",
       "SQL/metrics/RLS/AI rebuild",
       "BI/caches/citations negative tests",
-      "Approvedwriter/routes/rollback",
-      "Oldgrants/exports/backups/holds",
-      "Noegress/protection bypass",
-      "Quotecopy/rebuild/retention/overlap"
+      "Approved writer/routes/rollback",
+      "Old grants/exports/backups/holds",
+      "No egress/protection bypass",
+      "Quote copy/rebuild/retention/overlap"
     ],
-    "radar": "Freshshortcuts/identity, December 23sharingprotocols, fulfillmentcosts, BQegress/LFtargetgrants. [X1–X9] Correctedone404guess. No December 26/27launch/exitbenchmark.",
-    "review_note": "For enterpriseSaaSproducts/Data+AI/identity/governance/SRE. Public/synthetic, noactualexports/deletion/legalcertification.",
-    "workbench_title": "Qualify export scope before references, copies andapps",
+    "radar": "Fresh shortcuts/identity, December 23sharing protocols, fulfillment costs, BQ egress/LF target grants. [X1–X9] Corrected one404guess. No December 26/27launch/exit benchmark.",
+    "review_note": "For enterprise SaaS products/Data+AI/identity/governance/SRE. Public/synthetic, no actual exports/deletion/legal certification.",
+    "workbench_title": "Qualify export scope before references, copies and apps",
     "priority_label": "Exit need",
     "priorities": [
-      "Approvedlive sharing",
-      "Independentdata export",
-      "Fullapp/AI migration",
-      "Oldcopy exit/TCO"
+      "Approved live sharing",
+      "Independent data export",
+      "Full app/AI migration",
+      "Old copy exit/TCO"
     ],
     "rules": [
-      "Qualifynativeidentity/regions/assets/read scope, notcopy.",
-      "Owner/license/purpose mustauthorizecopies, nobypass.",
-      "Data/schema/SQL/metrics/RLS/AI/consumers eachtested.",
-      "Separateoldgrants/caches/holds/horizoncosts, no autoerase."
+      "Qualify native identity/regions/assets/read scope, not copy.",
+      "Owner/license/purpose must authorize copies, no bypass.",
+      "Data/schema/SQL/metrics/RLS/AI/consumers each tested.",
+      "Separate old grants/caches/holds/horizon costs, no auto erase."
     ],
-    "rule_note": "Offline, no realexports/pointer/sourcechanges.",
-    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
-    "no_crossover": "No nonnegative crossover",
-    "matrix_title": "References are notfullportability",
-    "acceptance_title": "No licensedexit/fullmigration/P95/erasure certification",
-    "radar_title": "Currentidentity/protocol/egress/linkscope",
+    "rule_note": "Offline, no real exports/pointer/source changes.",
+    "invalid": "Input blocked: finite non negative budgets required; blank unknown.",
+    "no_crossover": "No non negative crossover",
+    "matrix_title": "References are not full portability",
+    "acceptance_title": "No licensed exit/full migration/P95/erasure certification",
+    "radar_title": "Current identity/protocol/egress/link scope",
     "card_titles": [
-      "References, copies, applicationmigration andretained-copy exit differ",
-      "OneLake/LF pointerdeletion doesn'tdeletetargets",
-      "Five identity, asset andegress contracts differ",
-      "Licensedproduct → native/copy → targetAI → exitreceipts",
-      "300thousand supportunits cross at synthetic28600 dollars",
-      "Monthlydelta2000 but24-month8000higher",
-      "Close ownership/current rights beforeopenformats/TCO"
+      "References, copies, application migration and retained-copy exit differ",
+      "OneLake/LF pointer deletion doesn't delete targets",
+      "Five identity, asset and egress contracts differ",
+      "Licensed product → native/copy → target AI → exit receipts",
+      "300thousand support units cross at synthetic28600 dollars",
+      "Monthly delta2000 but24-month8000higher",
+      "Close ownership/current rights before open formats/TCO"
     ],
     "card_headers": [
       "SCENARIO",
@@ -519,46 +519,46 @@
     "card_cases": [
       [
         "Read",
-        "Share grantspermanentcopy?",
+        "Share grants permanent copy?",
         "✕ License",
         "Owner"
       ],
       [
         "Pointer",
         "Delete link erases source?",
-        "✕ Targetseparate",
+        "✕ Target separate",
         "Review"
       ],
       [
         "Format",
-        "Open data moves allAI?",
+        "Open data moves all AI?",
         "✕ Apps/metadata",
         "PoC"
       ],
       [
         "Egress",
-        "Read bypasses exportlimits?",
-        "✕ Nobypass",
+        "Read bypasses export limits?",
+        "✕ No bypass",
         "HOLD"
       ],
       [
         "TCO",
-        "Monthlydelta isbenefit?",
+        "Monthly delta is benefit?",
         "✕ Rebuild/overlap",
-        "Fullcost"
+        "Full cost"
       ]
     ],
-    "card_failure": "✕ meansmisconceptions, notactualexit/model errors.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notexport/P95/legal/modelbenchmarks.",
+    "card_failure": "✕ means misconceptions, not actual exit/model errors.",
+    "sensitivity_note": "Only synthetic support scaled0.75/1/1.25, not export/P95/legal/model benchmarks.",
     "good": [
-      "SaaSproductexit planning",
+      "SaaS product exit planning",
       "Native/read/copy/identity scopes",
-      "Overlap/oldcopy receipts"
+      "Overlap/old copy receipts"
     ],
     "bad": [
-      "Readaspermanentlicense",
-      "Pointergoneaserasure",
-      "Openformats/cheapmonthasfullmigration"
+      "Read as permanent license",
+      "Pointer gone as erasure",
+      "Open formats/cheap month as full migration"
     ]
   }
 }

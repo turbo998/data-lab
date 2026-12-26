@@ -1,45 +1,45 @@
 # Retail Feature Store FAQ: offline point-in-time features and online latest values are different queries
 
 > [中文](retail-online-feature-store-selection-faq.md) · [H5](enterprise-data-ai-20261226/retail-online-feature-store/workbench.en.html) · [7-Card](enterprise-data-ai-20261226/retail-online-feature-store/cards.en.html)
-> Retailcandidates/synthetic support. No realprofiles/training/inference/conversion/cloudFSbenchmarks ormarketing/pricing/orders. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Retail candidates/synthetic support. No real profiles/training/inference/conversion/cloud FS benchmarks or marketing/pricing/orders. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Offline:whatwasknownthen**:label/event/availability/version/late/NULL, not today'slatest.
-- **Online:whatcanbereadnow**:entity/latest/publish/freshness/expiry/errors/caller, notallwarehouseaggregatesperrequest. [A1–A11]
-- **Fabric/AzureMLvsDatabrickscomposition**:gold/specs/ADLSRedis/SparkvsUC/Lakebase/CDF/loggedmodel. [A1–A5]
-- **Snowflake/Google/AWScontracts differ**:Postgresrefresh/sync, BQmetadata/views, latestonline/historyoffline/TTL. [A6–A11]
-- **Featuresnotquality/eligibilityproof**:model/lift/stock/price/consent/authorityseparate, notbenchmarks.
+- **Offline: what was known then**: label/event/availability/version/late/NULL, not today's latest.
+- **Online: what can be read now**: entity/latest/publish/freshness/expiry/errors/caller, not all warehouse aggregates per request. [A1–A11]
+- **Fabric/Azure ML vs Databricks composition**: gold/specs/ADLS Redis/Spark vs UC/Lakebase/CDF/logged model. [A1–A5]
+- **Snowflake/Google/AWS contracts differ**: Postgres refresh/sync, BQ metadata/views, latest online/history offline/TTL. [A6–A11]
+- **Features not quality/eligibility proof**: model/lift/stock/price/consent/authority separate, not benchmarks.
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: Why not query one warehouse profile?
 
-Separate training/batchevaluation fromonlinecandidates. Approvedevents → entity/timequality → versionedgold → PITtrainingandpublishedonlinelookup. Events/availability/materialization/publish/requests differ. Identity/consent/currentcatalog/modelquality independent. Unknownnotzero, candidatesnottransactionauthority. Batchfirstifnoneedonlinekeylookup.
+Separate training/batch evaluation from online candidates. Approved events → entity/time quality → versioned gold → PIT training and published online lookup. Events/availability/materialization/publish/requests differ. Identity/consent/current catalog/model quality independent. Unknown not zero, candidates not transaction authority. Batch first if no need online key lookup.
 
 ### Q2: How do PIT/history/latest/exact differ?
 
-PITmatchesfeaturesavailablebylabeltime, late/corrections/availabilitycutoffs stillneedcontracts. DatabricksTIMESERIES/lookuptimestampsASOFnotDeltaTime Travel, NULLnot skipped. [A4] Online timeseriesusuallylatest, plainSTRING historicalkeys exact-matchnotASOF/range. [A3][A4] SnowflakeASOF/BQhistory/AWSofflinehistoryneedlabel/versions, timecontractsnotautomatictruth. [A6][A8][A9]
+PIT matches features available by label time, late/corrections/availability cutoffs still need contracts. Databricks TIMESERIES/lookup timestamps ASOF not Delta Time Travel, NULL not skipped. [A4] Online time series usually latest, plain STRING historical keys exact-match not ASOF/range. [A3][A4] Snowflake ASOF/BQ history/AWS offline history need label/versions, time contracts not automatic truth. [A6][A8][A9]
 
-### Q3: How choose Fabric/AzureML vsDatabricks?
+### Q3: How choose Fabric/Azure ML vs Databricks?
 
-FabricgoldplusAzureMLspecs/immutableversions/RBAC/Spark/ADLSRedis—notnativeFabricFS. [A1] Intervalstatus/source_delay/2000limits/runtime/disable-reenable/bootstrap differ, greenjobnotwholewindow. [A2] UCCDF/keys/publish/Lakebase/SDK/conditionalCMK/HA separate. [A3] Loggedmodellookup/credentials/type/payloadoverride requiretrustedcallers, notautomaticquality. [A5] Platformskillsfirst, store/modelcosts/identityseparate.
+Fabric gold plus Azure ML specs/immutable versions/R BAC/Spark/ADLS Redis—not native Fabric FS. [A1] Interval status/source_delay/2000limits/runtime/disable-re enable/bootstrap differ, green job not whole window. [A2] UC CDF/keys/publish/Lakebase/SDK/conditional CM K/HA separate. [A3] Logged model lookup/credentials/type/payload override require trusted callers, not automatic quality. [A5] Platform skills first, store/model costs/identity separate.
 
-### Q4: How distinguish Snowflake online fromhybrid/batch?
+### Q4: How distinguish Snowflake online from hybrid/batch?
 
-Managed/externalviews/ASOF/lineage, GAonlinePostgres. [A6] Offline refresh_freq/target_lag/stream/request differ, nottargetSLA. [A7] AWS/Azureonly/nocurrentGCPChinaGov, account roles/auth/network/SDK/RUNNING/table-ready. Continuousbaselinebilling, XSnonHA/resize/autoscale/cold/working-set/peaks/backfillsneedPoC. VendorP50/roughQPSnotourbench/P99promise, hybridnotallstream/REST.
+Managed/external views/ASOF/lineage, GA online Postgres. [A6] Offline refresh_freq/target_lag/stream/request differ, not targetS LA. [A7] AWS/Azure only/no current GCP China Gov, account roles/au th/network/SDK/RUNNING/table-ready. Continuous baseline billing, XS non HA/resize/autoscale/cold/working-set/peaks/backfill s need Po C. Vendor P50/rough QPS not our bench/P99promise, hybrid not all stream/REST.
 
 ### Q5: What Google/AWS latest/TTL limits matter?
 
-CurrentGoogleindexedheadingAgentPlatformFeature Store, BQoffline/metadata/onlineFeature Viewrefresh. No separateofflinecopynotonlinezero-copy/perrequestBQ. FullTLSfailed, noAPIretirement/modes/regionsinferred. [A8] AWSonline latest/offlineappendonlyS3Athena, eventtime/schema/throughput/rights differ. [A9][A10] TTLeventtime+duration/null/recordoverride/futuregroupdefaults/backgrounddays/offlinehistory—notimmediateerasure/ageSLA. [A11] Applicationqualifiesage/consent/authority.
+Current Google indexed heading Agent Platform Feature Store, BQ offline/metadata/online Feature View refresh. No separate offline copy not online zero-copy/per request BQ. Full TLS failed, no API retirement/modes/regions inferred. [A8] AWS online latest/offline append only S3Athena, event time/schema/throughput/rights differ. [A9][A10] TTL event time+duration/null/record override/future group defaults/background days/offline history—not immediate erasure/ageS LA. [A11] Application qualifies age/consent/authority.
 
-### Q6: How separate feature, model andbusinessPoCs/TCO?
+### Q6: How separate feature, model and business P oCs/TCO?
 
-Approvedcasescoverkeys/label-event-availability/NULL/late/corrections/backfill/versions/consistency/publish/freshness/coverage/identity/SDK/regions/network/HA/resize/working-set/peaks/backgroundjobs. LookupP50/P95/P99, freshness, quality/lift/causality, eligibilityseparateandunknownhere. SyntheticA6200+50N/B23200+16Ncross500 millionretrievalsupportunits/31200each, native prices/QPS/liftnotmeasured. Allgold/materialization/storebaseline/replicas/model/log/audit/network/overlapcosts.
+Approved cases cover keys/label-event-availability/NULL/late/corrections/backfill/versions/consistency/publish/freshness/coverage/identity/SDK/regions/network/HA/resize/working-set/peaks/background jobs. Lookup P50/P95/P99, freshness, quality/lift/causality, eligibility separate and unknown here. Synthetic A6200+50N/B23200+16N cross500 million retrieval support units/31200each, native prices/QPS/lift not measured. All gold/materialization/store baseline/replicas/model/log/audit/network/overlap costs.
 
 ## 🧭 Architecture, decision tree and sequence
 
-Approvedfacts → versionedfeatures → offlinePIT/onlinepublishedlatest → modelcandidates → currentcatalog/consent/authority.
+Approved facts → versioned features → offline PIT/online published latest → model candidates → current catalog/consent/authority.
 
 ```mermaid
 flowchart TD
@@ -84,25 +84,25 @@ sequenceDiagram
  Note over U,C: PIT/quality/authorityseparate
 ```
 
-![Retail: separateoffline PIT andonline latest](enterprise-data-ai-20261226/retail-online-feature-store/architecture.en.svg)
+![Retail: separate offline PIT and online latest](enterprise-data-ai-20261226/retail-online-feature-store/architecture.en.svg)
 
-**PIT/latest/exact/freshness/modelquality/catalog/consent/authority differ.**
+**PIT/latest/exact/freshness/model quality/catalog/consent/authority differ.**
 
 ## 📊 Platform and architecture decision matrix
 
 | Composition | Offline | Online | Contracts/ops | PoC | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric/AzureML [A1][A2] | Specs/PIT/ADLS | Redis/materialize | Intervals/delay/RBAC | Windows/versions | CU/Spark/store/model |
-| Databricks [A3–A5] | UC/PIT/labels | Lakebase/latest/exact | CDF/loggedmodel/HA | Keys/NULL/overrides | Lakebase/compute/model |
+| Fabric/Azure ML [A1][A2] | Specs/PIT/ADLS | Redis/materialize | Intervals/delay/R BAC | Windows/versions | CU/Spark/store/model |
+| Databricks [A3–A5] | UC/PIT/labels | Lakebase/latest/exact | CDF/logged model/HA | Keys/NULL/overrides | Lakebase/compute/model |
 | Snowflake [A6][A7] | ASOF/views | Postgres/latest/stream | Refresh/sync/regions | Working set/HA/P99 | Baseline/scale/model |
-| Google [A8] | BQhistory | Feature Viewrefresh | Metadata/APImodes | Source/regions/roles | BQ/store/model |
-| AWS [A9–A11] | AppendonlyS3/Athena | Latest/TTL | Eventtime/throughput | History/expiry/age | Store/compute/model |
+| Google [A8] | BQ history | Feature View refresh | Metadata/API modes | Source/regions/roles | BQ/store/model |
+| AWS [A9–A11] | Append only S3/Athena | Latest/TTL | Event time/throughput | History/expiry/age | Store/compute/model |
 
-No equivalentQPS/latency/lift rankings. Fabriciscomposition, PIT/history/exact/time/rights differ.
+No equivalent QPS/latency/lift rankings. Fabric is composition, PIT/history/exact/time/rights differ.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nmillionretrievalsupportunits.A6200+50N/B23200+16Ncross500/31200each. Notnative prices/QPS/lift.
+Synthetic USD/month: N million retrieval support units.A6200+50N/B23200+16N cross500/31200each. Not native prices/QPS/lift.
 
 `A = 6200 + volume × 50; B = 23200 + volume × 16`
 
@@ -112,27 +112,27 @@ Synthetic USD/month:Nmillionretrievalsupportunits.A6200+50N/B23200+16Ncross500/3
 | 500 | 31,200 | 31,200 |
 | 1,000 | 56,200 | 39,200 |
 
-Synthetic online-feature support crossover: **500** million retrieval-support units. 500isn'tthroughput/lift/ROI/native price.
+Synthetic online-feature support crossover: **500** million retrieval-support units. 500isn't throughput/lift/ROI/native price.
 
-No FSqueries/models/customerdata.PIT/lookup/freshness/NULL/rights/regions/HA/P95/lift requirePoCs.
+No FS queries/models/customer data.PIT/lookup/freshness/NULL/rights/regions/HA/P95/lift require P oCs.
 
 
 ## 🛠️ Presales and production checklist
 
-- [ ] Purpose/consent/sourceowners
+- [ ] Purpose/consent/source owners
 - [ ] Keys/label/event/availability
 - [ ] Feature/model versions
-- [ ] PIT/ASOF/latest/exactseparate
+- [ ] PIT/ASOF/latest/exact separate
 - [ ] NULL/late/corrections
 - [ ] Publish/materialize/age/expiry
 - [ ] Callers/overrides/roles
 - [ ] HA/resize/working set
 - [ ] Feature/model/lift tests
-- [ ] Catalogauthority/fullquotes
+- [ ] Catalog authority/full quotes
 
 ### Daily capability radar (verified vs unverified)
 
-FreshDecember 11Azureintervals/December 23Lakebase/timekeys/SnowflakePostgresregionscosts. GoogleindexedheadingnotAPIretirement. [A1–A11] Notdaylaunch/native/modelbench.
+Fresh December 11Azure intervals/December 23Lakebase/time keys/Snowflake Postgres regions costs. Google indexed heading not API retirement. [A1–A11] Not day launch/native/model bench.
 
 ### Sources / 来源
 
@@ -148,4 +148,4 @@ FreshDecember 11Azureintervals/December 23Lakebase/timekeys/SnowflakePostgresreg
 - **[A10] [SageMaker storage configurations](https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-storage-configurations.html)** — Freshonline/offline/both/throughput/tableformatchoices;notoneuniversalquery/latencyprice.; accessed 2026-12-27.
 - **[A11] [Feature Store TTL](https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-time-to-live.html)** — FreshEventTime+TTL/nulldefault/recordoverride/newrecordsfromgrouppolicy/backgrounddays/deleteofflinehistory/onlineonly;notimmediatedeletionorprivacyerasure.; accessed 2026-12-27.
 
-> RetailData/ML/recommendations/platform/identity. Public/synthetic, no profiles/training/predictions/actions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> Retail Data/ML/recommendations/platform/identity. Public/synthetic, no profiles/training/predictions/actions. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

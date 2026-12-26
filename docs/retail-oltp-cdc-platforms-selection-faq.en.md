@@ -1,45 +1,45 @@
-# Retail OLTP replication FAQ: compare Mirroring, Debezium/Kafka, Fivetran and ADF semantics before costs
+# Retail OLT P replication FAQ: compare Mirroring, Debezium/Kafka, Fivetran and ADF semantics before costs
 
 > [中文](retail-oltp-cdc-platforms-selection-faq.md) · [H5](enterprise-data-ai-20261226/retail-oltp-cdc-platforms/workbench.en.html) · [7-Card](enterprise-data-ai-20261226/retail-oltp-cdc-platforms/cards.en.html)
-> Member/orderanalytics andsyntheticbudgets. No realtransactions/PII/nativeCDC/Kafka/SQLorlatencyruns; no marketing/reservations/refunds. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
+> Member/order analytics and synthetic budgets. No real transactions/PII/native CDC/Kafka/SQL or latency runs; no marketing/reservations/refunds. Verified: 2026-12-27. `provenance=synthetic`, `independently_reproduced=false`, `cloud_benchmark_executed=false`.
 
 ## 📌 Executive selection boundaries
 
-- **Supportedcurrentreplica/existingFabric**:qualifyobjects/types/deletes/DDL/identity, zeroETLisn't zero-copy/cost/SLA. [A1–A4]
-- **Replay/multipleconsumers**:Kafka/Debezium ownlogs/snapshots/idempotentsinks/oncall, EOSisn'tE2Ebusinessonce. [A5][A6]
-- **Managedconnectors**:Fivetran monthlyactivekeys/connections/resynccontracts, updatesaren'tMAR. [A7][A8]
-- **ExistingADF**:CDCPreview/Copy/watermark/Fabric differ, limits/continuouscosts. [A9]
-- **Fivecloudtargets**:gateway/apply, journal/softdelete, merge/append andAWSsource/state/history differ. [A10–A16]
+- **Supported current replica/existing Fabric**: qualify objects/types/deletes/DDL/identity, zero ETL isn't zero-copy/cost/SLA. [A1–A4]
+- **Replay/multiple consumers**: Kafka/Debezium own logs/snapshots/i dem potent sinks/on call, EOS isn't E2E business once. [A5][A6]
+- **Managed connectors**: Fivetran monthly active keys/connections/resync contracts, updates aren't MAR. [A7][A8]
+- **Existing ADF**: CDC Preview/Copy/watermark/Fabric differ, limits/continuous costs. [A9]
+- **Five cloud targets**: gateway/apply, journal/soft delete, merge/append and AWS source/state/history differ. [A10–A16]
 
 ## 🎯 Customer and architect Q&A
 
 ### Q1: What business contract comes first?
 
-Currentstateversuschangehistory, analyticsversusdecisions. Definekeys/tenants/versions/times/updates/deletes/TTL/corrections/coverage/rights/retention. Rawpositions → silveridempotence/quality → canonicalgold → BI/Agent. Currentreplica isn'tauditledger, capturecheckpointisn'tqueryfreshness, missing/NULLisn't zero. Sourcecontrolsorders/refunds/marketing.
+Current state versus change history, analytics versus decisions. Define keys/tenants/versions/times/updates/deletes/TTL/corrections/coverage/rights/retention. Raw positions → silver i dem po ten ce/quality → canonical gold → BI/Agent. Current replica isn't audit ledger, capture checkpoint isn't query freshness, missing/NULL isn't zero. Source controls orders/refunds/marketing.
 
 ### Q2: Which Fabric source boundaries matter?
 
-SQLprimary/CDCconflicts/1000tables/types/LOB/precision/DDLreseed/sourcepoliciesnotpropagated. [A1] SpecificAzurePostgresversions/tier/primary/HA/PITR/owner/DDL/fullreseed/TRUNCATE/types differ, notallproviders. [A2] CosmosNoSQL/continuousbackup/writehub/TTL/identity/keyrotation/private/CMK/typeNULL differ. [A3] Snowflakeobjects/views12 h/backoff/stage/case/DDLreseed/computeegressaren'tallinstantorders. [A4] Targetrights/quality/coverage/costs/freshnessseparate.
+SQL primary/CDC conflicts/1000tables/types/LOB/precision/DDL re seed/source policies not propagated. [A1] Specific Azure Postgres versions/tier/primary/HA/PIT R/owner/DDL/full re seed/TRUNCATE/types differ, not all providers. [A2] Cosmos No SQL/continuous backup/write hub/TTL/identity/key rotation/private/CMK/type NULL differ. [A3] Snowflake objects/views12 h/back off/stage/case/DDL re seed/compute egress aren't all instant orders. [A4] Target rights/quality/coverage/costs/freshness separate.
 
-### Q3: Why isn't openCDC free E2Eexactly-once?
+### Q3: Why isn't open CDC free E2E exactly-once?
 
-Postgressnapshot/WAL/offsets/topics/logretention/restarts/generatedcolumns/DDL/dedicatedidentity/sinksneedoperations. [A5] Defaultatleastonce/nointernaldedup; distributedConnect/version/config/listedconnectorsparticipateinEOSwithdocumentededgecases. [A6] NotallDBs/sinks/businesssideeffects/recoveriesonce. Fixedkeys/versions/idempotence/errors/replay/retention/oncalltests remain. Brokerdeliveryisn'tanalyticsortransactionauthorization.
+Postgres snapshot/WAL/offsets/topics/log retention/restarts/generated columns/DDL/dedicated identity/sinks need operations. [A5] Default atleast once/no internal ded up; distributed Connect/version/config/listed connectors participate in EOS with documented edge cases. [A6] Not all DBs/sinks/business side effects/recoveries once. Fixed keys/versions/i dem po ten ce/errors/replay/retention/on call tests remain. Broker delivery isn't analytics or transaction authorization.
 
 ### Q4: How compare Fivetran/ADF/Kafka bills?
 
-Fivetranunique monthlykeysperconnection/target/table, same-keyupdatesnotrecounted; historical/incremental/resyncchangesdiffer. [A7][A8] Officialindexedonly/full406, prices/contracts unverified.ADFCDCPreview source/target/noSHIR/complex/lastpublishedconfig,4GeneralPurposevCoreswhileprocessing—notallCopy/Fabric. [A9] Kafkaaddsbrokers/Connect/logstorage/network/people. Managedpathsaddsource/target/reloads/audit/overlap.N/MAR/events/GB/CU/vCore aren'tequivalent, usecompletequotes.
+Fivetran unique monthly keys per connection/target/table, same-key updates not recounted; historical/incremental/resync changes differ. [A7][A8] Official indexed only/full406, prices/contracts unverified.ADF CDC Preview source/target/no SHIR/complex/last published config,4General Purpose v Cores while processing—not all Copy/Fabric. [A9] Kafka adds brokers/Connect/log storage/network/people. Managed paths add source/target/reloads/audit/overlap.N/MAR/events/GB/CU/v Core aren't equivalent, use complete quotes.
 
 ### Q5: What target semantics differ?
 
-Lakeflowcontinuouspaidclassicgateway/30 daystage/serverlessapplyschedules differ, Postgresnode/slots canmissafterfailover. [A10][A11] Openflowcurrent+journal/keys/softdelete/ignoredTRUNCATE/newcolumnnobackfill/rename-history/newkeychangesfollowfreshbody, olderindexdiffers. [A12] BQmergecurrent/nohistory, noPKappendonly/staleness/LOBrequirequalification, indexedonly/fullTLSfailed. [A13][A14] AWSsource/region/defaultSynced/read-onlybase/historyexceptions/keys/collation/noingesttransform/FAILED-oldqueryabledata differ. [A15][A16] Rights/gold/completeness/freshness independent, nooldfactsastransactions.
+Lake flow continuous paid classic gateway/30 day stage/server less apply schedules differ, Postgres node/slots can miss after fail over. [A10][A11] Open flow current+journal/keys/soft delete/ignored TRUNCATE/new column no backfill/rename-history/new key changes follow fresh body, older index differs. [A12] BQ merge current/no history, no PK append only/staleness/LOB require qualification, indexed only/full TLS failed. [A13][A14] AWS source/region/default Synced/read-only base/history exceptions/keys/collation/no ingest transform/F AI LED-old query able data differ. [A15][A16] Rights/gold/completeness/freshness independent, no old facts as transactions.
 
 ### Q6: What PoC/TCO gates apply?
 
-Approvedsources/columns/identity, snapshots/keys/deletes/TTL/precisionNULL/LOB/schema/replay/outages/HA/PITR/reseed/logpressure/goldqueryfreshness/currentRLS. Shadowcanonicalcounts/amounts/corrections, nogreenconnectorproof. Nativeperformance/repetitionsunknown. SyntheticA3200+48N/B16400+15Ncross400 millionunits/22400each, notMAR/CU/eventsprices. Allsource/connector/query/BI/AI/network/operations/reload/overlapcosts, sourceauthority.
+Approved sources/columns/identity, snapshots/keys/deletes/TTL/precision NULL/LOB/schema/replay/outages/HA/PIT R/re seed/log pressure/gold query freshness/current RLS. Shadow canonical counts/amounts/corrections, no green connector proof. Native performance/repetitions unknown. Synthetic A3200+48N/B16400+15N cross400 million units/22400each, not MAR/CU/events prices. All source/connector/query/BI/AI/network/operations/reload/overlap costs, source authority.
 
 ## 🧭 Architecture, decision tree and sequence
 
-RetailOLTP → approvedcapture → bronze/silver/gold → current rightsBI/Agent. Checkpoints/queryfreshness/authority separate.
+Retail OLT P → approved capture → bronze/silver/gold → current rights BI/Agent. Checkpoints/query freshness/authority separate.
 
 ```mermaid
 flowchart TD
@@ -82,25 +82,25 @@ sequenceDiagram
  Note over S,U: Checkpointisn'tfreshness/authority
 ```
 
-![Retail CDC: qualify sources beforefive targets](enterprise-data-ai-20261226/retail-oltp-cdc-platforms/architecture.en.svg)
+![Retail CDC: qualify sources before five targets](enterprise-data-ai-20261226/retail-oltp-cdc-platforms/architecture.en.svg)
 
-**Logs/snapshots, capturepositions, sink/queryvisibility, goldfreshness/current rights/authority differ.**
+**Logs/snapshots, capture positions, sink/query visibility, gold freshness/current rights/authority differ.**
 
 ## 📊 Platform and architecture decision matrix
 
-| Target/path | Inputsemantics | Latency/concurrency | Governance/ops | PoC | TCO |
+| Target/path | Input semantics | Latency/concurrency | Governance/ops | PoC | TCO |
 | --- | --- | --- | --- | --- | --- |
-| Fabric [A1–A4][A9] | Mirroring/ADFdifferent | Object/E2Eunknown | No automaticpolicycopy | Types/DDL/TTL/reseed | CU/source/connector |
-| Databricks [A10][A11] | Gateway/stage/apply | Capture!=queries | Classic/serverless/UC | Slots/node/coverage | Gateway/apply/BI/AI |
-| Snowflake [A12][A7] | Current/journal | Schedules/unknown | Keys/softdelete | TRUNCATE/schema | Runtime/query/reload |
-| Google [A13][A14] | Merge/appendonly | Staleness/unknown | PK/events/roles | History/LOB/coverage | Capture/merge/query |
-| AWS [A15][A16] | Source/target/history | Sourcespecific/unknown | Synced/roles/collation | Keys/oldFAILEDdata | Source/query/BI/AI |
+| Fabric [A1–A4][A9] | Mirroring/ADF different | Object/E2E unknown | No automatic policy copy | Types/DDL/TTL/re seed | CU/source/connector |
+| Databricks [A10][A11] | Gateway/stage/apply | Capture!=queries | Classic/server less/UC | Slots/node/coverage | Gateway/apply/BI/AI |
+| Snowflake [A12][A7] | Current/journal | Schedules/unknown | Keys/soft delete | TRUNCATE/schema | Runtime/query/reload |
+| Google [A13][A14] | Merge/append only | Staleness/unknown | PK/events/roles | History/LOB/coverage | Capture/merge/query |
+| AWS [A15][A16] | Source/target/history | Source specific/unknown | Synced/roles/collation | Keys/old F AI LED data | Source/query/BI/AI |
 
-Fourcapture/integrationoptionsandfivecloudtargets aredifferentdimensions, notidenticalSLA/costrankings.
+Four capture/integration options and five cloud targets are different dimensions, not identical SLA/cost rankings.
 
 ## 🧪 Workload scale, TCO crossover and seven-card report
 
-Synthetic USD/month:Nmillionprocessingunits.A3200+48N/B16400+15Ncross400/22400each. NotMAR/events/CU/vCore/native price.
+Synthetic USD/month: N million processing units.A3200+48N/B16400+15N cross400/22400each. Not MAR/events/CU/v Core/native price.
 
 `A = 3200 + volume × 48; B = 16400 + volume × 15`
 
@@ -110,27 +110,27 @@ Synthetic USD/month:Nmillionprocessingunits.A3200+48N/B16400+15Ncross400/22400ea
 | 400 | 22,400 | 22,400 |
 | 1,000 | 51,200 | 31,400 |
 
-Synthetic CDC support crossover: **400** million processing units. 400 doesn'tprove reliability/performance/native prices.
+Synthetic CDC support crossover: **400** million processing units. 400 doesn't prove reliability/performance/native prices.
 
-No nativeCDC/Kafka/SQL/source pressure/freshness/quality/rights/deletes/recovery/price PoC.
+No native CDC/Kafka/SQL/source pressure/freshness/quality/rights/deletes/recovery/price PoC.
 
 
 ## 🛠️ Presales and production checklist
 
-- [ ] Currentstate/historypurpose
+- [ ] Current state/history purpose
 - [ ] Sources/versions/keys/tenants
 - [ ] Snapshots/corrections/deletes/TTL
-- [ ] Types/precisionNULL/LOB/schema
-- [ ] Logs/retention/idempotence
-- [ ] HA/nodes/PITR/reseed
-- [ ] Capture → goldfreshness
+- [ ] Types/precision NULL/LOB/schema
+- [ ] Logs/retention/i dem po ten ce
+- [ ] HA/nodes/PIT R/re seed
+- [ ] Capture → gold freshness
 - [ ] Roles/RLS/CLS/network
-- [ ] Non-equivalentbillingunits
+- [ ] Non-equivalent billing units
 - [ ] Authority/overlap/audit
 
 ### Daily capability radar (verified vs unverified)
 
-FreshCosmosDecember 21/LakeflowDecember 23/Openflowbodydiffersolderindex, ADFstillPreview. [A1–A16] Fivetran/Google indexedonly, notfullprice/performancechecks ordaylaunch.
+Fresh Cosmos December 21/Lake flow December 23/Open flow body differs older index, ADF still Preview. [A1–A16] Fivetran/Google indexed only, not full price/performance checks or day launch.
 
 ### Sources / 来源
 
@@ -151,4 +151,4 @@ FreshCosmosDecember 21/LakeflowDecember 23/Openflowbodydiffersolderindex, ADFsti
 - **[A15] [Redshift zero-ETL](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html)** — Freshnative/app/selfmanagedsourcecatalog/initialthenreplication/region/pricingseparate;zeroETLisnotallfree/instant/SaaStransactions.; accessed 2026-12-27.
 - **[A16] [Redshift zero-ETL considerations](https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl.reqs-lims.html)** — FreshdefaultSynced/readonlybase/historyexception/sourcekeys/collation/noingesttransform/source-specificlatency/retention;historicalqueryabledataafterFAILEDnotcurrent.; accessed 2026-12-27.
 
-> RetailDataIntegration/DBA/platform/BI/AI/identity. Public/synthetic, no PII/nativechanges. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.
+> Retail Data Integration/DBA/platform/BI/AI/identity. Public/synthetic, no PII/native changes. AI-assisted synthesis; public source facts and synthetic arithmetic are separate. Official icon terms: [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). No internal slides, raw customer data, or credentials are included.

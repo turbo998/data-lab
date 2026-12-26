@@ -321,59 +321,59 @@
     ]
   },
   "en": {
-    "title": "Pharma channel FAQ: contract interpretation, net sales, accruals and approved payables differ",
+    "title": "P harm a channel FAQ: contract interpretation, net sales, accruals and approved payable s differ",
     "disclaimer": "Commercial-channel/procurement-contract Data+AI design and synthetic support. No patients/PHI/real contracts/invoices, clinical/legal/payment actions or benchmarks.",
     "summary": [
       "**Scope commercial purpose and actual fields**: operating data, hashes/aggregates are not automatic anonymity.",
-      "**Contracts/facts/accruals/payables differ**: preserve versions, units/currency/periods/returns andERPapproval.",
-      "**Fabric/Purview coverage needs actual qualification**: sources/gold/exports/AI/logs/caches differ; oldbackgroundisn'tcurrentfeatureproof. [H1][H2][H7]",
-      "**Cloud/edition/features/regions/contracts differ**: U.S.HIPAA is notglobalapplicationcertification. [H3–H6]",
-      "**AI explains approvedfacts/ambiguity read-only**:unknownHOLD, finance/legalowners approve, notautomaticcredits/payments. [H8–H11]"
+      "**Contracts/facts/accruals/payable s differ**: preserve versions, units/currency/periods/returns and ERP approval.",
+      "**Fabric/Purview coverage needs actual qualification**: sources/gold/exports/AI/logs/caches differ; old background isn't current feature proof. [H1][H2][H7]",
+      "**Cloud/edition/features/regions/contracts differ**: U.S.HIP A A is not global application certification. [H3–H6]",
+      "**AI explains approved facts/ambiguity read-only**: unknown HOLD, finance/legal owners approve, not automatic credits/payments. [H8–H11]"
     ],
     "qa": [
       [
         "Why not reuse a generic sales dashboard?",
-        "Limit commercialpurpose, no patient/clinicaldata. Classifyactual contacts/accounts/banking/prices/contracts andlinkages, notdepartmentlabels/hash/aggregates. Fix channel/product/unit/invoice/credit/currency/period/return/correctionkeys. Restrictedraw → silverquality → goldnet/candidate/payables. Salesaggregates cannotauthorizepayments orclinicaldecisions."
+        "Limit commercial purpose, no patient/clinical data. Classify actual contacts/accounts/banking/prices/contracts and linkages, not department labels/hash/aggregates. Fix channel/product/unit/in voice/credit/currency/period/return/correction keys. Restricted raw → silver quality → gold net/candidate/payable s. Sales aggregates cannot authorize payments or clinical decisions."
       ],
       [
         "Can contract RAG decide rebates/legal duties?",
-        "RAGprovides current-readable versions/citations, parsertypedfields, approvedSQLcandidatearithmetic, andfinance/legalreview. Qualify attachments/effectiveperiods/tiers/units/tax/returns/duplicates/credits.CUAPI/models/regions/grounding/confidence aren't legalaccuracy. [H10] Keepprotections; missing/ambiguous/conflictingevidenceHOLD. ActualERPapproval/settlementreceipts separate."
+        "RAG provides current-readable versions/citations, parser typed fields, approved SQL candidate arithmetic, and finance/legal review. Qualify attachments/effective periods/tiers/units/tax/returns/duplicates/credits.CU API/models/regions/grounding/confidence aren't legal accuracy. [H10] Keep protections; missing/ambiguous/conflicting evidence HOLD. Actual ERP approval/settlement receipts separate."
       ],
       [
         "Does Microsoft BAA guidance certify the solution?",
-        "Fabricgovernance/Purviewlabels/DLP/audit/agents andsupportedexports needactualscope. [H7] Source/gold/structuredAgent/documentRAG/current rights differ. [H11] Microsoftbackground/auditpointer metadataisold, notcurrentindividualfeaturecoverage; customer audits/BAA/regions/configuration required. [H1][H2] U.S.PHIrolesandcommercialpurpose differ, noblanketcertification/protectionbypass."
+        "Fabric governance/Purview labels/DLP/audit/agents and supported exports need actual scope. [H7] Source/gold/structured Agent/document RAG/current rights differ. [H11] Microsoft background/audit pointer metadata is old, not current individual feature coverage; customer audits/BAA/regions/configuration required. [H1][H2] U.S.PHI roles and commercial purpose differ, no blanket certification/protection bypass."
       ],
       [
         "What differ in Databricks/Snowflake?",
-        "Determine realPHI/roles, notallpharmadataPHI orcommercialautomaticallyexempt.AWSDatabricksrequires profile/BAA/perworkspaceregion/preview controls; customfields mayleaveboundary, notallcloudparity. [H3] Snowflakeeditions/BAA don'tqualify everyCortex/tool/customerapp. [H4] Rowpolicycontext/ownerlookup andwritescope differ; testcurrentaudiences/exports/caches/ERPauthority. [H8]"
+        "Determine real PHI/roles, not all p harm a data PHI or commercial automatically exempt.AWS Databricks requires profile/BAA/per work space region/preview controls; custom fields may leave boundary, not all cloud parity. [H3] Snowflake editions/BAA don't qualify every Cortex/tool/customer app. [H4] Row policy context/owner lookup and write scope differ; test current audiences/exports/caches/ERP authority. [H8]"
       ],
       [
         "Do Google/AWS eligible lists approve every AI feature?",
-        "No. GoogleDecember 10products/footnotes andBAA/sharedresponsibility differfrominfrastructurescope/customercompliance; BQ RLS/IAM/edition contracts remain. [H5][H9] AWSDecember 24servicefeatureexceptions donotproveavailability/newcustomereligibility; A2Iworkforces andmaintenance aredifferentgates. [H6] No realPHI/BAAacceptancehere. Qualifiedprivacy/legalowners reviewjurisdiction/preview/tools/logs/regions; unknownHOLD."
+        "No. Google December 10products/footnotes and BAA/shared responsibility differ from infrastructure scope/customer compliance; BQ RLS/IAM/edition contracts remain. [H5][H9] AWS December 24service feature exceptions do not prove availability/new customer eligibility; A2Iwork forces and maintenance are different gates. [H6] No real PHI/BAA acceptance here. Qualified privacy/legal owners review jurisdiction/preview/tools/logs/regions; unknown HOLD."
       ],
       [
         "How validate business and TCO?",
-        "Approvedsynthetic/deidentifiedtests coverpack/units/contractperiods/duplicateinvoices/returns/corrections/currency/partialapprovals/roles/citations/protection/cache/export. Separate net/candidateaccrual/ERPpayable/settlement, notmodelprobabilities. Quote data/history/parser/index/AI/governance/CMK/regions/review/audits/overlap. Synthetic A8400+50N/B18400+30N crosses500thousandsupportunits/33400 each, not rebates/taxes/prices/P95."
+        "Approved synthetic/de identified tests cover pack/units/contract periods/duplicate invoices/returns/corrections/currency/partial approvals/roles/citations/protection/cache/export. Separate net/candidate accrual/ERP payable/settlement, not model probabilities. Quote data/history/parser/index/AI/governance/CMK/regions/review/audits/overlap. Synthetic A8400+50N/B18400+30N crosses500thousand support units/33400 each, not rebates/taxes/prices/P95."
       ]
     ],
-    "architecture_note": "Restricted ERP/channel facts and approved contractversions → silver keys/units → gold net/accrual/payable → scoped SQL/RAG → finance/legalreview; authority separate.",
-    "diagram_title": "Pharma commerce: contracts, facts, accruals and payables",
+    "architecture_note": "Restricted ERP/channel facts and approved contract versions → silver keys/units → gold net/accrual/payable → scoped SQL/RAG → finance/legal review; authority separate.",
+    "diagram_title": "P harm a commerce: contracts, facts, accruals and payable s",
     "flow": [
       "Commercial purpose/scope",
       "ERP/channel/contracts",
       "Silver keys/units/currency",
       "Gold net/accrual/payable",
-      "Scoped read-onlySQL/RAG",
+      "Scoped read-only SQL/RAG",
       "Finance/legal receipts"
     ],
     "control_plane": "Purpose/classification/audience; contracts/invoices/units/periods; RLS/labels/retention; cloud/API/edition/region; approvals/audit",
-    "diagram_boundary": "Commercial is notanonymous/noPHI.BAA/citations don'tapproveapplication/rebates. No protection removal/clinical/paymentactions.",
+    "diagram_boundary": "Commercial is not anonymous/no PHI.BAA/citations don't approve application/rebates. No protection removal/clinical/payment actions.",
     "lanes": [
       [
         "ERP/channel/contracts",
         "Fabric bronze/silver",
-        "Purview/currentgoldrights",
-        "Agent/contractRAG",
+        "Purview/current gold rights",
+        "Agent/contract RAG",
         "Finance/legal authority"
       ],
       [
@@ -393,19 +393,19 @@
       [
         "ERP/channel/contracts",
         "BigQuery/gold/docs",
-        "BAAfootnotes/RLS",
-        "Agent/customRAG",
+        "BAA footnotes/RLS",
+        "Agent/custom RAG",
         "Finance/legal authority"
       ],
       [
         "ERP/channel/contracts",
         "AWS lakehouse/docs",
         "Eligible/features/IAM",
-        "Query/BedrockRAG",
+        "Query/Bedrock RAG",
         "Finance/legal authority"
       ]
     ],
-    "boundary": "Purpose/privacy, coverage, facts/contracts, candidates/payables, AI andapproval differ. UnknownHOLD.",
+    "boundary": "Purpose/privacy, coverage, facts/contracts, candidates/payable s, AI and approval differ. Unknown HOLD.",
     "decision": "flowchart TD\n A[Channelcontracts/rebates] --> P[Commercialpurpose/fields]\n P --> C[Qualifiedprivacy/legal/coverage]\n C --> V{Sources/contracts/readsapproved?}\n V -->|No| H[HOLD keepprotection]\n V -->|Yes| S[Keys/units/currency/versions]\n S --> G[Goldnet/accrual/payable]\n G --> R[ScopedSQL/RAG/citations]\n R --> F[Independentfinance/legalreview]\n F --> N[ERPapproval/receipt noautopayment]",
     "architecture": "flowchart LR\n E[Invoices/credits] --> B[Restrictedbronze]\n C[Approvedcontracts] --> B\n D[Channelreturns] --> B\n B --> S[Silverkeys/periods]\n S --> G[Goldnet/accrual/payable]\n G --> A[ScopedSQL/RAG]\n A --> R[Finance/legalreview]\n I[Classification/policies] -.-> B\n I -.-> A\n R --> P[ERPauthority]\n P --> N[No AIclinical/legal/payment]",
     "sequence": "sequenceDiagram\n participant O as Commercialowner\n participant D as Datapipeline\n participant A as ReadonlyAI\n participant R as Finance/legal\n O-->>D: Approvedfacts/contracts\n D-->>A: Gold/rights/citations orHOLD\n A-->>R: Facts/ambiguities\n R->>R: Contract/eligibility/approval\n R-->>O: ApprovedERPprocedure\n Note over O,R: Citations/BAA donotapprovepayments",
@@ -429,85 +429,85 @@
       [
         "Databricks [H3]",
         "Delta/UC/docs",
-        "AWSprofile/BAA",
+        "AWS profile/BAA",
         "Cloud/preview limits",
-        "Workspaces/rights",
+        "Work spaces/rights",
         "Compute/profile/index"
       ],
       [
         "Snowflake [H4][H8]",
         "Gold/stages/Cortex",
         "Edition/BAA/feature",
-        "Policy/writecontext",
+        "Policy/write context",
         "Roles/contracts",
         "Storage/credits/AI"
       ],
       [
         "Google [H5][H9]",
         "BQ/docs/RAG",
-        "BAAproducts/footnotes",
+        "BAA products/footnotes",
         "RLS/IAM/consumer",
-        "Actualfeatures/regions",
+        "Actual features/regions",
         "Query/index/AI"
       ],
       [
         "AWS [H6]",
         "Lakehouse/docs/KB",
-        "Eligibleexceptions",
+        "Eligible exceptions",
         "Availability/IAM/ACL",
-        "Newcustomer/retention",
+        "New customer/retention",
         "Storage/AI/review"
       ]
     ],
-    "matrix_note": "Notlegal/clinical/rebate/HIPAAcertification rankings.U.S.scope/nativefeatures/customers/commercialpurpose differ.",
-    "cost_note": "Synthetic USD/month:Nthousandcontract-supportunits.A8400+50N/B18400+30N. Cross500/33400 each, notrebates/taxes/APIprices.",
+    "matrix_note": "Not legal/clinical/rebate/HIP A A certification rankings.U.S.scope/native features/customers/commercial purpose differ.",
+    "cost_note": "Synthetic USD/month: N thousand contract-support units.A8400+50N/B18400+30N. Cross500/33400 each, not rebates/taxes/API prices.",
     "volume_label": "Thousand contract-maintenance units N",
     "volume_unit": "thousand contract-maintenance units",
     "crossover_label": "Synthetic contract-support crossover",
-    "crossover_note": "500 isbudgetarithmetic, notlegal/nativeeligibility.",
-    "acceptance": "No patients/PHI/realcontracts/invoices/actions. Coverage/roles/rights/parser/RAG/P95 needapprovedcustomerchecks.",
+    "crossover_note": "500 is budget arithmetic, not legal/native eligibility.",
+    "acceptance": "No patients/PHI/real contracts/invoices/actions. Coverage/roles/rights/parser/RAG/P95 need approved customer checks.",
     "checklist": [
-      "Scopepurpose/classification/minimumfields",
-      "RealPII/PHIlinkages review",
+      "Scope purpose/classification/minimum fields",
+      "Real PII/PHI linkages review",
       "Contracts/keys/units/currency/periods",
       "Net/accrual/payable/settled separate",
-      "Currentrights/docs/AI/caches",
+      "Current rights/docs/AI/caches",
       "Cloud/API/region/BAA/footnotes",
-      "Eligible notavailability",
+      "Eligible not availability",
       "Protection/retention/exports",
       "Finance/legal/receipts independent",
       "Quote governance/parser/review/overlap"
     ],
-    "radar": "FreshDecember 23AWSprofile, GoogleDecember 10/AWSDecember 24footnotes, FabricNovember 24responsibilities. [H3–H7] OlderMicrosoftbackgroundnotfeaturecertification. No December 26/27launch/benchmark.",
-    "review_note": "For pharma commerce/procurement/finance/Data+AI/privacy/legal. Public/synthetic, noPHI/contracts/payments.",
+    "radar": "Fresh December 23AWS profile, Google December 10/AWS December 24footnotes, Fabric November 24responsibilities. [H3–H7] Older Microsoft background not feature certification. No December 26/27launch/benchmark.",
+    "review_note": "For p harm a commerce/procurement/finance/Data+AI/privacy/legal. Public/synthetic, no PHI/contracts/payments.",
     "workbench_title": "Qualify purpose/contracts before commercial rebate explanations",
     "priority_label": "Commercial need",
     "priorities": [
       "Net/candidate rebates",
       "Contract evidence",
       "Privacy/feature coverage",
-      "Approvedpayables/payments"
+      "Approved payable s/payments"
     ],
     "rules": [
-      "Fix keys/units/currency/periods/returns, candidatesnotpayables.",
-      "Currentread/versions/protection, citationsnotlaw.",
-      "Qualifycloud/edition/features/regions/contracts, unknownHOLD.",
-      "Finance/legal/ERPownapproval, noAIclinical/payment."
+      "Fix keys/units/currency/periods/returns, candidates not payable s.",
+      "Current read/versions/protection, citations not law.",
+      "Qualify cloud/edition/features/regions/contracts, unknown HOLD.",
+      "Finance/legal/ERP own approval, no AI clinical/payment."
     ],
     "rule_note": "Offline, no patients/contracts/payments.",
-    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
-    "no_crossover": "No nonnegative crossover",
-    "matrix_title": "Coverage is notapplicationcompliance",
+    "invalid": "Input blocked: finite non negative budgets required; blank unknown.",
+    "no_crossover": "No non negative crossover",
+    "matrix_title": "Coverage is not application compliance",
     "acceptance_title": "No PHI/legal/payment/P95 certification",
-    "radar_title": "Currentsharedresponsibility/footnotes/governance",
+    "radar_title": "Current shared responsibility/footnotes/governance",
     "card_titles": [
-      "Contracts, net sales, accruals and payables are different results",
-      "Commercial purposes andpseudonyms do notremoveprivacyrisk",
+      "Contracts, net sales, accruals and payable s are different results",
+      "Commercial purposes and pseudonyms do not remove privacy risk",
       "Five cloud/edition/feature/contract scopes differ",
-      "Restrictedfacts+versions → gold → reviewedauthority",
+      "Restricted facts+versions → gold → reviewed authority",
       "500thousand support units cross at synthetic33400 dollars",
-      "No controlled parser/queryruns means no commercialP95",
-      "Qualify purpose/reads/legalowners beforeData+AI"
+      "No controlled parser/query runs means no commercial P95",
+      "Qualify purpose/reads/legal owners before Data+AI"
     ],
     "card_headers": [
       "SCENARIO",
@@ -518,46 +518,46 @@
     "card_cases": [
       [
         "Privacy",
-        "Commercial isanonymous?",
-        "✕ Actualfields",
+        "Commercial is anonymous?",
+        "✕ Actual fields",
         "Review"
       ],
       [
         "Contract",
-        "Citationapprovesrebate?",
+        "Citation approves rebate?",
         "✕ Interpretation",
         "Review"
       ],
       [
         "Coverage",
-        "BAAqualifieseveryAI?",
+        "BAA qualifies every AI?",
         "✕ Footnotes",
         "Scope"
       ],
       [
         "Facts",
         "Accrual equals payable?",
-        "✕ ERPapproval",
+        "✕ ERP approval",
         "Receipts"
       ],
       [
         "Payment",
-        "AIautocredits/pays?",
+        "AI auto credits/pays?",
         "✕ Authority",
         "Approve"
       ]
     ],
-    "card_failure": "✕ meansmisconceptions, notPHIincidents/legalbreaches/model errors.",
-    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notlegal/rebate/accuracy/P95/modelbenchmark.",
+    "card_failure": "✕ means misconceptions, not PHI incidents/legal breaches/model errors.",
+    "sensitivity_note": "Only synthetic support scaled0.75/1/1.25, not legal/rebate/accuracy/P95/model benchmark.",
     "good": [
-      "Pharma contracts/channel gold",
+      "P harm a contracts/channel gold",
       "Privacy/coverage/versions",
-      "Readonlyexplanations/review"
+      "Read only explanations/review"
     ],
     "bad": [
-      "Commercial labels asclassification",
-      "BAA/citations aslegalapproval",
-      "AIclinical/autopayments"
+      "Commercial labels as classification",
+      "BAA/citations as legal approval",
+      "AI clinical/auto payments"
     ]
   }
 }

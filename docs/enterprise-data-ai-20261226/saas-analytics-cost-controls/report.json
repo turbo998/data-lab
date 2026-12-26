@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-analytics-cost-controls",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 7600,
+    "b_fixed": 23200,
+    "a_unit": 60,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      300,
+      1000
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 13600,
+      "b": 24000
+    },
+    {
+      "volume": 300,
+      "a": 25600,
+      "b": 25600
+    },
+    {
+      "volume": 1000,
+      "a": 67600,
+      "b": 31200
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 21100,
+      "b": 25000
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 25600,
+      "b": 25600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 30100,
+      "b": 26200
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12"
+  ]
+}
