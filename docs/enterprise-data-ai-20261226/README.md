@@ -9,6 +9,7 @@
 | [投研文档Data+AI选型 FAQ：批量完成、逐文档证据与交互问数SLA是三层](../financial-document-batch-and-questions-selection-faq.md) | Batchjob、request回执、输出质量、source/currentrights、gold/问数与使用/发布批准不同；本例不执行任何模型。 |
 | [金融监管数据产品选型 FAQ：源截止、获准报送版本与监管回执是三条证据链](../financial-regulatory-data-products-selection-faq.md) | 业务截止、source版本、平台history、获准release与监管receipt独立；currentidentity/法律批准/retention按对象核。 |
 | [财产保险报案资料选型 FAQ：字段提取、证据齐备与理赔批准是三道门](../insurance-property-claims-intake-selection-faq.md) | 原始证据、解析结果、corefacts、问数/RAG与保险责任/支付不同。页/字段/partial/当前权限逐段验收。 |
+| [保险经营问数选型 FAQ：业务定义、可执行指标、Agent上下文与当前权限是四层](../insurance-semantic-data-agents-selection-faq.md) | 业务definition、source/executablemetric、Agentcontext/可选Graph、currentrights/报告release与金融authority不同；不能用prompt替代控制。 |
 | [制造订单积压选型 FAQ：订单流量、日结余额与里程碑快照不能混算](../manufacturing-order-backlog-snapshots-selection-faq.md) | 业务flow、余额和milestones、source完整性、native刷新、AI解释与ERP动作不同。未知/HOLD保留原始证据。 |
 | [制造供应商评分选型 FAQ：数据规则通过率、已决质检合格率与采购决定不同](../manufacturing-supplier-quality-scorecards-selection-faq.md) | 业务检验结果、数据校验、gold分母、AI解释与采购authority独立；保留缺项与更正，不以score替代批准。 |
 | [医药渠道返利选型 FAQ：合同解释、净销量、计提与应付结算必须分开](../pharma-channel-rebate-contracts-selection-faq.md) | 商业purpose/隐私分类、nativecoverage、事实与合同、候选/应付、AI解释和法律/付款批准不同；未知HOLD。 |

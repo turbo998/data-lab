@@ -1,0 +1,569 @@
+{
+  "slug": "insurance-semantic-data-agents",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 7800,
+    "b_fixed": 23800,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      100,
+      400,
+      800
+    ]
+  },
+  "sources": [
+    {
+      "id": "A1",
+      "title": "Fabric Data Agent",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "note": "FreshGA/read-only/currentrequester,semanticReadnotBuild,5sources/English/region/output25row-column limits;notcompleteexports/actuarialorclaims authority."
+    },
+    {
+      "id": "A2",
+      "title": "Fabric semantic source configuration",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-semantic-model-sources",
+      "note": "FreshDecember11:DAXgenerationGA vsauthoredquerytemplates/configPreview,initialWriteauthoring,PrepAIimportchangesactivecontext/excludesverifiedanswers/futureeditsnotautosync;selectionnotpermissions."
+    },
+    {
+      "id": "A3",
+      "title": "Fabric context",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-context",
+      "note": "FreshDecember11:agent-routing/source-rules/descriptions/examples/topiccontext layers,SQLvssemantic support differs;instructionsnotguaranteedpolicy."
+    },
+    {
+      "id": "A4",
+      "title": "Fabric IQ Ontology",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview",
+      "note": "FreshPreviewdefinitions/bindings/source-ownedDAX,optionalgraphmaterialization notdefaultinstancegraph/queryengine;oldexperienceJan31retirement/nameddefinitionsversion notdata restore."
+    },
+    {
+      "id": "A5",
+      "title": "Genie tuning",
+      "url": "https://docs.databricks.com/aws/en/genie-agents/tune-quality",
+      "note": "FreshDecember23:examples/SQLfunctions/instructions/agentlocalknowledge andnondeterminism/parameters,notcurrentmetricsorautomaticruleguarantee."
+    },
+    {
+      "id": "A6",
+      "title": "Unity Catalog semantics",
+      "url": "https://docs.databricks.com/aws/en/uc-semantics/",
+      "note": "FreshDecember23:metricviews/domains/Pages/WikisBeta/certificationdeprecation,modeled/learnedUnityOntology contexts;notallfeaturessameGA/executableauthority."
+    },
+    {
+      "id": "A7",
+      "title": "Genie concepts",
+      "url": "https://docs.databricks.com/aws/en/genie-agents/concepts",
+      "note": "Fresh:trustedassetsverifiedlogicvsbenchmarksevaluationonly,Chat/Agent/filemode/currentusercontext;notallanswersdeterministicorqualitymeasuredhere."
+    },
+    {
+      "id": "A8",
+      "title": "Snowflake Business Ontology",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology",
+      "note": "FreshPreviewapprovedcanonicalnodes/representations,SemanticViewexecutable/CortexSenselearnedcontext separate,noboundexpressionauto-drift-resyncyet;notOWL/operation engine."
+    },
+    {
+      "id": "A9",
+      "title": "Cortex tool access",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-inaccessible-tool-handling",
+      "note": "Freshaccept/namedwarnings/discoveredomissions/rejectcheckedtypes,notallrequiredsourcesavailable orcurrentfacts."
+    },
+    {
+      "id": "A10",
+      "title": "Google context lookup",
+      "url": "https://docs.cloud.google.com/knowledge-catalog/docs/retrieve-data-context",
+      "note": "FreshlookupContext metadata/relationships/profiles/DQ/relatedassets,metadata/data-aspectroles separate andpermissionfiltered/emptyifnone;contextnotSQLexecutionorreadgrant."
+    },
+    {
+      "id": "A11",
+      "title": "BigQuery data agents",
+      "url": "https://docs.cloud.google.com/bigquery/docs/create-data-agents",
+      "note": "FreshAgent/data/logroles,currentcaller/selectedtables/views/UDFs,scope/querycosts separate;notallmetadataagentpermissionorfinancialapproval."
+    },
+    {
+      "id": "A12",
+      "title": "AWS Quick Topics",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/topics-how-it-works.html",
+      "note": "FreshSPICE/DirectQuerycannotmixinTopic,12datasets/relationships/enrichment/owner-viewer/runtimeRLS;innerjoinvisual/semanticmetadata notautomaticinsurancemetric truth."
+    }
+  ],
+  "zh": {
+    "title": "保险经营问数选型 FAQ：业务定义、可执行指标、Agent上下文与当前权限是四层",
+    "disclaimer": "保险经营保费/件数/理赔运营指标问数参考与合成维护预算；无真实客户/PHI/财务数据，不跑模型评测，不作精算、核赔、支付或监管批准。",
+    "summary": [
+      "**先固定保费/保单/理赔口径，再选Agent**：period、status、currency、机构/渠道、grain和sourcecomplete不同，业务词典不代正确数据。",
+      "**Fabric Data Agent+IQ适合既有语义投资**：GA查询与配置/模板/ontologyPreview分开，指标仍由source执行，Graph不是所有问题必需。[A1–A4]",
+      "**Genie+UC与Cortex+SemanticView/BusinessOntology作用不同**：trustedlogic、learnedcontext、stewardapproved定义和可执行query各有owner/version。[A5–A9]",
+      "**Google/AWS的上下文/Topic不自动授data权限**：lookupmetadata/data-aspects、Agentroles、SPICE/DirectQuery/joins/RLS按入口核。[A10–A12]",
+      "**开源Text-to-SQL需自担语义、身份和queryguard**：业务未知/缺源/无权HOLD，原生read-only不能泛化所有Agent，未实测不填accuracy或P95。"
+    ],
+    "qa": [
+      [
+        "保险经营团队问“本月保费/赔案为何变化”，架构先冻结什么？",
+        "限定经营运营而非精算/核赔决定，定义written/earned/paid等客户批准口径、policy/claim/transactiongrain、状态/期间/currency、机构/渠道、退保/更正/late/cutoff与sourceowner。铜层保留获准原事实，银层keys/质量/版本，金层固定指标与权限。业务definition解释词，executablemetric实现SQL/DAX，Agentcontext帮助routing，currentidentity决定可读范围，四层不能用一段prompt替代。没有批准口径或来源完整性就HOLD，不让LLM自定义“保费”或把缺data当0。"
+      ],
+      [
+        "Fabric Data Agent和IQ Ontology是否自动让所有指标可复现？",
+        "DataAgentGA按currentuser只读SQL/DAX/KQL，semanticRead不需Build，但配置初始Write、querytemplates等仍Preview；5sources、同capacityregion、English与聊天输出限制需核。[A1][A2] IQOntologyPreview保存definition/binding，sourceownedDAX仍由源model执行，不是独立generalqueryengine；instancegraph不会默认materialize，routine聚合不必复制进Graph。[A4] namedOntology版本不冻结data/roles/SQL或报告release，旧experience1月31retire需迁移计划。上下文选择/metric/业务sourcecomplete/currentrights与历史cache单独验，不因为ontology创建green就说metrics正确或当前可读。"
+      ],
+      [
+        "PrepAI、模板和Genie trustedassets怎样避免“黄金答案”误解？",
+        "Fabric PrepAIimport会改变该Agentactivecontext，后续modelsettings不自动同步，verifiedanswers不import；匹配template执行authoredDAX不生成新query，但schema/modeldata/currentpolicy仍可变。[A2] Agentlevel routing与sourceinstructions、SQLtopics/semantic支持不同，不能把authoring文本当强policy。[A3] Genie examples/functions、agentlocalknowledge、UCsemantics/Pages/metricviews和learnedknowledge有不同作用；trustedasset是作者verifiedlogic，benchmarks是evaluationonly，不训练context。[A5–A7] 同问题集要有versionedcanonicalqueries/拒绝case与source/role证据，未跑不写“准确率”；example适用条件也要核。"
+      ],
+      [
+        "Snowflake Ontology、Semantic Views和Cortex缺工具怎样影响保险问数？",
+        "BusinessOntologyPreview治理跨模型concept/approvednode/representation，SemanticView提供executablemetrics，CortexSense是learnedcontext；当前未有boundexpression自动drift/resync，不认为source变更后定义必同步。[A8] CortexAgenttoolcontexts不同，accept可用其余tool继续答，namedwarning/discoveredomission与rejectcheckedtypes不同。[A9] 保险指标题要explicit requiredmetric/source/version；缺义/缺tool/HOLD，而非流畅回答即业务正确。Schema/table/semanticview/physicalSQL的currentroles分别核，不能拿本体approve当data写权或核赔/支付authority。"
+      ],
+      [
+        "BigQuery/Quick与开源Text-to-SQL怎样选？",
+        "KnowledgeCatalog lookupContext给metadata/joins/profiles/DQ/relatedassets，不是queryengine；metadata-read与data-aspect权限不同，未授权可能empty，不自动给sourceSELECT。[A10] BigQueryAgent/data/logroles与currentcaller分开，选择knowledgeassets不代受审metric。[A11] AWSQuickTopic支持enricheddatasets/relationships/custominstructions、datasetRLS和runtimejoins，但SPICE/DirectQuery不能同Topic混、visualinnerjoin会影响grain。[A12] Existingnativeassets够用时先收敛。OpenTextSQL可支持特定模型/语言/自定义queryguard，但需可信identity、只读/allowlistedqueries、parameter/schema/metric、budget/error/audit、documentRAG与MLOps责任，不能只说开源免费或prompt防写；真实PoC后选。"
+      ],
+      [
+        "PoC/TCO怎样比较，哪些是不能用价格抵消的门禁？",
+        "用获准synthetic/脱敏同问题集核metric歧义/period/currency/grain/late、canonicalSQL/DAX、sourceversion、template范围/PrepAIimport、Genietrusted/evalonly、ontologydrift/optionalgraph、toolmissing/warning、currentrole/RLS/CLS、cache/export/consumer与语言/region。只读解释经营事实，不自动精算/核赔/付款。模型/SQL正确率、权限拒绝、端到端P95需实际运行封存，本研究未测。完整价含data/semantic/ontology治理、query/BI/AI/context/graph可选、人工/审计/迁移双跑；合成支持A7800+70N/B23800+30N在N400千问数维护单位各35800，不是token价、accuracy或金融收益。"
+      ]
+    ],
+    "architecture_note": "获准经营事实→铜银gold→businessdefinition+executablemetric→source/contextbindings→currentrights Agent→受审解释；Graph可选，金融/核赔authority独立。",
+    "diagram_title": "保险问数：definition、metric、context与读权分层",
+    "flow": [
+      "Approvedfacts / Businessscope",
+      "Gold / Keys period currency",
+      "Definitions+metrics / Owners",
+      "Context/bindings / Versions",
+      "Agentqueries / Currentrights",
+      "Review / Noauthorityactions"
+    ],
+    "control_plane": "Metric/source/period/grain/currency；definition/query/context版本；author/user/data身份；RLS/CLS/region/language；requiredtools/审计/retention",
+    "diagram_boundary": "Ontology/context/examples不证明正确data或授权；Graph非必需；缺metric/source/rolesHOLD，不自动核赔/精算/支付。",
+    "lanes": [
+      [
+        "经营facts/gold",
+        "PBI/SQLmetrics",
+        "IQdefinitions/bindings",
+        "FabricAgent/readonly",
+        "Currentrights/review"
+      ],
+      [
+        "经营facts/gold",
+        "UCmetricviews/Pages",
+        "Genieknowledge/examples",
+        "Geniequeries/modes",
+        "Currentrights/review"
+      ],
+      [
+        "经营facts/gold",
+        "SemanticViews",
+        "BusinessOntology/CortexSense",
+        "Cortexrequiredtools",
+        "Currentrights/review"
+      ],
+      [
+        "经营facts/gold",
+        "BigQuery/approvedSQL",
+        "Knowledgecontext/metadata",
+        "BigQueryAgentroles",
+        "Currentrights/review"
+      ],
+      [
+        "经营facts/gold",
+        "Quickdatasets/metrics",
+        "Topics/relationships",
+        "Runtimequeries/RLS",
+        "Currentrights/review"
+      ]
+    ],
+    "boundary": "业务definition、source/executablemetric、Agentcontext/可选Graph、currentrights/报告release与金融authority不同；不能用prompt替代控制。",
+    "decision": "flowchart TD\n A[保险经营问数] --> M[冻结metric/grain/period/source]\n M --> S[ExistingPBI/UC/Semantic/SQLmetrics]\n S --> C{跨domaindefinitions/bindings需要?}\n C -->|是| O[受审Ontology/context/版本]\n C -->|否| E[FocusedAgentcontext/examples]\n O --> G{关系路径执行需要?}\n G -->|是| P[可选graph/受审scope]\n G -->|否| E\n P --> E\n E --> R[Currentroles/requiredtools/语言region]\n R --> V{同问题集/权限/metric已验?}\n V -->|否| H[HOLD;不猜指标]\n V -->|是| Q[Readonly解释;authority独立]",
+    "architecture": "flowchart LR\n F[Approvedinsurancefacts] --> S[Silver/goldquality]\n S --> M[Executablemetrics]\n D[Stewarddefinitions] --> B[Bindings/contextversions]\n M --> B\n B --> A[Agentqueryrouting]\n I[Currentidentity/RLS/CLS] -.-> A\n A --> Q[Sourcequery/allowedfacts]\n Q --> R[Reviewedexplanations]\n G[Optionalgraphscope] -.-> A\n R --> N[Noactuarial/claims/paymentactions]",
+    "sequence": "sequenceDiagram\n participant U as User\n participant A as Agent\n participant M as Metricsource\n participant C as Contextowner\n U->>A: Approvedbusinessquestion/currentidentity\n C-->>A: Definitions/bindings/version\n A->>M: Readonlyquery/template\n M-->>A: Allowedfacts/error/HOLD\n A-->>U: Scopedmetric/sourceexplanation\n Note over U,C: Contextisnotdataauthorityoraccuracyproof",
+    "headers": [
+      "组合",
+      "指标/语义",
+      "上下文",
+      "权限/局限",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/IQ [A1–A4]",
+        "PBI/SQL/DAXsourceowned",
+        "Ontology/config/templatesPreview",
+        "Read/Write/region/English",
+        "PrepAI/metric/role/graphscope",
+        "CU/BI/AI/context/治理"
+      ],
+      [
+        "Databricks [A5–A7]",
+        "UCmetrics/Pages",
+        "Examples/knowledge/learned",
+        "Trusted!=currentfacts",
+        "Evalonly/canonical/rights",
+        "Warehouse/AI/semantic/审计"
+      ],
+      [
+        "Snowflake [A8][A9]",
+        "Semanticexecutable",
+        "OntologyPreview/CortexSense",
+        "Toolcontext/warnings/drift",
+        "Requiredsource/metric/role",
+        "Query/AI/context/治理"
+      ],
+      [
+        "Google [A10][A11]",
+        "BQapprovedmetrics",
+        "Knowledge lookupContext",
+        "Metadata/data/logroles",
+        "Contextscope/source/SQL",
+        "Query/AI/metadata/审计"
+      ],
+      [
+        "AWS [A12]",
+        "QuickSPICE/DirectQuery",
+        "Topic/enrichment/relations",
+        "No mixedmode/RLS/joins",
+        "Grain/currentdata/roles",
+        "Dataset/query/AI/治理"
+      ]
+    ],
+    "matrix_note": "不是五Agent/ontology成熟度或accuracy榜。Native metric/context/author/user/data权限与openTextSQL责任分别验收。",
+    "cost_note": "Synthetic USD/月：N千问数维护单位；A7800+70N/B23800+30N，400时各35800。不是token/API价格、金融ROI或模型SLA。",
+    "volume_label": "千问数维护单位N",
+    "volume_unit": "thousand question-maintenance units",
+    "crossover_label": "合成经营问数维护交点",
+    "crossover_note": "400是支持预算，不是模型accuracy、金融资格或nativeprice。",
+    "acceptance": "未跑Agent/model/SQL/DAX/ontology或处理保险客户数据；metric正确率/拒绝/来源/权限/region/language/P95待获准客户PoC。",
+    "checklist": [
+      "保险经营purpose/metrics先批准",
+      "Grain/period/currency/status/source合同",
+      "Executablequery/metric版本",
+      "Definition/context/bindingsowner",
+      "GA/config/template/OntologyPreview分开",
+      "PrepAIimport/trusted/evalonly/drift核",
+      "Optionalgraph不默认复制instance",
+      "Currentroles/RLS/CLS/requiredtool负测",
+      "语言/region/cache/export/consumer",
+      "No金融actions/全价治理AI双跑"
+    ],
+    "radar": "FreshFabric12月11配置/模板/PrepAI与IQsource/optionalgraph、UC12月23semantics、SnowflakeapprovedOntologyPreview、GooglelookupContext与QuickTopic合同已核。[A1–A12] 不把官方名称变动说成12月26/27launch或模型bench。",
+    "review_note": "面向保险经营/金融BI、DataAI/语义治理/identity团队；公开合同/合成预算，无真实金融或精算/核赔动作。",
+    "workbench_title": "先锁业务metric与source，再选Agent/context",
+    "priority_label": "客户经营问题",
+    "priorities": [
+      "现有指标问数",
+      "跨domain定义/bindings",
+      "关系路径/Graph",
+      "OpenTextSQL/金融actions"
+    ],
+    "rules": [
+      "Executablemetric/canonical/source/period/currentrights核，不让LLM重定义。",
+      "受审context/ontology版本与dataowner分开，drift/缺toolHOLD。",
+      "Graph按需求受审materialize，不把routine聚合全部复制。",
+      "Open路径自担query/identity/预算/审计；金融authority独立，参考只读。"
+    ],
+    "rule_note": "离线规则，不执行Agent、SQL或金融动作。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五context/metric/Agent合同不同",
+    "acceptance_title": "不认证SQL/模型/权限/金融/P95",
+    "radar_title": "当前metrics/PrepAI/trusted/Ontology/Context/Topic",
+    "card_titles": [
+      "业务定义、可执行指标、Agent上下文与当前权限是四层",
+      "Fabric IQ不是独立queryengine，instancegraph不默认加载",
+      "五平台metric/context/Agent权限与生命周期不同",
+      "Gold→executablemetric+definitions→currentreadonlyqueries",
+      "400千维护单位合成交点，各35800美元",
+      "没有同问题集实测，不填写Agentaccuracy/P95",
+      "先闭合metric口径与当前权利，再评AI/ontology"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "metric",
+        "同名保费自动同口径？",
+        "✕ Definition/source",
+        "核owner"
+      ],
+      [
+        "IQ",
+        "Ontology默认全instance/query？",
+        "✕ Optional/binding",
+        "选择"
+      ],
+      [
+        "template",
+        "Golden例子冻结data？",
+        "✕ Currentmetric",
+        "验版本"
+      ],
+      [
+        "context",
+        "LookupmetadatagrantSELECT？",
+        "✕ 权限不同",
+        "负测"
+      ],
+      [
+        "AI",
+        "流畅即核赔/精算？",
+        "✕ Authority独立",
+        "批准"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际模型accuracy、保险风险或权限事故。",
+    "sensitivity_note": "仅缩放合成问数支持费0.75/1/1.25，不是SQLaccuracy、Graphperformance/P95或模型benchmark。",
+    "good": [
+      "保险经营metric问数",
+      "Executable/context/governance职责",
+      "Currentrights/只读review"
+    ],
+    "bad": [
+      "Prompt/Ontology代data控制",
+      "Trusted/eval/metadata当权限",
+      "AI精算/核赔/付款"
+    ]
+  },
+  "en": {
+    "title": "Insurance analytics FAQ: business definitions, executable metrics, Agent context and current rights are four layers",
+    "disclaimer": "Premium/policy/claim-operations questions andsynthetic support. No realcustomers/PHI/financialdata, modelruns, actuarial/claims/payment approvals orbenchmarks.",
+    "summary": [
+      "**Freeze definitions beforeAgents**:period/status/currency/grain/source completeness differ.",
+      "**FabricAgent/IQreuse semantics withscope**:GAqueries/config/templates/ontologyPreview separate, sourceexecutesmetrics, graphoptional. [A1–A4]",
+      "**Genie/UC andCortex/semantics/ontology differ**:verifiedlogic/learnedcontext/stewarddefinitions/queryeachhasowner. [A5–A9]",
+      "**Google/AWScontext doesn'tgrantreads**:metadata/dataaspects/Agentroles/Topicmodes/joinsRLS differ. [A10–A12]",
+      "**OpenTextSQL owns itsguards**:unknown/missingsource/rightsHOLD, no unmeasuredaccuracy/P95/actions."
+    ],
+    "qa": [
+      [
+        "What definitions must insurance analytics freeze?",
+        "Limit operationalanalytics, notactuarial/claimsdecisions. Define premium/policy/claimgrain, status/period/currency/organization/channel/corrections/cutoff/sourceowners. Raw → silverquality → approvedgold. Definitionexplainswords, executablemetrics implementqueries, contextguidesrouting, current identity permitsreads. Prompts cannotreplaceallfour; unknownscopeHOLD."
+      ],
+      [
+        "Do FabricAgent/IQmake allmetrics reproducible?",
+        "GA Agentcurrent-user read-onlyqueries/semanticRead differfrominitialWrite/config/templatesPreview, source/region/English/outputlimits. [A1][A2] IQPreviewdefinitions/bindings/sourceownedDAX arenotqueryengine; instancegraphisoptional, routineaggregatesneednotmaterialize. [A4] Namedversions don'tfreeze data/roles/releases andoldexperience retiresJan31. Test metrics/completeness/current rights/caches separately."
+      ],
+      [
+        "Why aren't templates/trustedassets golden answers?",
+        "PrepAIimport changesactivecontext/excludesverifiedanswers/latereditsnotautosync. AuthoredtemplateDAXdoesn'tfreeze schemas/data/policies. [A2] Routing/sourceinstructions/topics have differentscopeandaren'tstrongpolicy. [A3] Genieexamples/functions/agentknowledge/UC/Pages/learnedcontext differ; trustedlogicis notcurrenttruth andbenchmarksareevaluation-only. [A5–A7] Actualversionedcanonicals/negativequestions/source-role evidence needruns, nofakeaccuracy."
+      ],
+      [
+        "How do Snowflake context/tools affect answers?",
+        "PreviewOntology governsapprovedconcepts/representations, SemanticViewexecutesmetrics, CortexSenseislearnedcontext; no automaticboundexpressionresyncyet. [A8] Toolaccept/warnings/discoveredomissions/rejectcheckedtypes differ. [A9] Requiredinsurance source/metric/versionmissingmeansHOLD, notfluentproof. Query/table/semantic/physicalSQL/current roles eachtested, ontologyapprovaldoesn'tgrantclaim/payrights."
+      ],
+      [
+        "How choose BigQuery/Quick/openTextSQL?",
+        "lookupContext suppliesmetadata/profiles/joins/DQ, notqueryexecutionorSELECT; metadata/dataaspectroles differ, unauthorizedcanbeempty. [A10] Agent/data/logroles andmetricsources separate. [A11] Topics enrichdatasets/relations/RLS, butSPICE/DirectQuerycannotmix andinnerjoins affectgrain. [A12] Nativeassetsfirst. Openpaths owntrustedidentity/read-onlyqueryguards/parameters/schema/metrics/budgets/audit/RAG/MLOps—notfreepromptprotection."
+      ],
+      [
+        "What PoC/TCO gates cannotprices replace?",
+        "Approvedsame-questiontests coverdefinitions/periods/currency/grain/late/canonicals/versions/templates/import/trusted/eval/ontologydrift/graph/tools/roles/caches/languages/regions. Actualmodel/SQLquality/refusals/P95 needsealedruns, unknownhere. Noinsuranceactions. Quote data/semantics/context/query/BI/AI/optionalgraph/review/audits/overlap. SyntheticA7800+70N/B23800+30Ncross400thousandsupportunits/35800 each, notAPIprices orROI."
+      ]
+    ],
+    "architecture_note": "Approvedfacts → gold → definitions/executablemetrics → context/bindings → current rightsAgent → review. Graphoptional, finance/claims authority separate.",
+    "diagram_title": "Insurance questions: definitions, metrics, context andrights",
+    "flow": [
+      "Approvedfacts/scope",
+      "Goldkeys/period/currency",
+      "Definitions/metrics owners",
+      "Context/bindingversions",
+      "Currentrightsqueries",
+      "Review/noactions"
+    ],
+    "control_plane": "Metrics/sources/grain/currency; query/contextversions; author/user/dataidentity; RLS/regions/language; requiredtools/audit",
+    "diagram_boundary": "Context/examples aren'tdata orrightsproof. Graphoptional. Missingmetrics/sourceHOLD, noinsuranceactions.",
+    "lanes": [
+      [
+        "Facts/gold",
+        "PBI/SQLmetrics",
+        "IQdefinitions/bindings",
+        "Fabricread-onlyAgent",
+        "Rights/review"
+      ],
+      [
+        "Facts/gold",
+        "UCmetrics/Pages",
+        "Genieexamples/context",
+        "Queries/modes",
+        "Rights/review"
+      ],
+      [
+        "Facts/gold",
+        "SemanticViews",
+        "Ontology/CortexSense",
+        "RequiredCortextools",
+        "Rights/review"
+      ],
+      [
+        "Facts/gold",
+        "BQapprovedmetrics",
+        "Knowledgemetadata",
+        "Agentroles",
+        "Rights/review"
+      ],
+      [
+        "Facts/gold",
+        "Quickdatasets/metrics",
+        "Topicrelationships",
+        "RuntimeRLSqueries",
+        "Rights/review"
+      ]
+    ],
+    "boundary": "Definitions/queries/context/graph/current rights/releases/authority differ. Promptsaren'tcontrols.",
+    "decision": "flowchart TD\n A[Insurancequestions] --> M[Metric/grain/period/source]\n M --> S[Existingexecutablemetrics]\n S --> C{Cross-domaincontext needed?}\n C -->|Yes| O[Approvedontology/bindings]\n C -->|No| E[Focusedcontext/examples]\n O --> G{Graphexecution needed?}\n G -->|Yes| P[Optionalapprovedmaterialization]\n G -->|No| E\n P --> E\n E --> R[Roles/tools/language/regions]\n R --> V{Canonicals/rights tested?}\n V -->|No| H[HOLD noguesses]\n V -->|Yes| Q[Readonlyexplanations]",
+    "architecture": "flowchart LR\n F[Approvedfacts] --> S[Silver/gold]\n S --> M[Executablemetrics]\n D[Stewarddefinitions] --> B[Bindings/context]\n M --> B\n B --> A[Agentrouting]\n I[Currentidentity/RLS] -.-> A\n A --> Q[Sourcequeries]\n Q --> R[Reviewedanswers]\n G[Optionalgraph] -.-> A\n R --> N[Noinsuranceactions]",
+    "sequence": "sequenceDiagram\n participant U as User\n participant A as Agent\n participant M as Metricsource\n participant C as Contextowner\n U->>A: Scopedquestion/identity\n C-->>A: Definitions/bindings\n A->>M: Readonlyquery/template\n M-->>A: Facts/error/HOLD\n A-->>U: Allowedmetricexplanation\n Note over U,C: Contextisn'taccuracy/authorityproof",
+    "headers": [
+      "Composition",
+      "Metrics",
+      "Context",
+      "Rights/limits",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/IQ [A1–A4]",
+        "SourceDAX/SQL",
+        "Ontology/templatesPreview",
+        "Read/Write/region/English",
+        "Imports/roles/graph",
+        "CU/BI/AI/context"
+      ],
+      [
+        "Databricks [A5–A7]",
+        "UCmetrics/Pages",
+        "Examples/learned",
+        "Trustednotcurrentfacts",
+        "Eval/canonicals/rights",
+        "Query/AI/semantic"
+      ],
+      [
+        "Snowflake [A8][A9]",
+        "Semanticexecution",
+        "Ontology/CortexSense",
+        "Tools/warnings/drift",
+        "Requiredmetrics/roles",
+        "Query/AI/context"
+      ],
+      [
+        "Google [A10][A11]",
+        "BQapprovedmetrics",
+        "lookupContext",
+        "Metadata/data/logroles",
+        "Scope/SQL/rights",
+        "Query/AI/catalog"
+      ],
+      [
+        "AWS [A12]",
+        "SPICE/DirectQuery",
+        "Topics/enrichment",
+        "Modes/RLS/joins",
+        "Grain/currentdata",
+        "Dataset/query/AI"
+      ]
+    ],
+    "matrix_note": "NotAgent/ontologyaccuracy rankings. Metrics/context/authors/users/data/openpath responsibilities differ.",
+    "cost_note": "Synthetic USD/month:Nthousandquestion-supportunits.A7800+70N/B23800+30N. Cross400/35800 each, notAPI/ROI/SLA.",
+    "volume_label": "Thousand question-maintenance units N",
+    "volume_unit": "thousand question-maintenance units",
+    "crossover_label": "Synthetic analytics crossover",
+    "crossover_note": "400 isbudget, notaccuracy/financialeligibility/native price.",
+    "acceptance": "No Agents/models/SQL/DAX/ontology/customerdata. Quality/refusals/rights/regions/languages/P95 requireapprovedPoCs.",
+    "checklist": [
+      "Approveinsurancepurpose/metrics",
+      "Grain/period/currency/sources",
+      "Versionexecutablequeries",
+      "Context/bindingowners",
+      "GA/config/templatePreview separate",
+      "Imports/trusted/eval/drift",
+      "Optionalgraphnotdefault",
+      "Roles/RLS/requiredtools tests",
+      "Language/regions/cache/export",
+      "Noactions/fullcostgovernance"
+    ],
+    "radar": "FreshDecember 11Fabriccontext, IQsource/graph, December 23UC, OntologyPreview, lookupContext/Topics. [A1–A12] NodocsrenamingasDecember 26/27launch/benchmark.",
+    "review_note": "For insuranceBI/Data+AI/semantics/identity. Public/synthetic, noactuarial/claimsdata/actions.",
+    "workbench_title": "Fix metrics andsources before Agents/context",
+    "priority_label": "Analytics need",
+    "priorities": [
+      "Existingmetricsquestions",
+      "Cross-domainbindings",
+      "Graphrelationships",
+      "OpenTextSQL/actions"
+    ],
+    "rules": [
+      "Qualifymetrics/canonicals/source/current rights, noLLMdefinitions.",
+      "Versioncontext/dataowners, drift/missingtoolsHOLD.",
+      "Optionalgraphonlywhenneeded.",
+      "Openpathownsquery/identity/audit, financeauthorityseparate."
+    ],
+    "rule_note": "Offline, noAgents/queries/financialactions.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Context/metric/Agent contracts differ",
+    "acceptance_title": "No SQL/model/rights/finance/P95 certification",
+    "radar_title": "Currentmetrics/imports/trusted/context/ontology",
+    "card_titles": [
+      "Definitions, executable metrics, Agent context and rights are four layers",
+      "Fabric IQ isn'taqueryengine; instancegraphsareoptional",
+      "Five metric/context/Agent lifecycles differ",
+      "Gold → metrics+definitions → current read-onlyqueries",
+      "400thousand support units cross at synthetic35800 dollars",
+      "No same-questionruns means no Agentaccuracy/P95",
+      "Close metrics andcurrent rights beforeAI/ontology"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Metric",
+        "Samewordmeanssamepremium?",
+        "✕ Definition/source",
+        "Owners"
+      ],
+      [
+        "IQ",
+        "Allinstancesloadedbydefault?",
+        "✕ Optionalbindings",
+        "Select"
+      ],
+      [
+        "Template",
+        "Goldenlogicfreezesdata?",
+        "✕ Currentmetrics",
+        "Versions"
+      ],
+      [
+        "Context",
+        "Metadata grantsSELECT?",
+        "✕ Rightsseparate",
+        "Negative tests"
+      ],
+      [
+        "AI",
+        "Fluentanswerapprovesclaims?",
+        "✕ Authority",
+        "Approve"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notaccuracy/risks/accessincidents.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notSQLaccuracy/graph/P95/modelbenchmark.",
+    "good": [
+      "Insuranceoperatingmetrics",
+      "Metrics/context/governance",
+      "Rights/read-onlyreview"
+    ],
+    "bad": [
+      "Prompt/ontologyasdata controls",
+      "Trusted/eval/metadataasrights",
+      "AIactuarial/claims/payments"
+    ]
+  }
+}

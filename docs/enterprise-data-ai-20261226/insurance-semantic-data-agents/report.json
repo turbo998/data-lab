@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "insurance-semantic-data-agents",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 7800,
+    "b_fixed": 23800,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      100,
+      400,
+      800
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 14800,
+      "b": 26800
+    },
+    {
+      "volume": 400,
+      "a": 35800,
+      "b": 35800
+    },
+    {
+      "volume": 800,
+      "a": 63800,
+      "b": 47800
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 28800,
+      "b": 32800
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 35800,
+      "b": 35800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 42800,
+      "b": 38800
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12"
+  ]
+}
