@@ -8,6 +8,7 @@ const {refundReview} = require('./refund-review.cjs');
 const {inspectionReview} = require('./inspection-review.cjs');
 const {experimentReview} = require('./experiment-review.cjs');
 const {mrrCohortReview} = require('./mrr-cohort-review.cjs');
+const {batchManifestReview} = require('./batch-manifest-review.cjs');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('current-shift topics preserve bilingual guides, seven architecture cards, offline scripts and exact seals', () => {
@@ -104,6 +105,18 @@ test('current-shift topics preserve bilingual guides, seven architecture cards, 
         assert.ok(elements['mrr-result'].textContent.includes('"opening_mrr_cents":null'));
         const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
         assert.deepEqual(summary.cases.map(item => item.result), topic.mrr_cases.map(item => mrrCohortReview(item.input)));
+      }
+      if (topic.batch_cases) {
+        assert.equal(elements['batch-result'].dataset.state, 'hold');
+        assert.ok(elements['batch-result'].textContent.includes('"expected_count":5'));
+        assert.ok(elements['batch-result'].textContent.includes('"returned_count":4'));
+        assert.ok(elements['batch-result'].textContent.includes('"missing_ids":["e"]'));
+        elements['batch-case'].value = '1';
+        elements['batch-case'].change();
+        assert.equal(elements['batch-result'].dataset.state, 'review-ready');
+        assert.ok(elements['batch-result'].textContent.includes('"publish_authorized":false'));
+        const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
+        assert.deepEqual(summary.cases.map(item => item.result), topic.batch_cases.map(item => batchManifestReview(item.input)));
       }
       const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
       assert.ok(svg.includes('CONTROL PLANE') && svg.includes('DATA PLANE'));

@@ -1,0 +1,642 @@
+{
+  "slug": "financial-document-batch-and-questions",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 4000,
+    "b_fixed": 14000,
+    "a_unit": 40,
+    "b_unit": 20,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "batch_cases": [
+    {
+      "label": "Five expected IDs, four unordered results, one error and one missing",
+      "input": {
+        "request_ids": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "complete": true,
+        "terminal": true,
+        "results": [
+          {
+            "request_id": "d",
+            "status": "error",
+            "validated": false
+          },
+          {
+            "request_id": "b",
+            "status": "success",
+            "validated": true
+          },
+          {
+            "request_id": "a",
+            "status": "success",
+            "validated": true
+          },
+          {
+            "request_id": "c",
+            "status": "success",
+            "validated": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "Complete declared artifact, still not model or publication approval",
+      "input": {
+        "request_ids": [
+          "a"
+        ],
+        "complete": true,
+        "terminal": true,
+        "results": [
+          {
+            "request_id": "a",
+            "status": "success",
+            "validated": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "All returned with an error needs review",
+      "input": {
+        "request_ids": [
+          "a"
+        ],
+        "complete": true,
+        "terminal": true,
+        "results": [
+          {
+            "request_id": "a",
+            "status": "error",
+            "validated": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "Nonterminal job HOLDs",
+      "input": {
+        "request_ids": [
+          "a"
+        ],
+        "complete": true,
+        "terminal": false,
+        "results": [
+          {
+            "request_id": "a",
+            "status": "success",
+            "validated": true
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "J1",
+      "title": "Azure OpenAI batch",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/batch",
+      "note": "FreshretrievalJune5page:Global/DataZoneBatch separatemodel/region/enqueuedquota,24hour targetnotexpiry,completedworkcharged,cancellationpartial,custom_id/outputnotinputorder. 50percentheadlinevsGlobalStandardnotfullprice/2026modelsassertion."
+    },
+    {
+      "id": "J2",
+      "title": "Databricks AI Functions",
+      "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions",
+      "note": "FreshDecember23:querycompute/modelinferencebilling separate,ClassicSQLunsupported/runtimechangeupcoming,taskfunctions/ai_query/asyninterfaces differ. Notallfunctionsbatchsupported."
+    },
+    {
+      "id": "J3",
+      "title": "Databricks Asynchronous API",
+      "url": "https://docs.databricks.com/api/ai-functions/v1/batch",
+      "note": "FreshGAendpoints:specifiedfunctions/UCvolumeJSONL/custom_id/body-vsparams/inputlimits/noinlinebinary,COMPLETEDcancontainfailedrequests,FAILEDnooutput_ref,service nofailedrequestretry. No APIexecuted."
+    },
+    {
+      "id": "J4",
+      "title": "Snowflake AI_COMPLETE",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/ai_complete",
+      "note": "Fresh:models/inputinterfaces/role differ,defaultrowerrorNULLdoesn'tpreventquerycompletion;return_error_details yieldsvalue/error. Notallrowscompleteorerrorsfree."
+    },
+    {
+      "id": "J5",
+      "title": "Snowflake structured outputs",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/ai_complete-structured-outputs",
+      "note": "Freshschema/SQLtypeliteral/modeledinput/type constraints,OpenAIadditionalProperties/required rules. Schemaconformance notbusinessfacts/citations correctness."
+    },
+    {
+      "id": "J6",
+      "title": "Google batch from Cloud Storage",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/consumption-options/batch-inference/new-job-from-cloud-storage",
+      "note": "Freshfullfetch:JSONL/model/resource/serviceagent/outputs toGCS/BQ,outputdataset jobregionmatches,model/global/tuned constraints. Nativepayloadnotuniversalcustom_id;guessedmonitor404unused."
+    },
+    {
+      "id": "J7",
+      "title": "Bedrock batch",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+      "note": "FreshInvokeModel/Converse/batchnotprovisioned,ConversetoolConfigunsupportedvsmodel-nativeInvokeModeltools,structuredoutputs/access/model/region separate. Notallbatch toolcallingimpossible."
+    },
+    {
+      "id": "J8",
+      "title": "Bedrock output receipts",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-results.html",
+      "note": "FreshrecordId/modelOutput orerror andmanifest counts;processedincludes successesanderrors,notmodelaccuracy. No jobrun oractualtokens/prices."
+    },
+    {
+      "id": "J9",
+      "title": "Fabric Data Agent",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "note": "Freshstructured/currentuser/read-only;notdirectPDF parsing,batchscheduler orfinancial/investmentauthority. Separategold/RAG/currentidentity."
+    }
+  ],
+  "zh": {
+    "title": "投研文档Data+AI选型 FAQ：批量完成、逐文档证据与交互问数SLA是三层",
+    "disclaimer": "获准财报/研报批量加工与结构化问数参考，含合成adapter回执与维护预算；不上传真实/内部文档，不跑模型/APIbenchmark，不提供投资建议或发布摘要。",
+    "summary": [
+      "**先分夜间资料加工与交互问数**：batch非onlineSLA，raw文档/许可/版本、字段/摘要/引用、structuredgold和当前readscope独立。",
+      "**Job完成不等所有request成功**：custom/recordID映射、error/unknown/missing与schema/citations需逐文档核，不能按返回行顺序关联。",
+      "**AzureBatch24小时是target而非expiry/交互承诺**：Global/DataZone/region/model/quota、取消partial和已完成费用各核，不把50%headline套全账单。[J1]",
+      "**SQL AI/Async APIs与各providerpayload不同**：DatabricksCOMPLETED可有失败，SnowflakeNULL可不使query失败，Google/Bedrock输入输出/工具范围分别适配。[J2–J8]",
+      "**发布/重跑与AI解释独立批准**：合成5expected/4returned/3success/1error/1missing是回执例子，不是模型成绩；当前权限/金融review与摘要使用另审。[J9]"
+    ],
+    "qa": [
+      [
+        "投研团队要夜间处理大量资料，为什么不能把所有问数也塞batch？",
+        "先限定获准public/licensed/corporate资料scope，原始文档、语言/页/version/expiry/retention、读者权限与任务contract明确。批量字段/摘要/分类可异步加工，实时结构化指标问数和当前文档RAG交互需要自己的freshness/并发/错误/identity合同。铜层保留原证据，银层typedfields/逐request质量，gold固定指标/来源/版本，chat只读allowedfacts。Batchcompleted不保证资料全部成功、业务解释正确或交互SLA；不能自动发投研建议、发布未审摘要或用内部课件公开demo。"
+      ],
+      [
+        "AzureBatch的24小时、折扣与quota应该怎样理解？",
+        "当前公开文档描述Global/DataZoneBatch、model/region和独立enqueuedtokenquota；24小时是target，超过不自动expire，可取消剩余工作并保留已完，完成工作仍收费。[J1] 50%比GlobalStandard是范围限定headline，不等全部storage/network/query/review费用减半。页面model表较旧，不能据此宣布所有新模型/region都支持；API/deploymentname/inputfile每行model、数据处理/存储geography与客户批准另核。Output不按input顺序，custom_id用来映射；source/data/role与实际run结果都待获准PoC，本研究不调用。"
+      ],
+      [
+        "Databricks Async与Snowflake SQL AI为什么不能共用success-shaped检查？",
+        "DatabricksAIquerycompute和modelinference可能分别收费，ClassicSQL/runtime/函数接口有独立约束。[J2] AsyncGA API指定函数、UCvolumeJSONL/参数位置、不能inlinebinary，有custom_id逐行response/error；COMPLETED可含failedrequests、FAILED无output_ref，service不retry失败项。[J3] SnowflakeAI_COMPLETE默认某row失败NULL而query可完成，return_error_details提供value/error，model/role/输入不同；structuredschema不证明事实/引用正确。[J4][J5] Adapter先按native合同保存原response/ID/error，再做schema/文档version/requiredcitations核，不把SQLexit0、percentcomplete100当全成功。"
+      ],
+      [
+        "Google与AWSbatch的native字段和工具调用有什么边界？",
+        "GoogleGCS JSONL、serviceagent读取、model/job/输出GCS或BQ及region约束不同，不假定原生就是custom_id；adapter需要可验证input/output映射。[J6] AWSbatch使用InvokeModel或Converse、不是provisionedmodels；Converse的toolConfig不支持，但InvokeModel可能按modelnative工具格式，不能一概说batch都没tools。[J7] recordId输出modelOutput/error，manifestprocessed包含success与error，不是模型正确率。[J8] 不让batch生成toolrequests直接执行金融动作，缺ID/不完整/unknownHOLD，原生异步与当前客户scope/许可/retention独立。"
+      ],
+      [
+        "如何在低成本pipeline中处理partial、重跑与发布？",
+        "固定sourceDoc/task/version/requestID与expectedmanifest，输出逐ID匹配，保留成功/失败/未完成/validationunknown，不能把缺行当0或排序相邻配对。重跑只按获准缺项/错误scope与idempotency/版本策略，明确已完成重复推理/费用风险；service未retry不意味着客户端该盲目全跑。Schema/citation/typedvalues/当前读权与人审核证据才进入approvedgold/摘要release，publication有独立授权。DataAgent只读structuredsources，documentRAG/解析与scheduler不同。[J9] 本地syntheticadaptervalidations是输入声明，不认证source/model或自动发布。"
+      ],
+      [
+        "PoC/TCO怎样覆盖模型和Data+AI全链，不误写成benchmark？",
+        "获准synthetic/脱敏文件任务集核document/license/version、expectedIDs/outoforder/duplicates/extra/missing/error/unknown、jobterminal/outputfiles、schema/citations/currentrole/cache/export、取消/重跑/region。真实模型质量/每文档时延/成本需同任务集跑并封存，未运行保持null；本研究只有referencearchitecture。真实报价含tokens/页/compute/modelqueue、ingest/history/storage、query/BI/检索、SRE/审计/人工review与迁移双跑；batchheadline不是统一TCO排名。合成支持A4000+40N/B14000+20N在N500千资料维护单位各24000，不是模型token价、throughput或财务收益。"
+      ]
+    ],
+    "batch_note": "合成normalizedadapter：5expected IDs，乱序4results中3success/1error，缺e→HOLD。是回执一致性例子，不是nativeAPI/model测试；validations只是声明，accuracy=null、publish/rerun=false。",
+    "architecture_note": "获准raw文档/任务/expectedIDs→nativebatch/SQLadapter→逐文档response/error/validation→approvedgold/摘要版本→当前rights交互问数/RAG；重跑/发布/金融authority独立。",
+    "diagram_title": "投研资料：batch回执、gold与交互问数分层",
+    "flow": [
+      "Approveddocs/tasks / Version",
+      "ExpectedIDs / Nativeadapter",
+      "Batch/SQL / Separatequeue",
+      "Perdoc/errors / Validation",
+      "Gold/questions / Currentrights",
+      "Reviewer / Noautopublish"
+    ],
+    "control_plane": "许可/doc/task/version/ID；API/model/region/queue；expected/result/error/validation；currentrights/retention；重跑/发布审计",
+    "diagram_boundary": "Completed/SQLexit0不是逐文档成功或模型accuracy；batchtarget非onlineSLA；未知HOLD，不自动重跑/发布/金融动作。",
+    "lanes": [
+      [
+        "Approveddocs/facts",
+        "Fabric + FoundryBatch",
+        "custom_id/queue/partial",
+        "Approvedgold/Agent+RAG",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "DatabricksAI/Async",
+        "UCrefs/COMPLETEDerrors",
+        "Gold/Genie/queries",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "SnowflakeSQL AI",
+        "NULL/value/error/schema",
+        "Gold/Cortex/questions",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "Googlebatch/GCS/BQ",
+        "Nativepayload/region",
+        "Gold/Agent/RAG",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "AWSBedrockbatch",
+        "recordId/manifest/toolscope",
+        "Gold/query/RAG",
+        "Researchreviewer"
+      ]
+    ],
+    "boundary": "Batchjob、request回执、输出质量、source/currentrights、gold/问数与使用/发布批准不同；本例不执行任何模型。",
+    "decision": "flowchart TD\n A[投研资料DataAI] --> B{交互SLA还是批量任务?}\n B -->|交互| Q[Currentfacts/RAG/online合同]\n B -->|批量| D[获准docs/tasks/expectedIDs]\n D --> N[Nativebatch/SQLadapter]\n N --> R[逐ID response/error/schema/citations]\n R --> V{完整已核且当前可读?}\n V -->|否| H[HOLD/review;无盲重跑]\n V -->|是| G[Approvedgold/摘要release]\n G --> Q\n Q --> P[使用/发布/金融authority另审]",
+    "architecture": "flowchart LR\n D[Approveddocs/tasks] --> M[Expectedmanifest/versions]\n M --> A[Nativeadapter/queue]\n A --> R[Perrequestresponses/errors]\n R --> V[Schema/citations/currentread]\n V --> G[Approvedgold/release]\n G --> Q[InteractiveAgent/RAG]\n I[Identity/license/retention] -.-> D\n I -.-> Q\n X[Missing/unknown/partial] --> H[HOLD]\n G --> P[Separatepublish/review]",
+    "sequence": "sequenceDiagram\n participant O as Evidenceowner\n participant A as Batchadapter\n participant N as Providerjob\n participant R as Reviewer\n O-->>A: Approvedtasks/IDs/versions\n A-->>N: Separatelyapprovednativeinput\n N-->>A: Results/errors/status\n A-->>R: IDcoverage/validation orHOLD\n R->>R: Currentrights/quality/approval\n Note over O,R: Nojob/modelexecutioninthisresearch",
+    "headers": [
+      "组合",
+      "Native批量",
+      "回执合同",
+      "权限/局限",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/Foundry [J1][J9]",
+        "Global/DataZoneBatch",
+        "custom_id/outoforder/partial",
+        "Model/region/quota/currentAgent",
+        "Doc/ID/target/quality",
+        "Tokens/store/query/人工"
+      ],
+      [
+        "Databricks [J2][J3]",
+        "SQL/AI Async指定函数",
+        "UCinput/output/errors",
+        "COMPLETED!=allgood/runtime",
+        "Params/ID/refs/currentrights",
+        "Compute/model/UCstorage"
+      ],
+      [
+        "Snowflake [J4][J5]",
+        "SQL AIrowprocessing",
+        "NULL/value/error/schema",
+        "Roles/model/inputtypes",
+        "Requiredvalues/citations/IDs",
+        "Warehouse/model/tokens"
+      ],
+      [
+        "Google [J6]",
+        "GCS/BQbatchjob",
+        "Nativeinput/outputmapping",
+        "Serviceagent/region/model",
+        "ExpectedIDs/outputscope",
+        "Batch/model/store/query"
+      ],
+      [
+        "AWS [J7][J8]",
+        "InvokeModel/Converse",
+        "recordId/output/error/manifest",
+        "NoPT/toolformats/modelregion",
+        "Processed!=quality/currentscope",
+        "Model/S3/adapter/人工"
+      ]
+    ],
+    "matrix_note": "不是五模型benchmark、统一50%价格或batchSLA榜。Job/row/queue/quality与Data+AI查询和授权各有合同。",
+    "cost_note": "Synthetic USD/月：N千资料维护单位；A4000+40N/B14000+20N，500时各24000。不是token价格、模型质量、nativequeue吞吐或收益。",
+    "volume_label": "千资料维护单位N",
+    "volume_unit": "thousand document-maintenance units",
+    "crossover_label": "合成资料batch维护交点",
+    "crossover_note": "500是支持预算，不是模型batchlimit、quota、SLA或price。",
+    "acceptance": "没有模型/API/job/SQLbench执行、真实文档/数据上传；accuracy/latency/tokens/nativecost/sourcequality/region/currentrights均未验证。",
+    "checklist": [
+      "分batch与交互SLA/sourcepurpose",
+      "Doc/license/version/task/expectedIDs",
+      "NativeAPI/model/region/queue独立核",
+      "Adapter参数/输入输出schema",
+      "乱序/duplicate/extra/missing/error/HOLD",
+      "Jobterminal不代逐文档成功",
+      "Schema/citations/currentread质量review",
+      "取消/重跑scope/idempotency/费用",
+      "Approvedgold/发布/金融authority独立",
+      "全价含queue/model/DataAI/审计/人工/双跑"
+    ],
+    "radar": "FreshDatabricks12月23AI Functions/AsyncGA、Snowflakemultirowerrors、Googlebatch与BedrockConverse/InvokeModel边界已核。[J2–J8] AzureJune5页面24htarget/partial不当新模型全部支持；无12月26/27launch或模型bench。",
+    "review_note": "面向投研资料运营、DataAI/LLM平台/identity与SRE；公开合同/合成回执，非投资建议或真实模型评测。",
+    "workbench_title": "先锁任务IDs与交互合同，再选batch/SQL AI",
+    "priority_label": "客户资料任务",
+    "priorities": [
+      "批量字段/摘要",
+      "逐request回执/partial",
+      "交互结构化问数/RAG",
+      "重跑/发布/金融动作"
+    ],
+    "rules": [
+      "核docs/许可/model/region/queue与expectedIDs，不把batch当onlineSLA。",
+      "按ID/原生schema匹配，COMPLETED/SQL0不代allgood，missingHOLD。",
+      "Approvedgold/currentrights+独立retrieval，质量/时延未测不填。",
+      "重跑/发布/金融authority另批准，不能盲跑或自动动作。"
+    ],
+    "rule_note": "离线规则/合成adapter，不执行job或上传文档。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五native批量和逐记录回执不同",
+    "acceptance_title": "不认证模型accuracy/tokens/cost/P95",
+    "radar_title": "当前queue/partial/SQLerror/ID/toolscope",
+    "card_titles": [
+      "批量完成、逐文档证据与交互问数是三层",
+      "合成5IDs/4results/3success/1error/缺1→HOLD",
+      "五平台job/row/schema/权限合同不同",
+      "Expectedmanifest→adapter→IDvalidation→approvedgold",
+      "500千维护单位合成交点，各24000美元",
+      "没有模型/job运行，不填写batch或交互P95",
+      "先闭合文档许可/IDs/当前权利，再挑批量和AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "job",
+        "Completed等allgood？",
+        "✕ Perrequest",
+        "核error"
+      ],
+      [
+        "IDs",
+        "按行顺序关联？",
+        "✕ Outoforder",
+        "匹配"
+      ],
+      [
+        "SQL",
+        "Exit0/NULL免费成功？",
+        "✕ Error/cost",
+        "review"
+      ],
+      [
+        "schema",
+        "JSON合规即事实正确？",
+        "✕ Quality",
+        "核引用"
+      ],
+      [
+        "重跑",
+        "Failed就全job自动跑？",
+        "✕ Scope/cost",
+        "批准"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际模型/云失败率；本地count回执不代benchmark。",
+    "sensitivity_note": "仅缩放合成资料支持费0.75/1/1.25，不是模型accuracy、token/latency scaling或真实APIbenchmark。",
+    "good": [
+      "投研文档DataAI分层",
+      "Nativeadapter/IDs/errors/quality",
+      "Batch/online/发布责任"
+    ],
+    "bad": [
+      "Jobpercent当模型质量",
+      "Missing/NULL当零成功",
+      "盲重跑/自动发布或金融动作"
+    ]
+  },
+  "en": {
+    "title": "Research-document Data+AI FAQ: batch completion, per-document evidence and interactive SLAs differ",
+    "disclaimer": "Authorized report-processing/structured-question design with synthetic adapter receipts/support. No real/internal uploads, models/APIbenchmarks, investment advice orpublishing.",
+    "summary": [
+      "**Separate batch preparation andonlinequestions**: docs/licenses/versions/fields/citations/gold/current reads differ.",
+      "**Jobcomplete isn'tallsuccess**: match IDs/errors/missing/schema/citations, notoutputorder.",
+      "**Azure24 hours isatarget**: model/region/quota/cancelpartial/workcharges differ,50%headline isn'tfull TCO. [J1]",
+      "**SQLAI/Async/nativepayloads differ**:COMPLETEDerrors, NULLrows, Google/AWSformats/toolscope needadapters. [J2–J8]",
+      "**Rerun/publication approvals separate**:5expected/4returned/3success/1error/1missing issynthetic, notmodelresults. [J9]"
+    ],
+    "qa": [
+      [
+        "Why not batch every research question?",
+        "Scope licensed/approved documents, versions/pages/language/currentaudiences/retention. Tasks canpreparefields/summaries asynchronously, whileinteractivefacts/RAG requireownfreshness/latency/identitycontracts. Raw → silverperrequestquality → versionedgold → read-onlyallowedfacts. Jobcompletion doesn'tverifyall docs/quality/onlineSLA, anddoesn'tauthorize publishing orinvestmentactions."
+      ],
+      [
+        "What mean Azure24 h/discount/quota?",
+        "Global/DataZoneBatch hasmodel/region/enqueuedquotacontracts.24hisatarget, notexpiry; cancelremainingwork/keepcompletedandpaycompletedwork. [J1] 50%vsGlobalStandard doesn'thalveevery storage/query/network/reviewbill. Modeltablesareolder, notallnewmodelavailability; qualify deployment/API/inputmodel/geography/customerapproval. Outputorderdiffers, usecustom_id. Nojobsrunhere."
+      ],
+      [
+        "Why differ Databricks Async andSQLAI success?",
+        "Compute/inferencebilling, ClassicSQL/runtime/functioninterfaces differ. [J2] AsyncGAuseslistedfunctions/UCrefs/params/customIDs; COMPLETEDcancontainerrors, FAILEDhasnooutput_ref, noservicefailedretry. [J3] SnowflakeNULLrowerrors maynotfailquery; error_details/models/roles/schemaadherence differ. [J4][J5] Nativeadapters preserveIDs/errors andvalidateversions/requiredfacts/citations, notexit0/100%asallgood."
+      ],
+      [
+        "What differ Google/AWS payloads andtools?",
+        "GoogleJSONL/serviceagent/models/outputregions andnativeIDs requireverifiedmapping, notuniversalcustom_id. [J6] BedrockInvokeModel/Converse differs, notprovisioned; Converse toolConfigunsupported whilemodelnativeInvokeModeltoolformats differ. [J7] recordId/modelOutput/error/processedmanifest arenotaccuracy. [J8] Batchtoolrequests don'tautomaticallyexecute; missing/unknownHOLD, rights/license/retentionseparate."
+      ],
+      [
+        "How manage partials/reruns/publication?",
+        "Freeze document/task/version/expectedIDs. Matchresults byID, keepknownerrors/missing/unknown/validation, notroworder orzero defaults. Rerunsneedapprovedscope/idempotency/versions/completedworkcosts, notblindall-jobrepeat. Schema/citation/current reads/review gateapprovedgold/releases. FabricAgentstructuredquestions differfromparser/scheduler/RAG. [J9] Localvalidationisadeclaration, notmodel/source/publication proof."
+      ],
+      [
+        "What PoC/TCO avoid fake benchmarks?",
+        "Approvedtests coverlicense/version/IDs/outoforder/duplicates/extra/missing/errors/jobterminal/files/schema/citations/roles/cache/cancel/rerun/regions. Actualmodelquality/latency/tokens/costneedsealedruns, unknownhere. Quote compute/models/queues/pages/data/history/BI/RAG/review/audits/overlap. SyntheticA4000+40N/B14000+20Ncross500thousandsupportunits/24000 each, notAPIprices/performance/benefits."
+      ]
+    ],
+    "batch_note": "Synthetic normalizedadapter:5expected IDs,4unorderedresults with3success/1error, missinge → HOLD. NotnativeAPI/modeltests. Validationsaredeclarations, accuracy=null, publish/rerun=false.",
+    "architecture_note": "Approveddocs/expectedIDs → nativequeue/adapter → perrequesterrors/validation → approvedgold → scopedinteractivequestions. Rerun/publish/finance authority separate.",
+    "diagram_title": "Research documents: batch receipts, gold andonline questions",
+    "flow": [
+      "Approveddocs/tasks",
+      "ExpectedIDs/nativeadapter",
+      "Batch/SQL queues",
+      "Perdoc/errors/validation",
+      "Gold/currentquestions",
+      "Reviewer/no autopublish"
+    ],
+    "control_plane": "Licenses/docs/tasks/versions/IDs; API/model/region/queue; errors/validation; rights/retention; rerun/publication/audit",
+    "diagram_boundary": "Completed/SQL0 isn'tperdocsuccess/accuracy. Batchtargetis notonlineSLA. UnknownHOLD, norepeat/publish/actions.",
+    "lanes": [
+      [
+        "Approveddocs/facts",
+        "Fabric/FoundryBatch",
+        "customIDs/partial",
+        "Gold/Agent/RAG",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "DatabricksAI/Async",
+        "UCrefs/errors",
+        "Gold/Genie/queries",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "SnowflakeSQLAI",
+        "NULL/error/schema",
+        "Gold/Cortex/questions",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "GoogleGCS/BQbatch",
+        "Payload/regions",
+        "Gold/Agent/RAG",
+        "Researchreviewer"
+      ],
+      [
+        "Approveddocs/facts",
+        "Bedrockbatch",
+        "recordIDs/manifest",
+        "Gold/query/RAG",
+        "Researchreviewer"
+      ]
+    ],
+    "boundary": "Jobs/receipts/quality/source/rights/gold/questions/publication differ. Nomodelsexecuted.",
+    "decision": "flowchart TD\n A[ResearchDataAI] --> B{Onlineorbatch?}\n B -->|Online| Q[Currentfacts/RAG/contracts]\n B -->|Batch| D[Approveddocs/tasks/expectedIDs]\n D --> N[Nativeadapter]\n N --> R[PerID errors/schema/citations]\n R --> V{Completevalidatedreadable?}\n V -->|No| H[HOLD/reviewnoblindrepeat]\n V -->|Yes| G[Approvedgold]\n G --> Q\n Q --> P[Separateuse/publicationapproval]",
+    "architecture": "flowchart LR\n D[Approvedtasks] --> M[ExpectedIDs/versions]\n M --> A[Nativeadapter/queue]\n A --> R[Responses/errors]\n R --> V[Schema/citations/rights]\n V --> G[Approvedgold]\n G --> Q[InteractiveAgent/RAG]\n I[Identity/license] -.-> D\n I -.-> Q\n X[Missing/unknown] --> H[HOLD]\n G --> P[Separatereview]",
+    "sequence": "sequenceDiagram\n participant O as Evidenceowner\n participant A as Adapter\n participant N as Providerjob\n participant R as Reviewer\n O-->>A: ApprovedIDs/versions\n A-->>N: Separatelyapprovedinput\n N-->>A: Results/errors/status\n A-->>R: Coverage/validation/HOLD\n R->>R: Rights/quality/approval\n Note over O,R: Nojobs/modelsruninthisstudy",
+    "headers": [
+      "Composition",
+      "Native batch",
+      "Receipts",
+      "Rights/limits",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/Foundry [J1][J9]",
+        "Global/DataZoneBatch",
+        "customIDs/partial",
+        "Models/regions/quota",
+        "Docs/IDs/quality",
+        "Tokens/store/review"
+      ],
+      [
+        "Databricks [J2][J3]",
+        "SQL/Asyncfunctions",
+        "UCrefs/errors",
+        "COMPLETEDnotallgood",
+        "Params/IDs/rights",
+        "Compute/model/storage"
+      ],
+      [
+        "Snowflake [J4][J5]",
+        "SQLAIrows",
+        "NULL/value/error",
+        "Roles/models/types",
+        "Facts/schema/cites",
+        "Warehouse/models"
+      ],
+      [
+        "Google [J6]",
+        "GCS/BQbatch",
+        "Payloadmapping",
+        "Agent/regions/model",
+        "ExpectedIDs/outputs",
+        "Batch/store/query"
+      ],
+      [
+        "AWS [J7][J8]",
+        "InvokeModel/Converse",
+        "recordID/errors/manifest",
+        "PT/tool/modelscope",
+        "Coverage/current rights",
+        "Models/S3/review"
+      ]
+    ],
+    "matrix_note": "Notmodelbenchmarks/uniformdiscount/SLA rankings. Jobs/rows/queues/quality/data/identity differ.",
+    "cost_note": "Synthetic USD/month:Nthousanddocument-supportunits.A4000+40N/B14000+20N. Cross500/24000 each, not tokens/accuracy/throughput.",
+    "volume_label": "Thousand document-maintenance units N",
+    "volume_unit": "thousand document-maintenance units",
+    "crossover_label": "Synthetic batch-support crossover",
+    "crossover_note": "500 isbudget, notbatchlimits/quota/SLA/price.",
+    "acceptance": "No models/APIs/jobs/SQLbenchmarks/realuploads. Accuracy/latency/tokens/nativecost/source/regions/rights unverified.",
+    "checklist": [
+      "Separatebatch/onlinescope",
+      "Docs/license/version/expectedIDs",
+      "Qualifynative model/API/regions",
+      "Adapterparams/input/output",
+      "IDs/extra/missing/errors/HOLD",
+      "Terminalnotallsuccess",
+      "Schema/citations/rightsreview",
+      "Reruns/idempotency/cost",
+      "Approvedgold/publishauthority",
+      "Quotemodel/Data+AI/review/overlap"
+    ],
+    "radar": "FreshDecember 23AI/AsyncGA, multirowerrors, Googlebatch/Bedrocktoolformats. [J2–J8] OlderAzure24htargetnotallnewmodels. No December 26/27launch/modelbenchmark.",
+    "review_note": "For researchoperations/Data+AI/LLMplatforms/identity/SRE. Public/synthetic, notinvestment/model evaluation.",
+    "workbench_title": "Fix expected IDs andonline contracts before batchAI",
+    "priority_label": "Document task",
+    "priorities": [
+      "Batchfields/summaries",
+      "Perrequest/partial receipts",
+      "Interactivefacts/RAG",
+      "Reruns/publication/actions"
+    ],
+    "rules": [
+      "Qualifylicenses/models/regions/expectedIDs, batchnotonlineSLA.",
+      "MatchIDs/nativeerrors, Completed/SQL0notallgood.",
+      "Gold/current rights/query/RAG separate, no unmeasuredquality.",
+      "Approvedrerun/publication/finance scopes, noblindrepeat."
+    ],
+    "rule_note": "Offline/norealjobs oruploads.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Batch/per-record contracts differ",
+    "acceptance_title": "No model/tokens/cost/P95 certification",
+    "radar_title": "Currentqueues/partial/errors/IDs/tools",
+    "card_titles": [
+      "Batch completion, per-document evidence and interactive questions differ",
+      "Synthetic5IDs/4results/3success/1error/1missing → HOLD",
+      "Five job, row, schema andidentity contracts differ",
+      "Expectedmanifest → adapter → IDvalidation → gold",
+      "500thousand supportunits cross at synthetic24000 dollars",
+      "No model/job runs means no batch/online P95",
+      "Qualify licenses, IDs andcurrent rights beforebatch/AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Job",
+        "Completedmeansallgood?",
+        "✕ Perrequest",
+        "Errors"
+      ],
+      [
+        "IDs",
+        "Associatebyroworder?",
+        "✕ Outoforder",
+        "Match"
+      ],
+      [
+        "SQL",
+        "Exit0/NULL isfree success?",
+        "✕ Errors/cost",
+        "Review"
+      ],
+      [
+        "Schema",
+        "JSONmeansfacts correct?",
+        "✕ Quality",
+        "Citations"
+      ],
+      [
+        "Rerun",
+        "Failedautorerunsall?",
+        "✕ Scope/cost",
+        "Approve"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualmodel/cloudfailurerates.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notaccuracy/token/latency/APIbenchmarks.",
+    "good": [
+      "ResearchData+AI layers",
+      "Adapter/IDs/errors/quality",
+      "Batch/online/publicationowners"
+    ],
+    "bad": [
+      "Jobpercent asmodelquality",
+      "Missing/NULLaszerosuccess",
+      "Blindreruns/autopublish/actions"
+    ]
+  }
+}

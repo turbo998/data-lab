@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-document-batch-and-questions",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 4000,
+    "b_fixed": 14000,
+    "a_unit": 40,
+    "b_unit": 20,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 8000,
+      "b": 16000
+    },
+    {
+      "volume": 500,
+      "a": 24000,
+      "b": 24000
+    },
+    {
+      "volume": 1000,
+      "a": 44000,
+      "b": 34000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 19000,
+      "b": 21500
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 24000,
+      "b": 24000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 29000,
+      "b": 26500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8",
+    "J9"
+  ]
+}

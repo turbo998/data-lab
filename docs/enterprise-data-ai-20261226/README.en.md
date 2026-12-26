@@ -6,6 +6,7 @@
 
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
+| [Research-document Data+AI FAQ: batch completion, per-document evidence and interactive SLAs differ](../financial-document-batch-and-questions-selection-faq.en.md) | Jobs/receipts/quality/source/rights/gold/questions/publication differ. Nomodelsexecuted. |
 | [Regulatory data products FAQ: source cutoffs, approved releases and regulator receipts are separate evidence](../financial-regulatory-data-products-selection-faq.en.md) | Business cutoffs, source versions, history, releases andreceipts differ. Currentidentity/legalapproval/retention areobject-specific. |
 | [Property claims intake FAQ: extraction, complete evidence and claim approval are separate gates](../insurance-property-claims-intake-selection-faq.en.md) | Evidence, parsed fields, core facts, answers and liability/payment authority differ. Qualify pages/schema/errors/current rights. |
 | [Order backlog FAQ: transaction flows, periodic balances and milestone snapshots are different facts](../manufacturing-order-backlog-snapshots-selection-faq.en.md) | Flows/balances/milestones, source completeness, refresh, answers andERPauthority differ. UnknownHOLD. |

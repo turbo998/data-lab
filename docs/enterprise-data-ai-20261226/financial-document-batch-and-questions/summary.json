@@ -1,0 +1,152 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Normalized adapter request/result IDs and declared status/validation only; no model/API executed, accuracy, billing, source completeness or output publication verified.",
+  "cases": [
+    {
+      "label": "Five expected IDs, four unordered results, one error and one missing",
+      "input": {
+        "request_ids": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "complete": true,
+        "terminal": true,
+        "results": [
+          {
+            "request_id": "d",
+            "status": "error",
+            "validated": false
+          },
+          {
+            "request_id": "b",
+            "status": "success",
+            "validated": true
+          },
+          {
+            "request_id": "a",
+            "status": "success",
+            "validated": true
+          },
+          {
+            "request_id": "c",
+            "status": "success",
+            "validated": true
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "expected_count": 5,
+        "returned_count": 4,
+        "successful_count": 3,
+        "error_count": 1,
+        "unknown_count": 0,
+        "unvalidated_count": 1,
+        "missing_ids": [
+          "e"
+        ],
+        "model_accuracy": null,
+        "source_verified": false,
+        "publish_authorized": false,
+        "rerun_authorized": false
+      }
+    },
+    {
+      "label": "Complete declared artifact, still not model or publication approval",
+      "input": {
+        "request_ids": [
+          "a"
+        ],
+        "complete": true,
+        "terminal": true,
+        "results": [
+          {
+            "request_id": "a",
+            "status": "success",
+            "validated": true
+          }
+        ]
+      },
+      "result": {
+        "state": "review-ready",
+        "expected_count": 1,
+        "returned_count": 1,
+        "successful_count": 1,
+        "error_count": 0,
+        "unknown_count": 0,
+        "unvalidated_count": 0,
+        "missing_ids": [],
+        "model_accuracy": null,
+        "source_verified": false,
+        "publish_authorized": false,
+        "rerun_authorized": false
+      }
+    },
+    {
+      "label": "All returned with an error needs review",
+      "input": {
+        "request_ids": [
+          "a"
+        ],
+        "complete": true,
+        "terminal": true,
+        "results": [
+          {
+            "request_id": "a",
+            "status": "error",
+            "validated": false
+          }
+        ]
+      },
+      "result": {
+        "state": "review-required",
+        "expected_count": 1,
+        "returned_count": 1,
+        "successful_count": 0,
+        "error_count": 1,
+        "unknown_count": 0,
+        "unvalidated_count": 1,
+        "missing_ids": [],
+        "model_accuracy": null,
+        "source_verified": false,
+        "publish_authorized": false,
+        "rerun_authorized": false
+      }
+    },
+    {
+      "label": "Nonterminal job HOLDs",
+      "input": {
+        "request_ids": [
+          "a"
+        ],
+        "complete": true,
+        "terminal": false,
+        "results": [
+          {
+            "request_id": "a",
+            "status": "success",
+            "validated": true
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "expected_count": 1,
+        "returned_count": 1,
+        "successful_count": 1,
+        "error_count": 0,
+        "unknown_count": 0,
+        "unvalidated_count": 0,
+        "missing_ids": [],
+        "model_accuracy": null,
+        "source_verified": false,
+        "publish_authorized": false,
+        "rerun_authorized": false
+      }
+    }
+  ]
+}

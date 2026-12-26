@@ -8,6 +8,7 @@ const {refundReview} = require('./refund-review.cjs');
 const {inspectionReview} = require('./inspection-review.cjs');
 const {experimentReview} = require('./experiment-review.cjs');
 const {mrrCohortReview} = require('./mrr-cohort-review.cjs');
+const {batchManifestReview} = require('./batch-manifest-review.cjs');
 const root = __dirname;
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -16,7 +17,7 @@ function render(file) {
   assert.equal(path.dirname(resolved), root, 'Only current-shift topic inputs are accepted');
   assert.ok(resolved.endsWith('.topic.json'));
   const topic = JSON.parse(fs.readFileSync(resolved, 'utf8'));
-  assert.ok(['refund_cases', 'inspection_cases', 'experiment_cases', 'mrr_cases'].filter(key => topic[key]).length <= 1, 'Only one bounded exercise per study');
+  assert.ok(['refund_cases', 'inspection_cases', 'experiment_cases', 'mrr_cases', 'batch_cases'].filter(key => topic[key]).length <= 1, 'Only one bounded exercise per study');
   assert.ok(['2026-12-26', '2026-12-27'].includes(topic.verified_on));
   assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
   shared.renderTopic(resolved, root);
@@ -48,6 +49,13 @@ function render(file) {
       provenance: 'synthetic', independently_reproduced: false,
       scope: 'Declared monthly-normalized USD cents and customer/cohort completeness only; not billing normalization, FX, recognized revenue, real identity or customer actions.',
       cases: topic.mrr_cases.map(item => ({label: item.label, input: item.input, result: mrrCohortReview(item.input)}))
+    }, null, 2) + '\n');
+  }
+  if (topic.batch_cases) {
+    fs.writeFileSync(path.join(directory, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Normalized adapter request/result IDs and declared status/validation only; no model/API executed, accuracy, billing, source completeness or output publication verified.',
+      cases: topic.batch_cases.map(item => ({label: item.label, input: item.input, result: batchManifestReview(item.input)}))
     }, null, 2) + '\n');
   }
   for (const lang of ['zh', 'en']) {
@@ -86,6 +94,12 @@ function render(file) {
       const section = `<section class="panel"><h2>${heading}</h2><p>${escape(topic[lang].mrr_note)}</p><label>${lang === 'zh' ? 'MRR声明' : 'MRR declarations'}<select id="mrr-case">${topic.mrr_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="mrr-result" role="status" aria-live="polite"></output></section>`;
       html = html.replace('<section class="panel">', () => section + '<section class="panel">');
       extra = `\n(()=>{${mrrCohortReview.toString()}\nconst cases=${JSON.stringify(topic.mrr_cases).replace(/</g, '\\u003c')},control=document.getElementById('mrr-case'),output=document.getElementById('mrr-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic MRR case');const result=mrrCohortReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
+    }
+    if (topic.batch_cases) {
+      const heading = lang === 'zh' ? '合成batch回执：5个expected IDs只有4个结果' : 'Synthetic batch receipts:five expected IDs,four returned results';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${escape(topic[lang].batch_note)}</p><label>${lang === 'zh' ? 'Adapter声明' : 'Adapter declarations'}<select id="batch-case">${topic.batch_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="batch-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      extra = `\n(()=>{${batchManifestReview.toString()}\nconst cases=${JSON.stringify(topic.batch_cases).replace(/</g, '\\u003c')},control=document.getElementById('batch-case'),output=document.getElementById('batch-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic batch case');const result=batchManifestReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
     }
     const script = (originalScript + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
@@ -129,6 +143,14 @@ function render(file) {
         return `| ${item.label} | ${result.state} | ${result.opening_mrr_cents ?? 'unknown'} | ${result.nrr_fraction ?? 'unknown'} | ${result.grr_fraction ?? 'unknown'} |`;
       }).join('\n');
       guide = guide.replace(anchor, `\n### Synthetic MRR cohort / 合成MRR群体\n\n${topic[lang].mrr_note}\n\n| Case | State | Opening cents | NRR fraction | GRR fraction |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
+    }
+    if (topic.batch_cases) {
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      const rows = topic.batch_cases.map(item => {
+        const result = batchManifestReview(item.input);
+        return `| ${item.label} | ${result.state} | ${result.expected_count} | ${result.returned_count} | ${result.error_count} | ${result.missing_ids.join(', ') || 'none'} |`;
+      }).join('\n');
+      guide = guide.replace(anchor, `\n### Synthetic adapter receipts / 合成adapter回执\n\n${topic[lang].batch_note}\n\n| Case | State | Expected | Returned | Errors | Missing IDs |\n| --- | --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
     }
     fs.writeFileSync(guidePath, guide);
   }
