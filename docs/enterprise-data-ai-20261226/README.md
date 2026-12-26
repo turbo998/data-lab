@@ -14,6 +14,7 @@
 | [医疗集团商业经营分析 FAQ：数据分类、服务资格与应用合规是不同门禁](../healthcare-procurement-controls-selection-faq.md) | 商业purpose/classification、providercontract/eligible服务、nativecontrols、客户legalcompliance与clinical/付款authority不同。 |
 | [财产保险报案资料选型 FAQ：字段提取、证据齐备与理赔批准是三道门](../insurance-property-claims-intake-selection-faq.md) | 原始证据、解析结果、corefacts、问数/RAG与保险责任/支付不同。页/字段/partial/当前权限逐段验收。 |
 | [保险经营问数选型 FAQ：业务定义、可执行指标、Agent上下文与当前权限是四层](../insurance-semantic-data-agents-selection-faq.md) | 业务definition、source/executablemetric、Agentcontext/可选Graph、currentrights/报告release与金融authority不同；不能用prompt替代控制。 |
+| [制造维护业务 Data+AI FAQ：事件、预测线索、工单审批与结果反馈是四层](../manufacturing-maintenance-operations-selection-faq.md) | Events/context、features/model线索、endpointhealth/quality、工单审批/closedlabels、设备/现场authority不同。 |
 | [制造订单积压选型 FAQ：订单流量、日结余额与里程碑快照不能混算](../manufacturing-order-backlog-snapshots-selection-faq.md) | 业务flow、余额和milestones、source完整性、native刷新、AI解释与ERP动作不同。未知/HOLD保留原始证据。 |
 | [制造供应链数据共享 FAQ：原地分享、跨云复制、接收方治理与采购 authority 分开](../manufacturing-supplier-data-sharing-selection-faq.md) | Providergold/最小产品、sharepointer/跨regioncopy、consumerpolicy/derivedexports、businessfreshness与authority不同。 |
 | [制造供应商评分选型 FAQ：数据规则通过率、已决质检合格率与采购决定不同](../manufacturing-supplier-quality-scorecards-selection-faq.md) | 业务检验结果、数据校验、gold分母、AI解释与采购authority独立；保留缺项与更正，不以score替代批准。 |
