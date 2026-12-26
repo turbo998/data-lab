@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-supplier-data-sharing",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 9200,
+    "b_fixed": 23600,
+    "a_unit": 44,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      400,
+      1000
+    ]
+  },
+  "break_even": 400,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 13600,
+      "b": 24400
+    },
+    {
+      "volume": 400,
+      "a": 26800,
+      "b": 26800
+    },
+    {
+      "volume": 1000,
+      "a": 53200,
+      "b": 31600
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 400,
+      "a": 22400,
+      "b": 26000
+    },
+    {
+      "multiplier": 1,
+      "volume": 400,
+      "a": 26800,
+      "b": 26800
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 400,
+      "a": 31200,
+      "b": 27600
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 400,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10"
+  ]
+}
