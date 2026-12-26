@@ -1,5 +1,5 @@
 {
-  "slug": "healthcare-commercial-data-governance",
+  "slug": "healthcare-procurement-controls",
   "verified_on": "2026-12-27",
   "cost": {"a_fixed": 10000, "b_fixed": 19000, "a_unit": 28, "b_unit": 8, "volumes": [100, 450, 1000]},
   "sources": [

@@ -3,7 +3,7 @@
   "provenance": "synthetic",
   "independently_reproduced": false,
   "cloud_benchmark_executed": false,
-  "topic": "healthcare-commercial-data-governance",
+  "topic": "healthcare-procurement-controls",
   "verified_on": "2026-12-27",
   "model": {
     "a_fixed": 10000,

@@ -10,7 +10,7 @@
 | [投研财报 RAG 生命周期 FAQ：原文、chunk、权限、缓存与删除收据必须一起管理](../financial-rag-document-lifecycle-selection-faq.md) | Source/chunk/gold、contentsync/ACLrevoke、querycurrentroles、cache/derived/storedelete与金融authority各有合同。 |
 | [金融监管数据产品选型 FAQ：源截止、获准报送版本与监管回执是三条证据链](../financial-regulatory-data-products-selection-faq.md) | 业务截止、source版本、平台history、获准release与监管receipt独立；currentidentity/法律批准/retention按对象核。 |
 | [游戏留存实时分析 FAQ：Lambda 与 Kappa 都要区分 provisional 看板和 finalized 口径](../gaming-lambda-kappa-analytics-selection-faq.md) | Rawhistory/replay、capture/ACK、process/commit、queryvisible、cohortfinal、currentrights与reward/marketingauthority不同。 |
-| [医疗集团商业经营分析 FAQ：数据分类、服务资格与应用合规是不同门禁](../healthcare-commercial-data-governance-selection-faq.md) | 商业purpose/classification、providercontract/eligible服务、nativecontrols、客户legalcompliance与clinical/付款authority不同。 |
+| [医疗集团商业经营分析 FAQ：数据分类、服务资格与应用合规是不同门禁](../healthcare-procurement-controls-selection-faq.md) | 商业purpose/classification、providercontract/eligible服务、nativecontrols、客户legalcompliance与clinical/付款authority不同。 |
 | [财产保险报案资料选型 FAQ：字段提取、证据齐备与理赔批准是三道门](../insurance-property-claims-intake-selection-faq.md) | 原始证据、解析结果、corefacts、问数/RAG与保险责任/支付不同。页/字段/partial/当前权限逐段验收。 |
 | [保险经营问数选型 FAQ：业务定义、可执行指标、Agent上下文与当前权限是四层](../insurance-semantic-data-agents-selection-faq.md) | 业务definition、source/executablemetric、Agentcontext/可选Graph、currentrights/报告release与金融authority不同；不能用prompt替代控制。 |
 | [制造订单积压选型 FAQ：订单流量、日结余额与里程碑快照不能混算](../manufacturing-order-backlog-snapshots-selection-faq.md) | 业务flow、余额和milestones、source完整性、native刷新、AI解释与ERP动作不同。未知/HOLD保留原始证据。 |

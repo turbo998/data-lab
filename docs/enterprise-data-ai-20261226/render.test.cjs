@@ -10,7 +10,16 @@ const {experimentReview} = require('./experiment-review.cjs');
 const {mrrCohortReview} = require('./mrr-cohort-review.cjs');
 const {batchManifestReview} = require('./batch-manifest-review.cjs');
 const {grantUnionReview} = require('./grant-union-review.cjs');
+const {assertUniqueTopicSlug} = require('./render.cjs');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+
+test('cross-shift slugs are rejected before shared FAQ paths can be overwritten', () => {
+  const historicalFaq = path.join(__dirname, '..', 'healthcare-commercial-data-governance-selection-faq.md');
+  const before = fs.readFileSync(historicalFaq);
+  assert.throws(() => assertUniqueTopicSlug('healthcare-commercial-data-governance'), /already archived in enterprise-data-ai-20261225/);
+  assertUniqueTopicSlug('healthcare-procurement-controls');
+  assert.deepEqual(fs.readFileSync(historicalFaq), before);
+});
 
 test('current-shift topics preserve bilingual guides, seven architecture cards, offline scripts and exact seals', () => {
   const topics = fs.readdirSync(__dirname).filter(name => name.endsWith('.topic.json'));

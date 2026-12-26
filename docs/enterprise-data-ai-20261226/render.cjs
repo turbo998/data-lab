@@ -13,6 +13,15 @@ const {grantUnionReview} = require('./grant-union-review.cjs');
 const root = __dirname;
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+function assertUniqueTopicSlug(slug) {
+  for (const entry of fs.readdirSync(path.dirname(root), {withFileTypes: true})) {
+    if (entry.isDirectory() && /^enterprise-data-ai-\d{8}$/.test(entry.name) && entry.name !== path.basename(root)) {
+      assert.ok(!fs.existsSync(path.join(path.dirname(root), entry.name, `${slug}.topic.json`)),
+        `${slug}: already archived in ${entry.name}; choose a unique current-shift slug before generating shared FAQ paths`);
+    }
+  }
+}
+
 function render(file) {
   const resolved = path.resolve(file);
   assert.equal(path.dirname(resolved), root, 'Only current-shift topic inputs are accepted');
@@ -21,6 +30,7 @@ function render(file) {
   assert.ok(['refund_cases', 'inspection_cases', 'experiment_cases', 'mrr_cases', 'batch_cases', 'grant_cases'].filter(key => topic[key]).length <= 1, 'Only one bounded exercise per study');
   assert.ok(['2026-12-26', '2026-12-27'].includes(topic.verified_on));
   assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
+  assertUniqueTopicSlug(topic.slug);
   shared.renderTopic(resolved, root);
   const directory = path.join(root, topic.slug);
   if (topic.refund_cases) {
@@ -202,4 +212,4 @@ if (require.main === module) {
   assert.ok(process.argv.length > 2, 'Usage: node render.cjs <current-shift.topic.json> [...]');
   for (const file of process.argv.slice(2)) render(file);
 }
-module.exports = {render};
+module.exports = {render, assertUniqueTopicSlug};
