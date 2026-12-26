@@ -1,0 +1,564 @@
+{
+  "slug": "saas-data-product-exit-sharing",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 7600,
+    "b_fixed": 19600,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      75,
+      300,
+      600
+    ]
+  },
+  "migration": {
+    "one_time": 32000,
+    "old_monthly": 12000,
+    "new_monthly": 10000,
+    "overlap_months": 2,
+    "horizon_months": 24
+  },
+  "sources": [
+    {
+      "id": "X1",
+      "title": "OneLake shortcuts",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
+      "note": "Fresh:shortcut pointer/targetindependent,deletepointer doesn'tdeletetarget,butcontentdeletecanreachsourcewithrights;cache/schema/engine/region scope. Notallcopyless/exitproof."
+    },
+    {
+      "id": "X2",
+      "title": "Shortcut security",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcut-security",
+      "note": "Fresh:passthrough/delegatedengine/sourceidentity differ,external/crosstenantdelegation,owneridentitysomeSQL/DirectLakepaths,OneLakeroles/workspace/targetlimits. Notsourceenduserrightsautomaticparity."
+    },
+    {
+      "id": "X3",
+      "title": "Databricks OpenSharing",
+      "url": "https://docs.databricks.com/aws/en/opensharing/",
+      "note": "FreshDecember23:native/open/selfmanagedprotocols andshares/providers/recipients,read-onlyassettypematrix;revokeprovideraccessnotallconsumerretainedcopies."
+    },
+    {
+      "id": "X4",
+      "title": "Databricks-to-Open",
+      "url": "https://docs.databricks.com/aws/en/opensharing/share-data-open",
+      "note": "FreshDecember23:open tabularprotocol/OIDC orbearer,eligiblecloudtokens vsURLaccess;recipientconnectors—notcompleteUC/model/metric/AIappmigration."
+    },
+    {
+      "id": "X5",
+      "title": "Snowflake secure sharing",
+      "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "note": "Fresh:read-onlyshares/consumerRBAC,directshareinregion/listings/readerproviderbillingdifferent;no datareplication fordirectshare notallcrossregion fulfillment."
+    },
+    {
+      "id": "X6",
+      "title": "Snowflake auto-fulfillment costs",
+      "url": "https://docs.snowflake.com/en/collaboration/provider-understand-cost-auto-fulfillment",
+      "note": "Freshcorrected404guess:secure shareareas/compute/storage/egress andrefreshcosts;optimizedegress notzerooverallbill orallappportability."
+    },
+    {
+      "id": "X7",
+      "title": "BigQuery sharing",
+      "url": "https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction",
+      "note": "Freshfullfirstfetch+officialsearch:linkedreadonlydatasets/roles,columnrowpolicies,egresscontrolsrestrictcopy/clone/export/snapshot/CTAS/destinationwrites. Laterfullfetchfailed;notlicensedexitpermission."
+    },
+    {
+      "id": "X8",
+      "title": "Lake Formation cross-account",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html",
+      "note": "Fresh:RAM/org/invitations,LF-TBAC/namedgrants/hybrid,recipientprincipal/accountgrantunion,directrecipientcannotre-share;integratedservicelinks andsource rights separate."
+    },
+    {
+      "id": "X9",
+      "title": "Lake Formation resource links",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/resource-links-about.html",
+      "note": "Fresh:linkpermissionsdon'tgranttarget,creationdoesn'tvalidateexistence/grants,delete linknotdelete target/cascadedelete;query/region/servicecontracts separate."
+    },
+    {
+      "id": "X10",
+      "title": "S3 Object Lock",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+      "note": "Firstpartyversion/retention/hold protection;pointer/revocation/currentreadnotallretainedversionsremoved. No bypass or deletion performed."
+    }
+  ],
+  "zh": {
+    "title": "SaaS数据产品退出选型 FAQ：共享引用、获准迁出、应用迁移与副本退出不是同一件事",
+    "disclaimer": "企业SaaS数据产品交付/平台退出参考和合成迁移预算；不共享、导出或删除真实客户数据，不迁移应用/账户，不解除hold或认证法律/完整清除。",
+    "summary": [
+      "**先核客户能迁出什么，不先比平台出口便宜**：数据ownership/license/purpose、tenant范围、历史/metadata/语义/AI/备份与允许region明确。",
+      "**Share/shortcut/link给read，不自动给独立copy或全应用portability**：source/consumer权限、schema/SQL/metrics/模型/索引/currentidentity分别核。[X1–X9]",
+      "**Fabric/Databricks/Snowflake/BigQuery/AWS有不同native合同**：delegated vsuser、open vsnativeassets、direct vsfulfillment、egresscontrols、RAM/linkgrants不同。",
+      "**撤销访问与清副本不同**：pointer删除不等target删除，源/consumercache/export/backup/hold保留清单和receipt，不绕保护求exitgreen。[X1][X9][X10]",
+      "**合成迁移月省2000但24月多8000**：一次32000+旧重叠2×12000=56000，简单回本28月；old288000/new296000，不是厂商节省。"
+    ],
+    "qa": [
+      [
+        "SaaS企业客户要求退出平台，第一份清单是什么？",
+        "按客户合同与合格review确定允许迁出的tenant数据、原始/加工/历史范围、第三方license、currentpurpose、PII、metadata/SQL/指标、模型/embedding/index、logs/chat/export/backup/retention/hold、region和操作责任。只读share不代表可以永久复制或转授第三方；格式开放也不自动迁出受限数据/模型。先用获准最小数据产品与版本清单设计目标，缺ownership/许可/来源/当前身份HOLD；不由Agent擅自决定权利、导出或删账户。"
+      ],
+      [
+        "Fabric快捷方式怎样影响退出，删除引用会不会误删源？",
+        "Shortcut是独立pointer；删除shortcut对象不影响target，删除其中content在有source写权时可能删除source，不能把这两者混用来“清理退出”。Cache、metadata/schema同步、target路径更改和不同engine/region限制需核。[X1] Same-tenant passthrough与delegated、external/cross-tenant、部分SQL/DirectLake itemowner访问不同，OneLake角色与目标当前rights不自动同源用户。[X2] 迁出要分别批准targetcopy、semantic/BI/Agent重接与旧cache/connection清单；不要为测出口移除保护、改target或给不必要写权。"
+      ],
+      [
+        "Databricks开放协议和Snowflake直接share能否保证无锁定？",
+        "OpenSharing native/open/selfmanaged有不同asset/identity/connector矩阵；开放tabular读取不自动带走UCpolicies、metric/模型/volume/Agentapp。OIDC/bearer与eligiblecloudtoken/URL合同也不同，不公开credentialfile。[X3][X4] Snowflakedirectshare是同region只读引用和consumerRBAC，reader/provider费用与listing不同；cross-cloud auto-fulfillment会有secure sharearea的compute/storage/egress/refresh成本，不等零总账单。[X5][X6] 真正退出还需获准独立data、schema/semantics/identity/AI验证与合同，不用“开放/zero-copy”口号替代迁移证据。"
+      ],
+      [
+        "BigQuery linked datasets与AWS resource links为什么不能当离线迁出包？",
+        "BigQuerySharing是publish/subscriber/read-onlylinkeddata；publisher egress限制可禁copy/clone/export/snapshot、destinationwrite/CTAS等，当前角色和column/rowpolicy独立。[X7] 缺copy权应通过获准合同/owner流程，不能找别的API绕过。LakeFormationRAM/invite、LF-TBAC/hybrid、principal/accountgrantunion与resource links不同；link的DESCRIBE不granttarget，创建link也不验证target存在或权限，删除link不删target。[X8][X9] 有alias/链接/能查几行不证明全scope、离线ownership或旧副本清除；目标dataformat/catalog/SQL/identity按真实native路径验收。"
+      ],
+      [
+        "如何证明cutover后客户只用新产品，旧平台已安全退出？",
+        "用获准source/target对象版本、counts/keys/currency/metrics、当前tenant/role负测、BI/Agent/connector/citation/cache/log/backup清单做双跑/canary。Singlewriter/routecutover/rollback、撤销share/recipient/connection与oldcopyretention各有批准和receipt。撤权阻止以后read不回收已导出或被保留的结果；ObjectLock/hold按真实scope保留，pointergone不证明全erase。[X10] Unknown/partial/残留写HOLD/待处理，不删受保护版本或扩大读取来追green；本文不执行任何迁出或deletion。"
+      ],
+      [
+        "完整周期TCO怎样避免把月费差当净收益？",
+        "合成old12000/月/new10000/月，迁移32000、旧平台重叠2月：过渡32000+24000=56000，月差2000，简单回本28月。24月old288000，new240000+56000=296000，多8000。固定教学假设，未含增长/税/FX/discounting，不是vendorbenefit。真实价含copy/egress/retainedsources、schema/SQL/metrics/RLS/identity/AI/index重建、BI/人工/审计、转授license与回滚；先过合法scope/currentrights/完整产品门禁。合成维护A7600+70N/B19600+30N的300千单位交点也不证明客户规模或真实价格。"
+      ]
+    ],
+    "architecture_note": "获准ownership/purpose/tenant对象→native read/reference/独立copy合同→目标data/metadata/semantics/identity/AI验证→受审cutover→旧订阅/caches/exports/hold独立退出receipt。",
+    "diagram_title": "SaaS退出：引用、迁出、应用与旧副本分开",
+    "flow": [
+      "Approvedownership / Scope",
+      "Native share/link / Read",
+      "Authorizedcopy / Target",
+      "Semantics/identity/AI / PoC",
+      "Approvedcutover / Routes",
+      "Oldcopies/hold / Receipts"
+    ],
+    "control_plane": "许可/purpose/tenant；source-target对象/version/keys；nativegrants/region；语义/SQL/RLS/AI；cutover/rollback；oldcache/export/hold/审计",
+    "diagram_boundary": "共享read不自动grantcopy/转授；pointer/revocation不是全erase；不绕egress/hold或自动导出/切换/删源。",
+    "lanes": [
+      [
+        "Approvedproduct",
+        "Fabric shortcut / Identity",
+        "Authorizedcopy / Gold",
+        "Semantic/BI/Agent / Rebind",
+        "Oldpointer/copies / Review"
+      ],
+      [
+        "Approvedproduct",
+        "OpenSharing / Protocol",
+        "Dataformat/assets / Scope",
+        "UC/SQL/AI / Rebuild",
+        "Recipient/copies / Review"
+      ],
+      [
+        "Approvedproduct",
+        "Snowflake share/listing",
+        "Direct vsfulfillment",
+        "Roles/semantics/AI / Rebind",
+        "Share/retention / Review"
+      ],
+      [
+        "Approvedproduct",
+        "BigQuery linked dataset",
+        "Egress/authorizedcopy",
+        "IAM/SQL/Agent / Rebuild",
+        "Subscriptions/copies / Review"
+      ],
+      [
+        "Approvedproduct",
+        "LF/RAM/resource link",
+        "Targetgrants/authorizedcopy",
+        "Catalog/query/AI / Rebind",
+        "Link/grants/hold / Review"
+      ]
+    ],
+    "boundary": "数据read、许可copy、开放format、全应用迁移、currentrights与copyexit不同；每段批准与receipt。",
+    "decision": "flowchart TD\n A[客户数据产品退出] --> L[许可/purpose/tenant/对象scope]\n L --> P{只要获准live read?}\n P -->|是| S[Native share/link合同]\n P -->|否| C[独立copy/region/许可批准]\n S --> D[Nativeidentity/metadata/currentrights核]\n C --> D\n D --> V{Data/semantic/AI/consumer已验?}\n V -->|否| H[HOLD;不绕权限]\n V -->|是| R[获准cutover/rollback]\n R --> E[Oldgrants/copies/retention/hold receipts]\n E --> T[完整周期TCO]",
+    "architecture": "flowchart LR\n S[Approvedsourceproducts] --> N[Native references/read]\n S --> C[Separatelyauthorizedcopies]\n N --> T[Targetdata/catalog]\n C --> T\n T --> A[SQL/semantic/identity/AI]\n A --> R[Approvedroutes/cutover]\n O[Oldshares/cache/export/backup/hold] --> E[Exitreview/receipts]\n R --> E\n I[Rights/license/purpose] -.-> C\n I -.-> A\n E --> H[Residual/HOLD notautoerase]",
+    "sequence": "sequenceDiagram\n participant O as Productowner\n participant S as Sourceplatform\n participant T as Targetowner\n participant R as Exitreviewer\n O-->>S: Approvedread/copy/tenant scope\n S-->>T: Supportednative data/versions\n T-->>R: Keys/metrics/rights/AIchecks\n R-->>T: Separatecutover approval\n S-->>R: Oldgrants/copies/hold receipts\n Note over O,R: Pointerremoval isnotcompleteexit",
+    "headers": [
+      "路径",
+      "交付方式",
+      "目标/权限",
+      "退出局限",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [X1][X2]",
+        "Shortcut/live/授权copy",
+        "Passthrough/delegated不同",
+        "Pointer/target/cache独立",
+        "Engine/currentrights/rebind",
+        "Copy/retained/BI/AI"
+      ],
+      [
+        "Databricks [X3][X4]",
+        "Native/open protocols",
+        "Assets/OIDC/connector",
+        "Data不是UC/AI完整迁移",
+        "Schema/metrics/grants/clients",
+        "Egress/rebuild/history"
+      ],
+      [
+        "Snowflake [X5][X6]",
+        "Direct/listing/fulfillment",
+        "ConsumerRBAC/regions",
+        "Share不含全部appcopy",
+        "Licensedcopy/semantic/AI",
+        "Compute/storage/egress"
+      ],
+      [
+        "Google [X7]",
+        "Linkedreadonlydataset",
+        "IAM/RLS/egresscontrols",
+        "Read不grant离线copy",
+        "Ownerpermission/targetscope",
+        "Query/copy/retention"
+      ],
+      [
+        "AWS [X8][X9]",
+        "LF/RAM/resource links",
+        "Linkgrants vs target",
+        "Creation≠存在/权限验证",
+        "Actualprincipal/consumer",
+        "Copies/catalog/query/AI"
+      ]
+    ],
+    "matrix_note": "不是五平台零锁定/最低出口费或完整删除认证榜。Native reference、licensedcopy、metadata/AI应用与retention分别验收。",
+    "cost_note": "Synthetic USD/月：N千产品维护单位；A7600+70N/B19600+30N，300时各28600。迁移old/new/双跑另列，不是vendor费或真实收益。",
+    "volume_label": "千产品维护单位N",
+    "volume_unit": "thousand product-maintenance units",
+    "crossover_label": "合成退出产品维护交点",
+    "crossover_note": "300只为维护预算，不是tenant上限、许可资格或nativeprice。",
+    "acceptance": "未共享/复制/删除客户数据或迁移identity/AI；合法scope/currentrights/全产品可用/oldcopyexit/P95均需获准客户PoC。",
+    "checklist": [
+      "Ownership/license/purpose/tenant范围",
+      "Live read与独立copy许可分开",
+      "Source/target对象/版本/region清单",
+      "Nativeidentity/engine/asset矩阵核",
+      "Schema/SQL/metric/RLS/AI重建验证",
+      "Consumer/BI/Agent/cache/citation负测",
+      "Singlewriter/route/rollback独立批准",
+      "Oldshares/exports/backups/hold receipts",
+      "不绕egress/保护或自动删source",
+      "完整周期价含copy/rebuild/retention/双跑"
+    ],
+    "radar": "FreshOneLakeidentity/cache/pointer、Databricks12月23open/native、Snowflakeauto-fulfillmentcost、BigQuerylinked/egress与LFRAM/targetgrant已核。[X1–X9] 一个Snowflakeguess404已更正；无12月26/27launch或exitbenchmark。",
+    "review_note": "面向企业SaaS客户数据产品、DataAI/identity/治理与SRE；公开来源/合成迁移预算，无实际迁出/删除或法律认证。",
+    "workbench_title": "先核可迁出范围，再选share/copy与应用退出",
+    "priority_label": "客户退出诉求",
+    "priorities": [
+      "获准live共享",
+      "独立数据迁出",
+      "完整应用/AI迁移",
+      "旧副本退出/TCO"
+    ],
+    "rules": [
+      "核nativeidentity/region/asset与readscope，不把share叫copy。",
+      "Owner/license/purpose授权copy，egress不允许即HOLD不绕API。",
+      "Data/schema/SQL/metrics/RLS/AI/consumer分别PoC，不以格式开放认证全迁。",
+      "Oldgrants/caches/exports/hold与完整周期预算分开，不自动erase。"
+    ],
+    "rule_note": "离线规则，不导出客户数据或删引用/源。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五native引用不等全产品portability",
+    "acceptance_title": "不认证licensedexit/全迁/P95/清除",
+    "radar_title": "当前identity/protocol/fulfillment/egress/linkscope",
+    "card_titles": [
+      "共享引用、获准copy、应用迁移与旧副本退出不同",
+      "OneLake/LF删除pointer不等删除target",
+      "五平台身份、asset与egress合同不同",
+      "Licensedproduct→native/copy→targetAI→exitreceipts",
+      "300千维护单位合成交点，各28600美元",
+      "月差2000，但24月合成周期多8000",
+      "先闭合ownership与当前权利，再评开放格式和TCO"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "read",
+        "Share自动grant永久copy？",
+        "✕ License不同",
+        "核owner"
+      ],
+      [
+        "pointer",
+        "删除link全清source？",
+        "✕ Target独立",
+        "Review"
+      ],
+      [
+        "format",
+        "开放数据迁移全AI？",
+        "✕ Metadata/app不同",
+        "PoC"
+      ],
+      [
+        "egress",
+        "Read能绕限制export？",
+        "✕ 禁止绕过",
+        "HOLD"
+      ],
+      [
+        "TCO",
+        "月省2000即周期收益？",
+        "✕ 双跑/重建",
+        "算全价"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际exit事故或模型error。",
+    "sensitivity_note": "仅缩放合成维护费0.75/1/1.25，不是exportthroughput/P95、法律资格或模型benchmark。",
+    "good": [
+      "SaaS数据产品exit规划",
+      "Native share/copy/identity分层",
+      "迁移双跑/oldcopyreceipt"
+    ],
+    "bad": [
+      "Read即合法永久copy",
+      "Pointergone认证全erase",
+      "开放format/低月费代全迁"
+    ]
+  },
+  "en": {
+    "title": "SaaS data-product exit FAQ: references, authorized copies, application migration and retained-copy exit differ",
+    "disclaimer": "Enterprise delivery/exit design and synthetic migration. No realsharing/exports/deletions/accounts/apps, protection bypass orlegal/erasure certification.",
+    "summary": [
+      "**Scope what customers may move**: ownership/licenses/purpose/tenants/history/metadata/AI/backups/regions first.",
+      "**References grantreads, notpermanentcopies/fullportability**: source/consumer rights andapps differ. [X1–X9]",
+      "**Native contracts differ**: delegated/users, open/nativeassets, direct/fulfillment, egresscontrols, RAM/targetgrants.",
+      "**Revocation andcopycleanup differ**: pointers/caches/exports/backups/holds needseparatereceipts. [X1][X9][X10]",
+      "**Synthetic monthlydelta2000 but24-month8000higher**: transition56000, payback28 months, old288000/new296000."
+    ],
+    "qa": [
+      [
+        "What must exit inventories define first?",
+        "Approvedownership/licenses/purpose/tenant scopes, raw/derived/history, third-partyrights, metadata/SQL/metrics/models/embeddings/indexes/logs/chats/exports/backups/holds/regions andowners. Readonlyshares don'tgrantpermanentcopy/resale. Openformats don'texportrestrictedassets. Missingrights/source/identityHOLD; AIcannotdecidepermission/export/deleteaccounts."
+      ],
+      [
+        "How do shortcuts affect exit and source cleanup?",
+        "Deletingapointer leaves target; deletingcontentwithsourcewrite rights canaffectsource. These aredifferentoperations, caches/schema/paths/engines/regions matter. [X1] Passthrough/delegated/external/crosstenant andowneridentitySQL/DirectLake differ. [X2] Authorizecopies, semantic/BI/AIrebind andoldconnections separately, without protectionremoval orunneededwrites."
+      ],
+      [
+        "Do open protocols/direct shares remove all lock-in?",
+        "OpenSharingnative/open/selfmanaged differinassets/auth/connectors; tabularreads don'tcarry UCpolicies/metrics/models/Agents.OIDC/bearer/cloudtokens/URLs differ. [X3][X4] Snowflakedirectread-onlyshares/consumerRBAC differfromreaders/listings/crossregionfulfillmentwhich incurscompute/storage/egress/refresh. [X5][X6] Exitneedslicenseddata/metadata/identity/AIevidence, notopen/zero-copyslogans."
+      ],
+      [
+        "Why aren't linked datasets/resource links offline exit packages?",
+        "BQread-onlylinkedresources andpublisher egresscontrols canrestrictcopy/clone/export/snapshot/CTAS/destinationwrites. [X7] Seekapprovedowner/licenseprocess, neverAPIbypass.LF/RAM/invitations/hybrid/direct/accountgrants andlinks differ; linkpermissions don'tgranttarget, creationdoesn'tverifytarget, anddeletinglink doesn'tdeletetarget. [X8][X9] Aliases/partialqueries aren'tfullscope/ownership/erasure."
+      ],
+      [
+        "How prove cutover and old-platform exit?",
+        "Approved source/targetversions/counts/keys/currency/metrics, tenant/role tests, BI/AI/connectors/citations/cache/log/backup inventories supportdouble-run/canary. Writer/routes/rollback, grantrevocation andoldcopyretention needseparate approvals/receipts. Revocationdoesn'treclaimexports/protectedversions. [X10] Residual/unknownHOLD, notprotectionbypass. Noactualmigration/deletionperformed."
+      ],
+      [
+        "Why can lower monthly costs raise horizon costs?",
+        "Syntheticold12000/new10000, migration32000, two oldoverlapmonths gives56000transition/2000delta/28-monthpayback.24-monthold288000, new240000+56000=296000,8000more. Fixedinputs, nogrowth/tax/FX/discounting/vendorbenefits. Quote copy/egress/retainedsources, SQL/metrics/RLS/identity/AI/indexrebuild/BI/licenses/review/rollback. MaintenanceA7600+70N/B19600+30Ncross300 isalsoonlysynthetic."
+      ]
+    ],
+    "architecture_note": "Approvedproduct scope → native read/copy contracts → target data/semantics/identity/AI validation → cutover → oldgrants/caches/holds receipts.",
+    "diagram_title": "SaaS exit: references, copies, apps andretention",
+    "flow": [
+      "Approvedownership/scope",
+      "Native reference/read",
+      "Authorizedcopy/target",
+      "Semantics/identity/AI",
+      "Approvedroutes/cutover",
+      "Oldcopies/holds/receipts"
+    ],
+    "control_plane": "License/purpose/tenant; source-targetversions; grants/regions; SQL/RLS/AI; cutover/rollback; cache/export/hold/audit",
+    "diagram_boundary": "Read is notcopy/resale. Pointer/revocationisn'terasure. No bypass/automaticexports/deletions.",
+    "lanes": [
+      [
+        "Approvedproduct",
+        "Fabric shortcut/identity",
+        "Authorizedcopy/gold",
+        "BI/AI rebind",
+        "Pointers/copies review"
+      ],
+      [
+        "Approvedproduct",
+        "OpenSharingprotocol",
+        "Format/assets scope",
+        "UC/SQL/AI rebuild",
+        "Recipients/copies review"
+      ],
+      [
+        "Approvedproduct",
+        "Snowflake share/listing",
+        "Direct/fulfillment",
+        "Roles/semantics/AI",
+        "Shares/retention review"
+      ],
+      [
+        "Approvedproduct",
+        "BQlinked dataset",
+        "Egress/authorizedcopy",
+        "IAM/SQL/AI rebuild",
+        "Subscriptions/copies"
+      ],
+      [
+        "Approvedproduct",
+        "LF/RAM/resource link",
+        "Targetgrants/copy",
+        "Catalog/query/AI",
+        "Links/grants/holds"
+      ]
+    ],
+    "boundary": "Reads, licensedcopies, formats, applications, current rights andexitdiffer. Eachneedsapproval/receipts.",
+    "decision": "flowchart TD\n A[Productexit] --> L[License/purpose/tenant/objects]\n L --> P{Onlyapprovedlive read?}\n P -->|Yes| S[Native share/link]\n P -->|No| C[Separatecopy/regionpermission]\n S --> D[Identity/metadata/rights]\n C --> D\n D --> V{Data/semantics/AI/consumers tested?}\n V -->|No| H[HOLD nobypass]\n V -->|Yes| R[Approvedcutover/rollback]\n R --> E[Oldcopies/holds/receipts]\n E --> T[FullhorizonTCO]",
+    "architecture": "flowchart LR\n S[Approvedsource] --> N[Native references]\n S --> C[Authorizedcopies]\n N --> T[Targetcatalog/data]\n C --> T\n T --> A[SQL/identity/AI]\n A --> R[Approvedroutes]\n O[Oldcache/exports/backup/holds] --> E[Exitreceipts]\n R --> E\n I[License/purpose/rights] -.-> C\n I -.-> A\n E --> H[Residual/HOLD]",
+    "sequence": "sequenceDiagram\n participant O as Productowner\n participant S as Sourceplatform\n participant T as Targetowner\n participant R as Reviewer\n O-->>S: Approvedread/copy scope\n S-->>T: Nativedata/versions\n T-->>R: Keys/metrics/rights/AItests\n R-->>T: Separatecutover approval\n S-->>R: Oldcopies/holdsreceipts\n Note over O,R: Pointerremoval isn'tcompleteexit",
+    "headers": [
+      "Path",
+      "Delivery",
+      "Target/rights",
+      "Exitlimits",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric [X1][X2]",
+        "Shortcut/live/copy",
+        "Passthrough/delegated",
+        "Pointer/target/cache",
+        "Engine/rights/rebind",
+        "Copy/retention/BI/AI"
+      ],
+      [
+        "Databricks [X3][X4]",
+        "Native/open",
+        "Assets/OIDC/connectors",
+        "Data notfullUC/AI",
+        "Schema/metrics/clients",
+        "Egress/rebuild/history"
+      ],
+      [
+        "Snowflake [X5][X6]",
+        "Direct/listing/fulfillment",
+        "RBAC/regions",
+        "Share notallappcopies",
+        "Licensedcopy/AI",
+        "Compute/storage/egress"
+      ],
+      [
+        "Google [X7]",
+        "Readonlylinked data",
+        "IAM/RLS/egress",
+        "Readnotcopy",
+        "Owner/targetscope",
+        "Query/copy/retention"
+      ],
+      [
+        "AWS [X8][X9]",
+        "LF/RAM/links",
+        "Linkvstargetgrants",
+        "Creationnotvalidation",
+        "Principals/consumers",
+        "Catalog/copy/query"
+      ]
+    ],
+    "matrix_note": "Notzero-lockin/cheapestexit/erasure rankings. References, licenses, metadata/AI/retentiondiffer.",
+    "cost_note": "Synthetic USD/month:Nthousandproduct-supportunits.A7600+70N/B19600+30N. Cross300/28600 each. Migration/overlapseparate, notvendorprices.",
+    "volume_label": "Thousand product-maintenance units N",
+    "volume_unit": "thousand product-maintenance units",
+    "crossover_label": "Synthetic product-exit crossover",
+    "crossover_note": "300 isbudget, nottenant/license/native price threshold.",
+    "acceptance": "No realsharing/copies/deletes/identity/AI migration. License/rights/availability/exit/P95 needapprovedPoCs.",
+    "checklist": [
+      "Ownership/licenses/purpose/tenant",
+      "Live reads vs copypermissions",
+      "Objects/versions/regions",
+      "Nativeidentity/engine/assets",
+      "SQL/metrics/RLS/AI rebuild",
+      "BI/caches/citations negative tests",
+      "Approvedwriter/routes/rollback",
+      "Oldgrants/exports/backups/holds",
+      "Noegress/protection bypass",
+      "Quotecopy/rebuild/retention/overlap"
+    ],
+    "radar": "Freshshortcuts/identity, December 23sharingprotocols, fulfillmentcosts, BQegress/LFtargetgrants. [X1–X9] Correctedone404guess. No December 26/27launch/exitbenchmark.",
+    "review_note": "For enterpriseSaaSproducts/Data+AI/identity/governance/SRE. Public/synthetic, noactualexports/deletion/legalcertification.",
+    "workbench_title": "Qualify export scope before references, copies andapps",
+    "priority_label": "Exit need",
+    "priorities": [
+      "Approvedlive sharing",
+      "Independentdata export",
+      "Fullapp/AI migration",
+      "Oldcopy exit/TCO"
+    ],
+    "rules": [
+      "Qualifynativeidentity/regions/assets/read scope, notcopy.",
+      "Owner/license/purpose mustauthorizecopies, nobypass.",
+      "Data/schema/SQL/metrics/RLS/AI/consumers eachtested.",
+      "Separateoldgrants/caches/holds/horizoncosts, no autoerase."
+    ],
+    "rule_note": "Offline, no realexports/pointer/sourcechanges.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "References are notfullportability",
+    "acceptance_title": "No licensedexit/fullmigration/P95/erasure certification",
+    "radar_title": "Currentidentity/protocol/egress/linkscope",
+    "card_titles": [
+      "References, copies, applicationmigration andretained-copy exit differ",
+      "OneLake/LF pointerdeletion doesn'tdeletetargets",
+      "Five identity, asset andegress contracts differ",
+      "Licensedproduct → native/copy → targetAI → exitreceipts",
+      "300thousand supportunits cross at synthetic28600 dollars",
+      "Monthlydelta2000 but24-month8000higher",
+      "Close ownership/current rights beforeopenformats/TCO"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Read",
+        "Share grantspermanentcopy?",
+        "✕ License",
+        "Owner"
+      ],
+      [
+        "Pointer",
+        "Delete link erases source?",
+        "✕ Targetseparate",
+        "Review"
+      ],
+      [
+        "Format",
+        "Open data moves allAI?",
+        "✕ Apps/metadata",
+        "PoC"
+      ],
+      [
+        "Egress",
+        "Read bypasses exportlimits?",
+        "✕ Nobypass",
+        "HOLD"
+      ],
+      [
+        "TCO",
+        "Monthlydelta isbenefit?",
+        "✕ Rebuild/overlap",
+        "Fullcost"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualexit/model errors.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notexport/P95/legal/modelbenchmarks.",
+    "good": [
+      "SaaSproductexit planning",
+      "Native/read/copy/identity scopes",
+      "Overlap/oldcopy receipts"
+    ],
+    "bad": [
+      "Readaspermanentlicense",
+      "Pointergoneaserasure",
+      "Openformats/cheapmonthasfullmigration"
+    ]
+  }
+}

@@ -19,6 +19,12 @@ test('current-shift topics preserve bilingual guides, seven architecture cards, 
     const report = JSON.parse(fs.readFileSync(path.join(directory, 'report.json')));
     assert.equal(report.provenance, 'synthetic');
     assert.equal(report.cloud_benchmark_executed, false);
+    if (topic.slug === 'saas-data-product-exit-sharing') {
+      assert.equal(report.migration.transition, 56000);
+      assert.equal(report.migration.payback_months, 28);
+      assert.equal(report.migration.old_horizon, 288000);
+      assert.equal(report.migration.new_horizon, 296000);
+    }
     assert.ok(report.latency.every(row => row.primary_ms === null && row.baseline_ms === null));
     const seal = JSON.parse(fs.readFileSync(path.join(directory, 'seal.json')));
     for (const [file, digest] of Object.entries(seal.files)) assert.equal(hash(fs.readFileSync(path.join(directory, file))), digest);

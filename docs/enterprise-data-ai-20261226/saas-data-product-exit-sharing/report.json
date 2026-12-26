@@ -1,0 +1,101 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-data-product-exit-sharing",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 7600,
+    "b_fixed": 19600,
+    "a_unit": 70,
+    "b_unit": 30,
+    "volumes": [
+      75,
+      300,
+      600
+    ]
+  },
+  "break_even": 300,
+  "costs": [
+    {
+      "volume": 75,
+      "a": 12850,
+      "b": 21850
+    },
+    {
+      "volume": 300,
+      "a": 28600,
+      "b": 28600
+    },
+    {
+      "volume": 600,
+      "a": 49600,
+      "b": 37600
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 300,
+      "a": 23350,
+      "b": 26350
+    },
+    {
+      "multiplier": 1,
+      "volume": 300,
+      "a": 28600,
+      "b": 28600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 300,
+      "a": 33850,
+      "b": 30850
+    }
+  ],
+  "latency": [
+    {
+      "volume": 75,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 300,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 600,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8",
+    "X9",
+    "X10"
+  ],
+  "migration": {
+    "one_time": 32000,
+    "old_monthly": 12000,
+    "new_monthly": 10000,
+    "overlap_months": 2,
+    "horizon_months": 24,
+    "transition": 56000,
+    "saving": 2000,
+    "payback_months": 28,
+    "old_horizon": 288000,
+    "new_horizon": 296000
+  }
+}
