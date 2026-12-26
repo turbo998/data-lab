@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [银行实时反欺诈架构 FAQ：交易权威、特征时点、风险线索与人工复核分层](../banking-risk-streams-and-review-selection-faq.md) | Transactionauthority、capture/commit、features时点、model线索、SQL/RAG/currentrights、review与资金sideeffect不同。 |
+| [企业湖仓五平台全景 FAQ：已有生态、工作负载、治理责任与完整 TCO 决定选型](../enterprise-lakehouse-platform-fit-selection-faq.md) | OLTPauthority、data formats/catalog、query/streams/models、currentpolicy/consumer、全TCO/SLA与平台出口不同。 |
 | [投研文档Data+AI选型 FAQ：批量完成、逐文档证据与交互问数SLA是三层](../financial-document-batch-and-questions-selection-faq.md) | Batchjob、request回执、输出质量、source/currentrights、gold/问数与使用/发布批准不同；本例不执行任何模型。 |
 | [投研财报 RAG 生命周期 FAQ：原文、chunk、权限、缓存与删除收据必须一起管理](../financial-rag-document-lifecycle-selection-faq.md) | Source/chunk/gold、contentsync/ACLrevoke、querycurrentroles、cache/derived/storedelete与金融authority各有合同。 |
 | [金融监管数据产品选型 FAQ：源截止、获准报送版本与监管回执是三条证据链](../financial-regulatory-data-products-selection-faq.md) | 业务截止、source版本、平台history、获准release与监管receipt独立；currentidentity/法律批准/retention按对象核。 |

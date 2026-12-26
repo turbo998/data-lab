@@ -7,6 +7,7 @@
 | Topic / 专题 | Decision / 核心边界 |
 | --- | --- |
 | [Banking fraud-pipeline FAQ: transaction authority, feature time, risk signals and human review are separate layers](../banking-risk-streams-and-review-selection-faq.en.md) | Authority, capture/commit, feature time, signals, evidence/current rights, review and financial effects differ. |
+| [Five-platform enterprise lakehouse FAQ: existing estate, workloads, governance and complete TCO determine fit](../enterprise-lakehouse-platform-fit-selection-faq.en.md) | OLTP authority, formats/catalogs, engines/models, current policies/consumers, costs/SLAs and exits differ. |
 | [Research-document Data+AI FAQ: batch completion, per-document evidence and interactive S LAs differ](../financial-document-batch-and-questions-selection-faq.en.md) | Jobs/receipts/quality/source/rights/gold/questions/publication differ. No models executed. |
 | [Financial-report RAG lifecycle FAQ: manage documents, chunks, rights, caches and deletion receipts together](../financial-rag-document-lifecycle-selection-faq.en.md) | Sources/chunks/gold, content/ACLs, query rights, caches/stores/references and finance authority have distinct contracts. |
 | [Regulatory data products FAQ: source cutoffs, approved releases and regulator receipts are separate evidence](../financial-regulatory-data-products-selection-faq.en.md) | Business cutoffs, source versions, history, releases and receipts differ. Current identity/legal approval/retention are object-specific. |
