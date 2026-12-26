@@ -1,0 +1,569 @@
+{
+  "slug": "retail-franchise-embedded-analytics",
+  "verified_on": "2026-12-27",
+  "cost": {
+    "a_fixed": 10400,
+    "b_fixed": 22400,
+    "a_unit": 48,
+    "b_unit": 24,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Power BI embedding models",
+      "url": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-analytics-power-bi",
+      "note": "FreshNovember20:Appownsdataexternalusers vsUserownsdata/secureembed,productioncapacity vsdevtokens,userlicensingdifferent. No licensing/tenantdeployment performed."
+    },
+    {
+      "id": "P2",
+      "title": "Power BI embedding security",
+      "url": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-row-level-security",
+      "note": "FreshNovember20:RLS/OLS/workspaceprofiles,Appembedtokenidentity notserviceassignedroles,admin/member/contributor andtokenidentity differ. Notclientfilter tenantboundary."
+    },
+    {
+      "id": "P3",
+      "title": "Power BI capacity",
+      "url": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-capacity",
+      "note": "FreshNovember20:A/F/P/EM scenarios,productioncapacityrequired,F64/Pfreetierfootnotes forUser/M365 serviceconsumption—notallAppownsdata. No regionalSKUprice orcapacityPoC."
+    },
+    {
+      "id": "P4",
+      "title": "Databricks dashboard sharing",
+      "url": "https://docs.databricks.com/aws/en/dashboards/share/share",
+      "note": "FreshDecember23:publishedsnapshot vsdraftdata/logic,sharepublisher(default) vsindividualviewerdata,computepublisher,membership/workspace-boundobjects/PDFexports separate."
+    },
+    {
+      "id": "P5",
+      "title": "Databricks embedded dashboards",
+      "url": "https://docs.databricks.com/aws/en/dashboards/share/embedding/",
+      "note": "FreshDecember23:basicDatabrickssignin vsexternalSP/OAuth,individualvs shareddata remains,externalAskGenie unsupported/useConversationAPI separately. Release/region/customerqualification notinferred."
+    },
+    {
+      "id": "P6",
+      "title": "Snowflake Streamlit embedding",
+      "url": "https://docs.snowflake.com/en/developer-guide/streamlit/features/embedding/overview",
+      "note": "Fresh:registeredorigins/backendsingle-useURL,serviceuserwithoutSnowflakeviewerssamealloweddata vsviewerprovisionedownprivileges,network/CSP/externalmedia/ privateconnectivity different."
+    },
+    {
+      "id": "P7",
+      "title": "Streamlit embedding GA",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-15-sis-embedding-ga",
+      "note": "Freshsearch:September15GAcontainer-runtimeexternalembed,viewer/serviceidentitymodels. NotDecemberlaunch orlegacydashboardeligibility."
+    },
+    {
+      "id": "P8",
+      "title": "Looker signed embedding",
+      "url": "https://docs.cloud.google.com/looker/docs/signed-embedding",
+      "note": "Freshfullfetch:LookerGCPcoreEmbededition/originalenablement,backendidentity/models/permissions/attributes,closed-system andcookieless/cookies/targetpaths;notLookerStudioequivalent."
+    },
+    {
+      "id": "P9",
+      "title": "Looker embedded users",
+      "url": "https://docs.cloud.google.com/looker/docs/gs-admin-for-app-devs",
+      "note": "Freshfullfetch:models/connections/permissions/userattributes anddataviewvscontentwrite distinct;trustedservervalues required forportalcontract."
+    },
+    {
+      "id": "P10",
+      "title": "AWS Quick Sight embedding",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/embedded-analytics.html",
+      "note": "FreshEnterpriseedition/registered/anonymous/sessioncapacity,consolevsdashboard/visual/Q,callerIAM/applicationauth/regioncontracts. Notallportalusers anonymousfree."
+    },
+    {
+      "id": "P11",
+      "title": "AWS embedding APIs",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/embedded-analytics-api.html",
+      "note": "FreshGenerateEmbedUrl roles/assets/alloweddomains/serverauth/SDK/audit;RLS/scopes andnativepricingnotverifiedbyreference. OldAPIreferenceguess404 notused."
+    },
+    {
+      "id": "P12",
+      "title": "Legacy Snowflake dashboards",
+      "url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-dashboards",
+      "note": "FreshlegacyinstructionswithJune22removalwarning;notcurrentnewportalproposal. Use supportedcurrentStreamlit/customBI path instead."
+    }
+  ],
+  "zh": {
+    "title": "零售加盟商门户选型 FAQ：嵌入URL、数据身份、许可与AI问数是四份合同",
+    "disclaimer": "加盟商经营报表/门户Data+AI参考，含合成维护预算；不签发真实token/URL、不配置容量/身份或读取加盟商数据，不运行iframe/云性能或认证隔离。",
+    "summary": [
+      "**先明确外部加盟商与总部员工身份**：portal登录、BI/查询subject、数据scope、export/AI权限不同，iframe不自动隔离或省license。",
+      "**现有Microsoft团队先区分App/User owns data**：外部App用户、secureembed、F64/P消费资格和productioncapacity不能混用。[P1–P3]",
+      "**Databricksbasic/external和publishedshared/individual不同**：SP API权限不覆盖publisher data权限，external Ask Genie与另一个ConversationAPI分开。[P4][P5]",
+      "**Snowflake/Google/AWS按actualviewermodel与edition核**：Streamlit服务user/独立viewer、Looker签名属性、QuickSightregistered/anonymoussession不是同一subject。[P6–P11]",
+      "**AI/保存输出和经营动作独立**：报表数据、tokens/currentroles/caches/PDF与问数各负测；门户不自动调价/补货或公开私有数据。"
+    ],
+    "qa": [
+      [
+        "加盟商只看自己的门店，第一层设计是报表filter还是身份？",
+        "先验证portaluser/加盟主体/门店scope、当前role与purpose，再映射到BI/token/query的可信subject；报表视觉filter不是授权。总部、多加盟商、多门店、代理运营和财务读者有不同scope与exports权限。统一gold店/订单/期间/币种口径，按实际nativeidentity/RLS/OLS或隔离workspace/data产品执行，cache/PDF/chat/citation也覆盖。EmbeddingURL、allowedorigin和session不是数据许可本身；最小subject与token由可信server构造，不让浏览器/querystring/prompt决定tenant。"
+      ],
+      [
+        "Power BI App-owns-data、User-owns-data与F64许可怎么区分？",
+        "App-owns-data面向外部客户，用自己的appauth和服务身份/embedtoken，用户无需独立PowerBI登录/license；User-owns-data是用户交互身份/已可读PowerBI内容，secureembed也有properlicense要求。[P1] Production需要capacity，devfreetokens不能生产；F64/Pfreeusers脚注针对User/M365/service消费，不套给所有App场景。[P3] RLS/OLS、workspace/profile与tokenIdentity要按方案核：App token不能只靠PowerBIservice分配roles，visualfilter不证明tenantscope。[P2] 不把F64当吞吐/全部用户free门槛，也不变更实际许可/容量；当前BI/AI/地区与customerPoC另验。"
+      ],
+      [
+        "Databricks门户可以无账号吗，谁的data权限真正执行？",
+        "Basic嵌入需要Databricks登录/显式dashboard访问，externalembedding让app以SP/OAuth服务外部无Databricks账户用户，支持条件stage/region需核；不能沿用旧accountsharing概览否认external路径。[P5] Publisheddashboard逻辑snapshot与draft不同，shareddata默认publisherpermissions，individual用实际querysubject数据权限，compute由publisher提供。[P4] SP权限控制API却不覆盖sharedpublisherdata，不能只缩SP却把widepublisherdashboard发给加盟商。External AskGenie不直接支持，独立ConversationAPI/currentrights另设计。[P5] Data产品/subject/RLS、token/cache/PDF当前范围一起负测，不假定uniqueviewer等isolatedtenant。"
+      ],
+      [
+        "Snowflake嵌入和Looker签名可否只靠域名防止串店？",
+        "不能。SnowflakeStreamlit新current路径由backendmint短期singleuseURL与registeredorigins，非Snowflake账户viewer跑serviceuser同alloweddata，provisionedviewer按自身privileges；不同数据需求必须按正确model审。[P6][P7] Origin/network/CSP对frame/connect不同，不控制所有复制或外部内容，不把legacyJune22removeddashboard作为新方案。[P12] Looker GCPcore签名要Embededition、original需enable；backend绑定externaluser/models/permissions/attributes与closed-system，cookie/cookieless/onebrowserSession需测。[P8][P9] 域/签名只是一层，trustedsubject/currentSQL/数据scope、exports/AI独立。"
+      ],
+      [
+        "QuickSight匿名嵌入是否等于公开免费或原生sourceuser透传？",
+        "不是。Enterprise registered/anonymous/dashboard/visual/console/Q不同，anonymous使用sessioncapacity，registered要事先assetshare；callerIAM/assumeRole和appauth、allowedDomains/HTTPS配置分别核。[P10][P11] 不从可mintURL推当前dataset/rowpolicy或sourceDB用户自动同identity，也不把匿名session当public/unlicensedfree。Portalserver核加盟scope，再配置获准dataset/RLS或分区产品；currentroles/cache/export/AI与计费meter、region都需实际PoC。HTML本研究只有离线规则，不签token、不改第三方cookie/账户/域策略。"
+      ],
+      [
+        "五平台PoC/TCO怎样覆盖运营和AI，而不只看首次加载？",
+        "用获准synthetic/脱敏门店问题集核多加盟商/rolechange/撤权、published vsdraft、shared/individual/service/viewer、tokenexpiry/sessionreuse、cache/导出PDF/保存报告、AI/question/citationlookup、empty/unknown与fallback；权限失败不换高权或PublishToWeb。测data/modelrefresh与整链P95、峰值并发/容量，但nativevcore/warehouse/slot/session不等价。本参考AI只读解释，调价/补货authority独立。真实报价含capacity/author/user/session、query/cache/BI/AI/storage、identity/log/审计/运营/迁移双跑；合成A10400+48N/B22400+24N在N500千门户维护单位各34400，不是nativebillablesessions、许可价或加载性能。"
+      ]
+    ],
+    "architecture_note": "Trustedportalidentity→nativeembed/querysubject与获准gold/RLS→当前允许BI/AI→cache/export/logcontrols；publisher/service/viewer、license/mode/region与经营authority分开。",
+    "diagram_title": "加盟门户：登录、查询身份、数据与许可分层",
+    "flow": [
+      "Trustedportaluser / Tenant",
+      "Nativeembed/querysubject",
+      "Gold/RLS / Currentdata",
+      "BI/AI / Scopedexperience",
+      "Cache/export/log / Review",
+      "Operationsauthority / Separate"
+    ],
+    "control_plane": "Portal/加盟身份；native/token/viewer/publisher；gold/RLS/OLS/currentroles；license/capacity/region；session/cache/export/AI；审计",
+    "diagram_boundary": "Iframe/URL/allowedorigin不证明隔离或free；shared/service身份不同，权限失败不高权回退；不自动经营写回。",
+    "lanes": [
+      [
+        "Trusted加盟user",
+        "Fabric/PBI App/User embed",
+        "Token/RLS/OLS/profile",
+        "Scopedreport/AIseparate",
+        "Currentexport/operations"
+      ],
+      [
+        "Trusted加盟user",
+        "Databricksbasic/external",
+        "SP vs publisher/individual",
+        "Dashboard/GenieAPIseparate",
+        "Currentexport/operations"
+      ],
+      [
+        "Trusted加盟user",
+        "SnowflakeStreamlit embed",
+        "Serviceuser vs viewer",
+        "Scopedapp/query/AI",
+        "Currentexport/operations"
+      ],
+      [
+        "Trusted加盟user",
+        "BigQuery+Looker signed",
+        "Models/attributes/SQLrights",
+        "ScopedBI/AI/edition",
+        "Currentexport/operations"
+      ],
+      [
+        "Trusted加盟user",
+        "AWS QuickSight embed",
+        "Registered/anonymous/RLS",
+        "Scopedvisual/Qexperience",
+        "Currentexport/operations"
+      ]
+    ],
+    "boundary": "Portal身份、nativequery/data权限、嵌入session、license、AI/exports与实际业务动作不同；不能用URL串值证明readscope。",
+    "decision": "flowchart TD\n A[零售加盟商门户] --> T[Trustedtenant/store/role]\n T --> U{内部native账号或外部appauth?}\n U -->|内部| N[User/basic/provisionedviewer]\n U -->|外部| E[App/SP/service/signed/anonymous合同]\n N --> D[Data/querysubject/RLS/currentrights]\n E --> D\n D --> L[License/capacity/region/session]\n L --> V{多tenant/cache/export/AI已验?}\n V -->|否| H[HOLD;不Public/高权回退]\n V -->|是| S[Scopedportalexperience]\n S --> O[经营authority独立]",
+    "architecture": "flowchart LR\n P[Trustedportalidentity] --> B[Backendtoken/URLsubject]\n B --> N[Nativeembed/session]\n G[Approvedgold/metrics] --> D[Queryrights/RLS/OLS]\n D --> N\n N --> U[ScopedBI]\n D --> A[SeparateAIquery]\n U --> C[Cache/export/log]\n A --> C\n L[License/capacity/region] -.-> N\n C --> R[Review/audit]\n R --> X[Noautomaticoperations]",
+    "sequence": "sequenceDiagram\n participant U as Portalserver\n participant N as Nativeembed\n participant D as Dataservice\n participant V as Viewer\n U->>U: Verifytenant/store/role\n U->>N: Approvedsubject/resources/session\n N->>D: Actualqueryidentity\n D-->>V: Currentallowedreport\n V-->>U: SeparateAI/actionrequest\n Note over U,V: EmbedURLdoesn'tgrantallsourcepermissions",
+    "headers": [
+      "路径",
+      "外部体验",
+      "Dataidentity",
+      "许可/局限",
+      "PoC门禁",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/PBI [P1–P3]",
+        "App/User/secureembed",
+        "Token/RLS/OLS/profile",
+        "Productioncapacity/mode脚注",
+        "Tenant/subject/refresh/export",
+        "Capacity/author/BI/AI"
+      ],
+      [
+        "Databricks [P4][P5]",
+        "Basic/externalSP",
+        "Publisher vsindividual",
+        "Publishedsnapshot/GenieAPI",
+        "SPscope/shareddata/cache",
+        "Compute/index/AI/log"
+      ],
+      [
+        "Snowflake [P6][P7]",
+        "StreamlitbackendURL",
+        "Serviceuser vsviewer",
+        "Origin/network/runtime",
+        "Currentdata/session/content",
+        "Container/warehouse/AI"
+      ],
+      [
+        "Google [P8][P9]",
+        "Looker signed/cookieless",
+        "Models/attributes/query",
+        "CoreEmbededition/original",
+        "Identity/session/SQLfilters",
+        "Looker/query/BI/AI"
+      ],
+      [
+        "AWS [P10][P11]",
+        "Registered/anonymous",
+        "Caller/app/datasetRLS",
+        "Enterprise/sessioncapacity",
+        "Assets/domains/roles/AI",
+        "User/session/SPICE/query"
+      ]
+    ],
+    "matrix_note": "不是五平台嵌入license最低价、隔离或加载性能榜。Native/data/session/AI权限与报价meter不可混为同一用户数。",
+    "cost_note": "Synthetic USD/月：N千门户维护单位；A10400+48N/B22400+24N，500时各34400。不是billablesessions、license/price或P95。",
+    "volume_label": "千门户维护单位N",
+    "volume_unit": "thousand portal-maintenance units",
+    "crossover_label": "合成门户维护交点",
+    "crossover_note": "500是支持预算，不是并发/用户license/隔离或nativeprice阈值。",
+    "acceptance": "未minttoken/URL、iframe/数据/identity/capacity部署或实际加盟商PoC；license/isolatedscope/AI/refresh/并发/P95须获准验证。",
+    "checklist": [
+      "Trusted加盟/store/user/role映射",
+      "Portal/native/data subject分开",
+      "App/User/basic/external/serviceviewer明确",
+      "CurrentRLS/OLS/shareddata/token核",
+      "License/capacity/region/edition核",
+      "Published/draft/refresh/cache负测",
+      "Tokenexpiry/session/PDF/export/AI",
+      "Domains/network/CSP不代data授权",
+      "权限失败不Public/高权回退",
+      "完整价含author/session/query/AI/双跑"
+    ],
+    "radar": "FreshPBI11月20模式/容量、Databricks12月23external/publisher、Streamlit9月GA身份、LookerEmbededition与QuickSight新API合同已核。[P1–P11] Legacyremovedwarning不当current能力；无12月26/27launch或embeddingbenchmark。",
+    "review_note": "面向零售加盟/门户ISV、BI/DataAI与identity/SRE；公开合同/合成预算，无真实身份/token或商业数据。",
+    "workbench_title": "先锁加盟subject和数据scope，再选嵌入/许可",
+    "priority_label": "门户受众",
+    "priorities": [
+      "外部加盟商appauth",
+      "总部native用户",
+      "无账号共享服务体验",
+      "AI/export/经营动作"
+    ],
+    "rules": [
+      "核App/SP/signed/anonymous数据subject与capacity，不用browserfilter代tenant。",
+      "按nativeviewer/currentrights/许可与region核，不套App/User脚注。",
+      "Service/shared身份的alloweddata不是每viewer隔离，先审scope。",
+      "AI/保存输出/业务actions另验与批准，权限失败不高权/Public回退。"
+    ],
+    "rule_note": "离线规则，不mintURL/token或设置身份/许可。",
+    "invalid": "输入未通过：有限非负预算值必填，空白不是零。",
+    "no_crossover": "无非负交点",
+    "matrix_title": "五平台身份/许可/AI不是一份合同",
+    "acceptance_title": "不认证嵌入隔离/license/AI/P95",
+    "radar_title": "当前App/User/external/viewer/signed/session",
+    "card_titles": [
+      "嵌入URL、数据身份、许可与AI是四份合同",
+      "PBI App/User与F64消费脚注不能混套",
+      "五平台publisher/service/viewer身份不同",
+      "Trustedportal→queryrights→nativeexperience→auditedoutputs",
+      "500千维护单位合成交点，各34400美元",
+      "没有受控门户/容量实验，不填写加载P95",
+      "先核加盟scope与当前权利，再挑嵌入和AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "filter",
+        "Iframefilter证明隔离？",
+        "✕ Trustedsubject",
+        "负测"
+      ],
+      [
+        "PBI",
+        "F64适用全部App用户？",
+        "✕ Mode脚注",
+        "核许可"
+      ],
+      [
+        "DBX",
+        "缩SP覆盖publisherdata？",
+        "✕ Shareddata不同",
+        "核subject"
+      ],
+      [
+        "SIS",
+        "Serviceuser每viewer不同？",
+        "✕ Samealloweddata",
+        "核模型"
+      ],
+      [
+        "AI",
+        "嵌报表即所有问数可用？",
+        "✕ SeparateAPI/rights",
+        "PoC"
+      ]
+    ],
+    "card_failure": "✕为架构误读，不是实际越权/许可事故或模型error。",
+    "sensitivity_note": "仅缩放合成门户支持费0.75/1/1.25，不是concurrency/licensebenchmark、加载P95或模型robustness。",
+    "good": [
+      "零售加盟商门户设计",
+      "Native/data/许可/AI分层",
+      "Currenttenant/outputs与审计"
+    ],
+    "bad": [
+      "Iframe/URL/filter当授权",
+      "Sharedservice身份认证每tenant",
+      "Licensefree/AI自动经营"
+    ]
+  },
+  "en": {
+    "title": "Franchise portals FAQ: embed URLs, data identities, licensing and AI are separate contracts",
+    "disclaimer": "Retail portal Data+AI design/synthetic support. No realusers/tokens/URLs/capacity/iframes/data, tenantcertification orcloudbenchmarks.",
+    "summary": [
+      "**Distinguish franchisees andinternalusers**:portal/data/query/export/AI scopes differ.",
+      "**Power BI App/User modes differ**:secureembed, F64/P footnotes andproductioncapacity cannotbemixed. [P1–P3]",
+      "**Databricksbasic/external andshared/individual differ**:SPAPIs don'toverridepublisherdata; AskGenie/ConversationAPI separate. [P4][P5]",
+      "**Viewer/editionmodels differacrossSIS/Looker/QuickSight**:service/viewer, signedattributes, registered/anonymoussessions. [P6–P11]",
+      "**AI/exports/actions independent**:test current roles/cache/PDF/noPublic/elevatedfallback."
+    ],
+    "qa": [
+      [
+        "Start with visual filters or trusted identity?",
+        "Trustedbackend verifiesuser/franchise/store/roles/purpose thenmapsBI/querysubject. Visualfilters aren'tauthorization.HQ/franchisees/partners/finance andexports differ. Fix gold/store/order/period/currency andnativeidentity/RLS/OLS/isolation; covercaches/PDF/chats/citations. URLs/origins/sessions are notdata rights; browserstrings/prompts cannotgranttenant scope."
+      ],
+      [
+        "How distinguish PBI modes/F64 licensing?",
+        "Appownsdatausesexternalappauth/service/embedidentity withoutindependentPBIuserlogin/license. Userownsdata/secureembeduseinteractiveaccess/properlicenses. [P1] Productionneeds capacity, notdevtokens; F64/Pfootnotes concernUser/M365/serviceconsumption, notallAppusers. [P3] RLS/OLS/profiles/tokenidentity needscenarioqualification; Appservice-assignedroles/visualfilters aren'tenough. [P2] No actuallicense/capacity configured, quality/regions needPoC."
+      ],
+      [
+        "Can Databricks serve external users, andwhose rights apply?",
+        "Basicrequiresnativeauthentication; externalSP/OAuth canserveuserswithoutDatabricksaccounts, subjecttorelease/region qualification. [P5] Publishedsnapshot/draft andpublisher-shared(default)/individualdata differ; computepublisher. [P4] SPAPI grants don'toverride sharedpublisherdata. ExternalAskGenie isn'tsupported directly, useConversationAPIseparately. [P5] Testproducts/subjects/rights/tokens/cache/PDF, uniqueviewersaren't tenantcertification."
+      ],
+      [
+        "Do domains/signatures isolate Snowflake/Looker viewers?",
+        "No. Streamlitbackend singleuseURLs/registeredorigins use serviceidentity fornonprovisionedviewers withsamealloweddata, orownprivileges forprovisionedviewers. [P6][P7] Network/CSP/copy/externalcontent differ; legacydashboardsaren'tnewproposals. [P12] LookerCoreEmbededition/originalenablement, signedidentity/models/permissions/attributes/closed-system/cookies needqualification. [P8][P9] Domains/signing do notreplacequery/data/exports/AI contracts."
+      ],
+      [
+        "Is anonymous QuickSight free/public or source-user passthrough?",
+        "No. Enterprise registered/anonymous/dashboard/console/Q differ, anonymoususes sessioncapacity, registeredneeds assetsharing. CallerIAM/appauthentication/domains/HTTPS areseparate. [P10][P11] URLminting doesn'tverify datasetRLS/sourceidentity, anonymousisn'tpublic/free. Trustedserver mapsfranchisesintoapproveddatasets/policies. Test caches/exports/AI/meters/regions; thisH5configures nothing."
+      ],
+      [
+        "What PoC/TCO matter beyond first load?",
+        "Approvedtests covermulti-franchise/roles/revocation, published/draft, shared/service/viewer, expiry/sessionreuse, caches/PDF/exports/savedreports/AI/citations/unknowns. NoPublic/elevatedfallback. Testactualrefresh/P95/peaks/capacity; nativeunits aren'tequivalent. Quote capacity/authors/users/sessions/query/BI/AI/storage/identity/audit/support/overlap. SyntheticA10400+48N/B22400+24Ncross500thousandmaintenances/34400 each, notbillablesessions/licenses/performance."
+      ]
+    ],
+    "architecture_note": "Trustedportalidentity → nativequery/embedsubject → approvedgold/RLS → scopedBI/AI → auditedoutputs. License/mode/regions/operations separate.",
+    "diagram_title": "Franchise portals: login, query identity, data and licensing",
+    "flow": [
+      "Trustedportaluser/tenant",
+      "Nativequery/embedsubject",
+      "Currentgold/RLS",
+      "ScopedBI/AI",
+      "Cache/export/logreview",
+      "Separateoperations"
+    ],
+    "control_plane": "Portal/franchiseidentity; native/token/viewer/publisher; gold/RLS/current roles; capacity/edition/region; sessions/exports/AI/audit",
+    "diagram_boundary": "Iframe/URL/originnotisolation/free. Shared/serviceidentitydiffers, noelevated/Publicfallback oroperations.",
+    "lanes": [
+      [
+        "Trustedportaluser",
+        "PBIApp/User",
+        "Token/RLS/profiles",
+        "BI/AI separate",
+        "Outputs/operations"
+      ],
+      [
+        "Trustedportaluser",
+        "Databricksbasic/external",
+        "SP/shared/individual",
+        "Dashboard/GenieAPI",
+        "Outputs/operations"
+      ],
+      [
+        "Trustedportaluser",
+        "Streamlit embed",
+        "Service/viewer",
+        "Scopedapp/queryAI",
+        "Outputs/operations"
+      ],
+      [
+        "Trustedportaluser",
+        "BQ+Lookersigned",
+        "Models/attributes/SQL",
+        "ScopedBI/AI",
+        "Outputs/operations"
+      ],
+      [
+        "Trustedportaluser",
+        "QuickSightembed",
+        "Registered/anonymous/RLS",
+        "Visual/Qscope",
+        "Outputs/operations"
+      ]
+    ],
+    "boundary": "Portal/native/dataidentity, session, license, AI/outputs/actions differ. NoURLstrings asrightsevidence.",
+    "decision": "flowchart TD\n A[Franchiseportal] --> T[Trustedtenant/store/role]\n T --> U{Internalnative orexternalappauth?}\n U -->|Internal| N[User/basic/provisionedviewer]\n U -->|External| E[App/SP/service/signed contract]\n N --> D[Dataidentity/RLS/rights]\n E --> D\n D --> L[License/capacity/region/session]\n L --> V{Tenants/exports/AI tested?}\n V -->|No| H[HOLD noPublic/elevation]\n V -->|Yes| S[Scopedexperience]\n S --> O[Operationsseparate]",
+    "architecture": "flowchart LR\n P[Trustedportal] --> B[Backendsubject/token]\n B --> N[Nativeembed]\n G[Approvedgold] --> D[Queryrights/RLS]\n D --> N\n N --> U[ScopedBI]\n D --> A[SeparateAI]\n U --> C[Outputs/cache/log]\n A --> C\n L[License/regions] -.-> N\n C --> R[Audit/review]\n R --> X[Nooperations]",
+    "sequence": "sequenceDiagram\n participant U as Portalserver\n participant N as Nativeembed\n participant D as Dataservice\n participant V as Viewer\n U->>U: Verifytenant/store/role\n U->>N: Approvedsubject/session\n N->>D: Actualqueryidentity\n D-->>V: Currentallowedreport\n V-->>U: SeparateAI/action\n Note over U,V: EmbedURLisn'tallsource rights",
+    "headers": [
+      "Path",
+      "External UX",
+      "Data identity",
+      "License/limits",
+      "PoC",
+      "TCO"
+    ],
+    "matrix": [
+      [
+        "Fabric/PBI [P1–P3]",
+        "App/User/secure",
+        "Token/RLS/OLS",
+        "Production/modefootnotes",
+        "Subjects/refresh/exports",
+        "Capacity/author/AI"
+      ],
+      [
+        "Databricks [P4][P5]",
+        "Basic/external",
+        "Publisher/individual",
+        "Snapshot/GenieAPI",
+        "SP/shared/cache",
+        "Compute/AI/logs"
+      ],
+      [
+        "Snowflake [P6][P7]",
+        "BackendSISURL",
+        "Service/viewer",
+        "Origins/network/runtime",
+        "Data/session/content",
+        "Container/query/AI"
+      ],
+      [
+        "Google [P8][P9]",
+        "Signed/cookieless",
+        "Models/attributes/SQL",
+        "Embededition/enablement",
+        "Identity/session/filters",
+        "Looker/query/AI"
+      ],
+      [
+        "AWS [P10][P11]",
+        "Registered/anonymous",
+        "Caller/app/dataset",
+        "Enterprise/sessionmeter",
+        "Assets/roles/domains",
+        "Users/sessions/SPICE"
+      ]
+    ],
+    "matrix_note": "Notcheapestlicense/isolation/loadrankings. Native/data/session/AI/meters aredifferent contracts.",
+    "cost_note": "Synthetic USD/month:Nthousandportal-supportunits.A10400+48N/B22400+24N. Cross500/34400 each, notbillingsessions/licenses/P95.",
+    "volume_label": "Thousand portal-maintenance units N",
+    "volume_unit": "thousand portal-maintenance units",
+    "crossover_label": "Synthetic portal crossover",
+    "crossover_note": "500 isbudget, notusers/concurrency/license/isolation.",
+    "acceptance": "No tokens/URLs/iframes/data/identity/capacity orcustomerPoCs. Licenses/scope/AI/refresh/peaks/P95 unverified.",
+    "checklist": [
+      "Trustedfranchise/user/roles",
+      "Portal/native/data identities",
+      "Explicitembeddingmodel",
+      "RLS/shareddata/token checks",
+      "Licenses/capacity/edition/regions",
+      "Published/draft/cachetests",
+      "Expiry/sessions/PDF/AI",
+      "Origins/CSPnotdata rights",
+      "NoPublic/elevatedfallback",
+      "Quoteauthor/session/query/AI/overlap"
+    ],
+    "radar": "FreshPBI November 20 modes/footnotes, December 23external/publisher, SIS SeptemberGA, LookerEmbed/QuickAPIs. [P1–P11] No legacy/current confusion orDecember 26/27launch/benchmark.",
+    "review_note": "For franchiseportals/ISVs/BI/Data+AI/identity/SRE. Public/synthetic, noactualidentity/data.",
+    "workbench_title": "Fix franchise subjects/data scopes before embedding",
+    "priority_label": "Portal audience",
+    "priorities": [
+      "Externalapp users",
+      "HQnative users",
+      "Sharedservice/noaccount",
+      "AI/exports/actions"
+    ],
+    "rules": [
+      "QualifyApp/SP/signed/anonymous/dataidentity, nobrowserauthfilters.",
+      "Nativeviewer/rights/license/regions, nomixedfootnotes.",
+      "Sharedservice is notindividualtenant isolation.",
+      "AI/outputs/actions separate, noPublic/elevatedfallback."
+    ],
+    "rule_note": "Offline, notokens/URLs/identity/licenseconfiguration.",
+    "invalid": "Input blocked:finite nonnegativebudgets required; blankunknown.",
+    "no_crossover": "No nonnegative crossover",
+    "matrix_title": "Identity/licensing/AI contracts differ",
+    "acceptance_title": "No isolation/license/AI/P95 certification",
+    "radar_title": "Currentmodels/viewers/signed/sessions",
+    "card_titles": [
+      "Embed URLs, data identities, licensing and AI are four contracts",
+      "PBI App/User andF64 consumption footnotes cannotbe mixed",
+      "Five publisher/service/viewer identities differ",
+      "Trustedportal → queryrights → UX → auditedoutputs",
+      "500thousand support units cross at synthetic34400 dollars",
+      "No portal/capacity runs means no loadP95",
+      "Fix franchise scope/current rights beforeembedding/AI"
+    ],
+    "card_headers": [
+      "SCENARIO",
+      "QUESTION/TASK",
+      "DESIGN ANSWER",
+      "ACTION"
+    ],
+    "card_cases": [
+      [
+        "Filter",
+        "Iframefilters proveisolation?",
+        "✕ Trustedsubjects",
+        "Negative tests"
+      ],
+      [
+        "PBI",
+        "F64appliesallAppusers?",
+        "✕ Modefootnotes",
+        "Licenses"
+      ],
+      [
+        "DBX",
+        "SPoverridespublisherdata?",
+        "✕ Sharedscope",
+        "Subjects"
+      ],
+      [
+        "SIS",
+        "Serviceuserindividualizesdata?",
+        "✕ Samealloweddata",
+        "Model"
+      ],
+      [
+        "AI",
+        "EmbeddedBIimpliesallchat?",
+        "✕ SeparateAPI",
+        "PoC"
+      ]
+    ],
+    "card_failure": "✕ meansmisconceptions, notactualaccess/license/modelincidents.",
+    "sensitivity_note": "Onlysynthetic support scaled0.75/1/1.25, notconcurrency/license/load/modelbenchmarks.",
+    "good": [
+      "Franchiseportal design",
+      "Native/data/license/AI layers",
+      "Currenttenants/outputs/audit"
+    ],
+    "bad": [
+      "Iframe/URLasdataauthorization",
+      "Sharedidentityasisolation",
+      "Free-license/AIoperationsclaims"
+    ]
+  }
+}

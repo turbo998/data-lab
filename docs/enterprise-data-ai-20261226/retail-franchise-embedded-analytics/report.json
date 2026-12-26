@@ -1,0 +1,91 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-franchise-embedded-analytics",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 10400,
+    "b_fixed": 22400,
+    "a_unit": 48,
+    "b_unit": 24,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 15200,
+      "b": 24800
+    },
+    {
+      "volume": 500,
+      "a": 34400,
+      "b": 34400
+    },
+    {
+      "volume": 1000,
+      "a": 58400,
+      "b": 46400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 28400,
+      "b": 31400
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 34400,
+      "b": 34400
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 40400,
+      "b": 37400
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11",
+    "P12"
+  ]
+}

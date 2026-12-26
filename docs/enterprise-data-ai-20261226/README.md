@@ -12,6 +12,7 @@
 | [制造供应商评分选型 FAQ：数据规则通过率、已决质检合格率与采购决定不同](../manufacturing-supplier-quality-scorecards-selection-faq.md) | 业务检验结果、数据校验、gold分母、AI解释与采购authority独立；保留缺项与更正，不以score替代批准。 |
 | [医药渠道返利选型 FAQ：合同解释、净销量、计提与应付结算必须分开](../pharma-channel-rebate-contracts-selection-faq.md) | 商业purpose/隐私分类、nativecoverage、事实与合同、候选/应付、AI解释和法律/付款批准不同；未知HOLD。 |
 | [零售营销实验选型 FAQ：5%对6%是描述差异，不自动证明增量或授权触达](../retail-campaign-experiment-metrics-selection-faq.md) | Assignment/exposure、转换counts、描述比例、统计因果、currentpurpose和触达批准分别验收；不从一个percent推赢家。 |
+| [零售加盟商门户选型 FAQ：嵌入URL、数据身份、许可与AI问数是四份合同](../retail-franchise-embedded-analytics-selection-faq.md) | Portal身份、nativequery/data权限、嵌入session、license、AI/exports与实际业务动作不同；不能用URL串值证明readscope。 |
 | [零售商品混合检索选型 FAQ：语义相似、精确SKU、当前可售与用户读权是四道门](../retail-product-hybrid-retrieval-selection-faq.md) | 数据/index/embedding、SKU/业务filter、currentrights/commerce、候选解释与交易authority不同；unknown不默认可售。 |
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
 | [SaaS数据产品退出选型 FAQ：共享引用、获准迁出、应用迁移与副本退出不是同一件事](../saas-data-product-exit-sharing-selection-faq.md) | 数据read、许可copy、开放format、全应用迁移、currentrights与copyexit不同；每段批准与receipt。 |
