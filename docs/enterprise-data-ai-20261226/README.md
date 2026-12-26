@@ -21,6 +21,7 @@
 | [零售加盟商门户选型 FAQ：嵌入URL、数据身份、许可与AI问数是四份合同](../retail-franchise-embedded-analytics-selection-faq.md) | Portal身份、nativequery/data权限、嵌入session、license、AI/exports与实际业务动作不同；不能用URL串值证明readscope。 |
 | [零售 OLTP 同步选型 FAQ：Mirroring、Debezium/Kafka、Fivetran 与 ADF 先比语义再比成本](../retail-oltp-cdc-platforms-selection-faq.md) | Source log/snapshot、capture checkpoint、sink/query可见、业务goldfreshness、currentrights与交易authority不同。 |
 | [零售实时推荐 Feature Store 选型 FAQ：离线时点特征与线上最新特征不是同一查询](../retail-online-feature-store-selection-faq.md) | OfflinePIT、online latest/exactlookup、featurefreshness、modelquality、currentstock/consent和业务authority不同。 |
+| [集团零售多引擎湖仓 FAQ：开放表格式不等 catalog、写权、完整 schema 与平台迁移](../retail-open-table-interoperability-selection-faq.md) | Fileformat、catalog权威、currentmetadata、clientread/write、FGA/schema/业务semantics与完整迁移不同。 |
 | [零售商品混合检索选型 FAQ：语义相似、精确SKU、当前可售与用户读权是四道门](../retail-product-hybrid-retrieval-selection-faq.md) | 数据/index/embedding、SKU/业务filter、currentrights/commerce、候选解释与交易authority不同；unknown不默认可售。 |
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
 | [多租户 SaaS 分析成本 FAQ：归因、预算提醒、算力上限与业务 SLA 是四个合同](../saas-analytics-cost-controls-selection-faq.md) | Tenantidentity/RLS、成本归因、nativebudget/config/queue、完整bill与业务SLA不是一个自动控制。 |
