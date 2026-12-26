@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "retail-partner-cleanroom-boundaries",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 14000,
+    "b_fixed": 26000,
+    "a_unit": 28,
+    "b_unit": 4,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 16800,
+      "b": 26400
+    },
+    {
+      "volume": 500,
+      "a": 28000,
+      "b": 28000
+    },
+    {
+      "volume": 1000,
+      "a": 42000,
+      "b": 30000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 24500,
+      "b": 27500
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 28000,
+      "b": 28000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 31500,
+      "b": 28500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ]
+}
