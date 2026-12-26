@@ -1,0 +1,85 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-regulatory-report-delivery",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 15000,
+    "b_fixed": 25000,
+    "a_unit": 28,
+    "b_unit": 8,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 17800,
+      "b": 25800
+    },
+    {
+      "volume": 500,
+      "a": 29000,
+      "b": 29000
+    },
+    {
+      "volume": 1000,
+      "a": 43000,
+      "b": 33000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 25500,
+      "b": 28000
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 29000,
+      "b": 29000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 32500,
+      "b": 30000
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ]
+}
