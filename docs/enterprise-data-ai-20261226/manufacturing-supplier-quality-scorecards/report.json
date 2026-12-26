@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "manufacturing-supplier-quality-scorecards",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 6400,
+    "b_fixed": 18400,
+    "a_unit": 80,
+    "b_unit": 30,
+    "volumes": [
+      50,
+      240,
+      500
+    ]
+  },
+  "break_even": 240,
+  "costs": [
+    {
+      "volume": 50,
+      "a": 10400,
+      "b": 19900
+    },
+    {
+      "volume": 240,
+      "a": 25600,
+      "b": 25600
+    },
+    {
+      "volume": 500,
+      "a": 46400,
+      "b": 33400
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 240,
+      "a": 20800,
+      "b": 23800
+    },
+    {
+      "multiplier": 1,
+      "volume": 240,
+      "a": 25600,
+      "b": 25600
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 240,
+      "a": 30400,
+      "b": 27400
+    }
+  ],
+  "latency": [
+    {
+      "volume": 50,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 240,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7"
+  ]
+}

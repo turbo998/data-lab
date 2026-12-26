@@ -1,0 +1,159 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Normalized inspection outcomes and complete/mature cohort declarations only; not physical testing, native data-quality scans, supplier identity or procurement authority.",
+  "cases": [
+    {
+      "label": "Six passed, two failed, two pending inspections",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i2",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i3",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i4",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i5",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i6",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i7",
+            "outcome": "fail"
+          },
+          {
+            "inspection_id": "i8",
+            "outcome": "fail"
+          },
+          {
+            "inspection_id": "i9",
+            "outcome": "pending"
+          },
+          {
+            "inspection_id": "i10",
+            "outcome": "pending"
+          }
+        ]
+      },
+      "result": {
+        "state": "review-ready-with-pending",
+        "declared_count": 10,
+        "finalized_count": 8,
+        "counts": {
+          "pass": 6,
+          "fail": 2,
+          "pending": 2,
+          "unknown": 0
+        },
+        "finalized_pass_fraction": 0.75,
+        "completion_fraction": 0.8,
+        "supplier_action_authorized": false,
+        "source_verified": false
+      }
+    },
+    {
+      "label": "Unknown result is not pending or failed",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pass"
+          },
+          {
+            "inspection_id": "i2",
+            "outcome": null
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_count": 2,
+        "finalized_count": 1,
+        "counts": {
+          "pass": 1,
+          "fail": 0,
+          "pending": 0,
+          "unknown": 1
+        },
+        "finalized_pass_fraction": null,
+        "completion_fraction": null,
+        "supplier_action_authorized": false,
+        "source_verified": false
+      }
+    },
+    {
+      "label": "All pending has no finalized pass denominator",
+      "input": {
+        "complete": true,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pending"
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_count": 1,
+        "finalized_count": 0,
+        "counts": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 1,
+          "unknown": 0
+        },
+        "finalized_pass_fraction": null,
+        "completion_fraction": null,
+        "supplier_action_authorized": false,
+        "source_verified": false
+      }
+    },
+    {
+      "label": "Incomplete input HOLDs despite known results",
+      "input": {
+        "complete": false,
+        "mature": true,
+        "rows": [
+          {
+            "inspection_id": "i1",
+            "outcome": "pass"
+          }
+        ]
+      },
+      "result": {
+        "state": "hold",
+        "declared_count": 1,
+        "finalized_count": 1,
+        "counts": {
+          "pass": 1,
+          "fail": 0,
+          "pending": 0,
+          "unknown": 0
+        },
+        "finalized_pass_fraction": null,
+        "completion_fraction": null,
+        "supplier_action_authorized": false,
+        "source_verified": false
+      }
+    }
+  ]
+}

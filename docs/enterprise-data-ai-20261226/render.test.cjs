@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
 const {refundReview} = require('./refund-review.cjs');
+const {inspectionReview} = require('./inspection-review.cjs');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('current-shift topics preserve bilingual guides, seven architecture cards, offline scripts and exact seals', () => {
@@ -61,6 +62,17 @@ test('current-shift topics preserve bilingual guides, seven architecture cards, 
         assert.ok(elements['refund-result'].textContent.includes('"settled_cents":null'));
         const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
         assert.deepEqual(summary.cases.map(item => item.result), topic.refund_cases.map(item => refundReview(item.input)));
+      }
+      if (topic.inspection_cases) {
+        assert.equal(elements['inspection-result'].dataset.state, 'review-ready-with-pending');
+        assert.ok(elements['inspection-result'].textContent.includes('"finalized_pass_fraction":0.75'));
+        assert.ok(elements['inspection-result'].textContent.includes('"completion_fraction":0.8'));
+        elements['inspection-case'].value = '1';
+        elements['inspection-case'].change();
+        assert.equal(elements['inspection-result'].dataset.state, 'hold');
+        assert.ok(elements['inspection-result'].textContent.includes('"completion_fraction":null'));
+        const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
+        assert.deepEqual(summary.cases.map(item => item.result), topic.inspection_cases.map(item => inspectionReview(item.input)));
       }
       const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
       assert.ok(svg.includes('CONTROL PLANE') && svg.includes('DATA PLANE'));

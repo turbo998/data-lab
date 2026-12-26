@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const shared = require('../enterprise-data-ai-20261220/render.cjs');
 const previous = require('../enterprise-data-ai-20261225/render.cjs');
 const {refundReview} = require('./refund-review.cjs');
+const {inspectionReview} = require('./inspection-review.cjs');
 const root = __dirname;
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -22,6 +23,14 @@ function render(file) {
       provenance: 'synthetic', independently_reproduced: false,
       scope: 'Declared request/settlement amounts and complete/mature evidence only; not real source identity, financial settlement, privacy approval or refund authority.',
       cases: topic.refund_cases.map(item => ({label: item.label, input: item.input, result: refundReview(item.input)}))
+    }, null, 2) + '\n');
+  }
+  if (topic.inspection_cases) {
+    assert.ok(!topic.refund_cases, 'One bounded business exercise per topic');
+    fs.writeFileSync(path.join(directory, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Normalized inspection outcomes and complete/mature cohort declarations only; not physical testing, native data-quality scans, supplier identity or procurement authority.',
+      cases: topic.inspection_cases.map(item => ({label: item.label, input: item.input, result: inspectionReview(item.input)}))
     }, null, 2) + '\n');
   }
   for (const lang of ['zh', 'en']) {
@@ -43,6 +52,12 @@ function render(file) {
       html = html.replace('<section class="panel">', () => section + '<section class="panel">');
       extra = `\n(()=>{${refundReview.toString()}\nconst cases=${JSON.stringify(topic.refund_cases).replace(/</g, '\\u003c')},control=document.getElementById('refund-case'),output=document.getElementById('refund-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic refund case');const result=refundReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
     }
+    if (topic.inspection_cases) {
+      const heading = lang === 'zh' ? '合成供应商质检：75%已决合格与80%完成率不同' : 'Synthetic inspections:75% finalized pass and80% completion differ';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${escape(topic[lang].inspection_note)}</p><label>${lang === 'zh' ? '群体声明' : 'Cohort declaration'}<select id="inspection-case">${topic.inspection_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="inspection-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      extra = `\n(()=>{${inspectionReview.toString()}\nconst cases=${JSON.stringify(topic.inspection_cases).replace(/</g, '\\u003c')},control=document.getElementById('inspection-case'),output=document.getElementById('inspection-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic inspection case');const result=inspectionReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
+    }
     const script = (originalScript + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
       .replace(originalScript, () => script)
@@ -57,6 +72,14 @@ function render(file) {
       }).join('\n');
       const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
       guide = guide.replace(anchor, `\n### Synthetic request/settlement review / 合成申请与结算复核\n\n${topic[lang].refund_note}\n\n| Case | State | Requested cents | Settled cents | Difference cents |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
+    }
+    if (topic.inspection_cases) {
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      const rows = topic.inspection_cases.map(item => {
+        const result = inspectionReview(item.input);
+        return `| ${item.label} | ${result.state} | ${result.declared_count} | ${result.finalized_count} | ${result.finalized_pass_fraction ?? 'unknown'} | ${result.completion_fraction ?? 'unknown'} |`;
+      }).join('\n');
+      guide = guide.replace(anchor, `\n### Synthetic inspection cohort / 合成质检群体\n\n${topic[lang].inspection_note}\n\n| Case | State | Declared | Finalized | Finalized pass fraction | Completion fraction |\n| --- | --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
     }
     fs.writeFileSync(guidePath, guide);
   }
