@@ -1,0 +1,86 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-data-agent-tool-boundaries",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 18000,
+    "b_fixed": 28000,
+    "a_unit": 22,
+    "b_unit": 2,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 20200,
+      "b": 28200
+    },
+    {
+      "volume": 500,
+      "a": 29000,
+      "b": 29000
+    },
+    {
+      "volume": 1000,
+      "a": 40000,
+      "b": 30000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 26250,
+      "b": 28750
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 29000,
+      "b": 29000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 31750,
+      "b": 29250
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+  ]
+}

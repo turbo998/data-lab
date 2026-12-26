@@ -35,6 +35,7 @@
 | [零售退货退款选型 FAQ：申请、收货、结算与退款授权必须分层](../retail-returns-refund-reconciliation-selection-faq.md) | OLTP/payment authority、复制状态、分析对账、只读问数与case审批独立；保留event和snapshot合同，不从一个green推全部成功。 |
 | [多租户 SaaS 分析成本 FAQ：归因、预算提醒、算力上限与业务 SLA 是四个合同](../saas-analytics-cost-controls-selection-faq.md) | Tenantidentity/RLS、成本归因、nativebudget/config/queue、完整bill与业务SLA不是一个自动控制。 |
 | [SaaS 分析业务恢复 FAQ：可读数据、可运行工作负载、当前权限与客户 SLA 分层](../saas-analytics-recovery-contract-selection-faq.md) | HA/regionDR、backup/snapshot、data可读、workload运行、currentidentity与customerRPO/RTO不同。 |
+| [SaaS 嵌入式问数 FAQ：readonly Data Agent 不等 parent tools、tenant身份或工单写权](../saas-data-agent-tool-boundaries-selection-faq.md) | Appauth/tenant、ALM/publisher/queryreader、model/child/parenttools、cache/exports、工单写权与审批收据不同。 |
 | [SaaS数据产品退出选型 FAQ：共享引用、获准迁出、应用迁移与副本退出不是同一件事](../saas-data-product-exit-sharing-selection-faq.md) | 数据read、许可copy、开放format、全应用迁移、currentrights与copyexit不同；每段批准与receipt。 |
 | [SaaS 企业问数选型 FAQ：语义口径、SQL生成、执行身份与结果证据是四个合同](../saas-question-to-sql-contract-selection-faq.md) | 业务metric/context、query生成、caller/executeidentity、结果完整/权限、consumer与parent写权不同。 |
 | [SaaS订阅留存选型 FAQ：NRR110%与GRR80%可以同时成立，MRR不等会计收入](../saas-subscription-retention-contracts-selection-faq.md) | Billing状态、monthlyMRR、openingretention、cash/accounting、currententitlement和客户动作不同；不能从percent决定资格。 |
