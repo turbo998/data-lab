@@ -11,6 +11,7 @@ const {mrrCohortReview} = require('./mrr-cohort-review.cjs');
 const {batchManifestReview} = require('./batch-manifest-review.cjs');
 const {grantUnionReview} = require('./grant-union-review.cjs');
 const {assertUniqueTopicSlug} = require('./render.cjs');
+const {reviewInventory} = require('../enterprise-data-ai-20261225/inventory-review.cjs');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('cross-shift slugs are rejected before shared FAQ paths can be overwritten', () => {
@@ -138,6 +139,16 @@ test('current-shift topics preserve bilingual guides, seven architecture cards, 
         assert.ok(elements['grant-result'].textContent.includes('"declared_union_count":null'));
         const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
         assert.deepEqual(summary.cases.map(item => item.result), topic.grant_cases.map(item => grantUnionReview(item.input)));
+      }
+      if (topic.inventory_cases) {
+        assert.equal(elements['inventory-result'].dataset.state, 'analysis-ready');
+        assert.ok(elements['inventory-result'].textContent.includes('"available_units":60'));
+        elements['inventory-case'].value = '1';
+        elements['inventory-case'].change();
+        assert.equal(elements['inventory-result'].dataset.state, 'hold');
+        assert.ok(elements['inventory-result'].textContent.includes('"business_write_authorized":false'));
+        const summary = JSON.parse(fs.readFileSync(path.join(directory, 'summary.json')));
+        assert.deepEqual(summary.cases.map(item => item.result), topic.inventory_cases.map(item => reviewInventory(item.input)));
       }
       const svg = fs.readFileSync(path.join(directory, `architecture.${locale}.svg`), 'utf8');
       assert.ok(svg.includes('CONTROL PLANE') && svg.includes('DATA PLANE'));

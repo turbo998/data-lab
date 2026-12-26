@@ -31,6 +31,7 @@
 | [SaaS data-product exit FAQ: references, authorized copies, application migration and retained-copy exit differ](../saas-data-product-exit-sharing-selection-faq.en.md) | Reads, licensed copies, formats, applications, current rights and exit differ. Each needs approval/receipts. |
 | [Subscription retention FAQ:110% NRR and80% GRR coexist; MRR is not accounting revenue](../saas-subscription-retention-contracts-selection-faq.en.md) | Status/monthly MRR/retention/cash/accounting/features/actions differ. No qualification from percentages. |
 | [SaaS support FAQ: current plan entitlement, document access and ticket actions need separate evidence](../saas-support-entitlement-rag-selection-faq.en.md) | Identity/eligibility, source reads, tools, stored outputs and actions differ. Unknown/errors HOLD without changing subjects. |
+| [Supply-chain stock FAQ: readable quantities, source freshness, ATP and reservation authority differ](../supplychain-stock-evidence-selection-faq.en.md) | Declared quantities, source clocks, capture/apply/query, rights, full ATP and ERP commits differ. |
 
 ## Reproduce / 本地复现
 

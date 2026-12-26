@@ -1,0 +1,113 @@
+{
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "scope": "Reused declared-quantity, age and completeness reference only; not native CDC, real inventory, full ATP, identity or reservation authority.",
+  "cases": [
+    {
+      "label": "Fresh complete declarations:60 units",
+      "input": {
+        "inventory_units": 120,
+        "reserved_units": 35,
+        "pending_outbound_units": 10,
+        "safety_stock_units": 15,
+        "inventory_age_seconds": 30,
+        "reservation_age_seconds": 30,
+        "max_age_seconds": 30,
+        "inventory_scope_complete": true,
+        "reservation_scope_complete": true
+      },
+      "result": {
+        "state": "analysis-ready",
+        "available_units": 60,
+        "issues": [],
+        "business_write_authorized": false
+      }
+    },
+    {
+      "label": "Reservation age31:HOLD",
+      "input": {
+        "inventory_units": 120,
+        "reserved_units": 35,
+        "pending_outbound_units": 10,
+        "safety_stock_units": 15,
+        "inventory_age_seconds": 30,
+        "reservation_age_seconds": 31,
+        "max_age_seconds": 30,
+        "inventory_scope_complete": true,
+        "reservation_scope_complete": true
+      },
+      "result": {
+        "state": "hold",
+        "available_units": 60,
+        "issues": [
+          "reservation_age_seconds: exceeds the declared age policy"
+        ],
+        "business_write_authorized": false
+      }
+    },
+    {
+      "label": "Unknown reservations:HOLD",
+      "input": {
+        "inventory_units": 120,
+        "reserved_units": null,
+        "pending_outbound_units": 10,
+        "safety_stock_units": 15,
+        "inventory_age_seconds": 30,
+        "reservation_age_seconds": 30,
+        "max_age_seconds": 30,
+        "inventory_scope_complete": true,
+        "reservation_scope_complete": true
+      },
+      "result": {
+        "state": "hold",
+        "available_units": null,
+        "issues": [
+          "reserved_units: unknown"
+        ],
+        "business_write_authorized": false
+      }
+    },
+    {
+      "label": "Signed deficit:-10",
+      "input": {
+        "inventory_units": 50,
+        "reserved_units": 35,
+        "pending_outbound_units": 10,
+        "safety_stock_units": 15,
+        "inventory_age_seconds": 30,
+        "reservation_age_seconds": 30,
+        "max_age_seconds": 30,
+        "inventory_scope_complete": true,
+        "reservation_scope_complete": true
+      },
+      "result": {
+        "state": "analysis-ready",
+        "available_units": -10,
+        "issues": [],
+        "business_write_authorized": false
+      }
+    },
+    {
+      "label": "Incomplete inventory scope:HOLD",
+      "input": {
+        "inventory_units": 120,
+        "reserved_units": 35,
+        "pending_outbound_units": 10,
+        "safety_stock_units": 15,
+        "inventory_age_seconds": 30,
+        "reservation_age_seconds": 30,
+        "max_age_seconds": 30,
+        "inventory_scope_complete": false,
+        "reservation_scope_complete": true
+      },
+      "result": {
+        "state": "hold",
+        "available_units": 60,
+        "issues": [
+          "inventory_scope_complete: not declared complete"
+        ],
+        "business_write_authorized": false
+      }
+    }
+  ]
+}

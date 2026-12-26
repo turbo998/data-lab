@@ -1,0 +1,87 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "supplychain-stock-evidence",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 10500,
+    "b_fixed": 22500,
+    "a_unit": 22,
+    "b_unit": 7,
+    "volumes": [
+      100,
+      800,
+      1500
+    ]
+  },
+  "break_even": 800,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 12700,
+      "b": 23200
+    },
+    {
+      "volume": 800,
+      "a": 28100,
+      "b": 28100
+    },
+    {
+      "volume": 1500,
+      "a": 43500,
+      "b": 33000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 800,
+      "a": 23700,
+      "b": 26700
+    },
+    {
+      "multiplier": 1,
+      "volume": 800,
+      "a": 28100,
+      "b": 28100
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 800,
+      "a": 32500,
+      "b": 29500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 800,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+  ]
+}

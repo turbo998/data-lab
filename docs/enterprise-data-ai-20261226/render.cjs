@@ -10,6 +10,7 @@ const {experimentReview} = require('./experiment-review.cjs');
 const {mrrCohortReview} = require('./mrr-cohort-review.cjs');
 const {batchManifestReview} = require('./batch-manifest-review.cjs');
 const {grantUnionReview} = require('./grant-union-review.cjs');
+const {reviewInventory} = require('../enterprise-data-ai-20261225/inventory-review.cjs');
 const root = __dirname;
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -27,7 +28,7 @@ function render(file) {
   assert.equal(path.dirname(resolved), root, 'Only current-shift topic inputs are accepted');
   assert.ok(resolved.endsWith('.topic.json'));
   const topic = JSON.parse(fs.readFileSync(resolved, 'utf8'));
-  assert.ok(['refund_cases', 'inspection_cases', 'experiment_cases', 'mrr_cases', 'batch_cases', 'grant_cases'].filter(key => topic[key]).length <= 1, 'Only one bounded exercise per study');
+  assert.ok(['refund_cases', 'inspection_cases', 'experiment_cases', 'mrr_cases', 'batch_cases', 'grant_cases', 'inventory_cases'].filter(key => topic[key]).length <= 1, 'Only one bounded exercise per study');
   assert.ok(['2026-12-26', '2026-12-27'].includes(topic.verified_on));
   assert.ok(topic.sources.every(source => /^https:\/\//.test(source.url)));
   assertUniqueTopicSlug(topic.slug);
@@ -74,6 +75,13 @@ function render(file) {
       provenance: 'synthetic', independently_reproduced: false,
       scope: 'Static union of declared keys only; not native RLS/CLS/ABAC, actual user identity, effective platform permissions or production authorization.',
       cases: topic.grant_cases.map(item => ({label: item.label, input: item.input, result: grantUnionReview(item.input)}))
+    }, null, 2) + '\n');
+  }
+  if (topic.inventory_cases) {
+    fs.writeFileSync(path.join(directory, 'summary.json'), JSON.stringify({
+      provenance: 'synthetic', independently_reproduced: false,
+      scope: 'Reused declared-quantity, age and completeness reference only; not native CDC, real inventory, full ATP, identity or reservation authority.',
+      cases: topic.inventory_cases.map(item => ({label: item.label, input: item.input, result: reviewInventory(item.input)}))
     }, null, 2) + '\n');
   }
   for (const lang of ['zh', 'en']) {
@@ -124,6 +132,12 @@ function render(file) {
       const section = `<section class="panel"><h2>${heading}</h2><p>${escape(topic[lang].grant_note)}</p><label>${lang === 'zh' ? '授权声明' : 'Grant declarations'}<select id="grant-case">${topic.grant_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="grant-result" role="status" aria-live="polite"></output></section>`;
       html = html.replace('<section class="panel">', () => section + '<section class="panel">');
       extra = `\n(()=>{${grantUnionReview.toString()}\nconst cases=${JSON.stringify(topic.grant_cases).replace(/</g, '\\u003c')},control=document.getElementById('grant-case'),output=document.getElementById('grant-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic grant case');const result=grantUnionReview(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
+    }
+    if (topic.inventory_cases) {
+      const heading = lang === 'zh' ? '合成库存证据：60 units 不等真实 ATP 或预留权' : 'Synthetic inventory evidence:60 units is not verified ATP or reservation authority';
+      const section = `<section class="panel"><h2>${heading}</h2><p>${escape(topic[lang].inventory_note)}</p><label>${lang === 'zh' ? '数量/age声明' : 'Quantity/age declarations'}<select id="inventory-case">${topic.inventory_cases.map((item, index) => `<option value="${index}">${escape(item.label)}</option>`).join('')}</select></label><output id="inventory-result" role="status" aria-live="polite"></output></section>`;
+      html = html.replace('<section class="panel">', () => section + '<section class="panel">');
+      extra = `\n(()=>{${reviewInventory.toString()}\nconst cases=${JSON.stringify(topic.inventory_cases).replace(/</g, '\\u003c')},control=document.getElementById('inventory-case'),output=document.getElementById('inventory-result');function update(){const index=Number(control.value);if(control.value===''||!Number.isSafeInteger(index)||!cases[index])throw new Error('Invalid synthetic inventory case');const result=reviewInventory(cases[index].input);output.dataset.state=result.state;output.textContent=result.state+' · '+JSON.stringify(result);}control.value='0';control.addEventListener('change',update);update();})();`;
     }
     const script = (originalScript + quote.script + extra).replace(/\r\n?/g, '\n');
     html = html.replace('<section class="panel">', () => quote.section + '<section class="panel">')
@@ -183,6 +197,14 @@ function render(file) {
         return `| ${item.label} | ${result.state} | ${result.expected_count ?? 'unknown'} | ${result.declared_union_count ?? 'unknown'} | ${result.out_of_scope_ids === null ? 'unknown' : result.out_of_scope_ids.join(', ') || 'none'} | false |`;
       }).join('\n');
       guide = guide.replace(anchor, `\n### Synthetic declared grants / 合成授权声明\n\n${topic[lang].grant_note}\n\n| Case | State | Expected scope | Declared union | Outside scope | Production authorized |\n| --- | --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
+    }
+    if (topic.inventory_cases) {
+      const anchor = lang === 'zh' ? '\n### 每日能力突破雷达' : '\n### Daily capability radar';
+      const rows = topic.inventory_cases.map(item => {
+        const result = reviewInventory(item.input);
+        return `| ${item.label} | ${result.state} | ${result.available_units ?? 'unknown'} | ${result.issues.join('; ') || 'none'} | false |`;
+      }).join('\n');
+      guide = guide.replace(anchor, `\n### Synthetic stock evidence / 合成库存证据\n\n${topic[lang].inventory_note}\n\n| Case | State | Declared available units | Issues | Reservation authorized |\n| --- | --- | --- | --- | --- |\n${rows}\n\n[Sealed declarations/results](enterprise-data-ai-20261226/${topic.slug}/summary.json)\n${anchor}`);
     }
     fs.writeFileSync(guidePath, guide);
   }
