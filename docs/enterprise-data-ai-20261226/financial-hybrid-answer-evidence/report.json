@@ -1,0 +1,89 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "financial-hybrid-answer-evidence",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 11000,
+    "b_fixed": 22000,
+    "a_unit": 26,
+    "b_unit": 4,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 13600,
+      "b": 22400
+    },
+    {
+      "volume": 500,
+      "a": 24000,
+      "b": 24000
+    },
+    {
+      "volume": 1000,
+      "a": 37000,
+      "b": 26000
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 20750,
+      "b": 23500
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 24000,
+      "b": 24000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 27250,
+      "b": 24500
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7",
+    "H8",
+    "H9",
+    "H10"
+  ]
+}

@@ -69,7 +69,7 @@
     "rule_note": "离线规则，不连接Git/workspace或部署平台。",
     "invalid": "输入未通过：有限非负预算值必填，空白未知。", "no_crossover": "无非负交点",
     "matrix_title": "五definition与data/consumer发布合同不同", "acceptance_title": "不认证部署/quality/rights/rollback/P95", "radar_title": "当前draft/stage/ALMidentity/templates/consumer合同",
-    "card_titles": ["配置可部署不等data、currentrights与结果可发布", "进入prodworkspace不等Agent已published可消费", "五平台definition/currentdata/roles与consumer不同", "Release manifest→stage→currentquestions→consumer→review", "500千release支持单元合成交点，各27000美元", "没有native部署/QA实测，quality/rollback/P95未知", "先闭合版本与queryidentity，再批准问数上线"],
+    "card_titles": ["配置可部署不等data、currentrights与结果可发布", "进入prodworkspace不等Agent已published可消费", "五平台definition/currentdata/roles与consumer不同", "版本与问数分层验收", "500千release支持单元合成交点，各27000美元", "没有native部署/QA实测，quality/rollback/P95未知", "先闭合版本与queryidentity，再批准问数上线"],
     "card_headers": ["SCENARIO", "QUESTION/TASK", "DESIGN ANSWER", "ACTION"],
     "card_cases": [["Stage", "Prodworkspace即consumerready？", "✕ Published不同", "验证"], ["Identity", "ALMSPN可代全部queryuser？", "✕ Scope不同", "分离"], ["Config", "模板所有文件都roundtrip？", "✕ Previewcontract", "PoC"], ["Data", "Copydefinition即source/roles正确？", "✕ 另核", "负测"], ["Release", "Deploygreen即quality/批准？", "✕ Receipt", "HOLD"]],
     "card_failure": "✕为架构误读，不是实际发布/越权事故或模型quality统计。",
