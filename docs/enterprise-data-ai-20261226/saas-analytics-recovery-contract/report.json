@@ -1,0 +1,88 @@
+{
+  "kind": "architecture_selection",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "cloud_benchmark_executed": false,
+  "topic": "saas-analytics-recovery-contract",
+  "verified_on": "2026-12-27",
+  "model": {
+    "a_fixed": 13500,
+    "b_fixed": 23500,
+    "a_unit": 25,
+    "b_unit": 5,
+    "volumes": [
+      100,
+      500,
+      1000
+    ]
+  },
+  "break_even": 500,
+  "costs": [
+    {
+      "volume": 100,
+      "a": 16000,
+      "b": 24000
+    },
+    {
+      "volume": 500,
+      "a": 26000,
+      "b": 26000
+    },
+    {
+      "volume": 1000,
+      "a": 38500,
+      "b": 28500
+    }
+  ],
+  "sensitivity": [
+    {
+      "multiplier": 0.75,
+      "volume": 500,
+      "a": 22875,
+      "b": 25375
+    },
+    {
+      "multiplier": 1,
+      "volume": 500,
+      "a": 26000,
+      "b": 26000
+    },
+    {
+      "multiplier": 1.25,
+      "volume": 500,
+      "a": 29125,
+      "b": 26625
+    }
+  ],
+  "latency": [
+    {
+      "volume": 100,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 500,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    },
+    {
+      "volume": 1000,
+      "primary_ms": null,
+      "baseline_ms": null,
+      "repetitions": 0
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+  ]
+}
